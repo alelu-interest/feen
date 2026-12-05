@@ -5,7 +5,7 @@
 // scheduled again at every opening, because the phone's backup brings back the page but not the notifications.
 // In the browser there is no app around the page: nothing is sent, and everything else works as before.
 
-// provisional, written by Claude on 09/11/2026: the text of the reminders is the user's to write (CLAUDE.md §8)
+// written by Claude on 09/11/2026, approved by the user on 05/12/2026
 // also shown in the first start, in the preview of the notification (avvio.js)
 export const TEXT = { title: 'FEEN', body: 'Tre minuti per la prossima tappa, quando ti va.' };
 

@@ -1,5 +1,5 @@
 // Inside a floor: the room of its department, the 3 objects of the floor (stage 1, the
-// Case, the Field test), their stands while they wait, and the walls that take the
+// Case, the Field test), in black and white while they wait, and the walls that take the
 // floor's colour one stage at a time. Every floor is a different room (25/10/2026):
 // the Direzione is your office with your desk, the Tesoreria a bank counter.
 // The furniture is square-edged like the building (25/10/2026, strada A): only what is round by
@@ -7,7 +7,7 @@
 // the objects of the floors are untouched.
 
 import * as THREE from 'three';
-import { C, mat, goldMat, rbox, box as sharpBox, cyl, sphere, canvasTexture, roundRect, strokeText, inkOn, mixHex } from './kit.js';
+import { C, mat, goldMat, rbox, box as sharpBox, cyl, sphere, canvasTexture, roundRect, strokeText, mixHex } from './kit.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { B, FLOORS, LEAVES, TRUNK, leafBall, leafMat } from './world.js';
 
@@ -405,22 +405,7 @@ const NIGHT_BLUE_DARK = tone(12, -0.4);
 const NIGHT_BLUE_LIGHT = tone(12, 0.5);
 
 // ---------- textures ----------
-/** The stage number on a stand: grey, or on the floor's colour for the next stage. It fills the face, so it reads from the room's view. */
-function standTexture(n, next, color) {
-  // 512 px a side since 10/11/2026 (review: «i numeri sono sfocati»): at 256 the figure went soft on a phone up close
-  return canvasTexture(512, 512, (g, w, h) => {
-    if (next) {
-      g.fillStyle = color;
-      roundRect(g, 8, 8, w - 16, h - 16, 8);
-      g.fill();
-    }
-    // two figures from floor 2 on (12, 16…): smaller, to stay inside the square
-    const size = String(n).length > 1 ? 280 : 400;
-    strokeText(g, String(n), w / 2, h / 2 + size * 0.07, size, { fill: next ? inkOn(color) : '#867F75' });
-  }, { aniso: 16 });
-}
-
-/** A square-edged frame standing proud of what it surrounds: the contract's, the board's, the wall stands'. */
+/** A square-edged frame standing proud of what it surrounds: the contract's, the board's. */
 function squareRim(w, h, rim, depth, material) {
   const g = new THREE.Group();
   for (const [x, y, bw, bh] of [
@@ -4033,6 +4018,41 @@ function lightEvenly(m, world) {
   m.material = Array.isArray(m.material) ? m.material.map(even) : even(m.material);
 }
 
+/** An object of a place in black and white or in colour: it gets its own copies of its materials, which all share one
+ *  value, 0 grey and 1 in colour, so main.js can bring the colours in when the object is earned. The grey is the
+ *  Percorso's for an object not yours yet (`.pn--locked .pn-obj` in style.css: grey, a little lighter, a little less
+ *  contrast), so the same object looks the same in the two places. Done after `lightEvenly`, on its copies. */
+const GREY = `
+  {
+    float l = dot(gl_FragColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+    vec3 g = vec3(0.5 + (l * 1.08 - 0.5) * 0.8);
+    gl_FragColor.rgb = mix(g, gl_FragColor.rgb, uTint);
+  }`;
+function tintable(obj, world) {
+  const tint = { value: 1 };
+  const copies = new Map();
+  const one = (x) => {
+    if (x.isShaderMaterial) return x;
+    if (!copies.has(x)) {
+      const y = x.clone();
+      y.onBeforeCompile = (sh) => {
+        sh.uniforms.uTint = tint;
+        sh.fragmentShader = `uniform float uTint;\n${sh.fragmentShader.replace('#include <opaque_fragment>', `#include <opaque_fragment>${GREY}`)}`;
+      };
+      y.customProgramCacheKey = () => 'feen-tint';
+      if (world.roomFillMats?.includes(x)) world.roomFillMats.push(y);
+      copies.set(x, y);
+    }
+    return copies.get(x);
+  };
+  obj.traverse((m) => {
+    if (m.isMesh) m.material = Array.isArray(m.material) ? m.material.map(one) : one(m.material);
+  });
+  // the Percorso photographs the object in colour, whatever it is in the room (path.js, photo)
+  obj.userData.tint = tint;
+  return tint;
+}
+
 /** Builds the room of a floor into its group and returns its 3 places and the wall paint. */
 export function furnishRoom(floorGroup, info, world) {
   const data = ROOMS[info.n];
@@ -4048,31 +4068,10 @@ export function furnishRoom(floorGroup, info, world) {
   const paint = wallPaint(room, info.paint);
 
   // ---------- the 3 places ----------
-  /** Where an object not earned yet will go, with the stage number (25/10/2026, the same on every floor): on a wall
-   *  an empty square frame like the boards that will hang there, on a surface a clean white plinth on a base set
-   *  back, like the Direzione's sideboard. */
-  function makeStand(n, wall) {
-    const g = new THREE.Group();
-    const textures = [standTexture(n, false, info.color), standTexture(n, true, info.color)];
-    const label = new THREE.MeshBasicMaterial({ map: textures[0], transparent: true, depthWrite: false });
-    if (wall) {
-      const s = 0.34;
-      g.add(box(s - 0.006, s - 0.006, 0.02, C.white, { center: true, at: [0, 0, 0.01] }));
-      g.add(squareRim(s, s, 0.025, 0.035, mat(C.frame, { roughness: 0.45 })));
-      const face = new THREE.Mesh(new THREE.PlaneGeometry(0.27, 0.27), label);
-      face.position.z = 0.021;
-      g.add(face);
-    } else {
-      g.add(box(0.24, 0.02, 0.16, '#D9CFC0'));
-      g.add(box(0.28, 0.2, 0.2, C.white, { at: [0, 0.02, 0] }));
-      const face = new THREE.Mesh(new THREE.PlaneGeometry(0.18, 0.18), label);
-      face.position.set(0, 0.12, 0.102);
-      g.add(face);
-    }
-    g.userData.setNext = (next) => (label.map = textures[next ? 1 : 0]);
-    return g;
-  }
-
+  // Every object stands in its place from the start: in black and white until its stage is done, then in colour
+  // (the user, 05/12/2026: «non vogliamo più i numerini come se fosse il calendario dell'Avvento… devono esserci
+  // gli oggetti in bianco e nero e quando… sblocchi e si colorano»). Before, a place waited with a stand and the
+  // stage number on it: an empty frame on a wall, a white plinth on a surface (24/10–05/12/2026).
   const slots = data.objects.map((place) => {
     const holder = new THREE.Group();
     holder.userData.pick = { type: 'slot', n: info.n, i: place.stage };
@@ -4083,11 +4082,7 @@ export function furnishRoom(floorGroup, info, world) {
     fitInPlace(inner, place.size, place.wall);
     obj.position.set(...place.at);
     holder.add(obj);
-    // the number of the Percorso's circle (12 and 16 on floor 2), as the card and the toast say it (22/11/2026)
-    const stand = makeStand(stageNum(info.n, place.stage), place.wall);
-    stand.position.set(...place.at);
-    holder.add(stand);
-    return { stage: place.stage, holder, obj, stand, place, home: obj.position.clone() };
+    return { stage: place.stage, holder, obj, place, home: obj.position.clone(), earned: false };
   });
 
   // no shadows inside the building: furniture and objects are lit evenly
@@ -4098,6 +4093,7 @@ export function furnishRoom(floorGroup, info, world) {
       lightEvenly(m, world);
     }
   });
+  for (const s of slots) s.tint = tintable(s.obj, world);
 
   // the glow behind every object, beside the room and not in it (the check of the shadows looks at the room only)
   const glows = new THREE.Group();
@@ -4118,20 +4114,14 @@ export function furnishRoom(floorGroup, info, world) {
     slotOf: (stage) => slots.find((s) => s.stage === stage) ?? null,
     setEarned(n) {
       for (const s of slots) {
-        s.obj.visible = s.stage < n;
-        s.stand.visible = s.stage >= n;
-        s.stand.scale.setScalar(1);
+        s.earned = s.stage < n;
+        s.tint.value = s.earned ? 1 : 0;
+        s.obj.visible = true;
         s.obj.position.copy(s.home);
         s.obj.scale.setScalar(1);
         s.obj.rotation.set(0, 0, 0);
       }
       paint.set(n / 8);
-      this.markNext(n);
-    },
-    /** The stand of the next object to earn shows its number in the floor's colour. */
-    markNext(n) {
-      const next = slots.find((s) => s.stage >= n);
-      for (const s of slots) s.stand.userData.setNext(s === next);
     },
     worldPos(stage) {
       const s = slots.find((x) => x.stage === stage);

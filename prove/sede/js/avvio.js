@@ -9,10 +9,9 @@
 // The test is the team's (quiz.js); the user's choices of 07/11/2026: a touch on a circle moves on by itself, there is
 // no way back to the question before, no «Rifai il test». 09/11/2026, the user: no «Salta» on the welcome, and no
 // trappola screen in the reveal (it stays in the Tu and in the mentor's line of the Caso). Every step is kept
-// on the phone: closing the app brings you back to the step you reached. Welcome, partner and contract texts are
-// Claude's, provisional.
+// on the phone: closing the app brings you back to the step you reached. Partner and contract texts are
+// Claude's, approved by the user on 05/12/2026 (1. LAVORO/testi/testi-provvisori-2026-11-27.md).
 import { QUESTIONS, SCALE, TIEBREAKS, PROFILES, score } from './quiz.js';
-import { interestBy } from './interest-logo.js';
 import { PEOPLE } from './people.js';
 import { FIGURES } from './figures.js';
 import { FLOORS } from './world.js';
@@ -30,7 +29,7 @@ const WOMEN = new Set(ORDER.map((k) => PROFILES[k].names[0]));
 const AGREE_RIGHT = true;
 const LABELS = ['Molto d’accordo', 'D’accordo', 'Un po’ d’accordo', 'Né d’accordo né in disaccordo', 'Un po’ in disaccordo', 'In disaccordo', 'Per niente d’accordo'];
 // what the partner says in the empty company, one line per touch: two lines since 09/11/2026 (revisione UX, stanza 4),
-// the partner and the launch, then the contract. Provisional, Claude's: the product of the launch is never said.
+// the partner and the launch, then the contract. Claude's, approved 05/12/2026: the product of the launch is never said.
 // The player is never called by the character's name (10/11/2026, six testers out of ten: «Eccoti, Jordan!» and «Io,
 // Jordan, fondo…» made them play someone else's game; Claude's choice on the user's «fai tutto»): the name stays
 // with the character, the face you play with; the texts say «tu».
@@ -206,7 +205,7 @@ export function makeAvvio(api) {
     const shadow = (n, k, col) => `<i class="av-sil" style="--m:url('${FIGURES[n]}');--k:${k};--c:${col}"><img src="${FIGURES[n]}" alt="" /></i>`;
     // high risk on top, innovative on the left; --c is the column, for the light that passes from left to right
     const pairs = ORDER.map((q, i) => `<div class="av-pair">${PROFILES[q].names.map((n, j) => shadow(n, i * 2 + j, (i % 2) * 2 + j)).join('')}</div>`).join('');
-    screen('av-open', `<h1>Che investitore sei?</h1><div class="av-shadows" aria-hidden="true">${pairs}</div>${interestBy()}`);
+    screen('av-open', `<h1>Che investitore sei?</h1><div class="av-shadows" aria-hidden="true">${pairs}</div>`);
     // the shadows, the title and the clock start together, once the phone can show them (av-go)
     whenSmooth(() => {
       if (!root.classList.contains('av-open')) return;
@@ -352,10 +351,13 @@ export function makeAvvio(api) {
     // coming from the map, the two shadows walk from where they stood into the figures (17/11/2026)
     const from = flight;
     flight = null;
+    // «la tua socia» under a woman, «il tuo socio» under a man, as the partner is called everywhere else (whoOf,
+    // partnerWord): until 05/12/2026 it said «il tuo socio» under the women too
+    const role = (n) => (WOMEN.has(n) ? 'la tua socia' : 'il tuo socio');
     const cards = p.names
       .map(
         (n) =>
-          `<button class="av-person" data-pick="${n}" aria-pressed="${s.pick === n}" aria-label="${s.pick && s.pick !== n ? `${n}, il tuo socio` : n}"><span class="av-figure"><img src="${FIGURES[n]}" alt="" /><i class="av-unveil" style="--m:url('${FIGURES[n]}')"></i></span><b>${n}</b><small class="av-role" aria-hidden="true">il tuo socio</small></button>`,
+          `<button class="av-person" data-pick="${n}" aria-pressed="${s.pick === n}" aria-label="${s.pick && s.pick !== n ? `${n}, ${role(n)}` : n}"><span class="av-figure"><img src="${FIGURES[n]}" alt="" /><i class="av-unveil" style="--m:url('${FIGURES[n]}')"></i></span><b>${n}</b><small class="av-role" aria-hidden="true">${role(n)}</small></button>`,
       )
       .join('');
     screen(
@@ -431,7 +433,6 @@ export function makeAvvio(api) {
         <div class="av-sign-line"><span>La tua firma</span><button class="av-redo" data-act="redo">Rifai</button></div>
         <div class="av-stamp" aria-hidden="true"><b>FEEN</b><small>Soci<br />fondatori</small></div>
       </div>
-      ${IN_APP ? '' : '<p class="av-note av-prov">Testo provvisorio.</p>'}
       <div class="av-fill"></div>
       <button class="pill pill-dark wide" data-act="sign" disabled>Firmo</button>
       <button class="av-alt" data-act="sign-alt">Firmo con un tocco</button>`,
@@ -623,7 +624,7 @@ export function makeAvvio(api) {
         x.setAttribute('aria-pressed', String(x === b));
         // who is not picked becomes the partner, and says so under the name (the user, 22/11/2026, D3 of the bots:
         // whoever did not read thought the choice had gone wrong when the other one came on as the partner)
-        x.setAttribute('aria-label', x === b ? x.dataset.pick : `${x.dataset.pick}, il tuo socio`);
+        x.setAttribute('aria-label', x === b ? x.dataset.pick : `${x.dataset.pick}, ${WOMEN.has(x.dataset.pick) ? 'la tua socia' : 'il tuo socio'}`);
       }
       root.classList.add('picked');
       root.querySelector('[data-act="pick"]').textContent = `Gioco con ${s.pick}`;

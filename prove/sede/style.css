@@ -3463,10 +3463,6 @@ body[data-avvio]:not([data-avvio='lezione']) .top {
   font-weight: 700;
   color: var(--blue-700); /* the palette's deep blue: the paper does not flip, so neither does this */
 }
-.av-prov {
-  text-align: center;
-  font-size: calc(13px * var(--fs));
-}
 /* the way to sign without drawing, for everyone who cannot draw with a finger (WCAG 2.5.1, revisione UX 09/11/2026):
    always there under «Firmo», quieter than it, a full-width 44px target */
 .avvio .av-alt {

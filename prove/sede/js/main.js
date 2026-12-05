@@ -569,7 +569,7 @@ function onPick(pick) {
     return;
   }
   if (pick.type === 'roof') {
-    toast(ROOF_SAYS, { low: true });
+    toast(roofSays(), { low: true });
     trophy('telo');
     return;
   }
@@ -579,9 +579,10 @@ function onPick(pick) {
     go('interior', pick.n);
   }
 }
-// provisional, Claude's (the texts of the launch are open, CLAUDE.md §11)
-const ROOF_SAYS = 'Il tetto del lancio: sul palco salirete tu, il mentore e i colleghi.';
-/** What a stand says: which stage brings its object. The stage's title goes in quotes, as a title. */
+// Claude's, approved by the user on 05/12/2026; the partner by the word the app uses everywhere («la tua socia»,
+// «il tuo socio»): the mentor's old name was the last one left here
+const roofSays = () => `Il tetto del lancio: sul palco salirete tu, ${avvio?.who()?.partnerWord ?? 'il tuo socio'} e i colleghi.`;
+/** What an object not earned yet says, in black and white in its place: which stage brings it. The stage's title goes in quotes, as a title. */
 function arrives(st, n, i) {
   // the number is the circle's in the Percorso, and the lesson has no number of its own (22/11/2026, stageLabel)
   const by = st.tag === 'Caso' ? 'il Caso' : st.tag === 'Prova sul campo' ? 'la Prova sul campo' : 'la lezione';
@@ -1364,7 +1365,7 @@ async function completeNext({ pretend = true, fromPath = false, real = false } =
     go('slot', { n, i });
     sfx.whoosh();
     await wait(1.0);
-    await dropObject(office, i);
+    await colourObject(office, i);
     await paintUp(office, i + 1, 0.6);
   } else {
     go('interior', n);
@@ -1373,7 +1374,6 @@ async function completeNext({ pretend = true, fromPath = false, real = false } =
   }
   state.earned++;
   earnedSaved = null;
-  office.markNext(state.earned);
   renderPips(i);
   // «bump», not «pop»: .pop is the card under a stage of the Percorso (10/11/2026), and its rule took the plate too:
   // after a stage the plate lost its ground and its band and stretched across the screen until the page was loaded again
@@ -1428,7 +1428,7 @@ function updateGlow(dt) {
   const k = 1 - Math.exp(-dt * 6);
   for (const { office } of built.values()) {
     for (const s of office?.slots ?? []) {
-      const still = s.obj.visible && s.obj.position.distanceToSquared(s.home) < 1e-6 && Math.abs(s.obj.scale.x - 1) < 0.01;
+      const still = s.earned && s.obj.position.distanceToSquared(s.home) < 1e-6 && Math.abs(s.obj.scale.x - 1) < 0.01;
       const u = s.glow.material.uniforms.uOpacity;
       u.value += ((near && still ? level : 0) - u.value) * k;
       s.glow.visible = u.value > 0.004;
@@ -1436,31 +1436,36 @@ function updateGlow(dt) {
   }
 }
 
-async function dropObject(office, i) {
+/** The object of the stage takes its colours in its place, where it waited in black and white (the user, 05/12/2026:
+ *  «quando… sblocchi e si colorano»; before, it fell from above onto a stand with the stage number). It lifts a
+ *  little as the colour starts to come in, comes back down with a bounce while it fills, and lands with a sound. */
+async function colourObject(office, i) {
   const s = office.slotOf(i);
   const obj = s.obj;
   const home = s.home.clone();
-  obj.visible = true;
-  obj.position.copy(home).add(new THREE.Vector3(0, 1.4, 0));
-  obj.scale.setScalar(0.4);
-  // the stand steps aside for the object
-  tween(0.25, (k) => s.stand.scale.setScalar(Math.max(0.01, 1 - k)), { easing: ease.inOut }).then(() => {
-    s.stand.visible = false;
-    s.stand.scale.setScalar(1);
-  });
-  await tween(
-    0.75,
-    (k) => {
-      obj.position.y = home.y + 1.4 * (1 - k);
-      obj.scale.setScalar(0.4 + 0.6 * Math.min(1, k * 1.6));
-    },
-    { easing: ease.bounce },
-  );
-  sfx.land();
   const wp = office.worldPos(i);
+  obj.visible = true;
+  sparkles(wp, 10);
+  const UP = 0.38; // the share of the time spent going up
+  await tween(
+    1.0,
+    (k) => {
+      const up = k < UP ? ease.out(k / UP) : 1 - ease.bounce((k - UP) / (1 - UP));
+      // «Movimento ridotto»: only the colour comes in, the object stays still
+      const hop = motion.calm ? 0 : up;
+      obj.position.y = home.y + 0.09 * hop;
+      obj.scale.setScalar(1 + 0.12 * hop);
+      s.tint.value = ease.inOut(k);
+    },
+    { easing: ease.linear },
+  );
+  obj.position.copy(home);
+  s.tint.value = 1;
+  s.earned = true;
+  sfx.land();
   sparkles(wp, 18);
   if (!s.place.wall) ring(wp.clone().setY(wp.y - 0.1));
-  await tween(0.22, (k) => obj.scale.set(1 + Math.sin(k * Math.PI) * 0.25, 1 - Math.sin(k * Math.PI) * 0.18, 1 + Math.sin(k * Math.PI) * 0.25), { easing: ease.linear });
+  if (!motion.calm) await tween(0.22, (k) => obj.scale.set(1 + Math.sin(k * Math.PI) * 0.2, 1 - Math.sin(k * Math.PI) * 0.14, 1 + Math.sin(k * Math.PI) * 0.2), { easing: ease.linear });
   obj.scale.setScalar(1);
 }
 
@@ -2048,7 +2053,7 @@ async function start() {
   setTimeout(() => ($('loading').hidden = true), 450);
   trophies = makeTrophies({ sfx, onChange: () => state.tab === 'tu' && me?.render() });
   if (saved) trophies.restore(saved.trophies);
-  path = makePath({ renderer, state, earnedOn, built, LIGHT, toast, play, trophy, roofSays: ROOF_SAYS, openStage: (n, i) => openCard(n, i, false), review, canReview, who: () => avvio?.who(), soon: comingSoon });
+  path = makePath({ renderer, state, earnedOn, built, LIGHT, toast, play, trophy, roofSays, openStage: (n, i) => openCard(n, i, false), review, canReview, who: () => avvio?.who(), soon: comingSoon });
   me = makeMe({ state, earnedOn, toast, sfx, sound, toggleSound, trophies, settings, applySettings, persist, who: () => avvio.who(), wipe: wipeAll });
   // the reminders are checked and scheduled again at every opening, and when FEEN comes back to the front
   window.feenAvvisiSync = () => syncAvvisi({ force: true });

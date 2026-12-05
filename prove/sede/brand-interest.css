@@ -1,8 +1,9 @@
 /* FEEN · branding Interest (26/11/2026)
    Un livello sopra style.css: si carica DOPO style.css e cambia solo token e pochi dettagli.
    Principio: FEEN resta FEEN (piani colorati, personaggi, 3D, forme morbide); da Interest prende
-   il carattere (Montserrat), i due blu e il nero, gli accenti corallo e verde per giusto/sbagliato,
-   e una firma discreta («un progetto di interest») in tre punti: apertura, Tu, privacy.
+   il carattere (Montserrat), i due blu e il nero, gli accenti corallo e verde per giusto/sbagliato.
+   La firma, il logotipo e il nome nell'app sono stati tolti il 05/12/2026 (l'utente: «elimina il brand interest
+   dall'app, logo e nome»): restano solo carattere e colori.
    Fonte: Interest Brand Manual 2.0, nov 2026 (colori p. 15-18, tipografia p. 19-22). */
 
 :root {
@@ -113,63 +114,6 @@ h3,
   text-decoration-color: var(--error);
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
-}
-
-/* ---------- la firma: «un progetto di interest» ---------- */
-/* il logotipo è sempre il file ufficiale (Brand/Logo), mai ridisegnato, mai animato, mai sotto 88 px di larghezza */
-.interest-by {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  margin: 0;
-  color: var(--ink-2);
-  font-size: calc(12px * var(--fs));
-  font-weight: 600;
-}
-.interest-by svg {
-  display: block;
-  width: 96px;
-  height: auto;
-}
-/* nell'apertura: in basso, fermo, mentre le ombre e il titolo si muovono */
-.avvio.av-open .interest-by {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: calc(var(--safe-b) + 28px);
-  transition: none;
-  transform: none;
-  animation: none;
-}
-.avvio.av-open:not(.av-go) .interest-by {
-  visibility: visible; /* il marchio non aspetta l'animazione: c'è e basta */
-}
-
-/* nel Tu: l'ultima scheda, sotto le impostazioni */
-.me-card.me-interest {
-  text-align: left;
-}
-.me-interest .interest-logo {
-  display: block;
-  width: 120px;
-  height: auto;
-  margin: 2px 0 12px;
-}
-.me-interest p {
-  margin: 0 0 10px;
-  color: var(--ink);
-  font-size: calc(14px * var(--fs));
-  line-height: 1.5;
-}
-.me-interest .motto {
-  margin: 14px 0 0;
-  padding-top: 12px;
-  border-top: 1px solid var(--line);
-  color: var(--brand);
-  font-weight: 800;
-  font-size: calc(13px * var(--fs));
-  letter-spacing: 0.02em;
 }
 
 /* la formula su una riga: Montserrat è più largo di Bricolage, il corpo scende di due punti */

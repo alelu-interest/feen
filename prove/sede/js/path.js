@@ -36,7 +36,7 @@ const LOOKS = {
 };
 // What the partner says when touched, beside the Case (CLAUDE.md §4: «toccandolo dice frasi sul lancio, senza mai dire
 // cos'è il prodotto»). The first line says where you meet, or that the Case is done; then the lines on the launch, one
-// at each touch, round and round. All provisional, Claude's, to approve: 1. LAVORO/testi/frasi-del-socio.md
+// at each touch, round and round. Claude's, approved by the user on 05/12/2026: 1. LAVORO/testi/frasi-del-socio.md
 // (10/11/2026 notte; before, one line only, about the partner and not said by the partner).
 const LAUNCH = [
   'Il lancio? Ci stiamo lavorando. Per ora resta tra soci.',
@@ -353,6 +353,11 @@ export function makePath(api) {
   function photo(id, obj, [tilt, turn] = [0, 0]) {
     if (shots.has(id)) return shots.get(id);
     let url = null;
+    // in colour, also when it is still in black and white in its room (office.js, tintable, 05/12/2026): the circle
+    // of a stage not yours yet makes it grey on its own (.pn--locked .pn-obj)
+    const tint = obj.userData.tint;
+    const was = tint?.value;
+    if (tint) tint.value = 1;
     try {
       const o = obj.clone(true);
       o.position.set(0, 0, 0);
@@ -403,6 +408,8 @@ export function makePath(api) {
       url = cv.toDataURL('image/png');
     } catch {
       url = null;
+    } finally {
+      if (tint) tint.value = was;
     }
     shots.set(id, url);
     return url;
@@ -622,7 +629,7 @@ export function makePath(api) {
       ev.stopPropagation();
       sfx.tap();
       api.trophy?.('telo');
-      api.toast(api.roofSays);
+      api.toast(api.roofSays());
     };
     track.append(b);
     track.style.height = `${TOP + PRIZE + EDGE + BOTTOM}px`;
