@@ -10,6 +10,14 @@
 // the stages. From Finanz the short pill: every stage says its minutes («Inizia · 3 min»).
 // From neither the look (CLAUDE.md §2): the colours are the palette of FEEN, the type is FEEN's, the icons are the
 // lessons' own, the prizes are the real objects of the Ufficio, photographed from the 3D, the people are FEEN's.
+// Made Duolingo's again on 06/12/2026 (the user: «il percorso a tappe non mi piace esteticamente… è piatto, non
+// personalizzato, smorto», and, of three other ways drawn for it, «no deve essere stile Duolingo»): the stages are coins
+// seen at a slant, wider than tall, on a thick edge, with the number in white; the floor's band is full colour with the
+// name in white; the stage to do has a ring around it, with how much of the floor is done, and «Inizia» over it; the
+// objects stand on the way on a little plinth, as Duolingo's chests; and beside the stage to do stands your toro, happy,
+// which hops there from the stage you have just done. The colour of a coin is the floor's, deepened only as much as a
+// white number needs (faceOf). Still FEEN's: the order from the bottom up, the numbers from 1 on, the colours, the type,
+// the tori, the objects; no stars, points or days in a row.
 // Up the page, as the building and as before (the user, 10/11/2026: «teniamola come prima dal basso verso l'alto»):
 // floor 1 at the bottom, the floor in progress above it, and in every floor the stages climb from the first to the
 // eighth; you scroll up towards the launch. Only the floor in progress and the floors done are shown (CLAUDE.md §7).
@@ -19,6 +27,7 @@ import { EGGS } from './eggs.js';
 import { FLOORS } from './world.js';
 import { ROOMS, stageNum, stageLabel } from './office.js';
 import { FIGURES } from './figures.js';
+import { HAPPY } from './happy.js';
 import { IN_APP } from './app.js';
 
 const DEG = Math.PI / 180;
@@ -285,18 +294,53 @@ const LESSON_ICONS = {
 const iconOf = (n, lesson) => LESSON_ICONS[n]?.[lesson - 2] ?? 'foglio';
 
 // ---------- the measures of the way (on a 390 px phone; the zigzag follows the width) ----------
-const NODE = 70; // a stage: a round button, and under it its edge
-const PRIZE = 84; // a stage that brings an object: bigger, as the prizes on a way you scroll
-const EDGE = 7;
-const PITCH = 94; // from one stage to the next
-// more room over the stage to do now, for «Inizia»: 50 since 11/11/2026, so the bubble clears the stage above by
-// about 11 px (at 38 it touched it, and bobbing it climbed 5 px onto it; under a prize it stood 4 px inside it)
+// A stage is a coin seen at a slant, as Duolingo's (2. FONTI/duolingo/ux-ui.md §5.1): wider than tall, on a thick edge
+// that the finger presses down (06/12/2026; before, a round button 70 px on a 7 px edge)
+const NODE_W = 72;
+const NODE_H = 58;
+const LIP = 9;
+// a stage that brings an object: the object standing on a little plinth of the floor's colour, as the chests on
+// Duolingo's way, bigger than the coins
+const PRIZE_W = 100;
+const PRIZE_H = 104;
+const GAP = 22; // from the foot of one stage to the top of the next
+// the ring around the stage to do stands out of it by this much on every side
+const RING_OUT = 13;
+// more room over the stage to do now, for «Inizia» over its ring: it grows with the phone's text size
 const ROOM_NEXT = 50;
-// and a little under it, for its ring: the stage below stood 8 px from the ring, now 20 (11/11/2026)
-const ROOM_RING = 12;
 const TOP = 34; // from the floor's band to its first stage
 const BOTTOM = 40;
+// your toro beside the stage to do, and the partner beside the Caso: as tall as each other
+const ME_H = 120;
+const ME_W = Math.round(ME_H * 0.77); // the widest of the eight happy tori is 0.76 of its height
+const FIG_H = 120;
+const FIG_W = Math.round(FIG_H * 0.9); // the eight tori that speak are up to 0.9 of their height
+const EGG = 76;
 const fontScale = () => Number(document.documentElement.style.getPropertyValue('--fs')) || 1;
+
+// ---------- the colour of a coin: the floor's, deepened only as much as a white number needs ----------
+const hexRgb = (h) => [1, 3, 5].map((k) => parseInt(h.slice(k, k + 2), 16));
+const lin = (v) => ((v /= 255) <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+const lumOf = (c) => {
+  const [r, g, b] = c.map(lin);
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+};
+const mixRgb = (a, b, t) => a.map((v, k) => Math.round(v * (1 - t) + b[k] * t));
+const toHex = (c) => '#' + c.map((v) => v.toString(16).padStart(2, '0')).join('');
+/** The floor's colour moved toward its dark shade until white reads on it at `ratio`: 3:1 is the measure of a big
+ *  number and of a title (WCAG 1.4.3), and the Direzione's orange moves a tenth of the way, the Finanza's indigo not at
+ *  all; 4.5:1 is the measure of small text, for the card under a stage. */
+function faceOf(color, deep, ratio = 3) {
+  const a = hexRgb(color);
+  const b = hexRgb(deep);
+  let t = 0;
+  while (t < 1 && 1.05 / (lumOf(mixRgb(a, b, t)) + 0.05) < ratio) t += 0.01;
+  return mixRgb(a, b, Math.min(1, t));
+}
+
+/** A box standing on `foot`, centred on x (x from the middle of the way, as the stages); and whether two boxes meet. */
+const box = (x, foot, w, h) => ({ l: x - w / 2, r: x + w / 2, t: foot - h, b: foot });
+const meet = (a, b, pad = 0) => a.l < b.r + pad && b.l < a.r + pad && a.t < b.b + pad && b.t < a.b + pad;
 
 // the icons, drawn once in black and used as masks: the page gives them their colour (light and dark theme)
 const maskCache = new Map();
@@ -426,8 +470,9 @@ export function makePath(api) {
     return i < e ? 'done' : i === e && n === state.floor ? 'next' : 'locked';
   };
   const launched = () => state.floor === FLOORS.length && earnedOn(state.floor) === 8;
-  // the way is built again when a stage is done, and when the partner changes («Ricomincia da capo», a new choice)
-  const signature = () => `${state.floor}:${earnedOn(state.floor)}:${api.who?.()?.partner ?? ''}:${launched()}`;
+  // the way is built again when a stage is done, and when you or the partner change («Ricomincia da capo», a new
+  // choice): your toro stands on it
+  const signature = () => `${state.floor}:${earnedOn(state.floor)}:${api.who?.()?.me ?? ''}:${api.who?.()?.partner ?? ''}:${launched()}`;
   let builtFor = '';
   let last = null; // floor and stage of the last build: the stage just opened arrives with a little jump
 
@@ -442,6 +487,14 @@ export function makePath(api) {
     e.style.setProperty('--c-deep', deep);
     e.style.setProperty('--c-light', light);
     e.style.setProperty('--on-c', inkOn(color));
+    // the coins and the band (06/12/2026): the colour a white number reads on, and its edge, halfway to the dark shade
+    const face = faceOf(color, deep);
+    e.style.setProperty('--c-face', toHex(face));
+    e.style.setProperty('--c-lip', toHex(mixRgb(face, hexRgb(deep), 0.45)));
+    // and the card under a stage, of the same colour as the coins: deep enough for its small white text
+    const card = faceOf(color, deep, 4.5);
+    e.style.setProperty('--c-card', toHex(card));
+    e.style.setProperty('--c-card-lip', toHex(mixRgb(card, hexRgb(deep), 0.5)));
   };
 
   // the card under a stage, one at a time
@@ -483,7 +536,8 @@ export function makePath(api) {
     builtFor = signature();
   }
 
-  /** A floor: its band, then its eight stages in a zigzag, the people and the surprise in the room it leaves. */
+  /** A floor: its band, then its eight stages in a zigzag, your toro beside the stage to do, the partner and the
+   *  surprise in the room the zigzag leaves. */
   function floor(n, fresh) {
     const info = FLOORS[n - 1];
     const list = ROOMS[n].stages;
@@ -504,24 +558,31 @@ export function makePath(api) {
     // the zigzag: a wave across the middle, one stage in eight back in the middle; the floor above carries it on.
     // Laid out from the top of the page down, so from the eighth stage to the first: the first is at the bottom
     // wider since the evening of 10/11/2026 (the user: «dai più sinuosità alle curve del percorso»): about 100 px each side
-    const swing = Math.min(112, Math.max(60, (Math.min(root.clientWidth || window.innerWidth, 560) - 32) * 0.29));
+    const width = Math.min(root.clientWidth || window.innerWidth, 560);
+    const swing = Math.min(112, Math.max(60, (width - 32) * 0.29));
+    const half = (layer.clientWidth || width - 32) / 2; // the people stay inside it
+    const fs = fontScale();
     let y = TOP;
     const at = [];
+    const blocks = []; // what a person must not stand on: the stages, the ring and «Inizia» of the stage to do
+    let next = -1;
     for (const i of [7, 6, 5, 4, 3, 2, 1, 0]) {
       const st = stateOf(n, i);
-      if (st === 'next') y += ROOM_NEXT * fontScale(); // «Inizia» grows with the phone's text size
-      const x = -Math.sin((i * Math.PI) / 4) * swing;
       const s = list[i];
       const slot = built.get(n)?.office?.slotOf(i);
       const prize = slot ? photo(`${n}:${i}`, slot.obj, slot.place.pose) : null;
-      const size = prize ? PRIZE : NODE;
+      const w = prize ? PRIZE_W : NODE_W;
+      const h = prize ? PRIZE_H : NODE_H + LIP;
+      const ring = st === 'next' ? Math.max(w, h) + RING_OUT * 2 : 0; // the ring's width: round, around the whole stage
+      const out = ring ? (ring - h) / 2 : 0; // how far it stands over and under the stage
+      if (st === 'next') y += ROOM_NEXT * fs + out;
+      const x = -Math.sin((i * Math.PI) / 4) * swing;
       const b = el('button', `pn pn--${st}${prize ? ' pn--prize' : ''}`);
       b.style.left = `calc(50% + ${x}px)`;
       b.style.top = `${y}px`;
-      b.style.setProperty('--size', `${size}px`);
       // the number of the stage, from 1 on and never back to 1: floor 1 is 1–8, floor 2 is 9–16… (the user,
       // 10/11/2026 sera: «leva le icone nelle palle e metti i numeri da 1 a infinito»); a prize keeps its object, with
-      // the number in a small round badge
+      // the number on the front of its plinth
       const num = stageNum(n, i);
       const face = el('span', 'pn-face');
       if (prize) {
@@ -529,14 +590,27 @@ export function makePath(api) {
         img.src = prize;
         img.alt = '';
         img.draggable = false;
-        face.append(img, el('span', 'pn-badge', String(num)));
-      } else face.append(el('span', `pn-num${num > 99 ? ' long' : ''}`, String(num)));
-      b.append(face);
+        b.append(face, img, el('span', 'pn-badge', String(num)));
+      } else {
+        face.append(el('span', `pn-num${num > 99 ? ' long' : ''}`, String(num)));
+        b.append(face);
+      }
+      // the ring of the stage to do, as Duolingo's: a light track, and on it, in the floor's colour, how much of the
+      // floor is done (none at its first stage)
+      if (ring) {
+        const r = ring / 2 - 3.5;
+        const len = 2 * Math.PI * r;
+        const done = e / 8;
+        const svg = `<svg class="pn-ring" width="${ring}" height="${ring}" viewBox="0 0 ${ring} ${ring}" style="left:${(w - ring) / 2}px;top:${(h - ring) / 2}px" aria-hidden="true"><circle class="pn-ring-track" cx="${ring / 2}" cy="${ring / 2}" r="${r}"/>${
+          done ? `<circle class="pn-ring-done" cx="${ring / 2}" cy="${ring / 2}" r="${r}" stroke-dasharray="${(len * done).toFixed(1)} ${len.toFixed(1)}" transform="rotate(-90 ${ring / 2} ${ring / 2})"/>` : ''
+        }</svg>`;
+        b.insertAdjacentHTML('afterbegin', svg);
+      }
       const soon = api.soon?.(n);
       const what = st === 'done' ? 'fatta' : st === 'next' ? (soon ? 'in arrivo con il prossimo aggiornamento' : 'da fare adesso') : 'non ancora aperta';
       b.setAttribute('aria-label', `${stageLabel(n, i)}: ${s.title}, ${what}${s.object ? `. Porta ${s.object.toLowerCase()}` : ''}`);
       b.setAttribute('aria-expanded', 'false');
-      const below = y + size + EDGE; // read now: `y` goes on growing with the stages after this one
+      const below = y + h + out; // read now: `y` goes on growing with the stages after this one
       b.onclick = (ev) => {
         ev.stopPropagation();
         tapStage(b, n, i, st, x, below);
@@ -546,33 +620,105 @@ export function makePath(api) {
         if (i === earnedOn(n) - 1) b.classList.add('won');
       }
       track.append(b);
-      // «Inizia» over the stage to do now: it starts it at once (a touch on the stage opens its card)
+      blocks.push(box(x, y + h, w, h));
+      // «Inizia» over the stage to do now, over its ring: it starts it at once (a touch on the stage opens its card)
       if (st === 'next') {
+        next = i;
+        blocks.push(box(x, y + h + out, ring, ring));
         const go = el('button', 'pn-start', soon ? 'In arrivo' : 'Inizia');
         go.style.left = `calc(50% + ${x}px)`;
-        go.style.top = `${y - 12}px`;
+        go.style.top = `${y - out - 8}px`; // its tail touches the ring
         go.setAttribute('aria-label', `${stageLabel(n, i)}: ${s.title}. ${soon ? 'In arrivo con il prossimo aggiornamento' : 'Inizia, 3 minuti'}`);
         go.onclick = (ev) => {
           ev.stopPropagation();
           start(n);
         };
         track.append(go);
+        blocks.push(box(x, y - out - 8, 116 * fs, 52 * fs));
       }
-      at[i] = { x, y, size };
-      y += PITCH + (size - NODE) + (st === 'next' ? ROOM_RING : 0);
+      at[i] = { x, y, w, h };
+      y += h + out + GAP;
     }
-    track.style.height = `${y - PITCH + NODE + EDGE + BOTTOM}px`;
+    track.style.height = `${y - GAP + BOTTOM}px`;
 
-    // the partner waits beside the Case, on the side the zigzag leaves free (CLAUDE.md §7), grey until you get there
-    const caso = at[3];
+    /** Where a figure w × h stands beside stage k, its feet on the line of the stage's foot: on the side the way
+     *  leaves free (away from the stage above, that its head would touch), clear of the stages, of «Inizia» and of
+     *  `more`; on the other side if there is no room; null if there is none on either side. */
+    const fit = (x, w) => Math.max(-half + w / 2 + 2, Math.min(half - w / 2 - 2, x));
+    function beside(k, w, h, more = []) {
+      const s = at[k];
+      const foot = s.y + s.h;
+      const up = at[k + 1];
+      const first = (up && -Math.sign(up.x)) || -Math.sign(s.x) || 1;
+      const all = [...blocks, ...more];
+      for (const side of [first, -first]) {
+        let x = s.x + side * (s.w / 2 + 14 + w / 2);
+        for (let t = 0; t < 5; t++) {
+          const spot = box(fit(x, w), foot, w, h);
+          const hit = all.find((o) => meet(spot, o, 6));
+          if (!hit) return { x: fit(x, w), foot };
+          x = side > 0 ? hit.r + 8 + w / 2 : hit.l - 8 - w / 2;
+          if (Math.abs(x) > half - w / 2 - 2) break;
+        }
+      }
+      return null;
+    }
+    /** As beside, but always somewhere: where it would stand if nothing else were there. */
+    const near = (k, w, h, more) => beside(k, w, h, more) ?? beside(k, w, h) ?? { x: fit(at[k].x + (at[k].x > 0 ? -1 : 1) * (at[k].w / 2 + 14 + w / 2), w), foot: at[k].y + at[k].h };
+    const taken = []; // the people already placed
+
+    // you, beside the stage to do (06/12/2026: «non personalizzato»): your toro, happy, the one you chose after the
+    // test; when you have just done a stage it hops there from the one before. Only on the floor you are playing.
     const who = api.who?.();
+    if (next >= 0 && who?.me && HAPPY[who.me]) {
+      const spot = near(next, ME_W, ME_H);
+      const me = el('div', 'pme');
+      me.setAttribute('aria-hidden', 'true'); // the stage and «Inizia» say it all; this is you, waiting
+      me.style.left = `calc(50% + ${spot.x}px)`;
+      me.style.top = `${spot.foot}px`;
+      const hop = el('div', 'pme-hop');
+      const img = el('img', 'pme-body');
+      img.src = HAPPY[who.me];
+      img.alt = '';
+      img.draggable = false;
+      hop.append(img);
+      me.append(hop);
+      me.onclick = (ev) => {
+        ev.stopPropagation();
+        if (state.busy || calm()) return;
+        sfx.tap();
+        hop.animate([{ transform: 'none' }, { transform: 'translateY(-28px) scale(1.03, 0.97)', offset: 0.4 }, { transform: 'none' }], { duration: 460, easing: 'ease-out' });
+      };
+      track.append(me);
+      taken.push(box(spot.x, spot.foot, ME_W, ME_H));
+      // from the stage just done to this one, in one hop (no hop with «Movimento ridotto»: it is simply there)
+      if (fresh && n === state.floor && next > 0 && at[next - 1] && !calm()) {
+        const from = near(next - 1, ME_W, ME_H);
+        const dx = from.x - spot.x;
+        const dy = from.foot - spot.foot;
+        hop.animate(
+          [
+            { transform: `translate(${dx}px, ${dy}px)` },
+            { transform: `translate(${dx * 0.5}px, ${dy * 0.5 - 70}px) scale(0.96, 1.04)`, offset: 0.5 },
+            { transform: 'translate(0, 0) scale(1.06, 0.94)', offset: 0.88 },
+            { transform: 'none' },
+          ],
+          { duration: 820, delay: 420, easing: 'cubic-bezier(.3,.6,.4,1)', fill: 'backwards' },
+        );
+      }
+    }
+
+    // the partner waits beside the Case, on the side the zigzag leaves free (CLAUDE.md §7), grey until you get there;
+    // when the Case is the stage to do and you stand beside it, there is no room for two: beside the stage over it
     const partner = who?.partner ?? null;
     const reached = e >= 3;
     const says = mentorSays(partner, n, e > 3);
     const fig = person(partner, reached, says, who?.partnerWord ?? 'il mentore', true);
-    fig.style.left = `calc(50% + ${swing * 0.92}px)`;
-    fig.style.top = `${caso.y + caso.size + EDGE}px`;
+    const spot = beside(3, FIG_W, FIG_H, taken) ?? beside(4, FIG_W, FIG_H, taken) ?? beside(2, FIG_W, FIG_H, taken) ?? near(3, FIG_W, FIG_H);
+    fig.style.left = `calc(50% + ${spot.x}px)`;
+    fig.style.top = `${spot.foot}px`;
     track.append(fig);
+    taken.push(box(spot.x, spot.foot, FIG_W, FIG_H));
     // the two candidates of an interview, beside the first stage of their floor. Not in the app, until the interview
     // is built (compito C7): there the floors open on their lessons, and the line would promise what does not come
     // (17/11/2026)
@@ -583,22 +729,32 @@ export function makePath(api) {
         const p = person(name, true, say, `il colloquio, ${info.name}`, false, info.color, k ? '#C9A06A' : '#3B2A22');
         p.classList.add('pfig--small');
         p.style.left = `calc(50% + ${swing * (0.78 + k * 0.5)}px)`;
-        p.style.top = `${at[0].y + at[0].size + EDGE - 6}px`;
+        p.style.top = `${at[0].y + at[0].h - 6}px`;
         track.append(p);
       });
     }
-    // the floor's surprise, on the other side (eggs.js): it answers when touched
+    // the floor's surprise, on the other side (eggs.js): it answers when touched. Between stages 5 and 6 on the left,
+    // as before; if you or the partner stand there, against the edge, or between 1 and 2 on the right
     const egg = eggOf(n);
     const pic = egg ? photo(`egg${n}`, egg.g, [0, 0.45]) : null;
     if (egg && pic) {
+      const foot = (a, c) => (at[a].y + at[a].h + at[c].y + at[c].h) / 2;
+      const tries = [
+        [-swing * 0.95, foot(5, 6)],
+        [-half, foot(5, 6)], // against the left edge, when you stand where it was
+        [swing * 0.95, foot(1, 2)],
+        [-swing * 0.95, foot(6, 7)],
+      ].map(([x, f]) => [fit(x, EGG), f]);
+      const free = tries.find(([x, f]) => ![...blocks, ...taken].some((o) => meet(box(x, f, EGG, EGG), o, 4)));
+      const [ex, ef] = free ?? tries[0];
       const b = el('button', `pegg${e >= 5 ? '' : ' off'}`);
       const img = el('img');
       img.src = pic;
       img.alt = '';
       img.draggable = false;
       b.append(img);
-      b.style.left = `calc(50% - ${swing * 0.95}px)`;
-      b.style.top = `${(at[5].y + at[6].y) / 2 + NODE + EDGE}px`;
+      b.style.left = `calc(50% + ${ex}px)`;
+      b.style.top = `${ef}px`;
       b.setAttribute('aria-label', 'Una sorpresa');
       b.onclick = (ev) => {
         ev.stopPropagation();
@@ -618,7 +774,6 @@ export function makePath(api) {
     const b = el('button', 'pn pn--done pn--launch');
     b.style.left = '50%';
     b.style.top = `${TOP}px`;
-    b.style.setProperty('--size', `${PRIZE}px`);
     const face = el('span', 'pn-face');
     const m = el('span', 'pn-icon');
     m.style.setProperty('--icon', `url(${iconMask('telo')})`);
@@ -632,7 +787,7 @@ export function makePath(api) {
       api.toast(api.roofSays());
     };
     track.append(b);
-    track.style.height = `${TOP + PRIZE + EDGE + BOTTOM}px`;
+    track.style.height = `${TOP + 88 + LIP + BOTTOM}px`; // .pn--launch: a bigger coin, 104 × 88
     sec.append(track);
     return sec;
   }

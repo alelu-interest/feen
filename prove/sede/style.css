@@ -1278,18 +1278,20 @@ html[data-calm] .tap-hint i {
 .pf {
   position: relative;
 }
-/* the floor's band: it stays up while its stages pass under it, and the next floor's pushes it away */
+/* the floor's band: it stays up while its stages pass under it, and the next floor's pushes it away. Full colour with
+   the name in white, on a thick edge, as Duolingo's (06/12/2026; before, the floor's own colour with its ink) */
 .pf-head {
   position: sticky;
   top: calc(var(--safe-t) + 10px);
   z-index: 6;
   display: grid;
-  gap: 2px;
-  padding: 12px 18px 14px;
+  justify-items: start;
+  gap: 4px;
+  padding: 12px 18px 15px;
   border-radius: 18px;
-  background: var(--c);
-  color: var(--on-c);
-  box-shadow: 0 5px 0 color-mix(in srgb, var(--c) 70%, #000);
+  background: var(--c-face, var(--c));
+  color: #ffffff;
+  box-shadow: 0 6px 0 var(--c-lip, color-mix(in srgb, var(--c) 70%, #000));
 }
 /* in the prova the Demo button sits on the right */
 html:not([data-app]) .pf-head {
@@ -1310,9 +1312,12 @@ html:not([data-app]) .pf-head {
 html:not([data-app]) .pf-head::after {
   right: -108px;
 }
-/* full ink (11/11/2026): at 0.78 the label was under 4.5:1 on eleven of the twelve floors (4.15 on the Direzione, 3.3
-   on the Soci); its size and its capitals already keep it under the name */
+/* the level on a darker tag: white on the floor's colour alone is 3:1, enough for the name and not for small capitals;
+   on the tag it is 4.6:1 or more on every floor (06/12/2026) */
 .pf-label {
+  padding: 3px 8px 2px;
+  border-radius: 7px;
+  background: rgba(0, 0, 0, 0.22);
   font-size: calc(12px * var(--fs));
   font-weight: 800;
   letter-spacing: 0.08em;
@@ -1328,14 +1333,14 @@ html:not([data-app]) .pf-head::after {
 .pf-pips {
   display: flex;
   gap: 4px;
-  margin-top: 7px;
+  margin-top: 5px;
 }
 .pf-pips i {
   width: 20px;
   height: 5px;
   border-radius: 3px;
   background: currentColor;
-  opacity: 0.25;
+  opacity: 0.32;
 }
 .pf-pips i.on {
   opacity: 1;
@@ -1344,15 +1349,19 @@ html:not([data-app]) .pf-head::after {
   position: relative;
 }
 
-/* a stage: a round button with a thick lower edge in a deeper shade of its face; pressed, it sinks into the edge */
+/* a stage: a coin seen at a slant, wider than tall, on a thick edge in a deeper shade of its face; pressed, it sinks
+   into the edge. The number in white (06/12/2026, as Duolingo's: before, a round button with the number in the floor's ink).
+   Sizes as NODE_W, NODE_H and LIP in js/path.js, which lays the way out with them. */
 .pn {
-  --size: 70px;
-  --face: var(--c);
-  --lip: color-mix(in srgb, var(--c) 68%, #000);
-  --ink: var(--on-c);
+  --w: 72px;
+  --h: 58px;
+  --lip-h: 9px;
+  --face: var(--c-face, var(--c));
+  --lip: var(--c-lip, color-mix(in srgb, var(--c) 68%, #000));
+  --ink: #ffffff;
   position: absolute;
-  width: var(--size);
-  height: calc(var(--size) + 7px);
+  width: var(--w);
+  height: calc(var(--h) + var(--lip-h));
   margin: 0;
   padding: 0;
   border: 0;
@@ -1367,16 +1376,17 @@ html:not([data-app]) .pf-head::after {
   top: 0;
   display: grid;
   place-items: center;
-  width: var(--size);
-  height: var(--size);
+  width: var(--w);
+  height: var(--h);
   border-radius: 50%;
   background: var(--face);
-  box-shadow: 0 7px 0 var(--lip);
+  /* a little light on the upper rim, so the coin reads as a body and not as a sticker */
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.2), 0 var(--lip-h) 0 var(--lip);
   transition: transform 0.1s linear, box-shadow 0.1s linear;
 }
 .pn:active .pn-face {
-  transform: translateY(7px);
-  box-shadow: 0 0 0 var(--lip);
+  transform: translateY(var(--lip-h));
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.2), 0 0 0 var(--lip);
 }
 .pn-icon {
   width: 46%;
@@ -1385,98 +1395,132 @@ html:not([data-app]) .pf-head::after {
   -webkit-mask: var(--icon) center / contain no-repeat;
   mask: var(--icon) center / contain no-repeat;
 }
-/* the number of the stage, from 1 on across the floors (10/11/2026 sera, instead of the icons) */
+/* the number of the stage, from 1 on across the floors (10/11/2026 sera, instead of the icons); white on the coin is
+   3:1 or more on every floor, the measure of a big number (faceOf in js/path.js) */
 .pn-num {
   font-family: var(--title);
   font-weight: 800;
-  font-size: calc(30px * var(--fs-l));
+  font-size: calc(28px * var(--fs-l));
   letter-spacing: -0.02em;
   line-height: 1;
   color: var(--ink);
+  margin-top: -1px;
 }
 .pn-num.long {
-  font-size: calc(24px * var(--fs-l));
-}
-.pn-badge {
-  position: absolute;
-  right: -4px;
-  bottom: -2px;
-  display: grid;
-  place-items: center;
-  min-width: 30px;
-  height: 30px;
-  padding: 0 7px;
-  border-radius: 15px;
-  background: var(--c);
-  color: var(--on-c);
-  box-shadow: 0 0 0 3px var(--page);
-  font-family: var(--title);
-  font-weight: 800;
-  font-size: calc(16px * var(--fs-l));
-  line-height: 1;
-}
-.pn--locked .pn-badge {
-  background: var(--node-off-lip);
-  color: color-mix(in srgb, var(--ink) 25%, var(--ink-2)); /* 5.5:1 on the badge (the «Secondario» alone was 4.4:1) */
+  font-size: calc(23px * var(--fs-l));
 }
 .pn--locked {
   --face: var(--node-off);
   --lip: var(--node-off-lip);
   --ink: var(--node-off-ink);
 }
-/* the stage to do now: a ring in the floor's colour around it */
-.pn--next::before {
-  content: '';
-  position: absolute;
-  left: -9px;
-  top: -9px;
-  width: calc(var(--size) + 18px);
-  height: calc(var(--size) + 18px + 7px);
-  border-radius: 999px;
-  border: 5px solid color-mix(in srgb, var(--c) 32%, transparent);
-  box-sizing: border-box;
+.pn--locked .pn-face {
+  box-shadow: inset 0 3px 0 rgba(255, 255, 255, 0.5), 0 var(--lip-h) 0 var(--lip);
 }
-/* a stage that brings an object: the object itself on a light face, in colour once it is yours */
+/* the ring around the stage to do: a light track and, in the floor's colour, how much of the floor is done */
+.pn-ring {
+  position: absolute;
+  pointer-events: none;
+  overflow: visible;
+}
+.pn-ring circle {
+  fill: none;
+  stroke-width: 7;
+}
+.pn-ring-track {
+  stroke: var(--node-off);
+}
+.pn-ring-done {
+  stroke: var(--c-face, var(--c));
+  stroke-linecap: round;
+}
+/* a stage that brings an object: the object itself standing on a plinth of the floor's colour, as the chests on
+   Duolingo's way; grey, both, until it is yours. 100 × 104, as PRIZE_W and PRIZE_H in js/path.js */
 .pn--prize {
-  --face: var(--c-light);
+  --w: 100px;
+  --h: 95px;
 }
 .pn--prize .pn-face {
-  box-shadow: inset 0 0 0 3px var(--c), 0 7px 0 var(--lip);
+  left: 8px;
+  top: auto;
+  bottom: var(--lip-h);
+  width: 84px;
+  height: 34px;
 }
-.pn--prize:active .pn-face {
-  box-shadow: inset 0 0 0 3px var(--c), 0 0 0 var(--lip);
-}
-.pn--prize.pn--locked {
-  --face: var(--node-off);
-}
-.pn--prize.pn--locked .pn-face {
-  box-shadow: 0 7px 0 var(--lip);
+.pn--prize:active .pn-face,
+.pn--prize:active .pn-obj,
+.pn--prize:active .pn-badge {
+  transform: translateY(var(--lip-h));
 }
 .pn-obj {
-  width: 112%;
-  height: 112%;
-  margin-top: -14%;
+  position: absolute;
+  left: 50%;
+  bottom: 13px;
+  width: 98px;
+  height: 98px;
+  translate: -50% 0;
   object-fit: contain;
   pointer-events: none;
+  transition: transform 0.1s linear;
 }
 .pn--locked .pn-obj {
   filter: grayscale(1) brightness(1.08) contrast(0.8);
   opacity: 0.6;
 }
+/* its number on the front of the plinth */
+.pn-badge {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  min-width: 30px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 11px;
+  background: #ffffff;
+  color: var(--c-deep);
+  box-shadow: 0 2px 0 var(--lip);
+  font-family: var(--title);
+  font-weight: 800;
+  font-size: calc(14px * var(--fs-l));
+  line-height: 1;
+  transition: transform 0.1s linear;
+}
+.pn--locked .pn-badge {
+  color: color-mix(in srgb, var(--ink) 25%, var(--ink-2)); /* dark on white, as every small text */
+}
 .pn--launch {
+  --w: 104px;
+  --h: 88px;
   --face: var(--reward);
+  --lip: color-mix(in srgb, var(--reward) 60%, var(--reward-ink));
   --ink: var(--reward-ink);
 }
 /* the stage just opened comes up with a little jump; the one just done, a flash of its colour */
-.pn.arrive .pn-face {
+.pn.arrive .pn-face,
+.pn.arrive .pn-obj {
   animation: pn-arrive 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) 0.25s both;
+  transform-origin: 50% 100%;
 }
-.pn.won .pn-face {
+.pn.arrive .pn-ring {
+  animation: pn-ring 0.5s var(--ease) 0.5s both;
+}
+.pn.won .pn-face,
+.pn.won .pn-obj {
   animation: pn-won 0.7s var(--ease) both;
+  transform-origin: 50% 100%;
 }
 @keyframes pn-arrive {
   from {
     transform: scale(0.6);
+  }
+}
+@keyframes pn-ring {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
   }
 }
 @keyframes pn-won {
@@ -1492,20 +1536,24 @@ html:not([data-app]) .pf-head::after {
   outline-offset: 5px;
 }
 
-/* «Inizia» over the stage to do now, bobbing a little; it starts the stage */
+/* «Inizia» over the stage to do now, over its ring, bobbing a little; it starts the stage. White, with a grey edge and
+   the word in the floor's deep colour, in capitals, as Duolingo's (06/12/2026) */
 .pn-start {
   position: absolute;
   z-index: 3;
   transform: translate(-50%, -100%);
   min-height: 44px; /* it was 43 (11/11/2026) */
-  padding: 9px 18px 10px;
+  padding: 10px 18px 9px;
   border: 2px solid var(--line);
+  border-bottom-width: 4px;
   border-radius: 14px;
   background: var(--surface);
   color: var(--c-deep);
   font-family: var(--text);
   font-weight: 800;
   font-size: calc(15px * var(--fs));
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
   animation: pn-bob 1.6s ease-in-out infinite;
@@ -1514,7 +1562,7 @@ html:not([data-app]) .pf-head::after {
   content: '';
   position: absolute;
   left: 50%;
-  bottom: -8px;
+  bottom: -9px;
   width: 12px;
   height: 12px;
   background: var(--surface);
@@ -1533,7 +1581,49 @@ html:not([data-app]) .pf-head::after {
   }
 }
 
-/* the card under a stage: in the floor's colour, what the stage is and one button; its tip points at the stage */
+/* you, beside the stage to do: your toro, happy, the one you chose (06/12/2026). It breathes; touched, it jumps; when
+   you have done a stage it hops there from the one before (js/path.js). 92 × 120, as ME_W and ME_H. */
+.pme {
+  position: absolute;
+  z-index: 2;
+  width: 92px;
+  height: 120px;
+  transform: translate(-50%, -100%);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.pme::before {
+  content: '';
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: -5px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(20, 33, 61, 0.2), transparent);
+}
+.pme-hop {
+  position: absolute;
+  inset: 0;
+}
+.pme-body {
+  display: block;
+  height: 100%;
+  width: auto;
+  margin: 0 auto;
+  transform-origin: 50% 100%;
+  animation: pme-breathe 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes pme-breathe {
+  50% {
+    transform: scale(0.985, 1.025);
+  }
+}
+
+/* the card under a stage: in the floor's colour, what the stage is and one button; its tip points at the stage. The
+   colour of the coins, a little deeper so that its small text reads in white (06/12/2026, path.js faceOf; before, the
+   floor's own colour with its ink, lighter than the coins on the light floors) */
 .pop {
   position: absolute;
   left: 0;
@@ -1543,9 +1633,9 @@ html:not([data-app]) .pf-head::after {
   gap: 2px;
   padding: 16px 18px 18px;
   border-radius: 18px;
-  background: var(--c);
-  color: var(--on-c);
-  box-shadow: 0 5px 0 color-mix(in srgb, var(--c) 70%, #000), var(--shadow);
+  background: var(--c-card, var(--c));
+  color: #ffffff;
+  box-shadow: 0 6px 0 var(--c-card-lip, color-mix(in srgb, var(--c) 70%, #000)), var(--shadow);
   animation: pop-in 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
   transform-origin: calc(50% + var(--tip, 0px)) 0;
 }
@@ -1619,7 +1709,7 @@ html:not([data-app]) .pf-head::after {
 .pfig {
   position: absolute;
   z-index: 2;
-  height: 138px;
+  height: 120px; /* as your toro beside the stage to do (06/12/2026; it was 138) */
   margin: 0;
   padding: 0;
   border: 0;
