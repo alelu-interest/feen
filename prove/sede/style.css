@@ -2223,9 +2223,6 @@ html:not([data-app]) .pf-head::after {
   --mm-me-name: #14213d;
   --mm-chip: #14213d;
   --mm-chip-ink: #ffffff;
-  /* the eight shadows of the opening and of the choice (10/11/2026): the ink of the app, and the light over them */
-  --sil: #14213d;
-  --sil-hi: #5d6f92;
 }
 body[data-avvio] .tabs,
 body[data-avvio] .top-right,
@@ -2347,80 +2344,62 @@ body[data-avvio]:not([data-avvio='lezione']) .top {
 /* the characters are bulls since 06/12/2026 (1. LAVORO/personaggi/tori-2026-12-06/): about twice as wide as the people
    of 31/10, with a hand held out on one side and the tail on the other. So the two of a pair stand a little into each
    other, the hand of the one by the tail of the other (--pair-in; with the people it was -6px), and every figure
-   takes its height from its width (the shadows, the choice, the Tu): a tall box round a wide figure was empty air. */
+   takes its height from its width (the type, the choice, the map of the Tu): a tall box round a wide figure was empty air. */
 :root {
   --pair-in: -12%;
 }
-.av-shadows {
+/* the eight faces (06/12/2026, the user: way 2 of 1. LAVORO/revisione-ux/tipo-2026-12-06/; until then the eight whole
+   figures as shadows, which with the bulls were eight shapes alike): two rows of four, each pair side by side with a
+   little more air between the pairs, high risk on top and innovative on the left, as on the map. They pop in one after
+   the other, the title comes, then each one gives a little jump, from left to right. */
+.av-heads {
   width: 100%;
-  max-width: 440px;
+  max-width: 400px;
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  row-gap: 30px;
-  column-gap: 8px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px 10px;
 }
-.av-pair {
-  position: relative;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
+.av-head:nth-child(4n + 2) {
+  margin-right: 6px;
 }
-/* a soft shadow on the floor under every pair */
-.av-pair::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  bottom: -7px;
-  width: 80%;
-  height: 16px;
-  transform: translateX(-50%);
+.av-head:nth-child(4n + 3) {
+  margin-left: 6px;
+}
+.av-head {
+  display: block;
+  aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--ink) 16%, transparent), transparent);
+  overflow: hidden;
+  background: var(--surface);
+  box-shadow: 0 0 0 3px var(--surface), 0 6px 14px rgb(1 84 136 / 0.14);
 }
-.av-go .av-pair::after {
-  animation: av-open-show 0.6s var(--ease) 0.3s both;
-}
-.av-sil {
+.av-head img {
   display: block;
-  min-width: 0;
-  background: linear-gradient(105deg, var(--sil) 0 36%, var(--sil-hi) 50%, var(--sil) 64% 100%) 100% 0 / 320% 100%;
-  -webkit-mask: var(--m) center bottom / contain no-repeat;
-  mask: var(--m) center bottom / contain no-repeat;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
 }
-.av-go .av-sil {
+.av-go .av-head {
   animation:
-    av-open-rise 0.45s var(--ease) calc(150ms + var(--k) * 85ms) both,
-    av-open-sweep 0.9s ease-in-out calc(1550ms + var(--c) * 120ms) both;
+    av-open-pop 0.45s cubic-bezier(0.3, 0.8, 0.3, 1.5) calc(150ms + var(--k) * 110ms) both,
+    av-hop 0.5s cubic-bezier(0.3, 0.8, 0.3, 1.4) calc(1650ms + var(--c) * 90ms) both;
 }
-.av-sil + .av-sil {
-  margin-left: var(--pair-in);
+@keyframes av-open-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
 }
-/* the picture only gives the shadow its size: as wide as the pair leaves, as tall as that makes it, up to a ceiling */
-.av-sil img {
-  display: block;
-  width: auto;
-  height: auto;
-  max-width: 100%;
-  max-height: min(23vh, 200px);
-  visibility: hidden;
+@keyframes av-hop {
+  45% {
+    transform: translateY(-10px);
+  }
 }
 @keyframes av-open-rise {
   from {
     opacity: 0;
     transform: translateY(14px);
-  }
-}
-@keyframes av-open-show {
-  from {
-    opacity: 0;
-  }
-}
-@keyframes av-open-sweep {
-  from {
-    background-position: 100% 0;
-  }
-  to {
-    background-position: 0 0;
   }
 }
 
@@ -2627,11 +2606,130 @@ body[data-avvio]:not([data-avvio='lezione']) .top {
   }
 }
 
-/* the map of the reveal (17/11/2026, the user: «questa pagina va drasticamente migliorata»; avvio.js, stage): the
-   eight shadows of the opening, each pair in its quadrant, on the page itself. No boxes: two hairlines, and around
-   them the four ends of the axes. The shadows come back whole, then six step back and the two of your type stay,
-   on a light, with «Tu» over their heads as over the stage to play in the Percorso; the two ends of the axes that are
-   yours turn blue. The map takes the height the text leaves free, and the shadows are as tall as that allows. */
+/* your type (06/12/2026, the user: way B of 1. LAVORO/revisione-ux/tipo-2026-12-06/; avvio.js, typeStage): only the two
+   of your type, large and in their colours, standing as they will at the choice (two halves, each figure a little
+   wider than its half, so they stand into each other); a light behind them and one at their feet; under them your
+   quadrant small, and its two words. The block takes the height the text leaves free, the two as tall as that allows.
+   They rise, their light comes on (PICK_AT in avvio.js: the sound and the buzz land there), then the words. */
+.av-type {
+  flex: 1 0 220px;
+  max-height: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  margin-top: auto;
+  margin-bottom: auto;
+  container-type: size;
+}
+.avvio.av-tada > .av-type {
+  animation: none;
+}
+.tp-pair {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: end;
+  gap: 8px;
+  width: 100%;
+}
+.tp-pair::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -6% 4% -4%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--action) 16%, transparent), transparent);
+}
+.tp-pair::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  bottom: -12px;
+  width: 92%;
+  height: 30px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--action) 45%, transparent), transparent);
+}
+.tp-fig {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  min-width: 0;
+}
+.tp-fig img {
+  display: block;
+  max-width: 112%;
+  max-height: min(34vh, 300px);
+  object-fit: contain;
+}
+@supports (height: 1cqh) {
+  .tp-fig img {
+    /* the room left over the words and the light at the feet */
+    max-height: min(300px, calc(100cqh - 46px - 18px * var(--fs)));
+  }
+}
+.av-tada .tp-fig {
+  animation: tp-rise 0.6s cubic-bezier(0.2, 0.9, 0.25, 1.15) 0.45s both;
+}
+.av-tada .tp-fig + .tp-fig {
+  animation-delay: 0.55s;
+}
+.av-tada .tp-pair::before,
+.av-tada .tp-pair::after {
+  animation: tp-light 0.6s var(--ease) 0.95s both;
+}
+@keyframes tp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(40px) scale(0.9);
+  }
+}
+@keyframes tp-light {
+  from {
+    opacity: 0;
+  }
+}
+.tp-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: calc(13px * var(--fs));
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  line-height: 1.3;
+  text-align: center;
+  text-transform: uppercase;
+  color: var(--brand-ink);
+}
+.av-tada .tp-tag {
+  animation: av-tada 0.4s var(--ease) 1.25s both;
+}
+/* your quadrant on a map of four squares: high risk on top, innovative on the left */
+.tp-mini {
+  flex: none;
+  display: grid;
+  grid-template: 8px 8px / 8px 8px;
+  gap: 2px;
+}
+.tp-mini i {
+  border-radius: 2px;
+  background: var(--line);
+}
+.tp-mini i.on {
+  background: var(--brand-ink);
+}
+
+/* the map of the four types (avvio.js, stage), since 06/12/2026 only in the Tu (.who-map gives it its height): each pair
+   in its quadrant, in their colours. No boxes: two hairlines, and around them the four ends of the axes. The two of
+   your type on a light, with «Tu» over their heads as over the stage to play in the Percorso; the other six a step
+   back, paler; the two ends of the axes that are yours in blue. Born on 17/11/2026 for the reveal, with the eight as
+   shadows: with the bulls they were eight shapes alike (the user, 06/12/2026: «sono tutti uguali»). */
 .av-stage {
   position: relative;
   flex: 1 0 300px;
@@ -2725,11 +2823,23 @@ body[data-avvio]:not([data-avvio='lezione']) .top {
   min-height: 0;
   transform-origin: 50% 100%;
 }
-.st-pair .av-sil img {
+.st-fig {
+  display: block;
+  min-width: 0;
+}
+.st-fig + .st-fig {
+  margin-left: var(--pair-in);
+}
+/* as wide as the pair leaves, as tall as that makes it, up to the height of a row */
+.st-fig img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
   max-height: min(19vh, 170px);
 }
 @supports (height: 1cqh) {
-  .st-pair .av-sil img {
+  .st-fig img {
     max-height: calc((100cqh - var(--st-gap) - var(--st-head)) / 2);
   }
 }
@@ -2746,12 +2856,13 @@ body[data-avvio]:not([data-avvio='lezione']) .top {
   border-radius: 50%;
   background: radial-gradient(closest-side, color-mix(in srgb, var(--ink) 16%, transparent), transparent);
 }
-/* the six that are not you: a step back, almost gone */
+/* the six that are not you: a step back and paler, each still in its clothes */
 .st-pair:not(.me) {
   transform: scale(0.94);
 }
-.st-pair:not(.me) .av-sil {
-  opacity: 0.17;
+.st-pair:not(.me) .st-fig {
+  opacity: 0.4;
+  filter: saturate(0.45);
 }
 .st-pair:not(.me)::after {
   opacity: 0.35;
@@ -2799,95 +2910,10 @@ body[data-avvio]:not([data-avvio='lezione']) .top {
   background: inherit;
   transform: rotate(45deg);
 }
-/* the moment: the map rises with the eight shadows whole, as the opening left them; then the six step back, from left
-   to right, a light passes over yours, their ground lights up, and «Tu» lands (PICK_AT in avvio.js is the 1.4 s: the eight stay whole
-   for a moment after the map has risen, so the six are seen leaving) */
-.avvio.av-tada > div.av-stage {
-  animation: av-pop 0.6s cubic-bezier(0.2, 0.9, 0.25, 1.15) 0.5s both;
-}
-.av-tada .st-pair:not(.me) {
-  animation: st-back 0.6s var(--ease) calc(1.4s + var(--c) * 0.09s) both;
-}
-.av-tada .st-pair:not(.me) .av-sil,
-.av-tada .st-pair:not(.me)::after {
-  animation: st-dim 0.6s var(--ease) calc(1.4s + var(--c) * 0.09s) both;
-}
-.av-tada .st-pair.me .av-sil {
-  animation: av-open-sweep 0.9s ease-in-out 1.4s both;
-}
-.av-tada .st-pair.me::before {
-  animation: st-lit 0.7s var(--ease) 1.4s both;
-}
-.av-tada .st-pair.me::after {
-  animation: st-ground 0.7s var(--ease) 1.4s both;
-}
-.av-tada .st-axis.on {
-  animation: st-on 0.5s var(--ease) 1.4s both;
-}
-.av-tada .st-you {
-  animation:
-    st-you 0.5s cubic-bezier(0.2, 0.9, 0.25, 1.5) 1.9s both,
-    st-bob 2.6s ease-in-out 2.55s infinite;
-}
-@keyframes st-back {
-  from {
-    transform: none;
-  }
-}
-@keyframes st-dim {
-  from {
-    opacity: 1;
-  }
-}
-@keyframes st-lit {
-  from {
-    opacity: 0;
-    transform: scale(0.6);
-  }
-}
-/* from the grey floor of the opening to the light */
-@keyframes st-ground {
-  from {
-    bottom: -7px;
-    width: 80%;
-    height: 16px;
-    background: radial-gradient(closest-side, color-mix(in srgb, var(--ink) 16%, transparent), transparent);
-  }
-}
-@keyframes st-on {
-  from {
-    color: var(--mm-axis);
-  }
-}
-@keyframes st-you {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -14px) scale(0.5);
-  }
-}
-@keyframes st-bob {
-  50% {
-    transform: translate(-50%, -3px);
-  }
-}
-/* from the map to the choice (avvio.js, scelta): the two shadows walk into the figures, which wait under them and
-   show when they have arrived; then the shadows go as they always did. Names and floor come after the walk. */
+/* from the type to the choice (avvio.js, scelta, 06/12/2026): the two settle from where they stood into their places
+   (the row does not come in, they are already there); the names, the floor and the question come after them */
 .avvio.av-flown > .av-people {
   animation: none;
-}
-.av-flown .av-figure img {
-  animation:
-    av-breathe 3.2s ease-in-out infinite,
-    st-late 0.1s linear 0.5s both;
-}
-.av-flown .av-person:nth-child(2) .av-figure img {
-  animation-delay: -1.6s, 0.5s;
-}
-.av-flown .av-figure .av-unveil {
-  animation-delay: 0s, 0.66s;
-}
-.av-flown .av-person:nth-child(2) .av-figure .av-unveil {
-  animation-delay: -1.6s, 0.8s;
 }
 .av-flown .av-person b,
 .av-flown .av-figure::before {
@@ -3090,7 +3116,7 @@ body[data-avvio]:not([data-avvio='lezione']) .top {
    breathe, a little out of step, so they look touchable; the one touched steps forward on its light, the other steps
    back; then the button comes up with the name. Over them one question (17/11/2026, the user: «ci sono soltanto loro
    due»; until then nothing was written): centred and as large as the question of the opening, «Che investitore sei?»,
-   which this one closes. Coming from the map it waits for the two shadows to arrive (av-flown). */
+   which this one closes. Coming from the type it waits for the two to settle (av-flown). */
 .avvio.av-pick > h1 {
   font-size: calc(34px * var(--fs-l));
   text-align: center;
@@ -3194,30 +3220,6 @@ body[data-avvio]:not([data-avvio='lezione']) .top {
   width: 100%;
   transform-origin: 50% 100%;
   transition: transform 0.25s var(--ease);
-}
-/* at the choice the two shadows of the opening take their colours (10/11/2026): avvio.js lays each one on its figure */
-.av-figure .av-unveil {
-  position: absolute;
-  visibility: hidden;
-  pointer-events: none;
-  background: var(--sil);
-  -webkit-mask: var(--m) center / 100% 100% no-repeat;
-  mask: var(--m) center / 100% 100% no-repeat;
-  transform-origin: 50% 100%;
-  animation:
-    av-breathe 3.2s ease-in-out infinite,
-    av-unveil 1s var(--ease) 0.5s both;
-}
-.av-person:nth-child(2) .av-figure .av-unveil {
-  animation-delay: -1.6s, 0.68s;
-}
-.av-figure .av-unveil.placed {
-  visibility: visible;
-}
-@keyframes av-unveil {
-  to {
-    opacity: 0;
-  }
 }
 /* the light on the floor under the figure, and in the dark theme a soft glow behind it (the black suits on the navy) */
 .av-figure::before {
@@ -3842,10 +3844,9 @@ body[data-avvio]:not([data-avvio='lezione']) .top {
   font: italic 600 26px var(--text);
 }
 @media (prefers-reduced-motion: reduce) {
-  .avvio.av-tada > div.av-stage,
-  .av-tada .av-stage *,
-  .av-tada .av-stage *::before,
-  .av-tada .av-stage *::after,
+  .av-tada .av-type *,
+  .av-tada .av-type *::before,
+  .av-tada .av-type *::after,
   .avvio.av-tada > :not(.av-fill),
   .av-figure img,
   .avvio.av-page > *,
@@ -5762,22 +5763,18 @@ body[data-fine] .bottom {
 }
 /* with reduced motion the reveal is just there, without waiting for its pieces */
 :root[data-calm] .avvio.av-tada > *,
-:root[data-calm] .av-stage *,
-:root[data-calm] .av-stage *::before,
-:root[data-calm] .av-stage *::after {
+:root[data-calm] .av-type *,
+:root[data-calm] .av-type *::before,
+:root[data-calm] .av-type *::after {
   animation-delay: 0s !important;
 }
 :root[data-calm] .av-figure img {
   animation: none;
 }
-/* with reduced motion the opening is just there, still, and the figures of the choice have their colours at once */
+/* with reduced motion the opening is just there, still */
 :root[data-calm] .avvio.av-open > *,
-:root[data-calm] .av-pair::after,
-:root[data-calm] .av-sil {
+:root[data-calm] .av-head {
   animation-delay: 0s !important;
-}
-:root[data-calm] .av-figure .av-unveil {
-  display: none;
 }
 
 /* ---------- a Caso of the team, in its frame (js/simula.js, 17/11/2026) ---------- */

@@ -59,10 +59,11 @@ const today = () => new Date().toLocaleDateString('it-IT', { day: 'numeric', mon
 const STAMP_PAUSE = 2000;
 const PARTNER_SIGN = '<svg viewBox="0 0 120 40" aria-hidden="true"><path d="M6 28c10-16 18-18 20-8s8 10 14-2 12-12 14 0 10 8 18-4 14-8 18 2 10 6 22-2"/></svg>';
 
-// The opening (10/11/2026, the user: «una schermata animata all'apertura con almeno un "che investitore sei"», sketch A
-// of 1. LAVORO/apertura/): the eight characters as shadows, in their four pairs where the map puts them, the title,
-// a light passing over them; then the first statement comes by itself. About 3 s and no button: a touch goes on at
-// once. Only before the first answer. At the choice the two shadows of your type take their colours (scelta).
+// The opening (10/11/2026, the user: «una schermata animata all'apertura con almeno un "che investitore sei"»): the
+// title over the eight characters; then the first statement comes by itself. About 3 s and no button: a touch goes on
+// at once. Only before the first answer. Since 06/12/2026 the eight faces, in colour (the user, way 2 of
+// 1. LAVORO/revisione-ux/tipo-2026-12-06/): until then the eight whole figures as shadows, which with the bulls, all in
+// the same pose, were eight shapes alike («fa schifo, sono tutti uguali»).
 const OPEN_TIME = 2900;
 const fresh = () => ({ step: 'domande', i: 0, answers: Array(QUESTIONS.length).fill(null), tie: {}, pick: null, line: 0, sign: null, avvisi: null });
 function load() {
@@ -118,21 +119,17 @@ export function miniMap(who, { label = true, names = true } = {}) {
   </div>`;
 }
 
-/** The map of the reveal (17/11/2026, the user: «questa pagina va drasticamente migliorata»): the eight shadows of
- *  the opening, each pair in its quadrant, instead of four empty boxes. They come back whole, six step back and the two
- *  of your type stay, lit, with «Tu» over their heads; the two ends of the axes that are yours turn blue (they say what
- *  the small label under the motto said). No names here (10/11/2026) and no point: how far from the middle you are
- *  is not said any more (until 22/11/2026 the Tu had it, on miniMap). At the choice these two shadows walk into the two
- *  figures and take their colours. Since 22/11/2026 the Tu shows this map too, still (me.js; the user, D7 of the bots:
- *  the same idea had two looks): without .av-tada nothing moves, and the six are already back. */
+/** The map of the four types, in the Tu (me.js): each pair in its quadrant, the two of your type lit with «Tu» over
+ *  their heads, the other six a step back; the two ends of the axes that are yours in blue. No names (10/11/2026) and
+ *  no point. Born for the reveal on 17/11/2026, in the Tu too since 22/11/2026 (D7 of the bots); since 06/12/2026 only
+ *  in the Tu, and with the characters in their colours: as shadows the bulls were eight shapes alike (the user: «sono
+ *  tutti uguali»), and what tells the pairs apart is their clothes. */
 export function stage(who) {
   const [risk, style] = who.quadrant.split('-');
-  // the hidden picture gives each shadow its size, as in the opening
-  const shadow = (n) => `<i class="av-sil" style="--m:url('${FIGURES[n]}')"><img src="${FIGURES[n]}" alt="" /></i>`;
-  // --c is the column: the shadows step back from left to right
-  const pairs = ORDER.map((q, i) => {
+  const fig = (n) => `<i class="st-fig"><img src="${FIGURES[n]}" alt="" /></i>`;
+  const pairs = ORDER.map((q) => {
     const me = q === who.quadrant;
-    return `<div class="st-pair${me ? ' me' : ''}" style="--c:${i % 2}">${PROFILES[q].names.map(shadow).join('')}${me ? '<b class="st-you">Tu</b>' : ''}</div>`;
+    return `<div class="st-pair${me ? ' me' : ''}">${PROFILES[q].names.map(fig).join('')}${me ? '<b class="st-you">Tu</b>' : ''}</div>`;
   }).join('');
   const axis = (side, text, on) => `<span class="st-axis ${side}${on ? ' on' : ''}">${text}</span>`;
   // data-me: your row, the upper or the lower one, is the one with the room for «Tu» (style.css, --st-shift)
@@ -142,10 +139,20 @@ export function stage(who) {
     <div class="st-grid">${pairs}</div>
   </div>`;
 }
-// when the six step back (style.css, st-back): the sound and the buzz of the reward land there
-const PICK_AT = 1400;
-// the two shadows of your type, from the map to the figures of the choice
-const FLY = 560;
+/** Your type (06/12/2026, the user: way B of 1. LAVORO/revisione-ux/tipo-2026-12-06/): only the two of your type,
+ *  large, in their colours, on a light; under them your quadrant small, and its two words. The map with the other six
+ *  is in the Tu. Until then the map of the eight shadows (stage), which with the bulls were eight shapes alike. */
+function typeStage(who) {
+  const cells = ORDER.map((q) => `<i${q === who.quadrant ? ' class="on"' : ''}></i>`).join('');
+  return `<div class="av-type">
+    <div class="tp-pair" aria-hidden="true">${who.profile.names.map((n) => `<i class="tp-fig"><img src="${FIGURES[n]}" alt="" /></i>`).join('')}</div>
+    <p class="tp-tag"><span class="tp-mini" aria-hidden="true">${cells}</span>${keep(who.profile.what)}</p>
+  </div>`;
+}
+// when the two have landed and their light is on (style.css, tp-light): the sound and the buzz of the reward land there
+const PICK_AT = 1000;
+// the two of your type, from the screen of the type to the figures of the choice
+const FLY = 520;
 
 /** The signature as drawn, in a box of 0..1: the Tu shows it under the contract. */
 export function signSvg(sign, cls = '') {
@@ -167,7 +174,7 @@ export function makeAvvio(api) {
   let openT = 0;
   let smoothF = 0;
   let pickT = 0; // the reward of the reveal, when your pair stays lit
-  let flight = null; // where the two shadows of your type stood on the map, for the choice that follows
+  let flight = null; // where the two of your type stood on the screen of the type, for the choice that follows
   const calm = () => document.documentElement.hasAttribute('data-calm');
 
   /** Calls back when the screen moves smoothly (four frames in a row under 40 ms), or after 6 s of frames: on a slow
@@ -217,12 +224,11 @@ export function makeAvvio(api) {
   // ---------- the screens ----------
   /** «Che investitore sei?» over the eight shadows, then the first statement (OPEN_TIME). */
   function apertura() {
-    // the hidden picture gives each shadow its size; the shadow is the same picture as a mask, in the ink of the app
-    const shadow = (n, k, col) => `<i class="av-sil" style="--m:url('${FIGURES[n]}');--k:${k};--c:${col}"><img src="${FIGURES[n]}" alt="" /></i>`;
-    // high risk on top, innovative on the left; --c is the column, for the light that passes from left to right
-    const pairs = ORDER.map((q, i) => `<div class="av-pair">${PROFILES[q].names.map((n, j) => shadow(n, i * 2 + j, (i % 2) * 2 + j)).join('')}</div>`).join('');
-    screen('av-open', `<h1>Che investitore sei?</h1><div class="av-shadows" aria-hidden="true">${pairs}</div>`);
-    // the shadows, the title and the clock start together, once the phone can show them (av-go)
+    // the eight faces in two rows of four, each pair side by side: high risk on top, innovative on the left, as on the
+    // map; --k is the order they pop in, --c the column, for the little jump that runs from left to right
+    const faces = ORDER.flatMap((q, i) => PROFILES[q].names.map((n, j) => `<i class="av-head" style="--k:${i * 2 + j};--c:${(i % 2) * 2 + j}"><img src="${PEOPLE[n]}" alt="" /></i>`)).join('');
+    screen('av-open', `<h1>Che investitore sei?</h1><div class="av-heads" aria-hidden="true">${faces}</div>`);
+    // the faces, the title and the clock start together, once the phone can show them (av-go)
     whenSmooth(() => {
       if (!root.classList.contains('av-open')) return;
       root.classList.add('av-go');
@@ -334,8 +340,8 @@ export function makeAvvio(api) {
     questionRoom(root.querySelector('.av-q'));
   }
 
-  /** Your type and, rising under it, the map (10/11/2026, review: «molto più lean», the map «sotto come pop-up»).
-   *  Since 17/11/2026 the map is the eight shadows of the opening (stage): the opening asked, here two of them answer. */
+  /** Your type, on one screen (10/11/2026, review: «molto più lean»): the motto, the pregio and, since 06/12/2026, the
+   *  two of your type, large (typeStage): the opening showed the eight faces, here two of them answer. */
   function pregio() {
     const who = whoOf({ ...s, pick: '-' });
     const p = who.profile;
@@ -345,11 +351,11 @@ export function makeAvvio(api) {
       `<p class="av-eyebrow">Il tuo tipo di investitore</p>
       <h1>${p.motto}</h1>
       <p class="av-good">${p.pregio}</p>
-      ${stage(who)}
+      ${typeStage(who)}
       <button class="pill pill-dark wide" data-act="next">Avanti</button>`,
     );
     // the reveal is a moment, not a page: it comes in a piece at a time, and the sound and the buzz of a reward land
-    // when six shadows step back and yours stay (with reduced motion the map is just there, and so are they)
+    // when the two of your type stand on their light (with reduced motion they are just there)
     pickT = setTimeout(
       () => {
         api.sfx.reward?.();
@@ -364,7 +370,7 @@ export function makeAvvio(api) {
    *  soltanto loro due»; from 10/11 to then nothing was written here, on the review's word: the screen alone did not say it). */
   function scelta() {
     const p = whoOf({ ...s, pick: '-' }).profile;
-    // coming from the map, the two shadows walk from where they stood into the figures (17/11/2026)
+    // coming from the screen of the type, the two move from where they stood into their places here (06/12/2026)
     const from = flight;
     flight = null;
     // «la tua socia» under a woman, «il tuo socio» under a man, as the partner is called everywhere else (whoOf,
@@ -373,7 +379,7 @@ export function makeAvvio(api) {
     const cards = p.names
       .map(
         (n) =>
-          `<button class="av-person" data-pick="${n}" aria-pressed="${s.pick === n}" aria-label="${s.pick && s.pick !== n ? `${n}, ${role(n)}` : n}"><span class="av-figure"><img src="${FIGURES[n]}" alt="" /><i class="av-unveil" style="--m:url('${FIGURES[n]}')"></i></span><b>${n}</b><small class="av-role" aria-hidden="true">${role(n)}</small></button>`,
+          `<button class="av-person" data-pick="${n}" aria-pressed="${s.pick === n}" aria-label="${s.pick && s.pick !== n ? `${n}, ${role(n)}` : n}"><span class="av-figure"><img src="${FIGURES[n]}" alt="" /></span><b>${n}</b><small class="av-role" aria-hidden="true">${role(n)}</small></button>`,
       )
       .join('');
     // the line of the one touched comes in a bubble over the two heads, with its tail towards who says it
@@ -384,34 +390,27 @@ export function makeAvvio(api) {
       <div class="av-people">${cards}<p class="av-say" data-side="${p.names.indexOf(s.pick) + 1}" role="status">${sayLine(s.pick)}</p></div>
       <button class="pill pill-dark wide" data-act="pick">${s.pick ? `Gioco con ${s.pick}` : ''}</button>`,
     );
-    // the two shadows of the opening take their colours: each shadow lies exactly on its figure (the layout box,
-    // without the breathing, which the shadow does too); if the picture never decodes, the figures are simply there
-    root.querySelectorAll('.av-figure').forEach((f, k) => {
-      const img = f.querySelector('img');
-      const sh = f.querySelector('.av-unveil');
-      img
-        .decode()
-        .catch(() => {})
-        .then(() => {
-          if (!img.offsetHeight) return;
-          Object.assign(sh.style, { left: `${img.offsetLeft}px`, top: `${img.offsetTop}px`, width: `${img.offsetWidth}px`, height: `${img.offsetHeight}px` });
-          sh.classList.add('placed');
-          // from the map: the shadow starts where it stood there, as small as it was, and grows into its figure from
-          // its feet (the shadow turns around the middle of its feet, style.css). Under it the figure waits (av-flown).
-          const a = from?.[k];
-          if (!a?.width || !sh.animate) return;
-          const box = f.getBoundingClientRect();
-          const x = box.left + img.offsetLeft + img.offsetWidth / 2;
-          const y = box.top + img.offsetTop + img.offsetHeight;
-          sh.animate(
-            [
-              { transform: `translate(${a.left + a.width / 2 - x}px, ${a.bottom - y}px) scale(${a.width / img.offsetWidth}, ${a.height / img.offsetHeight})` },
-              { transform: 'none' },
-            ],
+    // the two stay the same two: each starts where it stood on the screen of the type, as large as it was there, and
+    // settles into its place here, turning around the middle of its feet (.av-figure, transform-origin). The pictures
+    // are the ones just shown, so they have their size at once; if not, they wait to be decoded. Until 06/12/2026 two
+    // shadows walked here from the map and took their colours on the figures.
+    if (from) {
+      root.querySelectorAll('.av-figure').forEach((f, k) => {
+        const a = from[k];
+        const img = f.querySelector('img');
+        if (!a?.width || !f.animate) return;
+        const fly = () => {
+          if (!img.offsetWidth) return;
+          const b = img.getBoundingClientRect();
+          f.animate(
+            [{ transform: `translate(${a.left + a.width / 2 - (b.left + b.width / 2)}px, ${a.bottom - b.bottom}px) scale(${a.width / b.width})` }, { transform: 'none' }],
             { duration: FLY, easing: 'cubic-bezier(0.3, 0, 0.1, 1)' },
           );
-        });
-    });
+        };
+        if (img.complete && img.offsetWidth) fly();
+        else img.decode().catch(() => {}).then(fly);
+      });
+    }
   }
 
   function azienda() {
@@ -661,8 +660,8 @@ export function makeAvvio(api) {
     }
     if (act === 'lesson-again') return show();
     if (act === 'next') {
-      // where the two shadows of your type stand on the map: the choice starts them from there (scelta)
-      flight = calm() ? null : [...root.querySelectorAll('.st-pair.me .av-sil')].map((el) => el.getBoundingClientRect());
+      // where the two of your type stand: the choice starts them from there (scelta)
+      flight = calm() ? null : [...root.querySelectorAll('.tp-fig img')].map((el) => el.getBoundingClientRect());
       return go('scelta');
     }
     if (act === 'pick') {
