@@ -3796,8 +3796,8 @@ body[data-avvio]:not([data-avvio='lezione']) .top {
 }
 .who-hero {
   display: grid;
-  grid-template-columns: 42% 1fr;
-  gap: 8px;
+  grid-template-columns: 44% 1fr;
+  gap: 10px;
   align-items: center;
 }
 .who-figure {
@@ -3820,9 +3820,10 @@ body[data-avvio]:not([data-avvio='lezione']) .top {
 .who-figure img {
   position: relative;
   max-height: 236px;
-  /* the bull a little into the margin of the card, so its hand stops before the name (06/12/2026) */
-  max-width: 112%;
-  margin-left: -12%;
+  /* the whole bull inside its column, and so inside the card (06/12/2026, the user: «è sminchiato»: pushed 12% into the
+     card's margin so its hand would stop before the name, its horns and tail came out of the card where the card is
+     wide); the column is a little wider instead, and the gap keeps the hand off the name */
+  max-width: 100%;
   object-fit: contain;
 }
 .who-name {
