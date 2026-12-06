@@ -25,6 +25,22 @@ const KEY = 'feen-avvio';
 const ORDER = ['alto-innovativo', 'alto-tradizionale', 'basso-innovativo', 'basso-tradizionale'];
 // the women first in every pair (CLAUDE.md §4): the partner is «la socia» or «il socio»
 const WOMEN = new Set(ORDER.map((k) => PROFILES[k].names[0]));
+// what each of the eight says when touched at the choice, in their own voice (06/12/2026, the user: the choice «stile
+// Pokémon», way A: the test still decides the two, and the one touched steps forward and says a line of its own). The
+// two of a pair are the same type, so they say the same thing in two ways. Claude's, approved 06/12/2026:
+// 1. LAVORO/testi/frasi-della-scelta.md (\u00a0 keeps «e» with the word after it). With SAYS = {} nobody speaks, as before.
+const SAYS = {
+  Elizabeth: 'Una cosa nuova? Voglio provarla per prima.',
+  Leopold: 'Se un’idea cambia le regole, io ci sto.',
+  Cathie: 'Quando ci credo, vado fino in fondo.',
+  Jordan: 'Scelgo in fretta, e\u00a0non mi tiro indietro.',
+  Christine: 'Prima capisco come funziona, poi lo uso.',
+  Bill: 'Due conti, una prova, e\u00a0poi si parte.',
+  Jane: 'Metto da parte un po’ alla volta.',
+  Warren: 'Le mode passano. Io resto.',
+};
+// the line in the bubble; the screen reader hears who says it, the eye sees it from the tail
+const sayLine = (n) => (n && SAYS[n] ? `<span class="sr-only">${n}: </span>${SAYS[n]}` : '');
 // which side «D’accordo» is on: true, the right (21/11/2026); false, the left, as it was
 const AGREE_RIGHT = true;
 const LABELS = ['Molto d’accordo', 'D’accordo', 'Un po’ d’accordo', 'Né d’accordo né in disaccordo', 'Un po’ in disaccordo', 'In disaccordo', 'Per niente d’accordo'];
@@ -360,10 +376,12 @@ export function makeAvvio(api) {
           `<button class="av-person" data-pick="${n}" aria-pressed="${s.pick === n}" aria-label="${s.pick && s.pick !== n ? `${n}, ${role(n)}` : n}"><span class="av-figure"><img src="${FIGURES[n]}" alt="" /><i class="av-unveil" style="--m:url('${FIGURES[n]}')"></i></span><b>${n}</b><small class="av-role" aria-hidden="true">${role(n)}</small></button>`,
       )
       .join('');
+    // the line of the one touched comes in a bubble over the two heads, with its tail towards who says it
+    // (06/12/2026, way A); last in the row, so the figures stay the first and the second (style.css, .av-say)
     screen(
-      `av-page av-pick${s.pick ? ' picked' : ''}${from ? ' av-flown' : ''}`,
+      `av-page av-pick${s.pick ? ' picked' : ''}${s.pick && SAYS[s.pick] ? ' said' : ''}${from ? ' av-flown' : ''}`,
       `<h1>Chi dei due ti rappresenta?</h1>
-      <div class="av-people">${cards}</div>
+      <div class="av-people">${cards}<p class="av-say" data-side="${p.names.indexOf(s.pick) + 1}" role="status">${sayLine(s.pick)}</p></div>
       <button class="pill pill-dark wide" data-act="pick">${s.pick ? `Gioco con ${s.pick}` : ''}</button>`,
     );
     // the two shadows of the opening take their colours: each shadow lies exactly on its figure (the layout box,
@@ -627,6 +645,17 @@ export function makeAvvio(api) {
         x.setAttribute('aria-label', x === b ? x.dataset.pick : `${x.dataset.pick}, ${WOMEN.has(x.dataset.pick) ? 'la tua socia' : 'il tuo socio'}`);
       }
       root.classList.add('picked');
+      // and says its line, in the bubble over the heads (06/12/2026, way A); touching the other one, the other speaks
+      const say = root.querySelector('.av-say');
+      if (say && SAYS[s.pick]) {
+        say.dataset.side = String([...root.querySelectorAll('.av-person')].indexOf(b) + 1);
+        say.innerHTML = sayLine(s.pick);
+        // the bubble pops again at every touch, so a second touch on the other one is seen to change who speaks
+        say.classList.remove('speak');
+        void say.offsetWidth;
+        say.classList.add('speak');
+        root.classList.add('said');
+      }
       root.querySelector('[data-act="pick"]').textContent = `Gioco con ${s.pick}`;
       return;
     }

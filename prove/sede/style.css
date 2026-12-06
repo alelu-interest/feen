@@ -2344,13 +2344,20 @@ body[data-avvio]:not([data-avvio='lezione']) .top {
 .avvio.av-go h1 {
   animation: av-open-rise 0.5s var(--ease) 0.95s both;
 }
+/* the characters are bulls since 06/12/2026 (1. LAVORO/personaggi/tori-2026-12-06/): about twice as wide as the people
+   of 31/10, with a hand held out on one side and the tail on the other. So the two of a pair stand a little into each
+   other, the hand of the one by the tail of the other (--pair-in; with the people it was -6px), and every figure
+   takes its height from its width (the shadows, the choice, the Tu): a tall box round a wide figure was empty air. */
+:root {
+  --pair-in: -12%;
+}
 .av-shadows {
   width: 100%;
   max-width: 440px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   row-gap: 30px;
-  column-gap: 14px;
+  column-gap: 8px;
 }
 .av-pair {
   position: relative;
@@ -2386,14 +2393,15 @@ body[data-avvio]:not([data-avvio='lezione']) .top {
     av-open-sweep 0.9s ease-in-out calc(1550ms + var(--c) * 120ms) both;
 }
 .av-sil + .av-sil {
-  margin-left: -6px;
+  margin-left: var(--pair-in);
 }
-/* the picture only gives the shadow its size */
+/* the picture only gives the shadow its size: as wide as the pair leaves, as tall as that makes it, up to a ceiling */
 .av-sil img {
   display: block;
-  height: min(23vh, 200px);
   width: auto;
+  height: auto;
   max-width: 100%;
+  max-height: min(23vh, 200px);
   visibility: hidden;
 }
 @keyframes av-open-rise {
@@ -2718,11 +2726,11 @@ body[data-avvio]:not([data-avvio='lezione']) .top {
   transform-origin: 50% 100%;
 }
 .st-pair .av-sil img {
-  height: min(19vh, 170px);
+  max-height: min(19vh, 170px);
 }
 @supports (height: 1cqh) {
   .st-pair .av-sil img {
-    height: calc((100cqh - var(--st-gap) - var(--st-head)) / 2);
+    max-height: calc((100cqh - var(--st-gap) - var(--st-head)) / 2);
   }
 }
 /* the floor under every pair, as in the opening */
@@ -3090,6 +3098,74 @@ body[data-avvio]:not([data-avvio='lezione']) .top {
 .avvio.av-page.av-flown > h1 {
   animation: st-late 0.4s var(--ease) 0.5s both;
 }
+/* the line of the one touched (06/12/2026, the user: the choice «stile Pokémon», way A): a bubble just over the two
+   heads, with its tail on the middle of who speaks (25% and 75% of the row, which the row gives as its container).
+   It has a row of its own over the figures, kept for two lines from the start, so nothing moves when it comes; it is
+   the last child, so the two figures stay the first and the second (their delays, nth-child). Touching the other one,
+   the bubble pops again on the other side. */
+.avvio.av-pick > .av-people {
+  container-type: inline-size;
+}
+.av-say {
+  position: relative;
+  grid-row: 1;
+  grid-column: 1 / -1;
+  justify-self: start;
+  align-self: end;
+  min-width: calc(25cqw + 34px);
+  /* 280 px is two lines for the longest of the eight; it widens with the phone's text size, so even at 1.35 on an
+     iPhone SE every line stays on two, the height the row keeps (measured 06/12/2026) */
+  max-width: min(100%, calc(280px * var(--fs)));
+  min-height: calc(18px * var(--fs) * 2.6 + 25px);
+  margin: 0 0 4px;
+  padding: 12px 18px 13px;
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  font-family: var(--text);
+  font-size: calc(18px * var(--fs));
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+  text-wrap: balance;
+  text-wrap: pretty; /* «Le mode passano. / Io resto.», where balance broke after «Le mode»; balance where it is not known */
+  visibility: hidden;
+}
+.av-say[data-side='2'] {
+  justify-self: end;
+}
+.av-say::after {
+  content: '';
+  position: absolute;
+  bottom: -7px;
+  left: calc(25cqw - 8px);
+  width: 16px;
+  height: 16px;
+  background: inherit;
+  border-radius: 0 0 4px 0;
+  transform: rotate(45deg);
+  box-shadow: 4px 4px 8px rgba(1, 84, 136, 0.06);
+}
+.av-say[data-side='2']::after {
+  left: auto;
+  right: calc(25cqw - 8px);
+}
+.avvio.av-pick.said .av-say {
+  visibility: visible;
+}
+.av-say.speak {
+  animation: av-say-in 0.28s var(--ease) both;
+  transform-origin: 25cqw 100%;
+}
+.av-say[data-side='2'].speak {
+  transform-origin: calc(100% - 25cqw) 100%;
+}
+@keyframes av-say-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.92);
+  }
+}
 .avvio.av-pick > .av-people {
   flex: 1 0 auto;
   display: grid;
@@ -3116,7 +3192,6 @@ body[data-avvio]:not([data-avvio='lezione']) .top {
   justify-content: center;
   align-items: flex-end;
   width: 100%;
-  height: min(52vh, 420px);
   transform-origin: 50% 100%;
   transition: transform 0.25s var(--ease);
 }
@@ -3157,10 +3232,12 @@ body[data-avvio]:not([data-avvio='lezione']) .top {
   background: radial-gradient(closest-side, color-mix(in srgb, var(--ink) 20%, transparent), transparent); /* a soft shadow on the floor */
   transition: background 0.25s var(--ease), transform 0.25s var(--ease);
 }
+/* a little wider than its half of the screen (06/12/2026, the bulls): the two stand into each other where the hand of
+   one meets the tail of the other, and the box is as tall as the figure, so no air is left over it */
 .av-figure img {
   position: relative;
-  max-width: 100%;
-  max-height: 100%;
+  max-width: 112%;
+  max-height: min(52vh, 420px);
   object-fit: contain;
   transform-origin: 50% 100%;
   animation: av-breathe 3.2s ease-in-out infinite;
@@ -3605,9 +3682,8 @@ body[data-avvio]:not([data-avvio='lezione']) .top {
 .who-figure {
   position: relative;
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: flex-end;
-  height: 236px;
 }
 .who-figure::before {
   content: '';
@@ -3622,8 +3698,10 @@ body[data-avvio]:not([data-avvio='lezione']) .top {
 }
 .who-figure img {
   position: relative;
-  max-height: 100%;
-  max-width: 100%;
+  max-height: 236px;
+  /* the bull a little into the margin of the card, so its hand stops before the name (06/12/2026) */
+  max-width: 112%;
+  margin-left: -12%;
   object-fit: contain;
 }
 .who-name {

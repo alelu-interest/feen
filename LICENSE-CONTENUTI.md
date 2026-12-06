@@ -4,7 +4,7 @@ I contenuti di FEEN sono distribuiti con la licenza **Creative Commons Attribuzi
 
 - i testi delle lezioni e del Caso (`prove/sede/js/lessons-data.js`);
 - il test dei personaggi, con le domande e le schede dei tipi (`prove/sede/js/quiz.js`);
-- i disegni degli 8 personaggi (`prove/sede/js/people.js`);
+- i disegni degli 8 personaggi, disegnati come tori da **Camilla Ivaldi** (dal 06/12/2026; `prove/sede/js/figures.js`, `prove/sede/js/people.js`), e le icone fatte con le loro facce (`assets/feen/icona/`, `prove/sede/js/icone-data.js`): chi li usa cita «Camilla Ivaldi per FEEN»;
 - i testi dell'interfaccia, dei traguardi e delle schede degli oggetti (`prove/sede/js/`);
 - l'icona di FEEN (`assets/feen/`, `prove/sede/icon*.png`).
 
@@ -27,4 +27,4 @@ Questi pezzi hanno la licenza dei loro autori, che si trova accanto a loro:
 
 ---
 
-FEEN content (lesson and Case texts, the personality test, the 8 character drawings, interface texts, the FEEN icon) is licensed under CC BY-SA 4.0. The code is licensed under MIT (see `LICENSE`). three.js and Fluent Emoji are MIT; the two fonts are under the SIL Open Font License 1.1, with their licences next to them.
+FEEN content (lesson and Case texts, the personality test, the 8 character drawings, interface texts, the FEEN icon) is licensed under CC BY-SA 4.0. The 8 characters as bulls, and the icons made from their faces, are by Camilla Ivaldi: credit them as «Camilla Ivaldi per FEEN». The code is licensed under MIT (see `LICENSE`). three.js and Fluent Emoji are MIT; the two fonts are under the SIL Open Font License 1.1, with their licences next to them.
