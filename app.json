@@ -37,7 +37,9 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#F5F9FD"
+          "backgroundColor": "#F5F9FD",
+          "image": "./assets/feen/splash-vuoto.png",
+          "imageWidth": 1
         }
       ],
       "expo-status-bar",
