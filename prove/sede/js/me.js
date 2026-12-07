@@ -177,7 +177,7 @@ export function makeMe(api) {
       <p><b>Tutto resta qui.</b> Progressi, personaggio e firma stanno su questo telefono. Nessun dato esce: FEEN non ha un server e non raccoglie statistiche su chi gioca.</p>
       <p><b>Il backup.</b> La tua azienda vive su questo telefono, e nel suo backup se è acceso. Il backup va al tuo iCloud o al tuo account Google, mai a FEEN.</p>
       <p><b>Niente pubblicità né acquisti.</b> Nell’app non si compra niente e nessuno ti mostra annunci.</p>
-      <p><b>Open source.</b> Il codice è libero (licenza MIT); lezioni, testi e disegni sono in CC BY-SA 4.0; i caratteri in SIL OFL 1.1. Si trova su GitHub: alelu-interest/feen-v2.</p>
+      <p><b>Open source.</b> Il codice è libero (licenza MIT); lezioni, testi e disegni sono in CC BY-SA 4.0; i caratteri in SIL OFL 1.1. Si trova su GitHub: alelu-interest/feen.</p>
       <p>«Ricomincia da capo», qui sotto, cancella tutto quello che FEEN ha salvato.</p>
     </div>`;
   }
