@@ -717,6 +717,9 @@ const OWN = [
 // changes (simula.js).
 const EDITORS = [
   [/\s*\((?:(?:L\d|Cap\.\s*\d+)[,\s]*)+\)/g, ''],
+  // and «di L1» inside a sentence, as the lessons have it (INLINE, above): «È il valore atteso di L1 applicato al
+  // costo», «Tutte le tecniche di L1 possono…» (07/12/2026, checking a review again: the two left in the pages)
+  [/\s+di L\d+(?:\s*(?:,|e)\s*L\d+)*\b/g, ''],
   [/\s*\(da verificare[^)]*\)/g, ''],
   [/,\s*da verificare\)/g, ')'],
 ];
@@ -782,9 +785,11 @@ export async function fromSource(dir) {
       met.add(e.type);
     }
     lessons[l.id] = l;
-    (stages[src.floor] ??= [])[src.n <= 3 ? src.n - 1 : src.n] = { title: l.title, idea: one(src.content.CON || src.concept) };
+    // the line of a stage's card goes through the same cleaning as the lessons: it still said «… il cervello è meno
+    // lucido (L2).» on a card of the Gaming (07/12/2026, checking a review again)
+    (stages[src.floor] ??= [])[src.n <= 3 ? src.n - 1 : src.n] = { title: l.title, idea: one(shown(src.content.CON || src.concept)) };
   }
-  for (const c of raw.cases) (stages[c.floor] ??= [])[c.n === 1 ? 3 : 7] = { title: tidy(c.title), idea: one(c.what) };
+  for (const c of raw.cases) (stages[c.floor] ??= [])[c.n === 1 ? 3 : 7] = { title: tidy(c.title), idea: one(shown(c.what)) };
   const sims = {};
   let pages = [];
   try {

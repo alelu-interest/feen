@@ -356,7 +356,7 @@ export const LESSONS = {
       ],
       "lines": [
         "Le entrate sono i soldi che ricevi: paghetta, lavoretti (ripetizioni, babysitting, aiuto in un’attività di famiglia), regali, rimborsi.",
-        "Le uscite si dividono in fisse (stesso importo ogni mese: abbonamento ai mezzi, ricarica del telefono, un abbonamento streaming) e variabili (cambiano: pizza con gli amici, vestiti, snack, giochi)."
+        "Le uscite si dividono in fisse (stesso importo ogni mese: abbonamento ai mezzi, tariffa del telefono, un abbonamento streaming) e variabili (cambiano: pizza con gli amici, vestiti, snack, giochi)."
       ]
     },
     "exercises": [
@@ -401,7 +401,7 @@ export const LESSONS = {
         "why": "Fissa vuol dire che ogni mese l’importo è uguale: il telefono a 8 € al mese sì, la ricarica a credito finito no.",
         "code": "C01-L01-Q1",
         "theory": "Il saldo del mese è entrate meno uscite: se è positivo si accumula patrimonio, se è negativo si consuma ciò che si ha o ci si fa prestare soldi.",
-        "explain": "Le uscite si dividono in fisse (stesso importo ogni mese: abbonamento ai mezzi, ricarica del telefono, un abbonamento streaming) e variabili (cambiano: pizza con gli amici, vestiti, snack, giochi).",
+        "explain": "Le uscite si dividono in fisse (stesso importo ogni mese: abbonamento ai mezzi, tariffa del telefono, un abbonamento streaming) e variabili (cambiano: pizza con gli amici, vestiti, snack, giochi).",
         "help": "Tocca la colonna dove va la voce accesa. Puoi anche trascinarla."
       },
       {
@@ -518,7 +518,7 @@ export const LESSONS = {
                 "why": "Hai dimenticato le spese fisse da 30 €: escono dal conto come le variabili."
               }
             ],
-            "explain": "Le uscite si dividono in fisse (stesso importo ogni mese: abbonamento ai mezzi, ricarica del telefono, un abbonamento streaming) e variabili (cambiano: pizza con gli amici, vestiti, snack, giochi).",
+            "explain": "Le uscite si dividono in fisse (stesso importo ogni mese: abbonamento ai mezzi, tariffa del telefono, un abbonamento streaming) e variabili (cambiano: pizza con gli amici, vestiti, snack, giochi).",
             "each": true
           }
         ]
@@ -627,7 +627,7 @@ export const LESSONS = {
                 "why": "Hai contato solo quello che entra: le uscite vanno tolte."
               }
             ],
-            "explain": "Le uscite si dividono in fisse (stesso importo ogni mese: abbonamento ai mezzi, ricarica del telefono, un abbonamento streaming) e variabili (cambiano: pizza con gli amici, vestiti, snack, giochi).",
+            "explain": "Le uscite si dividono in fisse (stesso importo ogni mese: abbonamento ai mezzi, tariffa del telefono, un abbonamento streaming) e variabili (cambiano: pizza con gli amici, vestiti, snack, giochi).",
             "each": true
           }
         ]
@@ -25347,7 +25347,7 @@ export const STAGES = {
     },
     {
       "title": "Proteggersi: limiti, regole e perdita massima",
-      "idea": "La protezione migliore è una regola decisa a mente fredda, prima: durante il gioco il cervello è meno lucido (L2)."
+      "idea": "La protezione migliore è una regola decisa a mente fredda, prima: durante il gioco il cervello è meno lucido."
     },
     {
       "title": "Il limite che regge",
