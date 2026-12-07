@@ -382,19 +382,24 @@ export const LESSONS = {
             "group": 1
           },
           {
-            "text": "Regalo di compleanno ricevuto",
+            "text": "Regalo di compleanno",
             "group": 2
           },
           {
-            "text": "Ricarica del telefono con importo costante",
+            "text": "Telefono a 8 € al mese",
             "group": 0
+          },
+          {
+            "text": "Ricarica a credito finito",
+            "group": 1
           },
           {
             "text": "Paghetta",
             "group": 2
           }
         ],
-        "why": "Una spesa è fissa se l’importo è uguale ogni mese.",
+        "why": "Fissa vuol dire che ogni mese l’importo è uguale: il telefono a 8 € al mese sì, la ricarica a credito finito no.",
+        "code": "C01-L01-Q1",
         "theory": "Il saldo del mese è entrate meno uscite: se è positivo si accumula patrimonio, se è negativo si consuma ciò che si ha o ci si fa prestare soldi.",
         "explain": "Le uscite si dividono in fisse (stesso importo ogni mese: abbonamento ai mezzi, ricarica del telefono, un abbonamento streaming) e variabili (cambiano: pizza con gli amici, vestiti, snack, giochi).",
         "help": "Tocca la colonna dove va la voce accesa. Puoi anche trascinarla."
@@ -417,6 +422,13 @@ export const LESSONS = {
             "right": true
           }
         ],
+        "code": "C01-L01-Q2",
+        "words": [
+          [
+            "saldo",
+            "quello che ti resta: entrate meno uscite"
+          ]
+        ],
         "explain": "Puoi avere un saldo positivo di 20 € al mese e un patrimonio di 60 €, oppure un patrimonio di 300 € e un saldo negativo che lo sta erodendo."
       },
       {
@@ -430,17 +442,17 @@ export const LESSONS = {
           {
             "text": "−12 €",
             "right": false,
-            "why": "95 − (25 + 58) = 95 − 83 = +12 €."
+            "why": "Hai fatto uscite meno entrate: il saldo va calcolato al contrario."
           },
           {
             "text": "+37 €",
             "right": false,
-            "why": "95 − (25 + 58) = 95 − 83 = +12 €."
+            "why": "Hai tolto solo le spese variabili: anche le fisse sono soldi che escono."
           },
           {
             "text": "+70 €",
             "right": false,
-            "why": "95 − (25 + 58) = 95 − 83 = +12 €."
+            "why": "Hai tolto solo le spese fisse: le variabili sono uscite vere e vanno contate."
           },
           {
             "text": "+12 €",
@@ -470,9 +482,18 @@ export const LESSONS = {
           ],
           "ask": "Qual è il saldo?"
         },
+        "code": "C01-L01-Q3",
+        "each": true,
+        "words": [
+          [
+            "saldo",
+            "quello che ti resta: entrate meno uscite"
+          ]
+        ],
         "explain": "Le entrate sono i soldi che ricevi: paghetta, lavoretti (ripetizioni, babysitting, aiuto in un’attività di famiglia), regali, rimborsi.",
         "variants": [
           {
+            "code": "C01-L01-RA",
             "type": "scelta",
             "mentor": "Hai 60 € a inizio mese. Ricevi 40 € di paghetta e spendi 30 € di spese fisse e 55 € di variabili. Quanto ti resta?",
             "table": null,
@@ -480,7 +501,7 @@ export const LESSONS = {
               {
                 "text": "25 €",
                 "right": false,
-                "why": "60 + 40 − 85 = 15 €."
+                "why": "Non basta confrontare le due spese tra loro: vanno tolte tutte e due da quello che hai."
               },
               {
                 "text": "15 €",
@@ -489,15 +510,16 @@ export const LESSONS = {
               {
                 "text": "−15 €",
                 "right": false,
-                "why": "60 + 40 − 85 = 15 €."
+                "why": "Sembra il conto fatto al contrario: guarda cosa va sopra e cosa va sotto nella sottrazione."
               },
               {
                 "text": "45 €",
                 "right": false,
-                "why": "60 + 40 − 85 = 15 €."
+                "why": "Hai dimenticato le spese fisse da 30 €: escono dal conto come le variabili."
               }
             ],
-            "explain": "Le uscite si dividono in fisse (stesso importo ogni mese: abbonamento ai mezzi, ricarica del telefono, un abbonamento streaming) e variabili (cambiano: pizza con gli amici, vestiti, snack, giochi)."
+            "explain": "Le uscite si dividono in fisse (stesso importo ogni mese: abbonamento ai mezzi, ricarica del telefono, un abbonamento streaming) e variabili (cambiano: pizza con gli amici, vestiti, snack, giochi).",
+            "each": true
           }
         ]
       },
@@ -512,26 +534,41 @@ export const LESSONS = {
           {
             "text": "30 € a fine mese; i soldi finiscono dopo altri 4 mesi",
             "right": false,
-            "why": "40 − 10 = 30 €; con −10 € al mese, 30 € durano altri 3 mesi."
+            "why": "Hai diviso i 40 € iniziali, ma a fine mese ne restano meno: si parte da quello che resta."
           },
           {
             "text": "30 € a fine mese; i soldi finiscono dopo altri 2 mesi",
             "right": false,
-            "why": "40 − 10 = 30 €; con −10 € al mese, 30 € durano altri 3 mesi."
+            "why": "Rifai la divisione: i soldi rimasti diviso la perdita di ogni mese non dà questo numero."
           },
           {
             "text": "50 € a fine mese; i soldi non finiscono",
             "right": false,
-            "why": "40 − 10 = 30 €; con −10 € al mese, 30 € durano altri 3 mesi."
+            "why": "Con un saldo negativo i soldi calano mese dopo mese, non restano fermi né crescono."
           },
           {
             "text": "30 € a fine mese; i soldi finiscono dopo altri 3 mesi",
             "right": true
           }
         ],
+        "code": "C01-L01-Q4",
+        "each": true,
+        "words": [
+          [
+            "saldo",
+            "quello che ti resta: entrate meno uscite"
+          ]
+        ],
         "explain": "Per questo il saldo si calcola sui movimenti reali (prepagata, app, scontrini), non a memoria. Dire «non spendo molto» senza aver sommato i movimenti: si ricordano le spese grandi e si dimenticano le piccole ricorrenti.",
         "variants": [
           {
+            "code": "C01-L01-RB",
+            "words": [
+              [
+                "saldo",
+                "quello che ti resta: entrate meno uscite"
+              ]
+            ],
             "type": "scelta",
             "mentor": "Entrate: 350 € dal part-time e 120 € dalla famiglia. Uscite: 250 € di affitto e bollette, 60 € di abbonamenti e 90 € di spese varie. Saldo del mese?",
             "table": {
@@ -573,7 +610,7 @@ export const LESSONS = {
               {
                 "text": "−70 €",
                 "right": false,
-                "why": "470 − 400 = +70 €."
+                "why": "Il conto è capovolto: si parte da quello che entra e si toglie quello che esce."
               },
               {
                 "text": "+70 €",
@@ -582,15 +619,16 @@ export const LESSONS = {
               {
                 "text": "+160 €",
                 "right": false,
-                "why": "470 − 400 = +70 €."
+                "why": "Ti sei dimenticato le spese varie da 90 €: sono uscite come le altre."
               },
               {
                 "text": "+470 €",
                 "right": false,
-                "why": "470 − 400 = +70 €."
+                "why": "Hai contato solo quello che entra: le uscite vanno tolte."
               }
             ],
-            "explain": "Le uscite si dividono in fisse (stesso importo ogni mese: abbonamento ai mezzi, ricarica del telefono, un abbonamento streaming) e variabili (cambiano: pizza con gli amici, vestiti, snack, giochi)."
+            "explain": "Le uscite si dividono in fisse (stesso importo ogni mese: abbonamento ai mezzi, ricarica del telefono, un abbonamento streaming) e variabili (cambiano: pizza con gli amici, vestiti, snack, giochi).",
+            "each": true
           }
         ]
       },
@@ -609,22 +647,31 @@ export const LESSONS = {
           {
             "text": "Spese fisse",
             "right": false,
-            "why": "Il prelievo è un’uscita anche se non ricordi cosa hai comprato."
+            "why": "Le spese fisse tornano uguali ogni mese e le conosci: un prelievo che non ricordi è un’altra cosa."
           },
           {
             "text": "Entrate occasionali",
             "right": false,
-            "why": "Il prelievo è un’uscita anche se non ricordi cosa hai comprato."
+            "why": "Un prelievo è denaro che esce, non che entra: non può essere un’entrata."
           },
           {
             "text": "Spese ricorrenti da abbonamento",
             "right": false,
-            "why": "Il prelievo è un’uscita anche se non ricordi cosa hai comprato."
+            "why": "Un abbonamento si ripete e lo ritrovi sull’estratto conto: qui parliamo di contanti senza ricordo."
           }
         ],
+        "code": "C01-L01-Q5",
+        "each": true,
         "explain": "Il motivo per cui molti non sanno dove vanno i soldi è che le uscite invisibili (contanti, piccoli acquisti, pagamenti con carta o telefono, acquisti dentro i giochi) non si sentono come quelle fisse.",
         "variants": [
           {
+            "code": "C01-L01-RC",
+            "words": [
+              [
+                "saldo",
+                "quello che ti resta: entrate meno uscite"
+              ]
+            ],
             "type": "scelta",
             "mentor": "Stipendio netto 1.200 €. Affitto condiviso 400 €, bollette 80 €, trasporti 50 €, spesa 180 €, uscite 120 €. Saldo?",
             "table": {
@@ -670,7 +717,7 @@ export const LESSONS = {
               {
                 "text": "−370 €",
                 "right": false,
-                "why": "1.200 − 830 = +370 €."
+                "why": "Il segno è capovolto: lo stipendio è l’entrata, le uscite si tolgono da lì."
               },
               {
                 "text": "+370 €",
@@ -679,15 +726,16 @@ export const LESSONS = {
               {
                 "text": "+830 €",
                 "right": false,
-                "why": "1.200 − 830 = +370 €."
+                "why": "Quello è il totale delle uscite: il saldo è quello che resta dopo averle tolte."
               },
               {
                 "text": "+1.200 €",
                 "right": false,
-                "why": "1.200 − 830 = +370 €."
+                "why": "Hai guardato solo lo stipendio senza togliere nessuna uscita."
               }
             ],
-            "explain": "Il saldo è un flusso: misura quanto entra ed esce in un periodo. Il patrimonio è uno stock: quanto possiedi in un dato giorno."
+            "explain": "Il saldo è un flusso: misura quanto entra ed esce in un periodo. Il patrimonio è uno stock: quanto possiedi in un dato giorno.",
+            "each": true
           }
         ]
       },
@@ -697,29 +745,37 @@ export const LESSONS = {
         "label": "Decidere",
         "moment": "decidere",
         "idea": null,
-        "mentor": "Sara ha saldo −26 €. Cosa fa per primo:",
+        "mentor": "Sara questo mese ha un saldo di −26 €. Cosa fa per prima cosa?",
         "options": [
           {
-            "text": "Ridurre subito le spese fisse: si cambiano in un giorno",
-            "right": false,
-            "why": "Il saldo del mese è entrate meno uscite: se è positivo si accumula patrimonio, se è negativo si consuma ciò che si ha o ci si fa prestare soldi."
-          },
-          {
-            "text": "Ridurre le spese variabili: è la leva più realistica nel breve",
+            "text": "Taglia pizza e uscite di questo mese",
             "right": true
           },
           {
-            "text": "Non fare nulla: il saldo si sistema da solo",
+            "text": "Aspetta: il mese prossimo si sistema da solo",
             "right": false,
-            "why": "Il saldo del mese è entrate meno uscite: se è positivo si accumula patrimonio, se è negativo si consuma ciò che si ha o ci si fa prestare soldi."
+            "why": "Se nessuna spesa cambia, anche il mese prossimo il saldo resta sotto zero."
           },
           {
-            "text": "Chiedere un prestito per coprire il saldo",
+            "text": "Si fa prestare i soldi da un amico",
             "right": false,
-            "why": "Il saldo del mese è entrate meno uscite: se è positivo si accumula patrimonio, se è negativo si consuma ciò che si ha o ci si fa prestare soldi."
+            "why": "Il prestito copre questo mese, ma poi va restituito e il buco torna più grande."
+          },
+          {
+            "text": "Smette di segnare le spese",
+            "right": false,
+            "why": "Senza segnarle le spese restano uguali: smetti solo di vederle."
           }
         ],
-        "explain": "Il saldo è un flusso: misura quanto entra ed esce in un periodo. Il patrimonio è uno stock: quanto possiedi in un dato giorno."
+        "code": "C01-L01-Q6",
+        "each": true,
+        "words": [
+          [
+            "saldo",
+            "quello che ti resta: entrate meno uscite"
+          ]
+        ],
+        "explain": "Il controllo corretto parte dai movimenti reali."
       },
       {
         "n": 7,
@@ -732,12 +788,12 @@ export const LESSONS = {
           {
             "text": "Con la carta si spende sempre di meno",
             "right": false,
-            "why": "Senza un gesto fisico si sente meno la spesa; per questo conviene controllare i movimenti reali."
+            "why": "Nessuna regola dice che con la carta si spende meno: cambia solo come senti la spesa."
           },
           {
             "text": "I contanti non si possono perdere",
             "right": false,
-            "why": "Senza un gesto fisico si sente meno la spesa; per questo conviene controllare i movimenti reali."
+            "why": "I contanti si perdono eccome, ma il punto della domanda è un altro: come si sente la spesa."
           },
           {
             "text": "Non vedi uscire fisicamente i soldi",
@@ -746,10 +802,12 @@ export const LESSONS = {
           {
             "text": "La carta non lascia traccia dei movimenti",
             "right": false,
-            "why": "Senza un gesto fisico si sente meno la spesa; per questo conviene controllare i movimenti reali."
+            "why": "I movimenti della carta restano registrati: il punto è cosa senti quando paghi, non cosa resta scritto."
           }
         ],
-        "explain": "Il controllo corretto parte dai movimenti reali."
+        "code": "C01-L01-Q7",
+        "each": true,
+        "explain": "Il motivo per cui molti non sanno dove vanno i soldi è che le uscite invisibili (contanti, piccoli acquisti, pagamenti con carta o telefono, acquisti dentro i giochi) non si sentono come quelle fisse."
       }
     ],
     "source": "C01-L01"
@@ -798,6 +856,7 @@ export const LESSONS = {
           }
         ],
         "why": "Ogni euro speso è un euro che non puoi spendere altrove: il vero costo di un acquisto è la migliore alternativa a cui rinunci.",
+        "code": "C01-L02-Q1",
         "theory": "Ogni euro speso è un euro che non puoi spendere altrove: il vero costo di un acquisto è la migliore alternativa a cui rinunci.",
         "explain": "Per questo la domanda utile non è «bisogno o desiderio?», ma «quanta parte di questa spesa è bisogno e quanta desiderio?»."
       },
@@ -819,7 +878,8 @@ export const LESSONS = {
             "right": true
           }
         ],
-        "explain": "Pensare che «si costa poco, non conta»: i piccoli acquisti ripetuti spostano il bilancio più di un acquisto grande una tantum."
+        "code": "C01-L02-Q2",
+        "explain": "Pensare che «si costa poco, non conta»: i piccoli acquisti ripetuti spostano il bilancio più di un acquisto grande fatto una volta sola."
       },
       {
         "n": 3,
@@ -827,31 +887,34 @@ export const LESSONS = {
         "label": "Calcolare",
         "moment": "calcolare",
         "idea": null,
-        "mentor": "Scarpe da 120 €, guadagni 8 € netti all’ora. Quante ore di lavoro?",
+        "mentor": "Le scarpe che vuoi costano 120 €. Per ogni ora di lavoro ti restano in tasca 8 €. Quante ore devi lavorare?",
         "options": [
           {
             "text": "12 ore",
             "right": false,
-            "why": "120 ÷ 8 = 15 ore di lavoro."
+            "why": "In 12 ore metti insieme 96 €: le scarpe non sono ancora pagate."
           },
           {
             "text": "20 ore",
             "right": false,
-            "why": "120 ÷ 8 = 15 ore di lavoro."
+            "why": "20 ore fanno 160 €: è più di quanto costano le scarpe."
           },
           {
             "text": "960 ore",
             "right": false,
-            "why": "120 ÷ 8 = 15 ore di lavoro."
+            "why": "Qui hai moltiplicato prezzo e paga: per sapere le ore il prezzo si divide."
           },
           {
             "text": "15 ore",
             "right": true
           }
         ],
-        "explain": "Un modo concreto per sentirlo è convertire il prezzo in ore di lavoro: se guadagni 8 € netti all’ora con un lavoretto, una felpa da 120 € sono 15 ore di lavoro.",
+        "code": "C01-L02-Q3",
+        "each": true,
+        "explain": "Un modo concreto per sentirlo è convertire il prezzo in ore di lavoro: se con un lavoretto ti metti in tasca 8 € l’ora, una felpa da 120 € sono 15 ore di lavoro.",
         "variants": [
           {
+            "code": "C01-L02-RA",
             "type": "scelta",
             "mentor": "Una felpa costa 60 € e guadagni 10 € a ripetizione. Quante ripetizioni servono?",
             "table": null,
@@ -863,20 +926,21 @@ export const LESSONS = {
               {
                 "text": "10",
                 "right": false,
-                "why": "60 ÷ 10 = 6."
+                "why": "Il 10 è quanto guadagni a ripetizione, non quante ripetizioni servono: qui ci vuole una divisione."
               },
               {
                 "text": "60",
                 "right": false,
-                "why": "60 ÷ 10 = 6."
+                "why": "Il 60 è il prezzo della felpa: il numero di ripetizioni è un’altra cosa."
               },
               {
                 "text": "0,6",
                 "right": false,
-                "why": "60 ÷ 10 = 6."
+                "why": "Hai diviso al contrario: guarda cosa metti sopra e cosa sotto nella divisione."
               }
             ],
-            "explain": "Un modo concreto per sentirlo è convertire il prezzo in ore di lavoro: se guadagni 8 € netti all’ora con un lavoretto, una felpa da 120 € sono 15 ore di lavoro."
+            "explain": "Se spendi 120 € per una felpa, il costo non è solo 120 €: è anche il viaggio, il corso o il risparmio che quei 120 € avrebbero finanziato.",
+            "each": true
           }
         ]
       },
@@ -886,31 +950,34 @@ export const LESSONS = {
         "label": "Calcolare",
         "moment": "calcolare",
         "idea": null,
-        "mentor": "Una felpa costa 120 €: quante ore servono a chi guadagna 8 €/ora e a chi ne guadagna 20 €/ora?",
+        "mentor": "Le cuffie costano 90 €. Quante ore di lavoro servono a chi guadagna 5 € all’ora, e a chi ne guadagna 15 €?",
         "options": [
           {
-            "text": "15 ore e 15 ore",
-            "right": false,
-            "why": "120 ÷ 8 = 15; 120 ÷ 20 = 6."
-          },
-          {
-            "text": "6 ore e 15 ore",
-            "right": false,
-            "why": "120 ÷ 8 = 15; 120 ÷ 20 = 6."
-          },
-          {
-            "text": "8 ore e 20 ore",
-            "right": false,
-            "why": "120 ÷ 8 = 15; 120 ÷ 20 = 6."
-          },
-          {
-            "text": "15 ore e 6 ore",
+            "text": "18 ore e 6 ore",
             "right": true
+          },
+          {
+            "text": "6 ore e 18 ore",
+            "right": false,
+            "why": "Hai scambiato le due persone: chi guadagna di più all’ora ha bisogno di meno ore."
+          },
+          {
+            "text": "18 ore e 18 ore",
+            "right": false,
+            "why": "Con una paga più alta le ore non possono essere le stesse."
+          },
+          {
+            "text": "9 ore e 6 ore",
+            "right": false,
+            "why": "Chi guadagna 5 € all’ora, in 9 ore mette insieme 45 €: per le cuffie non bastano."
           }
         ],
-        "explain": "Se spendi 120 € per una felpa, il costo non è solo 120 €: è anche il viaggio, il corso o il risparmio che quei 120 € avrebbero finanziato.",
+        "code": "C01-L02-Q4",
+        "each": true,
+        "explain": "La stessa spesa pesa in modo diverso a chi guadagna 20 € all’ora, o a chi la riceve dai genitori: ecco perché il confronto con gli amici non è un buon criterio.",
         "variants": [
           {
+            "code": "C01-L02-RB",
             "type": "scelta",
             "mentor": "Prima di comprare un portatile da 600 € rinunci a un viaggio con gli amici. Che cos’è il viaggio?",
             "table": null,
@@ -922,20 +989,21 @@ export const LESSONS = {
               {
                 "text": "Una spesa fissa",
                 "right": false,
-                "why": "Il costo-opportunità è ciò a cui rinunci."
+                "why": "Il viaggio non lo paghi: ci rinunci, quindi non è una spesa che esce ogni mese."
               },
               {
                 "text": "Un’entrata",
                 "right": false,
-                "why": "Il costo-opportunità è ciò a cui rinunci."
+                "why": "Rinunciare al viaggio non fa entrare soldi: è qualcosa che perdi."
               },
               {
                 "text": "Un bisogno primario",
                 "right": false,
-                "why": "Il costo-opportunità è ciò a cui rinunci."
+                "why": "Un viaggio con gli amici è bello, ma non è necessario come mangiare o avere un tetto."
               }
             ],
-            "explain": "Se spendi 120 € per una felpa, il costo non è solo 120 €: è anche il viaggio, il corso o il risparmio che quei 120 € avrebbero finanziato."
+            "explain": "Se spendi 120 € per una felpa, il costo non è solo 120 €: è anche il viaggio, il corso o il risparmio che quei 120 € avrebbero finanziato.",
+            "each": true
           }
         ]
       },
@@ -950,7 +1018,7 @@ export const LESSONS = {
           {
             "text": "20 €",
             "right": false,
-            "why": "4 × 5 × 4 settimane = 80 €: piccole spese ripetute pesano."
+            "why": "20 € è una settimana sola: in un mese le settimane sono quattro."
           },
           {
             "text": "80 €",
@@ -959,30 +1027,33 @@ export const LESSONS = {
           {
             "text": "40 €",
             "right": false,
-            "why": "4 × 5 × 4 settimane = 80 €: piccole spese ripetute pesano."
+            "why": "40 € sono solo due settimane: il mese ne ha quattro."
           },
           {
             "text": "160 €",
             "right": false,
-            "why": "4 × 5 × 4 settimane = 80 €: piccole spese ripetute pesano."
+            "why": "Hai contato 40 volte: a 5 volte a settimana, in un mese sono la metà."
           }
         ],
-        "explain": "La stessa spesa pesa in modo diverso a chi guadagna 20 € all’ora, o a chi la riceve dai genitori: ecco perché il confronto con gli amici non è un buon criterio.",
+        "code": "C01-L02-Q5",
+        "each": true,
+        "explain": "Se spendi 120 € per una felpa, il costo non è solo 120 €: è anche il viaggio, il corso o il risparmio che quei 120 € avrebbero finanziato.",
         "variants": [
           {
+            "code": "C01-L02-RC",
             "type": "scelta",
-            "mentor": "Il telefono nuovo costa 480 € e guadagni 9 € netti all’ora. Quante ore di lavoro?",
+            "mentor": "Il telefono nuovo costa 480 €. Per ogni ora di lavoro ti restano in tasca 9 €. Quante ore devi lavorare?",
             "table": null,
             "options": [
               {
                 "text": "48 ore",
                 "right": false,
-                "why": "480 ÷ 9 ≈ 53,3."
+                "why": "48 ore a 9 € fanno 432 €: il telefono non è ancora pagato."
               },
               {
                 "text": "Circa 4 ore",
                 "right": false,
-                "why": "480 ÷ 9 ≈ 53,3."
+                "why": "In 4 ore metti insieme circa 36 €: sei lontanissimo da 480 €."
               },
               {
                 "text": "Circa 53 ore",
@@ -991,10 +1062,11 @@ export const LESSONS = {
               {
                 "text": "480 ore",
                 "right": false,
-                "why": "480 ÷ 9 ≈ 53,3."
+                "why": "Hai preso il prezzo come se fossero ore: va diviso per quello che guadagni in un’ora."
               }
             ],
-            "explain": "Un modo concreto per sentirlo è convertire il prezzo in ore di lavoro: se guadagni 8 € netti all’ora con un lavoretto, una felpa da 120 € sono 15 ore di lavoro."
+            "explain": "Un modo concreto per sentirlo è convertire il prezzo in ore di lavoro: se con un lavoretto ti metti in tasca 8 € l’ora, una felpa da 120 € sono 15 ore di lavoro.",
+            "each": true
           }
         ]
       },
@@ -1009,12 +1081,12 @@ export const LESSONS = {
           {
             "text": "Le cuffie, perché costano di più e quindi valgono di più",
             "right": false,
-            "why": "Ogni euro speso è un euro che non puoi spendere altrove: il vero costo di un acquisto è la migliore alternativa a cui rinunci."
+            "why": "Costare di più non vuol dire valere di più: conta cosa serve a te, e rinunci a due mesi di corso."
           },
           {
             "text": "Il corso, perché studiare è sempre la scelta migliore",
             "right": false,
-            "why": "Ogni euro speso è un euro che non puoi spendere altrove: il vero costo di un acquisto è la migliore alternativa a cui rinunci."
+            "why": "Studiare spesso è utile, ma «sempre» è troppo: conta cosa ti serve adesso, e rinunci alle cuffie."
           },
           {
             "text": "Quella che conta di più per te, sapendo a cosa rinunci",
@@ -1023,9 +1095,11 @@ export const LESSONS = {
           {
             "text": "Nessuna: meglio tenere i soldi e non rinunciare a niente",
             "right": false,
-            "why": "Ogni euro speso è un euro che non puoi spendere altrove: il vero costo di un acquisto è la migliore alternativa a cui rinunci."
+            "why": "Non spendere è comunque una scelta: sia le cuffie sia il corso restano fuori."
           }
         ],
+        "code": "C01-L02-Q6",
+        "each": true,
         "explain": "Il costo-opportunità è ciò a cui rinunci scegliendo."
       },
       {
@@ -1039,22 +1113,30 @@ export const LESSONS = {
           {
             "text": "−26 €",
             "right": false,
-            "why": "Risparmia 15 € + 15 € = 30 €: −26 + 30 = +4 €."
+            "why": "Hai lasciato il saldo com’era: i tagli alle due voci lo cambiano."
           },
           {
             "text": "+19 €",
             "right": false,
-            "why": "Risparmia 15 € + 15 € = 30 €: −26 + 30 = +4 €."
+            "why": "Hai sommato il vecchio importo di pizza e uscite al saldo: conta quanto risparmi, cioè la differenza."
           },
           {
             "text": "−11 €",
             "right": false,
-            "why": "Risparmia 15 € + 15 € = 30 €: −26 + 30 = +4 €."
+            "why": "Hai contato un solo taglio: le voci ridotte sono due."
           },
           {
             "text": "+4 €",
             "right": true
           }
+        ],
+        "code": "C01-L02-Q7",
+        "each": true,
+        "words": [
+          [
+            "saldo",
+            "quello che ti resta: entrate meno uscite"
+          ]
         ],
         "explain": "Se spendi 120 € per una felpa, il costo non è solo 120 €: è anche il viaggio, il corso o il risparmio che quei 120 € avrebbero finanziato."
       }
@@ -1076,32 +1158,35 @@ export const LESSONS = {
     "exercises": [
       {
         "n": 1,
-        "type": "scelta",
-        "label": "Capire (definizione)",
+        "type": "gruppi",
+        "label": "Capire (classifica)",
         "moment": "capire",
         "idea": "Abbonamenti e spese ricorrenti",
-        "mentor": "Quale di queste è una spesa ricorrente: snack al bar, abbonamento streaming, biglietto del concerto?",
-        "options": [
+        "mentor": "Ricorrente o occasionale?",
+        "groups": [
+          "Ricorrenti",
+          "Occasionali"
+        ],
+        "items": [
           {
-            "text": "Lo snack al bar",
-            "right": false,
-            "why": "Una spesa piccola che si ripete ogni mese costa dodici volte tanto in un anno, e proprio perché si paga da sola smetti di vederla."
+            "text": "Snack al bar",
+            "group": 1
           },
           {
-            "text": "Il biglietto del concerto",
-            "right": false,
-            "why": "Una spesa piccola che si ripete ogni mese costa dodici volte tanto in un anno, e proprio perché si paga da sola smetti di vederla."
+            "text": "Abbonamento streaming",
+            "group": 0
           },
           {
-            "text": "L’abbonamento streaming",
-            "right": true
+            "text": "Biglietto del concerto",
+            "group": 1
           },
           {
-            "text": "Nessuna delle tre",
-            "right": false,
-            "why": "Una spesa piccola che si ripete ogni mese costa dodici volte tanto in un anno, e proprio perché si paga da sola smetti di vederla."
+            "text": "Pass mensile dei giochi",
+            "group": 0
           }
         ],
+        "why": "Ricorrente vuol dire che si ripete da sola, ogni mese: lo streaming e il pass sì, lo snack e il concerto no.",
+        "code": "C01-L03-Q1",
         "theory": "Una spesa piccola che si ripete ogni mese costa dodici volte tanto in un anno, e proprio perché si paga da sola smetti di vederla.",
         "explain": "Una spesa ricorrente si addebita da sola a intervalli regolari: streaming, musica, abbonamenti ai giochi, cloud, app a pagamento."
       },
@@ -1123,6 +1208,7 @@ export const LESSONS = {
             "right": true
           }
         ],
+        "code": "C01-L03-Q2",
         "explain": "Molti servizi offrono una prova gratuita che poi si rinnova automaticamente a pagamento: il costo non parte il giorno in cui ti iscrivi, ma 7, 14 o 30 giorni dopo, quando probabilmente te ne sei dimenticato."
       },
       {
@@ -1136,12 +1222,12 @@ export const LESSONS = {
           {
             "text": "99,90 €",
             "right": false,
-            "why": "9,99 × 12 = 119,88 €."
+            "why": "Hai moltiplicato per 10: l’anno ha dodici mesi."
           },
           {
             "text": "9,99 €",
             "right": false,
-            "why": "9,99 × 12 = 119,88 €."
+            "why": "È il costo di un solo mese, non di tutto l’anno."
           },
           {
             "text": "119,88 €",
@@ -1150,12 +1236,15 @@ export const LESSONS = {
           {
             "text": "129,87 €",
             "right": false,
-            "why": "9,99 × 12 = 119,88 €."
+            "why": "Hai contato tredici mesi: l’anno ne ha dodici."
           }
         ],
+        "code": "C01-L03-Q3",
+        "each": true,
         "explain": "Per capire quanto pesa, converti sempre in costo annuo: costo mensile × 12. Poi confronta con quanto lo usi: costo per utilizzo = costo annuo diviso numero di volte che lo usi.",
         "variants": [
           {
+            "code": "C01-L03-RA",
             "type": "scelta",
             "mentor": "Il servizio musicale costa 10,99 € al mese. Costo annuo?",
             "table": null,
@@ -1163,24 +1252,25 @@ export const LESSONS = {
               {
                 "text": "109,90 €",
                 "right": false,
-                "why": "10,99 × 12 = 131,88 €."
+                "why": "Quel conto usa meno mesi di quelli che ha l’anno."
               },
               {
                 "text": "10,99 €",
                 "right": false,
-                "why": "10,99 × 12 = 131,88 €."
+                "why": "È il prezzo di un solo mese."
               },
               {
                 "text": "120 €",
                 "right": false,
-                "why": "10,99 × 12 = 131,88 €."
+                "why": "Hai arrotondato il prezzo a 10 € prima di moltiplicare: i centesimi, ripetuti ogni mese, pesano."
               },
               {
                 "text": "131,88 €",
                 "right": true
               }
             ],
-            "explain": "Per capire quanto pesa, converti sempre in costo annuo: costo mensile × 12. Poi confronta con quanto lo usi: costo per utilizzo = costo annuo diviso numero di volte che lo usi."
+            "explain": "Per capire quanto pesa, converti sempre in costo annuo: costo mensile × 12. Poi confronta con quanto lo usi: costo per utilizzo = costo annuo diviso numero di volte che lo usi.",
+            "each": true
           }
         ]
       },
@@ -1195,12 +1285,12 @@ export const LESSONS = {
           {
             "text": "59,88 €",
             "right": false,
-            "why": "4,99 × 12 = 59,88 €; 59,88 − 49,90 = 9,98 €."
+            "why": "È quanto spendi in un anno col mensile, non il risparmio: manca la differenza con l’annuale."
           },
           {
             "text": "4,99 €",
             "right": false,
-            "why": "4,99 × 12 = 59,88 €; 59,88 − 49,90 = 9,98 €."
+            "why": "È il prezzo di un mese, non il risparmio in un anno."
           },
           {
             "text": "9,98 €",
@@ -1209,12 +1299,15 @@ export const LESSONS = {
           {
             "text": "49,90 €",
             "right": false,
-            "why": "4,99 × 12 = 59,88 €; 59,88 − 49,90 = 9,98 €."
+            "why": "È il prezzo dell’annuale: il risparmio è la differenza tra i due costi annui."
           }
         ],
+        "code": "C01-L03-Q4",
+        "each": true,
         "explain": "Il confronto tra pagamento mensile e annuale richiede un calcolo, non un’impressione: se un servizio costa 4,99 € al mese o 49,90 € all’anno, l’annuale equivale a 4,16 € al mese, ma ti obbliga a pagare in anticipo e a ricordarti di disdire prima del rinnovo.",
         "variants": [
           {
+            "code": "C01-L03-RB",
             "type": "scelta",
             "mentor": "Il cloud costa 2,99 € al mese e streaming 9,99 € al mese. Quanto spendi in un anno per i due?",
             "table": null,
@@ -1226,20 +1319,21 @@ export const LESSONS = {
               {
                 "text": "12,98 €",
                 "right": false,
-                "why": "12,98 × 12 = 155,76 €."
+                "why": "È la spesa di un mese per i due servizi: l’anno ne ha dodici."
               },
               {
                 "text": "129,87 €",
                 "right": false,
-                "why": "12,98 × 12 = 155,76 €."
+                "why": "Il conto non usa entrambi i servizi per dodici mesi: ricontrolla le due voci e i mesi."
               },
               {
                 "text": "143,76 €",
                 "right": false,
-                "why": "12,98 × 12 = 155,76 €."
+                "why": "La somma mensile dei due servizi non torna: rifai 2,99 + 9,99 prima di moltiplicare."
               }
             ],
-            "explain": "Il confronto tra pagamento mensile e annuale richiede un calcolo, non un’impressione: se un servizio costa 4,99 € al mese o 49,90 € all’anno, l’annuale equivale a 4,16 € al mese, ma ti obbliga a pagare in anticipo e a ricordarti di disdire prima del rinnovo."
+            "explain": "Il confronto tra pagamento mensile e annuale richiede un calcolo, non un’impressione: se un servizio costa 4,99 € al mese o 49,90 € all’anno, l’annuale equivale a 4,16 € al mese, ma ti obbliga a pagare in anticipo e a ricordarti di disdire prima del rinnovo.",
+            "each": true
           }
         ]
       },
@@ -1258,22 +1352,25 @@ export const LESSONS = {
           {
             "text": "Circa 12,99 €",
             "right": false,
-            "why": "12,99 ÷ 6 ≈ 2,17 € a sessione."
+            "why": "Il pass costa 12,99 € in tutto, non per ogni sessione: va diviso per le volte che giochi."
           },
           {
             "text": "Circa 6,50 €",
             "right": false,
-            "why": "12,99 ÷ 6 ≈ 2,17 € a sessione."
+            "why": "Hai diviso per 2: le sessioni sono sei."
           },
           {
             "text": "Circa 0,50 €",
             "right": false,
-            "why": "12,99 ÷ 6 ≈ 2,17 € a sessione."
+            "why": "Il costo per sessione viene molto più basso di quanto dica il conto: dividi 12,99 € per le volte che giochi."
           }
         ],
+        "code": "C01-L03-Q5",
+        "each": true,
         "explain": "Se è un genitore, il costo c’è lo stesso: conviene parlarne prima di attivarlo. Pensare «disdico quando mi serve il budget»: nel frattempo si è già pagato.",
         "variants": [
           {
+            "code": "C01-L03-RC",
             "type": "scelta",
             "mentor": "Che cosa fai se l’estratto conto mostra un addebito ricorrente che non riconosci?",
             "table": null,
@@ -1285,20 +1382,21 @@ export const LESSONS = {
               {
                 "text": "Aspetto: sono pochi euro",
                 "right": false,
-                "why": "Un addebito ricorrente sconosciuto va verificato subito."
+                "why": "Anche pochi euro, ripetuti ogni mese, diventano una cifra, e potrebbe essere un addebito non tuo."
               },
               {
                 "text": "Lo lascio: sarà utile",
                 "right": false,
-                "why": "Un addebito ricorrente sconosciuto va verificato subito."
+                "why": "Se non sai cos’è, intanto continui a pagarlo: va controllato."
               },
               {
                 "text": "Chiudo il conto subito",
                 "right": false,
-                "why": "Un addebito ricorrente sconosciuto va verificato subito."
+                "why": "Chiudere il conto è troppo: prima si guarda chi ha addebitato e poi si decide."
               }
             ],
-            "explain": "Una spesa ricorrente si addebita da sola a intervalli regolari: streaming, musica, abbonamenti ai giochi, cloud, app a pagamento."
+            "explain": "Una spesa ricorrente si addebita da sola a intervalli regolari: streaming, musica, abbonamenti ai giochi, cloud, app a pagamento.",
+            "each": true
           }
         ]
       },
@@ -1313,12 +1411,12 @@ export const LESSONS = {
           {
             "text": "Sempre il più caro, a prescindere dall’uso",
             "right": false,
-            "why": "Una spesa piccola che si ripete ogni mese costa dodici volte tanto in un anno, e proprio perché si paga da sola smetti di vederla."
+            "why": "Il prezzo da solo non basta: un abbonamento caro che usi sempre può valere più di uno economico mai aperto."
           },
           {
             "text": "Nessuno, tanto sono tutti piccoli importi",
             "right": false,
-            "why": "Una spesa piccola che si ripete ogni mese costa dodici volte tanto in un anno, e proprio perché si paga da sola smetti di vederla."
+            "why": "Tanti piccoli importi sommati ogni mese fanno una cifra: lasciarli tutti vuol dire pagarli tutti."
           },
           {
             "text": "Quello con il costo per utilizzo più alto",
@@ -1327,9 +1425,11 @@ export const LESSONS = {
           {
             "text": "L’ultimo che hai attivato, qualunque sia il costo",
             "right": false,
-            "why": "Una spesa piccola che si ripete ogni mese costa dodici volte tanto in un anno, e proprio perché si paga da sola smetti di vederla."
+            "why": "La data di attivazione non dice niente su quanto lo usi o su quanto ti costa."
           }
         ],
+        "code": "C01-L03-Q6",
+        "each": true,
         "explain": "Il meccanismo è pensato per essere comodo: dai l’autorizzazione una volta e il pagamento continua finché non lo disdici."
       },
       {
@@ -1338,12 +1438,12 @@ export const LESSONS = {
         "label": "Ripasso (L2)",
         "moment": "ripasso",
         "idea": null,
-        "mentor": "4,99 € al mese per un’app mai aperta: in ore di lavoro a 8 € netti/ora, quanto costa all’anno?",
+        "mentor": "Paghi 4,99 € al mese per un’app che non apri mai. Se per ogni ora di lavoro ti restano in tasca 8 €, quante ore ti costa in un anno?",
         "options": [
           {
             "text": "Circa 4,99 ore",
             "right": false,
-            "why": "59,88 ÷ 8 ≈ 7,5 ore di lavoro."
+            "why": "Hai usato il prezzo mensile come se fossero ore: servono i soldi di un anno divisi per quanto ti resta in un’ora."
           },
           {
             "text": "Circa 7,5 ore",
@@ -1352,14 +1452,16 @@ export const LESSONS = {
           {
             "text": "Circa 60 ore",
             "right": false,
-            "why": "59,88 ÷ 8 ≈ 7,5 ore di lavoro."
+            "why": "Hai preso la spesa di un anno come se fossero ore: va divisa per quanto ti resta in un’ora."
           },
           {
             "text": "Circa 0,6 ore",
             "right": false,
-            "why": "59,88 ÷ 8 ≈ 7,5 ore di lavoro."
+            "why": "Hai contato un solo mese: la domanda parla di un anno intero."
           }
         ],
+        "code": "C01-L03-Q7",
+        "each": true,
         "explain": "Un’ultima cosa: a 14–17 anni di solito paghi con una prepagata o con la carta di un genitore."
       }
     ],
@@ -1382,34 +1484,32 @@ export const LESSONS = {
     "exercises": [
       {
         "n": 1,
-        "type": "scelta",
+        "type": "abbina",
         "label": "Capire",
         "moment": "capire",
         "idea": "Il budget 50/30/20 e come adattarlo",
-        "mentor": "Cosa significa 50/30/20?",
-        "options": [
+        "mentor": "Collega ogni numero del 50/30/20 alla sua voce.",
+        "pairs": [
           {
-            "text": "50% desideri, 30% bisogni, 20% risparmio",
-            "right": false,
-            "why": "Un budget non è un divieto: è decidere prima dove va ogni euro, così che non lo decida il caso a fine mese."
+            "left": "50%",
+            "right": "Bisogni",
+            "why": "Il 50% va ai bisogni, il 30% ai desideri e il 20% si mette da parte: si parte da qui, poi si adatta."
           },
           {
-            "text": "50% bisogni, 30% desideri, 20% risparmio",
-            "right": true
+            "left": "30%",
+            "right": "Desideri",
+            "why": "Il 50% va ai bisogni, il 30% ai desideri e il 20% si mette da parte: si parte da qui, poi si adatta."
           },
           {
-            "text": "50% risparmio, 30% bisogni, 20% desideri",
-            "right": false,
-            "why": "Un budget non è un divieto: è decidere prima dove va ogni euro, così che non lo decida il caso a fine mese."
-          },
-          {
-            "text": "Cinquanta euro, trenta euro, venti euro",
-            "right": false,
-            "why": "Un budget non è un divieto: è decidere prima dove va ogni euro, così che non lo decida il caso a fine mese."
+            "left": "20%",
+            "right": "Risparmio",
+            "why": "Il 50% va ai bisogni, il 30% ai desideri e il 20% si mette da parte: si parte da qui, poi si adatta."
           }
         ],
+        "code": "C01-L04-Q1",
         "theory": "Un budget non è un divieto: è decidere prima dove va ogni euro, così che non lo decida il caso a fine mese.",
-        "explain": "La regola 50/30/20 è un punto di partenza: 50% per i bisogni (trasporti, pranzi, telefono, materiale scolastico), 30% per i desideri, 20% per risparmio e debiti."
+        "explain": "Su 200 € al mese tra paghetta e lavoretti: 100 € bisogni, 60 € desideri, 40 € risparmio.",
+        "help": "Tocca una voce a sinistra, poi la sua a destra."
       },
       {
         "n": 2,
@@ -1429,7 +1529,8 @@ export const LESSONS = {
             "right": true
           }
         ],
-        "explain": "Una regola applicata ciecamente è peggio di un budget su misura."
+        "code": "C01-L04-Q2",
+        "explain": "La regola 50/30/20 è un punto di partenza: 50% per i bisogni (trasporti, pranzi, telefono, materiale scolastico), 30% per i desideri, 20% per risparmio e debiti."
       },
       {
         "n": 3,
@@ -1442,12 +1543,12 @@ export const LESSONS = {
           {
             "text": "50 €, 30 €, 20 €",
             "right": false,
-            "why": "50% di 150 = 75; 30% = 45; 20% = 30."
+            "why": "Quelle sono le percentuali, non gli importi in euro su 150 €."
           },
           {
             "text": "75 €, 30 €, 45 €",
             "right": false,
-            "why": "50% di 150 = 75; 30% = 45; 20% = 30."
+            "why": "Due importi sono scambiati: ricorda che al risparmio va la quota più piccola."
           },
           {
             "text": "75 €, 45 €, 30 €",
@@ -1456,12 +1557,15 @@ export const LESSONS = {
           {
             "text": "45 €, 75 €, 30 €",
             "right": false,
-            "why": "50% di 150 = 75; 30% = 45; 20% = 30."
+            "why": "I bisogni hanno meno dei desideri: nella regola 50/30/20 l’ordine è il contrario."
           }
         ],
-        "explain": "Su 200 € al mese tra paghetta e lavoretti: 100 € bisogni, 60 € desideri, 40 € risparmio.",
+        "code": "C01-L04-Q3",
+        "each": true,
+        "explain": "Con entrate basse o spese fisse alte i bisogni superano il 50%: chi ha 120 € al mese e paga 25 € di mezzi, 10 € di telefono e 35 € di pranzi e merende ha già un 58% di bisogni.",
         "variants": [
           {
+            "code": "C01-L04-RA",
             "type": "scelta",
             "mentor": "Hai 80 € al mese: quanto va al risparmio con la regola 50/30/20?",
             "table": null,
@@ -1469,24 +1573,25 @@ export const LESSONS = {
               {
                 "text": "24 €",
                 "right": false,
-                "why": "20% di 80 = 16 €."
+                "why": "Hai preso il 30%, che nella regola 50/30/20 è un’altra voce."
               },
               {
                 "text": "40 €",
                 "right": false,
-                "why": "20% di 80 = 16 €."
+                "why": "Il 50% è la quota dei bisogni, non del risparmio."
               },
               {
                 "text": "8 €",
                 "right": false,
-                "why": "20% di 80 = 16 €."
+                "why": "Hai calcolato il 10%, che nella regola 50/30/20 non c’è."
               },
               {
                 "text": "16 €",
                 "right": true
               }
             ],
-            "explain": "Su 200 € al mese tra paghetta e lavoretti: 100 € bisogni, 60 € desideri, 40 € risparmio."
+            "explain": "Con entrate basse o spese fisse alte i bisogni superano il 50%: chi ha 120 € al mese e paga 25 € di mezzi, 10 € di telefono e 35 € di pranzi e merende ha già un 58% di bisogni.",
+            "each": true
           }
         ]
       },
@@ -1501,12 +1606,12 @@ export const LESSONS = {
           {
             "text": "50%",
             "right": false,
-            "why": "70 ÷ 120 ≈ 58,3%."
+            "why": "Il 50% è la quota della regola, ma qui si calcola quanto pesano davvero 70 € su 120 €."
           },
           {
             "text": "70%",
             "right": false,
-            "why": "70 ÷ 120 ≈ 58,3%."
+            "why": "70 è la cifra in euro, non la percentuale: va confrontata con 120."
           },
           {
             "text": "58% (58,3%)",
@@ -1515,12 +1620,15 @@ export const LESSONS = {
           {
             "text": "42%",
             "right": false,
-            "why": "70 ÷ 120 ≈ 58,3%."
+            "why": "Hai usato i 50 € che restano, non i 70 € dei bisogni."
           }
         ],
-        "explain": "Con entrate basse o spese fisse alte i bisogni superano il 50%: chi ha 120 € al mese e paga 25 € di mezzi, 10 € di telefono e 35 € di pranzi e merende ha già un 58% di bisogni.",
+        "code": "C01-L04-Q4",
+        "each": true,
+        "explain": "Su 200 € al mese tra paghetta e lavoretti: 100 € bisogni, 60 € desideri, 40 € risparmio.",
         "variants": [
           {
+            "code": "C01-L04-RB",
             "type": "scelta",
             "mentor": "Entrate 900 € netti. Quanto ai bisogni con la regola 50/30/20?",
             "table": null,
@@ -1528,12 +1636,12 @@ export const LESSONS = {
               {
                 "text": "270 €",
                 "right": false,
-                "why": "50% di 900 = 450 €."
+                "why": "Il 30% è la quota dei desideri, non dei bisogni."
               },
               {
                 "text": "180 €",
                 "right": false,
-                "why": "50% di 900 = 450 €."
+                "why": "Il 20% è la quota del risparmio: i bisogni hanno una fetta diversa."
               },
               {
                 "text": "450 €",
@@ -1542,10 +1650,11 @@ export const LESSONS = {
               {
                 "text": "90 €",
                 "right": false,
-                "why": "50% di 900 = 450 €."
+                "why": "Hai calcolato una quota che nella regola 50/30/20 non esiste."
               }
             ],
-            "explain": "Con entrate basse o spese fisse alte i bisogni superano il 50%: chi ha 120 € al mese e paga 25 € di mezzi, 10 € di telefono e 35 € di pranzi e merende ha già un 58% di bisogni."
+            "explain": "Su 200 € al mese tra paghetta e lavoretti: 100 € bisogni, 60 € desideri, 40 € risparmio.",
+            "each": true
           }
         ]
       },
@@ -1560,12 +1669,12 @@ export const LESSONS = {
           {
             "text": "10 € al mese",
             "right": false,
-            "why": "120 ÷ 6 = 20 €."
+            "why": "Hai diviso per 12 mesi: prima della gita ne hai solo 6."
           },
           {
             "text": "12 € al mese",
             "right": false,
-            "why": "120 ÷ 6 = 20 €."
+            "why": "Hai diviso per 10: i mesi da qui alla gita sono sei."
           },
           {
             "text": "20 € al mese",
@@ -1574,12 +1683,15 @@ export const LESSONS = {
           {
             "text": "120 € al mese",
             "right": false,
-            "why": "120 ÷ 6 = 20 €."
+            "why": "Così ti serve tutto subito: l’idea è spalmare la cifra sui mesi che hai."
           }
         ],
+        "code": "C01-L04-Q5",
+        "each": true,
         "explain": "Le proporzioni si valutano sull’anno, non sul singolo mese: una spesa irregolare (gita scolastica, regalo di Natale, abbonamento annuale) va divisa per i mesi che mancano e accantonata ogni mese, altrimenti arriva come una sorpresa.",
         "variants": [
           {
+            "code": "C01-L04-RC",
             "type": "scelta",
             "mentor": "Stipendio netto 1.500 €: bisogni, desideri e risparmio con 50/30/20?",
             "table": null,
@@ -1587,7 +1699,7 @@ export const LESSONS = {
               {
                 "text": "450 €, 750 €, 300 €",
                 "right": false,
-                "why": "1.500 × 0,5 = 750; × 0,3 = 450; × 0,2 = 300."
+                "why": "Bisogni e desideri sono scambiati rispetto all’ordine 50/30/20."
               },
               {
                 "text": "750 €, 450 €, 300 €",
@@ -1596,15 +1708,16 @@ export const LESSONS = {
               {
                 "text": "1.000 €, 300 €, 200 €",
                 "right": false,
-                "why": "1.500 × 0,5 = 750; × 0,3 = 450; × 0,2 = 300."
+                "why": "Le tre cifre non seguono 50/30/20: i bisogni qui pesano molto più della metà."
               },
               {
                 "text": "750 €, 300 €, 450 €",
                 "right": false,
-                "why": "1.500 × 0,5 = 750; × 0,3 = 450; × 0,2 = 300."
+                "why": "Risparmio e desideri sono scambiati rispetto alla regola 50/30/20."
               }
             ],
-            "explain": "Su 200 € al mese tra paghetta e lavoretti: 100 € bisogni, 60 € desideri, 40 € risparmio."
+            "explain": "Su 200 € al mese tra paghetta e lavoretti: 100 € bisogni, 60 € desideri, 40 € risparmio.",
+            "each": true
           }
         ]
       },
@@ -1619,7 +1732,7 @@ export const LESSONS = {
           {
             "text": "Tutto ai desideri: al risparmio si pensa più avanti",
             "right": false,
-            "why": "Un budget non è un divieto: è decidere prima dove va ogni euro, così che non lo decida il caso a fine mese."
+            "why": "Non mettere niente da parte vuol dire restare senza margine per imprevisti e progetti."
           },
           {
             "text": "Tra risparmio e desideri: ogni scelta ha un costo",
@@ -1628,15 +1741,17 @@ export const LESSONS = {
           {
             "text": "Tutto da parte: risparmiare non ha nessun costo",
             "right": false,
-            "why": "Un budget non è un divieto: è decidere prima dove va ogni euro, così che non lo decida il caso a fine mese."
+            "why": "Mettere via tutto sembra gratis, ma costa: rinunci a ogni spesa per divertirti adesso."
           },
           {
             "text": "Ai genitori: sono loro che pagano i tuoi bisogni",
             "right": false,
-            "why": "Un budget non è un divieto: è decidere prima dove va ogni euro, così che non lo decida il caso a fine mese."
+            "why": "I 40 € che avanzano sono tuoi e non c’è motivo di girarli ad altri: vanno distribuiti tra le tue voci."
           }
         ],
-        "explain": "In quel caso si adatta: prima si fissa la quota di risparmio (anche piccola), poi si dividono i desideri."
+        "code": "C01-L04-Q6",
+        "each": true,
+        "explain": "In quel caso si adatta: prima si fissa la quota di risparmio (anche piccola), poi si dividono i desideri. Una regola applicata ciecamente è peggio di un budget su misura."
       },
       {
         "n": 7,
@@ -1653,19 +1768,21 @@ export const LESSONS = {
           {
             "text": "La ricarica del telefono che usi ogni giorno",
             "right": false,
-            "why": "Un abbonamento da 4,99 €/mese mai usato."
+            "why": "La ricarica la usi ogni giorno: tagliarla vuol dire toccare un bisogno."
           },
           {
             "text": "Il pranzo a scuola nei giorni di rientro",
             "right": false,
-            "why": "Un abbonamento da 4,99 €/mese mai usato."
+            "why": "Il pranzo è un bisogno: disdirlo toccherebbe proprio quello che vuoi lasciare com’è."
           },
           {
             "text": "L’abbonamento ai mezzi per andare a scuola",
             "right": false,
-            "why": "Un abbonamento da 4,99 €/mese mai usato."
+            "why": "Ti serve per andare a scuola: è un bisogno e non si tocca."
           }
         ],
+        "code": "C01-L04-Q7",
+        "each": true,
         "explain": "Su 200 € al mese tra paghetta e lavoretti: 100 € bisogni, 60 € desideri, 40 € risparmio."
       }
     ],
@@ -1700,19 +1817,21 @@ export const LESSONS = {
           {
             "text": "Far crescere il saldo senza dover spendere di meno",
             "right": false,
-            "why": "Il budget è un’ipotesi, le spese tracciate sono la prova: il metodo migliore è quello che continui a usare."
+            "why": "Una categoria non cambia il saldo: ti aiuta solo a vedere dove vanno i soldi."
           },
           {
             "text": "Ridurre in automatico le spese che si ripetono",
             "right": false,
-            "why": "Il budget è un’ipotesi, le spese tracciate sono la prova: il metodo migliore è quello che continui a usare."
+            "why": "Le categorie non tagliano niente da sole: sei tu a decidere cosa ridurre."
           },
           {
             "text": "Registrare solo le spese sopra i 50 €, che contano di più",
             "right": false,
-            "why": "Il budget è un’ipotesi, le spese tracciate sono la prova: il metodo migliore è quello che continui a usare."
+            "why": "Le categorie servono per tutti i movimenti, anche i piccoli, che sommati contano."
           }
         ],
+        "code": "C01-L05-Q1",
+        "each": true,
         "theory": "Il budget è un’ipotesi, le spese tracciate sono la prova: il metodo migliore è quello che continui a usare.",
         "explain": "Tracciare le spese vuol dire registrare ogni movimento e assegnarlo a una categoria (trasporti, cibo, uscite, abbonamenti, giochi, varie)."
       },
@@ -1734,6 +1853,7 @@ export const LESSONS = {
             "right": true
           }
         ],
+        "code": "C01-L05-Q2",
         "explain": "Si può fare in tre modi: a mano (quaderno o foglio di calcolo), con l’app della prepagata (che spesso categorizza da sola, con errori da correggere), con un’app dedicata."
       },
       {
@@ -1747,26 +1867,29 @@ export const LESSONS = {
           {
             "text": "21 € e 9 €; risparmio 12 €",
             "right": false,
-            "why": "7 × 3 = 21; 2 × 3 = 6; 21 − 6 = 15 €."
+            "why": "Controlla la seconda cifra: due acquisti da 3 € non fanno tanto."
           },
           {
             "text": "7 € e 6 €; risparmio 1 €",
             "right": false,
-            "why": "7 × 3 = 21; 2 × 3 = 6; 21 − 6 = 15 €."
+            "why": "7 è il numero di acquisti, non il totale: ogni acquisto costa 3 €."
           },
           {
             "text": "10 € e 6 €; risparmio 4 €",
             "right": false,
-            "why": "7 × 3 = 21; 2 × 3 = 6; 21 − 6 = 15 €."
+            "why": "Hai sommato 7 + 3 invece di moltiplicare: ogni acquisto costa 3 €."
           },
           {
             "text": "21 € e 6 €; risparmio 15 €",
             "right": true
           }
         ],
+        "code": "C01-L05-Q3",
+        "each": true,
         "explain": "Le micro-spese (snack, bibite, acquisti dentro i giochi, piccole app) sfuggono perché ognuna è piccola. Si individuano sommando per categoria: se la categoria «varie» è la più grande del mese, significa che le categorie non sono abbastanza chiare.",
         "variants": [
           {
+            "code": "C01-L05-RA",
             "type": "scelta",
             "mentor": "Spese «varie» 20 € su 80 € di entrate. Che percentuale?",
             "table": null,
@@ -1774,7 +1897,7 @@ export const LESSONS = {
               {
                 "text": "20%",
                 "right": false,
-                "why": "20 ÷ 80 = 25%."
+                "why": "20 è la cifra in euro, non la percentuale: va confrontata con 80."
               },
               {
                 "text": "25%",
@@ -1783,15 +1906,16 @@ export const LESSONS = {
               {
                 "text": "4%",
                 "right": false,
-                "why": "20 ÷ 80 = 25%."
+                "why": "Hai diviso 80 per 20: il verso della divisione è capovolto."
               },
               {
                 "text": "40%",
                 "right": false,
-                "why": "20 ÷ 80 = 25%."
+                "why": "Il numero è troppo alto per 20 € su 80 €: ricontrolla la divisione."
               }
             ],
-            "explain": "Le micro-spese (snack, bibite, acquisti dentro i giochi, piccole app) sfuggono perché ognuna è piccola. Si individuano sommando per categoria: se la categoria «varie» è la più grande del mese, significa che le categorie non sono abbastanza chiare."
+            "explain": "Le micro-spese (snack, bibite, acquisti dentro i giochi, piccole app) sfuggono perché ognuna è piccola. Si individuano sommando per categoria: se la categoria «varie» è la più grande del mese, significa che le categorie non sono abbastanza chiare.",
+            "each": true
           }
         ]
       },
@@ -1806,7 +1930,7 @@ export const LESSONS = {
           {
             "text": "38%",
             "right": false,
-            "why": "38 ÷ 110 ≈ 34,5%."
+            "why": "38 è la cifra in euro, non la percentuale: va divisa per 110."
           },
           {
             "text": "34,5%",
@@ -1815,17 +1939,20 @@ export const LESSONS = {
           {
             "text": "11%",
             "right": false,
-            "why": "38 ÷ 110 ≈ 34,5%."
+            "why": "Hai preso un decimo delle entrate: la percentuale è «varie» diviso entrate."
           },
           {
             "text": "3,8%",
             "right": false,
-            "why": "38 ÷ 110 ≈ 34,5%."
+            "why": "Hai diviso 38 per 10 invece che per 110."
           }
         ],
+        "code": "C01-L05-Q4",
+        "each": true,
         "explain": "Si individuano sommando per categoria: se la categoria «varie» è la più grande del mese, significa che le categorie non sono abbastanza chiare.",
         "variants": [
           {
+            "code": "C01-L05-RB",
             "type": "scelta",
             "mentor": "Spese «varie» 90 € su 600 € di entrate. Che percentuale?",
             "table": null,
@@ -1833,7 +1960,7 @@ export const LESSONS = {
               {
                 "text": "9%",
                 "right": false,
-                "why": "90 ÷ 600 = 15%."
+                "why": "Hai diviso per 1.000 invece che per 600."
               },
               {
                 "text": "15%",
@@ -1842,15 +1969,16 @@ export const LESSONS = {
               {
                 "text": "30%",
                 "right": false,
-                "why": "90 ÷ 600 = 15%."
+                "why": "Hai diviso per 300: le entrate sono 600."
               },
               {
                 "text": "6,7%",
                 "right": false,
-                "why": "90 ÷ 600 = 15%."
+                "why": "Il rapporto è capovolto: «varie» è la parte, le entrate sono il totale."
               }
             ],
-            "explain": "Si individuano sommando per categoria: se la categoria «varie» è la più grande del mese, significa che le categorie non sono abbastanza chiare."
+            "explain": "Si individuano sommando per categoria: se la categoria «varie» è la più grande del mese, significa che le categorie non sono abbastanza chiare.",
+            "each": true
           }
         ]
       },
@@ -1869,22 +1997,25 @@ export const LESSONS = {
           {
             "text": "Aver tracciato anche le spese troppo piccole, che non contano",
             "right": false,
-            "why": "Il budget è un’ipotesi, le spese tracciate sono la prova: il metodo migliore è quello che continui a usare."
+            "why": "Le spese piccole contano, e sommate pesano: l’errore non è lì."
           },
           {
             "text": "Aver iniziato di lunedì invece che il primo giorno del mese",
             "right": false,
-            "why": "Il budget è un’ipotesi, le spese tracciate sono la prova: il metodo migliore è quello che continui a usare."
+            "why": "Il giorno di partenza non c’entra: puoi cominciare quando vuoi."
           },
           {
             "text": "Aver scelto app gratuite invece di app a pagamento",
             "right": false,
-            "why": "Il budget è un’ipotesi, le spese tracciate sono la prova: il metodo migliore è quello che continui a usare."
+            "why": "Pagare o no l’app non cambia niente se poi non la usi."
           }
         ],
+        "code": "C01-L05-Q5",
+        "each": true,
         "explain": "Provare a registrare tutto in modo perfetto per tre giorni e poi smettere. Meglio un sistema semplice e imperfetto, tenuto per sei mesi, che un sistema preciso lasciato dopo una settimana.",
         "variants": [
           {
+            "code": "C01-L05-RC",
             "type": "scelta",
             "mentor": "Qual è il metodo di tracciamento migliore?",
             "table": null,
@@ -1896,52 +2027,41 @@ export const LESSONS = {
               {
                 "text": "Il più complesso",
                 "right": false,
-                "why": "Il metodo migliore è quello che usi davvero."
+                "why": "Più un metodo è complesso, meno lo usi, e un metodo che non usi non traccia niente."
               },
               {
                 "text": "Quello con più app",
                 "right": false,
-                "why": "Il metodo migliore è quello che usi davvero."
+                "why": "Più app vuol dire più lavoro per te, non più controllo."
               },
               {
                 "text": "Quello che si fa una volta all’anno",
                 "right": false,
-                "why": "Il metodo migliore è quello che usi davvero."
+                "why": "Una volta all’anno non basta per vedere dove vanno i soldi mese dopo mese."
               }
             ],
-            "explain": "Ogni metodo ha un costo diverso: a mano costa tempo ma ti fa guardare ogni spesa; automatico costa poco ma rischia di diventare un riepilogo che non guardi."
+            "explain": "Ogni metodo ha un costo diverso: a mano costa tempo ma ti fa guardare ogni spesa; automatico costa poco ma rischia di diventare un riepilogo che non guardi.",
+            "each": true
           }
         ]
       },
       {
         "n": 6,
-        "type": "scelta",
-        "label": "Decidere",
-        "moment": "decidere",
+        "type": "ordina",
+        "label": "Capire (ordina)",
+        "moment": "capire",
         "idea": null,
-        "mentor": "Preferisci aggiornare ogni sera per 2 minuti o ogni domenica per 15 minuti?",
-        "options": [
-          {
-            "text": "Ogni sera, perché 2 minuti pesano meno di 15",
-            "right": false,
-            "why": "Il budget è un’ipotesi, le spese tracciate sono la prova: il metodo migliore è quello che continui a usare."
-          },
-          {
-            "text": "Sempre ogni domenica: una volta sola pesa meno",
-            "right": false,
-            "why": "Il budget è un’ipotesi, le spese tracciate sono la prova: il metodo migliore è quello che continui a usare."
-          },
-          {
-            "text": "La routine che riesci a mantenere nel tempo",
-            "right": true
-          },
-          {
-            "text": "Basta ricordarsi le spese a memoria a fine mese",
-            "right": false,
-            "why": "Il budget è un’ipotesi, le spese tracciate sono la prova: il metodo migliore è quello che continui a usare."
-          }
+        "mentor": "Metti in ordine i passi per tracciare le spese senza mollare.",
+        "order": [
+          "Scegli poche categorie",
+          "Segna ogni spesa",
+          "Guarda i totali della settimana",
+          "Decidi cosa cambiare"
         ],
-        "explain": "Ogni metodo ha un costo diverso: a mano costa tempo ma ti fa guardare ogni spesa; automatico costa poco ma rischia di diventare un riepilogo che non guardi."
+        "why": "Prima poche categorie, così segnare è facile; a fine settimana i totali ti dicono cosa cambiare.",
+        "code": "C01-L05-Q6",
+        "explain": "La revisione periodica conta più dello strumento: un controllo di 10 minuti alla settimana e uno più lungo a fine mese.",
+        "help": "Tocca le voci nell’ordine giusto."
       },
       {
         "n": 7,
@@ -1954,7 +2074,7 @@ export const LESSONS = {
           {
             "text": "Verso i desideri senza limite",
             "right": false,
-            "why": "Il budget è un’ipotesi, le spese tracciate sono la prova: il metodo migliore è quello che continui a usare."
+            "why": "Senza limite i desideri si mangiano il budget: la regola ha una quota precisa."
           },
           {
             "text": "Verso il risparmio",
@@ -1963,14 +2083,16 @@ export const LESSONS = {
           {
             "text": "Verso i bisogni",
             "right": false,
-            "why": "Il budget è un’ipotesi, le spese tracciate sono la prova: il metodo migliore è quello che continui a usare."
+            "why": "I bisogni non sono cambiati, quindi non c’è motivo di aumentarli."
           },
           {
             "text": "Verso un nuovo abbonamento",
             "right": false,
-            "why": "Il budget è un’ipotesi, le spese tracciate sono la prova: il metodo migliore è quello che continui a usare."
+            "why": "Un nuovo abbonamento è un’altra uscita fissa: rimetti in conto quello che hai appena tolto."
           }
         ],
+        "code": "C01-L05-Q7",
+        "each": true,
         "explain": "Si cerca una sola cosa: dove il budget e la realtà non coincidono."
       }
     ],
@@ -2001,23 +2123,25 @@ export const LESSONS = {
           {
             "text": "Ciò che paghi in più per ogni singolo utilizzo",
             "right": false,
-            "why": "Per confrontare due offerte non basta il prezzo in evidenza: servono il costo totale su un anno e il prezzo per unità."
+            "why": "Per ogni singolo utilizzo è un costo a consumo: qui si parla di un’altra voce."
           },
           {
             "text": "Uno sconto di benvenuto riservato ai nuovi clienti",
             "right": false,
-            "why": "Per confrontare due offerte non basta il prezzo in evidenza: servono il costo totale su un anno e il prezzo per unità."
+            "why": "Uno sconto ti fa pagare meno, mentre una quota fissa è un costo che si aggiunge."
           },
           {
             "text": "Una tassa che lo Stato aggiunge al prezzo di ogni singola vendita",
             "right": false,
-            "why": "Per confrontare due offerte non basta il prezzo in evidenza: servono il costo totale su un anno e il prezzo per unità."
+            "why": "Qui non c’entra lo Stato: la quota è una voce del prezzo del servizio."
           },
           {
             "text": "Ciò che paghi indipendentemente da quanto usi il servizio",
             "right": true
           }
         ],
+        "code": "C01-L06-Q1",
+        "each": true,
         "theory": "Per confrontare due offerte non basta il prezzo in evidenza: servono il costo totale su un anno e il prezzo per unità.",
         "explain": "Il telefono è la prima spesa fissa che molti ragazzi scelgono davvero: una ricaricabile ha un prezzo mensile, a volte un costo di attivazione, e spesso una promozione che dura pochi mesi."
       },
@@ -2039,6 +2163,7 @@ export const LESSONS = {
             "right": true
           }
         ],
+        "code": "C01-L06-Q2",
         "explain": "Guardare solo il prezzo in evidenza e ignorare durata dello sconto, rincaro e costi di attivazione. Altro errore: cambiare operatore per un bonus di benvenuto senza calcolare il costo dopo la promozione."
       },
       {
@@ -2052,26 +2177,29 @@ export const LESSONS = {
           {
             "text": "9 €",
             "right": false,
-            "why": "9 × 12 = 108 €."
+            "why": "È il prezzo di un solo mese."
           },
           {
             "text": "12 €",
             "right": false,
-            "why": "9 × 12 = 108 €."
+            "why": "12 sono i mesi, non euro: serve il prezzo mensile moltiplicato per i mesi."
           },
           {
             "text": "216 €",
             "right": false,
-            "why": "9 × 12 = 108 €."
+            "why": "Hai contato ventiquattro mesi: l’anno ne ha dodici."
           },
           {
             "text": "108 €",
             "right": true
           }
         ],
+        "code": "C01-L06-Q3",
+        "each": true,
         "explain": "Due offerte con lo stesso prezzo in evidenza possono costare diversamente se una sale dopo 6 mesi o ha costi nascosti.",
         "variants": [
           {
+            "code": "C01-L06-RA",
             "type": "scelta",
             "mentor": "Ricarica 8 € al mese: costo annuo?",
             "table": null,
@@ -2083,20 +2211,21 @@ export const LESSONS = {
               {
                 "text": "8 €",
                 "right": false,
-                "why": "8 × 12 = 96 €."
+                "why": "È la ricarica di un solo mese."
               },
               {
                 "text": "80 €",
                 "right": false,
-                "why": "8 × 12 = 96 €."
+                "why": "Hai contato dieci mesi: l’anno ne ha dodici."
               },
               {
                 "text": "100 €",
                 "right": false,
-                "why": "8 × 12 = 96 €."
+                "why": "Sembra un arrotondamento: con 8 € per dodici mesi il totale è esatto, non tondo."
               }
             ],
-            "explain": "Due offerte con lo stesso prezzo in evidenza possono costare diversamente se una sale dopo 6 mesi o ha costi nascosti."
+            "explain": "Due offerte con lo stesso prezzo in evidenza possono costare diversamente se una sale dopo 6 mesi o ha costi nascosti.",
+            "each": true
           }
         ]
       },
@@ -2111,26 +2240,29 @@ export const LESSONS = {
           {
             "text": "114 €; 6 € meno di A",
             "right": false,
-            "why": "7 × 6 + 12 × 6 = 42 + 72 = 114 €; 114 − 108 = +6 €."
+            "why": "La differenza con A ha il segno al contrario: confronta quale delle due costa di più."
           },
           {
             "text": "84 €; 24 € meno di A",
             "right": false,
-            "why": "7 × 6 + 12 × 6 = 42 + 72 = 114 €; 114 − 108 = +6 €."
+            "why": "Hai applicato 7 € a tutti e dodici i mesi: dopo sei mesi il prezzo cambia."
           },
           {
             "text": "144 €; 36 € più di A",
             "right": false,
-            "why": "7 × 6 + 12 × 6 = 42 + 72 = 114 €; 114 − 108 = +6 €."
+            "why": "Hai applicato 12 € per tutto l’anno: solo gli ultimi sei mesi costano tanto."
           },
           {
             "text": "114 €; 6 € più di A",
             "right": true
           }
         ],
+        "code": "C01-L06-Q4",
+        "each": true,
         "explain": "Per confrontare serve un periodo di riferimento (12 mesi): si sommano tutti i pagamenti, compresi attivazione e rincari dopo la promozione, e si guarda al costo totale.",
         "variants": [
           {
+            "code": "C01-L06-RB",
             "type": "scelta",
             "mentor": "Offerta internet A: 25 € al mese per 12 mesi. B: 15 € per 6 mesi e 30 € per altri 6. Qual è più economica su un anno?",
             "table": null,
@@ -2138,12 +2270,12 @@ export const LESSONS = {
               {
                 "text": "A: 300 € contro 270 €",
                 "right": false,
-                "why": "B: 90 + 180 = 270 €; A: 300 €."
+                "why": "Hai scambiato le due offerte: ricalcola quanto spende ognuna in dodici mesi."
               },
               {
                 "text": "Uguali: 300 €",
                 "right": false,
-                "why": "B: 90 + 180 = 270 €; A: 300 €."
+                "why": "Il totale di B non coincide con quello di A: B ha due prezzi diversi, uno per semestre."
               },
               {
                 "text": "B: 270 € contro 300 €",
@@ -2152,10 +2284,11 @@ export const LESSONS = {
               {
                 "text": "B: 180 € contro 300 €",
                 "right": false,
-                "why": "B: 90 + 180 = 270 €; A: 300 €."
+                "why": "Hai contato solo i sei mesi più cari di B: mancano i primi sei."
               }
             ],
-            "explain": "Due offerte con lo stesso prezzo in evidenza possono costare diversamente se una sale dopo 6 mesi o ha costi nascosti."
+            "explain": "Due offerte con lo stesso prezzo in evidenza possono costare diversamente se una sale dopo 6 mesi o ha costi nascosti.",
+            "each": true
           }
         ]
       },
@@ -2170,7 +2303,7 @@ export const LESSONS = {
           {
             "text": "1,25 €/kg contro 2,20 €/kg; risparmio 0,95 €/kg",
             "right": false,
-            "why": "1,25 × 4 = 5,00; 2,20 × 2 = 4,40; differenza 0,60 €/kg."
+            "why": "Quelle cifre sono i prezzi dei pacchi, non al kg: 250 g non fanno 1 kg."
           },
           {
             "text": "5,00 €/kg contro 4,40 €/kg; risparmio 0,60 €/kg",
@@ -2179,17 +2312,20 @@ export const LESSONS = {
           {
             "text": "5,00 €/kg contro 5,50 €/kg; risparmio 0,50 €/kg",
             "right": false,
-            "why": "1,25 × 4 = 5,00; 2,20 × 2 = 4,40; differenza 0,60 €/kg."
+            "why": "Il fattore per portare 500 g a 1 kg è un altro: ricontrolla quante volte ci sta 500 in 1.000."
           },
           {
             "text": "4,00 €/kg contro 4,40 €/kg; risparmio 0,40 €/kg",
             "right": false,
-            "why": "1,25 × 4 = 5,00; 2,20 × 2 = 4,40; differenza 0,60 €/kg."
+            "why": "Il prezzo dei 250 g, portato a 1 kg, non viene così: parti da 1,25 €."
           }
         ],
+        "code": "C01-L06-Q5",
+        "each": true,
         "explain": "Sulle cose che compri ogni settimana, anche piccole differenze si sommano in un anno. La stessa logica vale più avanti per luce e gas, quando una casa sarà tua: quota fissa e quota variabile contano entrambe, non solo il prezzo al kWh.",
         "variants": [
           {
+            "code": "C01-L06-RC",
             "type": "scelta",
             "mentor": "Un pacco da 1 kg a 3,20 € e uno da 400 g a 1,40 €. Qual è più conveniente al kg?",
             "table": null,
@@ -2201,20 +2337,21 @@ export const LESSONS = {
               {
                 "text": "Quello da 400 g: 3,50 €/kg",
                 "right": false,
-                "why": "1,40 ÷ 0,4 = 3,50 €/kg contro 3,20 €/kg."
+                "why": "Il prezzo al kg è giusto, ma va confrontato con l’altro pacco: ricontrolla chi costa meno."
               },
               {
                 "text": "Costano uguale",
                 "right": false,
-                "why": "1,40 ÷ 0,4 = 3,50 €/kg contro 3,20 €/kg."
+                "why": "I due prezzi al kg non coincidono: rifai la divisione per il pacco da 400 g."
               },
               {
                 "text": "Quello da 400 g, perché costa meno in assoluto",
                 "right": false,
-                "why": "1,40 ÷ 0,4 = 3,50 €/kg contro 3,20 €/kg."
+                "why": "Costare meno in assoluto non basta: i pacchi pesano diversi, si confronta il prezzo al kg."
               }
             ],
-            "explain": "Al supermercato lo strumento è il prezzo per unità (€/kg, €/litro), spesso scritto in piccolo sull’etichetta: la confezione più grande non è sempre la più conveniente, e la marca non è sempre sinonimo di qualità superiore."
+            "explain": "Al supermercato lo strumento è il prezzo per unità (€/kg, €/litro), spesso scritto in piccolo sull’etichetta: la confezione più grande non è sempre la più conveniente, e la marca non è sempre sinonimo di qualità superiore.",
+            "each": true
           }
         ]
       },
@@ -2229,53 +2366,58 @@ export const LESSONS = {
           {
             "text": "Sì, perché il 20% di sconto è un buon risparmio",
             "right": false,
-            "why": "Per confrontare due offerte non basta il prezzo in evidenza: servono il costo totale su un anno e il prezzo per unità."
+            "why": "Lo sconto dura solo 6 mesi, poi il prezzo pieno è più alto: il risparmio può sparire."
           },
           {
             "text": "No, mai: le promozioni sono sempre dei trucchi",
             "right": false,
-            "why": "Per confrontare due offerte non basta il prezzo in evidenza: servono il costo totale su un anno e il prezzo per unità."
+            "why": "Una promozione può convenire: va guardata con il conto, non scartata a priori."
           },
           {
             "text": "Sì, se questo mese sono in ritardo con il budget",
             "right": false,
-            "why": "Per confrontare due offerte non basta il prezzo in evidenza: servono il costo totale su un anno e il prezzo per unità."
+            "why": "Il ritardo col budget non dice se l’offerta costa meno: serve il conto sul totale."
           },
           {
             "text": "Decido dopo aver calcolato il totale a 12 mesi",
             "right": true
           }
         ],
+        "code": "C01-L06-Q6",
+        "each": true,
         "explain": "Va letto anche se il prezzo è bloccato per un periodo o può cambiare, e quanto dura la promozione. Chi non ha ancora 18 anni di solito non intesta il contratto: se lo fa un genitore, il confronto va fatto insieme."
       },
       {
         "n": 7,
-        "type": "scelta",
-        "label": "Ripasso (L5)",
+        "type": "gruppi",
+        "label": "Ripasso (classifica)",
         "moment": "ripasso",
         "idea": null,
-        "mentor": "In quale categoria del tuo tracciamento metti la ricarica del telefono?",
-        "options": [
+        "mentor": "Fissa o a consumo?",
+        "groups": [
+          "Fisse",
+          "A consumo"
+        ],
+        "items": [
           {
-            "text": "Varie, spesa occasionale",
-            "right": false,
-            "why": "Per confrontare due offerte non basta il prezzo in evidenza: servono il costo totale su un anno e il prezzo per unità."
+            "text": "Canone dell’offerta",
+            "group": 0
           },
           {
-            "text": "Desideri, spesa extra",
-            "right": false,
-            "why": "Per confrontare due offerte non basta il prezzo in evidenza: servono il costo totale su un anno e il prezzo per unità."
+            "text": "Minuti extra",
+            "group": 1
           },
           {
-            "text": "Entrate, credito in arrivo",
-            "right": false,
-            "why": "Per confrontare due offerte non basta il prezzo in evidenza: servono il costo totale su un anno e il prezzo per unità."
+            "text": "Costo di attivazione",
+            "group": 0
           },
           {
-            "text": "Telefono, spesa fissa",
-            "right": true
+            "text": "Giga in più",
+            "group": 1
           }
         ],
+        "why": "Canone e attivazione li paghi comunque, anche se non usi il telefono; minuti extra e giga in più solo se li consumi.",
+        "code": "C01-L06-Q7",
         "explain": "Il telefono è la prima spesa fissa che molti ragazzi scelgono davvero: una ricaricabile ha un prezzo mensile, a volte un costo di attivazione, e spesso una promozione che dura pochi mesi."
       }
     ],
@@ -2326,6 +2468,7 @@ export const LESSONS = {
           }
         ],
         "why": "Accrediti = paghetta e nonna; addebiti = caffè e abbonamento.",
+        "code": "C02-L01-Q1",
         "theory": "Un conto è un registro di entrate e uscite; l’IBAN è l’indirizzo per ricevere soldi, non la chiave per prenderli.",
         "explain": "Un accredito aumenta il saldo (la paghetta, un bonifico dei nonni). Un addebito lo riduce (un pagamento con carta, un abbonamento)."
       },
@@ -2347,6 +2490,7 @@ export const LESSONS = {
             "right": true
           }
         ],
+        "code": "C02-L01-Q2",
         "explain": "Averlo non permette a nessuno di prelevare: per spendere servono carta, PIN, codici di conferma. Questo non significa darlo a chiunque: si comunica a chi deve pagarti."
       },
       {
@@ -2360,12 +2504,12 @@ export const LESSONS = {
           {
             "text": "41,51 €",
             "right": false,
-            "why": "40 + 20 − 3,50 − 12 + 15 − 9,99 = 49,51 €."
+            "why": "Hai lasciato fuori la paghetta: con quella in meno il conto non può tornare."
           },
           {
             "text": "40 €",
             "right": false,
-            "why": "40 + 20 − 3,50 − 12 + 15 − 9,99 = 49,51 €."
+            "why": "Così è come se nessun movimento fosse successo, ma entrate e uscite della settimana contano tutte."
           },
           {
             "text": "49,51 €",
@@ -2374,7 +2518,7 @@ export const LESSONS = {
           {
             "text": "59,50 €",
             "right": false,
-            "why": "40 + 20 − 3,50 − 12 + 15 − 9,99 = 49,51 €."
+            "why": "L’abbonamento musica è un’uscita e qui non l’hai tolto."
           }
         ],
         "table": {
@@ -2410,9 +2554,18 @@ export const LESSONS = {
           ],
           "ask": "Quanto è il saldo contabile?"
         },
+        "code": "C02-L01-Q3",
+        "each": true,
+        "words": [
+          [
+            "saldo",
+            "quello che ti resta: entrate meno uscite"
+          ]
+        ],
         "explain": "Se guardi solo il saldo contabile, rischi di spendere soldi che non hai più. L’IBAN identifica il conto: in Italia è una sequenza di 27 caratteri che comincia con IT.",
         "variants": [
           {
+            "code": "C02-L01-RA",
             "type": "scelta",
             "mentor": "Hai 25 € sulla prepagata, ricevi 15 € di paghetta e paghi 9,99 € di abbonamento. Quanto resta?",
             "table": null,
@@ -2420,12 +2573,12 @@ export const LESSONS = {
               {
                 "text": "49,99 €",
                 "right": false,
-                "why": "25 + 15 − 9,99 = 30,01 €."
+                "why": "L’abbonamento è un’uscita: l’hai sommato invece di toglierlo."
               },
               {
                 "text": "40 €",
                 "right": false,
-                "why": "25 + 15 − 9,99 = 30,01 €."
+                "why": "Qui l’abbonamento sembra non essere stato pagato, ma 9,99 € escono eccome."
               },
               {
                 "text": "30,01 €",
@@ -2434,10 +2587,11 @@ export const LESSONS = {
               {
                 "text": "19,99 €",
                 "right": false,
-                "why": "25 + 15 − 9,99 = 30,01 €."
+                "why": "Hai tolto più di quanto è uscito davvero: l’unica uscita è l’abbonamento."
               }
             ],
-            "explain": "Un addebito lo riduce (un pagamento con carta, un abbonamento)."
+            "explain": "Un addebito lo riduce (un pagamento con carta, un abbonamento).",
+            "each": true
           }
         ]
       },
@@ -2452,7 +2606,7 @@ export const LESSONS = {
           {
             "text": "49,51 €",
             "right": false,
-            "why": "49,51 − 8 = 41,51 €."
+            "why": "Così il pagamento da 8 € autorizzato è come se non ci fosse, ma ti ha già impegnato quei soldi."
           },
           {
             "text": "41,51 €",
@@ -2461,17 +2615,32 @@ export const LESSONS = {
           {
             "text": "57,51 €",
             "right": false,
-            "why": "49,51 − 8 = 41,51 €."
+            "why": "Un pagamento in sospeso riduce quello che puoi usare: l’hai sommato, e il saldo è salito."
           },
           {
             "text": "8 €",
             "right": false,
-            "why": "49,51 − 8 = 41,51 €."
+            "why": "Gli 8 € sono il pagamento in attesa, non il saldo: parti sempre dal saldo contabile."
           }
+        ],
+        "code": "C02-L01-Q4",
+        "each": true,
+        "words": [
+          [
+            "saldo",
+            "quello che ti resta: entrate meno uscite"
+          ]
         ],
         "explain": "Il saldo contabile è quanto risulta registrato; il saldo disponibile è quanto puoi davvero spendere adesso, perché toglie i pagamenti già autorizzati ma non ancora registrati (per esempio un acquisto con carta che si chiude il giorno dopo).",
         "variants": [
           {
+            "code": "C02-L01-RB",
+            "words": [
+              [
+                "saldo",
+                "quello che ti resta: entrate meno uscite"
+              ]
+            ],
             "type": "scelta",
             "mentor": "Conto con 380 €. Arriva il bonifico del part-time (+250 €) e l’addebito dell’affitto (−300 €). Nuovo saldo?",
             "table": null,
@@ -2479,12 +2648,12 @@ export const LESSONS = {
               {
                 "text": "550 €",
                 "right": false,
-                "why": "380 + 250 − 300 = 330 €."
+                "why": "Hai sommato solo i due movimenti, ma si parte dai 380 € che hai già sul conto."
               },
               {
                 "text": "430 €",
                 "right": false,
-                "why": "380 + 250 − 300 = 330 €."
+                "why": "Hai invertito i segni: il bonifico del part-time entra, l’affitto esce."
               },
               {
                 "text": "330 €",
@@ -2493,10 +2662,11 @@ export const LESSONS = {
               {
                 "text": "−170 €",
                 "right": false,
-                "why": "380 + 250 − 300 = 330 €."
+                "why": "Il bonifico del part-time è un’entrata: qui l’hai tolto insieme all’affitto."
               }
             ],
-            "explain": "Il bonifico è l’ordine di spostare soldi da un conto a un altro. Quello ordinario viene eseguito di norma entro il giorno lavorativo successivo; quello istantaneo arriva in pochi secondi anche di sera e nel weekend, di solito con una commissione."
+            "explain": "Il bonifico è l’ordine di spostare soldi da un conto a un altro. Quello ordinario viene eseguito di norma entro il giorno lavorativo successivo; quello istantaneo arriva in pochi secondi anche di sera e nel weekend, di solito con una commissione.",
+            "each": true
           }
         ]
       },
@@ -2511,26 +2681,35 @@ export const LESSONS = {
           {
             "text": "Niente: di sera l’ordinario arriva subito come l’istantaneo",
             "right": false,
-            "why": "Quello ordinario non è immediato: arriva di norma il primo giorno lavorativo utile; per l’immediato serve l’istantaneo."
+            "why": "Ordinario e istantaneo non sono la stessa cosa: l’orario non trasforma uno nell’altro."
           },
           {
             "text": "L’orario: dopo le 20 non si può più fare nessun tipo di bonifico",
             "right": false,
-            "why": "Quello ordinario non è immediato: arriva di norma il primo giorno lavorativo utile; per l’immediato serve l’istantaneo."
+            "why": "Non è l’orario a vietare il bonifico: l’ordinario si ordina anche di sera, cambia quando i soldi arrivano."
           },
           {
             "text": "Il giorno: di solito il venerdì le banche non fanno bonifici",
             "right": false,
-            "why": "Quello ordinario non è immediato: arriva di norma il primo giorno lavorativo utile; per l’immediato serve l’istantaneo."
+            "why": "Il venerdì il bonifico lo puoi ordinare: il punto è quanto ci mette ad arrivare."
           },
           {
             "text": "L’ordinario arriva di norma il primo giorno lavorativo utile",
             "right": true
           }
         ],
+        "code": "C02-L01-Q5",
+        "each": true,
         "explain": "Quello ordinario viene eseguito di norma entro il giorno lavorativo successivo; quello istantaneo arriva in pochi secondi anche di sera e nel weekend, di solito con una commissione.",
         "variants": [
           {
+            "code": "C02-L01-RC",
+            "words": [
+              [
+                "saldo",
+                "quello che ti resta: entrate meno uscite"
+              ]
+            ],
             "type": "scelta",
             "mentor": "Primo stipendio 1.100 € netti su un conto con 120 €. Hai pagato in anticipo 180 € con carta, non ancora registrati. Saldo disponibile dopo l’accredito?",
             "table": null,
@@ -2538,7 +2717,7 @@ export const LESSONS = {
               {
                 "text": "1.220 €",
                 "right": false,
-                "why": "120 + 1.100 − 180 = 1.040 €."
+                "why": "Qui i 180 € già spesi con carta non ci sono: il saldo disponibile deve tenerne conto."
               },
               {
                 "text": "1.040 €",
@@ -2547,15 +2726,16 @@ export const LESSONS = {
               {
                 "text": "1.400 €",
                 "right": false,
-                "why": "120 + 1.100 − 180 = 1.040 €."
+                "why": "I 180 € già pagati sono usciti, non entrati: li hai sommati invece di toglierli."
               },
               {
                 "text": "860 €",
                 "right": false,
-                "why": "120 + 1.100 − 180 = 1.040 €."
+                "why": "I 180 € li hai tolti due volte: una basta."
               }
             ],
-            "explain": "Il saldo contabile è quanto risulta registrato; il saldo disponibile è quanto puoi davvero spendere adesso, perché toglie i pagamenti già autorizzati ma non ancora registrati (per esempio un acquisto con carta che si chiude il giorno dopo)."
+            "explain": "Il saldo contabile è quanto risulta registrato; il saldo disponibile è quanto puoi davvero spendere adesso, perché toglie i pagamenti già autorizzati ma non ancora registrati (per esempio un acquisto con carta che si chiude il giorno dopo).",
+            "each": true
           }
         ]
       },
@@ -2570,7 +2750,7 @@ export const LESSONS = {
           {
             "text": "Istantaneo, sempre: la velocità vale qualunque costo",
             "right": false,
-            "why": "Un conto è un registro di entrate e uscite; l’IBAN è l’indirizzo per ricevere soldi, non la chiave per prenderli."
+            "why": "Il costo di 0,50 € su 25 € pesa: pagarlo anche quando non hai fretta è un costo evitabile."
           },
           {
             "text": "Istantaneo solo se serve subito, se no ordinario",
@@ -2579,14 +2759,16 @@ export const LESSONS = {
           {
             "text": "Ordinario, sempre: i costi vanno evitati a ogni costo",
             "right": false,
-            "why": "Un conto è un registro di entrate e uscite; l’IBAN è l’indirizzo per ricevere soldi, non la chiave per prenderli."
+            "why": "Se il biglietto serve adesso, aspettare domani può farti perdere proprio quello che volevi."
           },
           {
             "text": "Nessuno dei due: i bonifici non servono tra amici",
             "right": false,
-            "why": "Un conto è un registro di entrate e uscite; l’IBAN è l’indirizzo per ricevere soldi, non la chiave per prenderli."
+            "why": "I bonifici tra amici sono normali, e con 25 € uno dei due modi costa zero."
           }
         ],
+        "code": "C02-L01-Q6",
+        "each": true,
         "explain": "Il bonifico è l’ordine di spostare soldi da un conto a un altro."
       },
       {
@@ -2600,23 +2782,25 @@ export const LESSONS = {
           {
             "text": "Il caffè: 3,50 € alla settimana, 182 € l’anno",
             "right": false,
-            "why": "9,99 × 12 = 119,88 € l’anno."
+            "why": "Il caffè lo prendi quando ti va, non è un addebito che si ripete da solo ogni mese."
           },
           {
             "text": "Il cinema: 12 € al mese, 144 € l’anno",
             "right": false,
-            "why": "9,99 × 12 = 119,88 € l’anno."
+            "why": "Il cinema è una scelta di quella settimana: per chi lo conta come fisso, mancherebbe la ripetizione automatica."
           },
           {
             "text": "La paghetta: 20 € alla settimana",
             "right": false,
-            "why": "9,99 × 12 = 119,88 € l’anno."
+            "why": "La paghetta è un’entrata, e la domanda cerca una spesa."
           },
           {
             "text": "L’abbonamento musica da 9,99 €/mese: 119,88 € l’anno",
             "right": true
           }
         ],
+        "code": "C02-L01-Q7",
+        "each": true,
         "explain": "Un conto tiene traccia dei soldi: ogni volta che ne entrano o ne escono viene registrato un movimento."
       }
     ],
@@ -2649,7 +2833,7 @@ export const LESSONS = {
           {
             "text": "A chi vuole un prestito dalla banca",
             "right": false,
-            "why": "A chi ha soldi su un conto: li rimborsa fino al limite se la banca fallisce."
+            "why": "Il prestito sono soldi che chiedi alla banca, la garanzia riguarda quelli che depositi."
           },
           {
             "text": "A chi ha soldi su un conto in banca",
@@ -2658,14 +2842,16 @@ export const LESSONS = {
           {
             "text": "A chi compra azioni tramite la banca",
             "right": false,
-            "why": "A chi ha soldi su un conto: li rimborsa fino al limite se la banca fallisce."
+            "why": "Le azioni non sono depositi: sono un altro tipo di prodotto."
           },
           {
             "text": "Alla banca, per pagare meno tasse",
             "right": false,
-            "why": "A chi ha soldi su un conto: li rimborsa fino al limite se la banca fallisce."
+            "why": "La garanzia protegge chi ha messo i soldi in banca, non c’entra con le tasse della banca."
           }
         ],
+        "code": "C02-L02-Q1",
+        "each": true,
         "theory": "Se una banca fallisce, i depositi sono rimborsati fino a 100.000 € per persona e per banca: non tutto è un deposito e non tutto è coperto.",
         "explain": "Per questo esiste un fondo di garanzia dei depositi: se la banca entra in crisi, il fondo rimborsa i depositanti entro un limite."
       },
@@ -2687,6 +2873,7 @@ export const LESSONS = {
             "right": true
           }
         ],
+        "code": "C02-L02-Q2",
         "explain": "Significa che conta la persona, non il numero di conti: due conti nella stessa banca si sommano. Se i soldi sono su un conto cointestato, la somma si divide tra i cointestatari: 120.000 € su un conto di due persone sono 60.000 € a testa, tutti coperti."
       },
       {
@@ -2704,22 +2891,25 @@ export const LESSONS = {
           {
             "text": "100.000 € a testa",
             "right": false,
-            "why": "120.000 ÷ 2 = 60.000 € a testa, sotto il limite di 100.000 €."
+            "why": "Il limite è per persona, ma i 120.000 € del conto si dividono, non diventano 200.000 in totale."
           },
           {
             "text": "120.000 € a una sola persona",
             "right": false,
-            "why": "120.000 ÷ 2 = 60.000 € a testa, sotto il limite di 100.000 €."
+            "why": "Un conto cointestato appartiene a tutte e due: contarlo come di una sola persona lascia fuori l’altra."
           },
           {
             "text": "Nessuna delle due è coperta",
             "right": false,
-            "why": "120.000 ÷ 2 = 60.000 € a testa, sotto il limite di 100.000 €."
+            "why": "Prima di dire che nessuna è coperta, guarda il limite per persona: la garanzia c’è, il punto è quanto."
           }
         ],
+        "code": "C02-L02-Q3",
+        "each": true,
         "explain": "Cosa non è coperto: i titoli (azioni, obbligazioni, fondi) comprati tramite la banca, che sono beni del cliente e hanno regole diverse; le criptovalute; i soldi oltre il limite.",
         "variants": [
           {
+            "code": "C02-L02-RA",
             "type": "scelta",
             "mentor": "Hai 500 € sul conto: sono tutti coperti dalla garanzia sui depositi?",
             "table": null,
@@ -2727,24 +2917,25 @@ export const LESSONS = {
               {
                 "text": "No: solo sopra 1.000 €",
                 "right": false,
-                "why": "Il limite di 100.000 € per persona e per banca copre 500 €."
+                "why": "Il limite è un tetto, non una soglia minima: non esistono 1.000 € da superare per essere coperti."
               },
               {
                 "text": "No: i giovani non sono coperti",
                 "right": false,
-                "why": "Il limite di 100.000 € per persona e per banca copre 500 €."
+                "why": "La garanzia guarda i soldi sul conto, non l’età di chi li ha."
               },
               {
                 "text": "Solo metà",
                 "right": false,
-                "why": "Il limite di 100.000 € per persona e per banca copre 500 €."
+                "why": "Non c’è nessuna metà: entro il tetto la garanzia vale per la somma che hai."
               },
               {
                 "text": "Sì: sono sotto 100.000 €",
                 "right": true
               }
             ],
-            "explain": "Cosa non è coperto: i titoli (azioni, obbligazioni, fondi) comprati tramite la banca, che sono beni del cliente e hanno regole diverse; le criptovalute; i soldi oltre il limite."
+            "explain": "Cosa non è coperto: i titoli (azioni, obbligazioni, fondi) comprati tramite la banca, che sono beni del cliente e hanno regole diverse; le criptovalute; i soldi oltre il limite.",
+            "each": true
           }
         ]
       },
@@ -2763,22 +2954,25 @@ export const LESSONS = {
           {
             "text": "130.000 € coperti",
             "right": false,
-            "why": "Il limite è 100.000 €: 130.000 − 100.000 = 30.000 € scoperti."
+            "why": "C’è un tetto: la parte sopra il limite resta fuori."
           },
           {
             "text": "30.000 € coperti, 100.000 € no",
             "right": false,
-            "why": "Il limite è 100.000 €: 130.000 − 100.000 = 30.000 € scoperti."
+            "why": "Hai girato i due pezzi: la parte protetta è quella entro il limite, il resto è fuori."
           },
           {
             "text": "Nessuna parte è coperta",
             "right": false,
-            "why": "Il limite è 100.000 €: 130.000 − 100.000 = 30.000 € scoperti."
+            "why": "La garanzia non sparisce: protegge fino al limite, poi smette."
           }
         ],
+        "code": "C02-L02-Q4",
+        "each": true,
         "explain": "Il limite è di 100.000 € per depositante e per banca.",
         "variants": [
           {
+            "code": "C02-L02-RB",
             "type": "scelta",
             "mentor": "Hai 40.000 € nella banca X e 40.000 € nella banca Y. Quanto è coperto?",
             "table": null,
@@ -2786,58 +2980,63 @@ export const LESSONS = {
               {
                 "text": "40.000 €",
                 "right": false,
-                "why": "Il limite è per banca: entrambe le somme sono sotto i 100.000 €."
+                "why": "Hai contato una banca sola, ma i soldi sono in due e il limite si applica a ognuna."
               },
               {
                 "text": "100.000 €",
                 "right": false,
-                "why": "Il limite è per banca: entrambe le somme sono sotto i 100.000 €."
+                "why": "100.000 € è il tetto, non quello che hai: conta quanto hai depositato davvero in ciascuna."
               },
               {
                 "text": "0 €",
                 "right": false,
-                "why": "Il limite è per banca: entrambe le somme sono sotto i 100.000 €."
+                "why": "Due banche non annullano la garanzia: ognuna ha la sua."
               },
               {
                 "text": "80.000 €",
                 "right": true
               }
             ],
-            "explain": "Il limite è di 100.000 € per depositante e per banca."
+            "explain": "Il limite è di 100.000 € per depositante e per banca.",
+            "each": true
           }
         ]
       },
       {
         "n": 5,
-        "type": "scelta",
-        "label": "Capire (trova l'errore)",
+        "type": "gruppi",
+        "label": "Capire (classifica)",
         "moment": "capire",
         "idea": null,
-        "mentor": "«Ho comprato azioni con la banca, quindi se la banca fallisce sono coperte dalla garanzia sui depositi.»",
-        "options": [
+        "mentor": "Garantito o no?",
+        "groups": [
+          "Garantiti",
+          "Non garantiti"
+        ],
+        "items": [
           {
-            "text": "Niente: le azioni sono depositi come i soldi sul conto",
-            "right": false,
-            "why": "Se una banca fallisce, i depositi sono rimborsati fino a 100.000 € per persona e per banca: non tutto è un deposito e non tutto è coperto."
+            "text": "Soldi sul conto corrente",
+            "group": 0
           },
           {
-            "text": "La garanzia copre tutto fino a 100.000 €: anche le azioni",
-            "right": false,
-            "why": "Se una banca fallisce, i depositi sono rimborsati fino a 100.000 € per persona e per banca: non tutto è un deposito e non tutto è coperto."
+            "text": "Conto deposito",
+            "group": 0
           },
           {
-            "text": "La banca ha l’obbligo di rimborsare ogni investimento",
-            "right": false,
-            "why": "Se una banca fallisce, i depositi sono rimborsati fino a 100.000 € per persona e per banca: non tutto è un deposito e non tutto è coperto."
+            "text": "Azioni comprate con la banca",
+            "group": 1
           },
           {
-            "text": "Le azioni non sono depositi: la garanzia non le copre",
-            "right": true
+            "text": "Fondi d’investimento",
+            "group": 1
           }
         ],
-        "explain": "Pensare che «la banca è sicura, quindi tutto è sicuro». Anche banche grandi falliscono, anche se è raro.",
+        "why": "La garanzia copre i depositi, cioè i soldi lasciati sui conti; azioni e fondi sono investimenti, non depositi.",
+        "code": "C02-L02-Q5",
+        "explain": "Anche il denaro su una carta prepagata o su un portafoglio digitale segue regole diverse dai depositi: di solito è protetto in altro modo, non dalla garanzia sui depositi.",
         "variants": [
           {
+            "code": "C02-L02-RC",
             "type": "scelta",
             "mentor": "Una persona ha 150.000 € in una banca. Quanto non è coperto?",
             "table": null,
@@ -2849,20 +3048,21 @@ export const LESSONS = {
               {
                 "text": "150.000 €",
                 "right": false,
-                "why": "150.000 − 100.000 = 50.000 € scoperti."
+                "why": "Una parte è comunque protetta: il tetto riguarda solo quello che lo supera."
               },
               {
                 "text": "100.000 €",
                 "right": false,
-                "why": "150.000 − 100.000 = 50.000 € scoperti."
+                "why": "Hai dato la parte protetta, ma la domanda chiede quella che resta fuori."
               },
               {
                 "text": "0 €",
                 "right": false,
-                "why": "150.000 − 100.000 = 50.000 € scoperti."
+                "why": "Sopra il limite qualcosa resta fuori: la copertura non è totale."
               }
             ],
-            "explain": "Pensare che «la banca è sicura, quindi tutto è sicuro». Anche banche grandi falliscono, anche se è raro."
+            "explain": "Significa che conta la persona, non il numero di conti: due conti nella stessa banca si sommano. Se i soldi sono su un conto cointestato, la somma si divide tra i cointestatari: 120.000 € su un conto di due persone sono 60.000 € a testa, tutti coperti.",
+            "each": true
           }
         ]
       },
@@ -2881,19 +3081,21 @@ export const LESSONS = {
           {
             "text": "Tenerli tutti: la garanzia copre sempre ogni importo",
             "right": false,
-            "why": "Se una banca fallisce, i depositi sono rimborsati fino a 100.000 € per persona e per banca: non tutto è un deposito e non tutto è coperto."
+            "why": "Il tetto esiste: sopra quella cifra la parte in più resta senza protezione."
           },
           {
             "text": "Spostare tutto in contanti, che non possono fallire",
             "right": false,
-            "why": "Se una banca fallisce, i depositi sono rimborsati fino a 100.000 € per persona e per banca: non tutto è un deposito e non tutto è coperto."
+            "why": "I contanti non falliscono, ma si possono perdere o rubare, e a casa non li protegge nessuna garanzia."
           },
           {
             "text": "Aprire cento conti nella stessa banca per dividere il rischio",
             "right": false,
-            "why": "Se una banca fallisce, i depositi sono rimborsati fino a 100.000 € per persona e per banca: non tutto è un deposito e non tutto è coperto."
+            "why": "Il limite vale per banca, non per conto: cento conti nella stessa banca non cambiano niente."
           }
         ],
+        "code": "C02-L02-Q6",
+        "each": true,
         "explain": "Una banca usa i soldi dei clienti per fare prestiti. Se i prestiti non vengono restituiti, la banca può fallire."
       },
       {
@@ -2907,23 +3109,25 @@ export const LESSONS = {
           {
             "text": "Sì: il bollo si paga sempre, su qualunque conto",
             "right": false,
-            "why": "Il bollo di 34,20 € scatta solo sopra la soglia di giacenza media indicata: la giacenza media di Marco (2.300 €) è sotto i 5.000 €."
+            "why": "Il bollo di 34,20 € non scatta su tutti i conti: dipende dalla soglia della giacenza media."
           },
           {
             "text": "Sì: lo paga perché ha più di 2.000 € sul conto",
             "right": false,
-            "why": "Il bollo di 34,20 € scatta solo sopra la soglia di giacenza media indicata: la giacenza media di Marco (2.300 €) è sotto i 5.000 €."
+            "why": "La soglia è 5.000 €, non 2.000 €: guarda la giacenza media e confrontala con quella."
           },
           {
             "text": "No: il bollo è sempre 0 € su tutti i conti",
             "right": false,
-            "why": "Il bollo di 34,20 € scatta solo sopra la soglia di giacenza media indicata: la giacenza media di Marco (2.300 €) è sotto i 5.000 €."
+            "why": "Il bollo non è zero per tutti: dipende dalla soglia di giacenza media."
           },
           {
             "text": "No: la sua giacenza media è sotto i 5.000 €",
             "right": true
           }
         ],
+        "code": "C02-L02-Q7",
+        "each": true,
         "explain": null
       }
     ],
@@ -2970,6 +3174,7 @@ export const LESSONS = {
           }
         ],
         "why": "Debito, prepagata, credito.",
+        "code": "C02-L03-Q1",
         "theory": "La carta è un modo per autorizzare un pagamento: cambia da dove escono i soldi e quanto puoi perdere.",
         "explain": "La carta prepagata non è collegata a un conto: spende solo quello che ci hai caricato (il plafond), quindi la perdita massima è il saldo che c’è sopra."
       },
@@ -2991,6 +3196,7 @@ export const LESSONS = {
             "right": true
           }
         ],
+        "code": "C02-L03-Q2",
         "explain": "La carta di credito paga «dopo»: la banca anticipa i soldi e li addebita più avanti, e per questo richiede un contratto di credito."
       },
       {
@@ -3004,7 +3210,7 @@ export const LESSONS = {
           {
             "text": "900 €",
             "right": false,
-            "why": "Con la prepagata si può perdere al massimo il saldo caricato: 60 €."
+            "why": "900 € non ci sono sulla prepagata: puoi perdere solo quello che ci hai caricato."
           },
           {
             "text": "60 €",
@@ -3013,17 +3219,20 @@ export const LESSONS = {
           {
             "text": "0 €",
             "right": false,
-            "why": "Con la prepagata si può perdere al massimo il saldo caricato: 60 €."
+            "why": "Se i dati vengono rubati, quello che hai sopra si può perdere: zero non è realistico."
           },
           {
             "text": "1 €",
             "right": false,
-            "why": "Con la prepagata si può perdere al massimo il saldo caricato: 60 €."
+            "why": "Il rischio non è una commissione da 1 €: dipende da quanto hai caricato."
           }
         ],
+        "code": "C02-L03-Q3",
+        "each": true,
         "explain": "La carta di debito è collegata a un conto e paga prelevando direttamente da lì: se un truffatore ruba i dati, il rischio arriva fino al saldo del conto e ai limiti di spesa della carta.",
         "variants": [
           {
+            "code": "C02-L03-RA",
             "type": "scelta",
             "mentor": "Che cosa può perdere al massimo chi ha una prepagata con 30 €?",
             "table": null,
@@ -3031,7 +3240,7 @@ export const LESSONS = {
               {
                 "text": "Tutti i soldi del genitore",
                 "right": false,
-                "why": "Il rischio massimo è il saldo sulla prepagata."
+                "why": "La prepagata non è collegata ai soldi del genitore: ci sono solo quelli caricati."
               },
               {
                 "text": "30 €",
@@ -3040,15 +3249,16 @@ export const LESSONS = {
               {
                 "text": "300 €",
                 "right": false,
-                "why": "Il rischio massimo è il saldo sulla prepagata."
+                "why": "300 € sulla prepagata non ci sono: ci sono solo i 30 € che hai caricato."
               },
               {
                 "text": "Niente",
                 "right": false,
-                "why": "Il rischio massimo è il saldo sulla prepagata."
+                "why": "Se i dati vengono rubati, quello che c’è sopra si può perdere: niente non è possibile."
               }
             ],
-            "explain": "La carta di debito è collegata a un conto e paga prelevando direttamente da lì: se un truffatore ruba i dati, il rischio arriva fino al saldo del conto e ai limiti di spesa della carta."
+            "explain": "La carta di debito è collegata a un conto e paga prelevando direttamente da lì: se un truffatore ruba i dati, il rischio arriva fino al saldo del conto e ai limiti di spesa della carta.",
+            "each": true
           }
         ]
       },
@@ -3063,12 +3273,12 @@ export const LESSONS = {
           {
             "text": "1 €",
             "right": false,
-            "why": "1 × 12 = 12 € l’anno."
+            "why": "È una ricarica sola, ma le ricariche sono 12."
           },
           {
             "text": "60 €",
             "right": false,
-            "why": "1 × 12 = 12 € l’anno."
+            "why": "Hai moltiplicato per un numero che non c’è: le ricariche sono 12, non di più."
           },
           {
             "text": "12 €",
@@ -3077,12 +3287,15 @@ export const LESSONS = {
           {
             "text": "0,12 €",
             "right": false,
-            "why": "1 × 12 = 12 € l’anno."
+            "why": "La cifra è troppo piccola: la commissione si paga a ogni ricarica, quindi si somma."
           }
         ],
+        "code": "C02-L03-Q4",
+        "each": true,
         "explain": null,
         "variants": [
           {
+            "code": "C02-L03-RB",
             "type": "scelta",
             "mentor": "Commissione di 2 € a ricarica, 6 ricariche all’anno: costo?",
             "table": null,
@@ -3090,12 +3303,12 @@ export const LESSONS = {
               {
                 "text": "2 €",
                 "right": false,
-                "why": "2 × 6 = 12 €."
+                "why": "È il costo di una ricarica sola, ma le ricariche sono 6."
               },
               {
                 "text": "8 €",
                 "right": false,
-                "why": "2 × 6 = 12 €."
+                "why": "Qui hai sommato 2 e 6: la commissione si paga a ogni ricarica, quindi si moltiplica."
               },
               {
                 "text": "12 €",
@@ -3104,10 +3317,11 @@ export const LESSONS = {
               {
                 "text": "6 €",
                 "right": false,
-                "why": "2 × 6 = 12 €."
+                "why": "6 sono le ricariche, ma ognuna costa 2 €: manca il costo di ciascuna."
               }
             ],
-            "explain": null
+            "explain": null,
+            "each": true
           }
         ]
       },
@@ -3126,22 +3340,25 @@ export const LESSONS = {
           {
             "text": "Niente: il codice serve solo a verificare che sei tu",
             "right": false,
-            "why": "Il codice serve ad autorizzare i pagamenti: darlo a un sito può servire a pagare."
+            "why": "Non è solo un controllo d’identità: chi ha quel codice può fare di più che verificare."
           },
           {
             "text": "Niente: se il sito sembra serio, il codice resta al sicuro",
             "right": false,
-            "why": "Il codice serve ad autorizzare i pagamenti: darlo a un sito può servire a pagare."
+            "why": "Un sito che sembra serio può essere finto: il codice dato a lui non resta più al sicuro."
           },
           {
             "text": "Il codice va sempre dato due volte per confermare l’acquisto",
             "right": false,
-            "why": "Il codice serve ad autorizzare i pagamenti: darlo a un sito può servire a pagare."
+            "why": "Non c’è nessuna regola dei due codici: darlo una volta sola è già abbastanza per perdere soldi."
           }
         ],
+        "code": "C02-L03-Q5",
+        "each": true,
         "explain": "L’altro errore: dare il numero della carta e il codice di sicurezza a chi dice di dover «verificare» un acquisto.",
         "variants": [
           {
+            "code": "C02-L03-RC",
             "type": "scelta",
             "mentor": "Perché la carta di credito è diversa dalla carta di debito?",
             "table": null,
@@ -3149,7 +3366,7 @@ export const LESSONS = {
               {
                 "text": "Costa sempre meno",
                 "right": false,
-                "why": "Con il credito si paga in un secondo momento."
+                "why": "Il costo non è la differenza: guarda quando i soldi escono dal conto."
               },
               {
                 "text": "Paghi dopo, non subito dal conto",
@@ -3158,15 +3375,16 @@ export const LESSONS = {
               {
                 "text": "Preleva dal conto subito",
                 "right": false,
-                "why": "Con il credito si paga in un secondo momento."
+                "why": "Prelevare subito dal conto è quello che fa la carta di debito, non quella di credito."
               },
               {
                 "text": "Non può essere rubata",
                 "right": false,
-                "why": "Con il credito si paga in un secondo momento."
+                "why": "Qualunque carta può essere rubata o clonata, credito compresa."
               }
             ],
-            "explain": "La carta di debito è collegata a un conto e paga prelevando direttamente da lì: se un truffatore ruba i dati, il rischio arriva fino al saldo del conto e ai limiti di spesa della carta."
+            "explain": "La carta di debito è collegata a un conto e paga prelevando direttamente da lì: se un truffatore ruba i dati, il rischio arriva fino al saldo del conto e ai limiti di spesa della carta.",
+            "each": true
           }
         ]
       },
@@ -3181,7 +3399,7 @@ export const LESSONS = {
           {
             "text": "Prepagata, sempre: è più sicura e non ha nessun costo in più",
             "right": false,
-            "why": "La carta è un modo per autorizzare un pagamento: cambia da dove escono i soldi e quanto puoi perdere."
+            "why": "La prepagata ha una commissione di ricarica, quindi un costo in più c’è."
           },
           {
             "text": "Si pesa la commissione della prepagata contro il rischio",
@@ -3190,14 +3408,16 @@ export const LESSONS = {
           {
             "text": "Carta del conto: costa meno e il rischio è uguale",
             "right": false,
-            "why": "La carta è un modo per autorizzare un pagamento: cambia da dove escono i soldi e quanto puoi perdere."
+            "why": "Con la carta del conto, se i dati vengono rubati, rischi più del saldo di una prepagata."
           },
           {
             "text": "Nessuna: online non conviene mai comprare niente",
             "right": false,
-            "why": "La carta è un modo per autorizzare un pagamento: cambia da dove escono i soldi e quanto puoi perdere."
+            "why": "Non è questione di non comprare mai: 45 € si possono spendere, basta scegliere come pagare."
           }
         ],
+        "code": "C02-L03-Q6",
+        "each": true,
         "explain": "Usare la stessa carta per tutto, anche per i siti meno affidabili."
       },
       {
@@ -3211,22 +3431,30 @@ export const LESSONS = {
           {
             "text": "No: la carta non è coperta",
             "right": false,
-            "why": "La garanzia copre i depositi fino a 100.000 € per persona e per banca."
+            "why": "La garanzia protegge i soldi sul conto, non guarda se c’è una carta collegata."
           },
           {
             "text": "No: solo i conti sopra i 100.000 € sono coperti",
             "right": false,
-            "why": "La garanzia copre i depositi fino a 100.000 € per persona e per banca."
+            "why": "Il limite è un tetto, non un minimo: i conti piccoli sono coperti."
           },
           {
             "text": "Sì, ma solo il 50%",
             "right": false,
-            "why": "La garanzia copre i depositi fino a 100.000 € per persona e per banca."
+            "why": "Non c’è nessuna percentuale: entro il tetto la somma è coperta per intero."
           },
           {
             "text": "Sì: 900 € sono sotto il limite di 100.000 €",
             "right": true
           }
+        ],
+        "code": "C02-L03-Q7",
+        "each": true,
+        "words": [
+          [
+            "saldo",
+            "quello che ti resta: entrate meno uscite"
+          ]
         ],
         "explain": "Una regola semplice per gli acquisti online su siti che non conosci: usa una carta con poco denaro sopra, non una collegata a un conto con tutti i soldi."
       }
@@ -3259,7 +3487,7 @@ export const LESSONS = {
           {
             "text": "Il prezzo pieno del bene, senza contare gli sconti",
             "right": false,
-            "why": "Quanto paghi in più rispetto al prezzo iniziale per avere il bene subito."
+            "why": "Quello è il prezzo del bene, mentre il costo del credito è quello che si aggiunge."
           },
           {
             "text": "Quanto paghi in più del prezzo per avere il bene subito",
@@ -3268,14 +3496,16 @@ export const LESSONS = {
           {
             "text": "La commissione che paghi ogni volta che ricarichi la prepagata",
             "right": false,
-            "why": "Quanto paghi in più rispetto al prezzo iniziale per avere il bene subito."
+            "why": "La commissione sulla prepagata è un altro costo, che non riguarda pagare a rate."
           },
           {
             "text": "L’aumento dei prezzi che c’è da un anno all’altro",
             "right": false,
-            "why": "Quanto paghi in più rispetto al prezzo iniziale per avere il bene subito."
+            "why": "L’aumento dei prezzi è un’altra cosa: qui si parla di quanto costa pagare dopo."
           }
         ],
+        "code": "C02-L04-Q1",
+        "each": true,
         "theory": "Pagare a rate non cancella il prezzo: sposta il costo nel futuro e a volte lo aumenta.",
         "explain": "La differenza con il prezzo di partenza è il costo del credito. I ritardi hanno un costo: penali e, in alcuni casi, una segnalazione nelle banche dati che può rendere più difficile ottenere credito in futuro."
       },
@@ -3297,6 +3527,7 @@ export const LESSONS = {
             "right": true
           }
         ],
+        "code": "C02-L04-Q2",
         "explain": "Ci sono formule diverse: rate a tasso zero (non paghi interessi, ma possono esserci costi di gestione), paga in 3 volte (spesso senza costi se paghi in tempo) e finanziamenti con interessi."
       },
       {
@@ -3310,12 +3541,12 @@ export const LESSONS = {
           {
             "text": "330 € in totale; costo del credito 330 €",
             "right": false,
-            "why": "33 × 10 = 330 €; 330 − 300 = 30 €, cioè il 10%."
+            "why": "Il costo del credito non è il totale delle rate: va tolto il prezzo che avresti pagato subito."
           },
           {
             "text": "300 € in totale; costo del credito 0 €",
             "right": false,
-            "why": "33 × 10 = 330 €; 330 − 300 = 30 €, cioè il 10%."
+            "why": "Il totale delle rate non è il prezzo: rifai 10 × 33."
           },
           {
             "text": "330 € in totale; costo del credito 30 € (10%)",
@@ -3324,12 +3555,15 @@ export const LESSONS = {
           {
             "text": "300 € in totale; costo del credito 30 €",
             "right": false,
-            "why": "33 × 10 = 330 €; 330 − 300 = 30 €, cioè il 10%."
+            "why": "Il totale delle rate non è 300 €: rifai 10 × 33."
           }
         ],
+        "code": "C02-L04-Q3",
+        "each": true,
         "explain": "Per capire il costo vero conta il totale pagato, non la rata: totale = rata × numero di rate, a cui si sommano eventuali spese.",
         "variants": [
           {
+            "code": "C02-L04-RA",
             "type": "scelta",
             "mentor": "6 rate da 20 € per una felpa da 100 €: costo del credito?",
             "table": null,
@@ -3337,12 +3571,12 @@ export const LESSONS = {
               {
                 "text": "120 €",
                 "right": false,
-                "why": "6 × 20 = 120 €; 120 − 100 = 20 €."
+                "why": "È il totale delle rate: per avere il costo del credito va tolto il prezzo."
               },
               {
                 "text": "100 €",
                 "right": false,
-                "why": "6 × 20 = 120 €; 120 − 100 = 20 €."
+                "why": "100 € è il prezzo della felpa: il costo del credito è quello che paghi in più."
               },
               {
                 "text": "20 €",
@@ -3351,62 +3585,33 @@ export const LESSONS = {
               {
                 "text": "6 €",
                 "right": false,
-                "why": "6 × 20 = 120 €; 120 − 100 = 20 €."
+                "why": "6 è il numero delle rate, non quanto paghi in più."
               }
             ],
-            "explain": "Per capire il costo vero conta il totale pagato, non la rata: totale = rata × numero di rate, a cui si sommano eventuali spese."
+            "explain": "Per capire il costo vero conta il totale pagato, non la rata: totale = rata × numero di rate, a cui si sommano eventuali spese.",
+            "each": true
           }
         ]
       },
       {
         "n": 4,
-        "type": "scelta",
-        "label": "Calcolare",
+        "type": "ordina",
+        "label": "Calcolare (ordina)",
         "moment": "calcolare",
         "idea": null,
-        "mentor": "Paghetta 40 € e rata da 33 €: che percentuale resta della paghetta?",
-        "options": [
-          {
-            "text": "7 € (il 17,5%)",
-            "right": true
-          },
-          {
-            "text": "33 € (82,5%)",
-            "right": false,
-            "why": "40 − 33 = 7 €; 7 ÷ 40 = 17,5%."
-          },
-          {
-            "text": "40 € (100%)",
-            "right": false,
-            "why": "40 − 33 = 7 €; 7 ÷ 40 = 17,5%."
-          },
-          {
-            "text": "17,5 €",
-            "right": false,
-            "why": "40 − 33 = 7 €; 7 ÷ 40 = 17,5%."
-          }
+        "mentor": "Metti in ordine, dal totale più alto al più basso.",
+        "order": [
+          "10 rate da 33 €",
+          "6 rate da 52 €",
+          "3 rate da 100 €",
+          "Pagare subito 290 €"
         ],
-        "table": {
-          "parts": [
-            {
-              "head": "",
-              "rows": [
-                {
-                  "name": "Paghetta",
-                  "amount": "40 €"
-                },
-                {
-                  "name": "Rata",
-                  "amount": "33 €"
-                }
-              ]
-            }
-          ],
-          "ask": "Che percentuale resta della paghetta?"
-        },
-        "explain": "Guardare solo la rata e dire «costa poco al mese». L’altro errore: pensare che «senza interessi» voglia dire «senza costi», senza leggere le spese di gestione.",
+        "why": "Conta il totale, non la rata: 10 × 33 = 330 €, 6 × 52 = 312 €, 3 × 100 = 300 €, contro 290 € pagati subito.",
+        "code": "C02-L04-Q4",
+        "explain": "Con un pagamento a rate comperi subito e paghi in più scadenze. È un debito: chi vende, o una società finanziaria, ti anticipa i soldi e tu li restituisci.",
         "variants": [
           {
+            "code": "C02-L04-RB",
             "type": "scelta",
             "mentor": "Un telefono da 400 € a 12 rate da 36 €: totale?",
             "table": null,
@@ -3414,24 +3619,25 @@ export const LESSONS = {
               {
                 "text": "400 €",
                 "right": false,
-                "why": "36 × 12 = 432 €."
+                "why": "400 € è il prezzo: con le rate paghi qualcosa di diverso."
               },
               {
                 "text": "36 €",
                 "right": false,
-                "why": "36 × 12 = 432 €."
+                "why": "36 € è una rata sola, ma le rate sono 12."
               },
               {
                 "text": "412 €",
                 "right": false,
-                "why": "36 × 12 = 432 €."
+                "why": "Hai aggiunto 12 al prezzo: 12 sono le rate, non gli euro in più."
               },
               {
                 "text": "432 €",
                 "right": true
               }
             ],
-            "explain": "Guardare solo la rata e dire «costa poco al mese». L’altro errore: pensare che «senza interessi» voglia dire «senza costi», senza leggere le spese di gestione."
+            "explain": "Con un pagamento a rate comperi subito e paghi in più scadenze. È un debito: chi vende, o una società finanziaria, ti anticipa i soldi e tu li restituisci.",
+            "each": true
           }
         ]
       },
@@ -3446,7 +3652,7 @@ export const LESSONS = {
           {
             "text": "Niente, la console costa davvero 33 €",
             "right": false,
-            "why": "Pagare a rate non cancella il prezzo: sposta il costo nel futuro e a volte lo aumenta."
+            "why": "33 € è quello che paghi ogni volta, ma le rate sono più di una."
           },
           {
             "text": "Il costo è il totale delle rate, 330 €",
@@ -3455,17 +3661,20 @@ export const LESSONS = {
           {
             "text": "Il costo è la rata più una commissione",
             "right": false,
-            "why": "Pagare a rate non cancella il prezzo: sposta il costo nel futuro e a volte lo aumenta."
+            "why": "Non c’è nessuna commissione da aggiungere alla rata: la rata si ripete, e questo cambia il conto."
           },
           {
             "text": "Il costo è la rata, ma solo in alcuni mesi",
             "right": false,
-            "why": "Pagare a rate non cancella il prezzo: sposta il costo nel futuro e a volte lo aumenta."
+            "why": "La rata si paga ogni mese, non solo in alcuni."
           }
         ],
-        "explain": "Con un pagamento a rate comperi subito e paghi in più scadenze. È un debito: chi vende, o una società finanziaria, ti anticipa i soldi e tu li restituisci.",
+        "code": "C02-L04-Q5",
+        "each": true,
+        "explain": "Guardare solo la rata e dire «costa poco al mese». L’altro errore: pensare che «senza interessi» voglia dire «senza costi», senza leggere le spese di gestione.",
         "variants": [
           {
+            "code": "C02-L04-RC",
             "type": "scelta",
             "mentor": "Rate da 85 € per 6 mesi invece del prezzo da 480 €: costo del credito?",
             "table": null,
@@ -3473,24 +3682,25 @@ export const LESSONS = {
               {
                 "text": "510 €",
                 "right": false,
-                "why": "85 × 6 = 510 €; 510 − 480 = 30 €."
+                "why": "È il totale delle rate: per avere il costo del credito va tolto il prezzo."
               },
               {
                 "text": "0 €",
                 "right": false,
-                "why": "85 × 6 = 510 €; 510 − 480 = 30 €."
+                "why": "Il totale delle rate e il prezzo sono due cifre diverse: confrontale."
               },
               {
                 "text": "85 €",
                 "right": false,
-                "why": "85 × 6 = 510 €; 510 − 480 = 30 €."
+                "why": "85 € è una rata sola, non quanto paghi in più."
               },
               {
                 "text": "30 €",
                 "right": true
               }
             ],
-            "explain": "La differenza con il prezzo di partenza è il costo del credito. I ritardi hanno un costo: penali e, in alcuni casi, una segnalazione nelle banche dati che può rendere più difficile ottenere credito in futuro."
+            "explain": "Guardare solo la rata e dire «costa poco al mese». L’altro errore: pensare che «senza interessi» voglia dire «senza costi», senza leggere le spese di gestione.",
+            "each": true
           }
         ]
       },
@@ -3505,12 +3715,12 @@ export const LESSONS = {
           {
             "text": "Rate, sempre: pagare poco al mese è più comodo",
             "right": false,
-            "why": "Pagare a rate non cancella il prezzo: sposta il costo nel futuro e a volte lo aumenta."
+            "why": "Rate piccole al mese nascondono il totale: confrontalo con la cifra che avresti risparmiato."
           },
           {
             "text": "Risparmiare, perché le rate sono illegali",
             "right": false,
-            "why": "Pagare a rate non cancella il prezzo: sposta il costo nel futuro e a volte lo aumenta."
+            "why": "Le rate non sono illegali: sono normali, il punto è quanto costano."
           },
           {
             "text": "Si sceglie tra averla subito e spendere meno",
@@ -3519,9 +3729,11 @@ export const LESSONS = {
           {
             "text": "Nessuna delle due: una console non serve a niente",
             "right": false,
-            "why": "Pagare a rate non cancella il prezzo: sposta il costo nel futuro e a volte lo aumenta."
+            "why": "Non è questione di utilità: se la vuoi, la scelta è come pagarla."
           }
         ],
+        "code": "C02-L04-Q6",
+        "each": true,
         "explain": "La logica è la stessa del Piano 1: una rata piccola ogni mese si somma alle altre spese ricorrenti e riduce il margine."
       },
       {
@@ -3535,12 +3747,12 @@ export const LESSONS = {
           {
             "text": "Niente: la banca presta il saldo senza costi",
             "right": false,
-            "why": "Pagare a rate non cancella il prezzo: sposta il costo nel futuro e a volte lo aumenta."
+            "why": "La banca che anticipa un pagamento di solito ha un costo, non lo fa gratis."
           },
           {
             "text": "La rata viene cancellata",
             "right": false,
-            "why": "Pagare a rate non cancella il prezzo: sposta il costo nel futuro e a volte lo aumenta."
+            "why": "Una rata non si cancella da sola: resta da pagare."
           },
           {
             "text": "Ritardo, penale e possibile blocco del pagamento",
@@ -3549,8 +3761,16 @@ export const LESSONS = {
           {
             "text": "Il genitore guadagna un bonus",
             "right": false,
-            "why": "Pagare a rate non cancella il prezzo: sposta il costo nel futuro e a volte lo aumenta."
+            "why": "Nessun bonus: un saldo che non basta ha solo conseguenze per chi paga."
           }
+        ],
+        "code": "C02-L04-Q7",
+        "each": true,
+        "words": [
+          [
+            "saldo",
+            "quello che ti resta: entrate meno uscite"
+          ]
         ],
         "explain": "Di norma questi strumenti sono pensati per maggiorenni; chi è minorenne li incontra sulla carta o sul conto di un genitore."
       }
@@ -3573,32 +3793,29 @@ export const LESSONS = {
     "exercises": [
       {
         "n": 1,
-        "type": "scelta",
+        "type": "abbina",
         "label": "Capire",
         "moment": "capire",
         "idea": "Phishing, smishing e vishing",
-        "mentor": "Qual è la differenza tra phishing, smishing e vishing?",
-        "options": [
+        "mentor": "Collega ogni truffa al suo canale.",
+        "pairs": [
           {
-            "text": "La cifra: pochi euro, decine o centinaia",
-            "right": false,
-            "why": "Chi ti truffa non ha bisogno di scoprire la tua password: gli basta convincerti a dargliela, di solito mettendoti fretta."
+            "left": "Phishing",
+            "right": "Email o chat",
+            "why": "Il nome dice il canale: phishing per email o chat, smishing per SMS, vishing per telefono."
           },
           {
-            "text": "Il canale: email o chat, SMS, telefonata",
-            "right": true
+            "left": "Smishing",
+            "right": "SMS",
+            "why": "Il nome dice il canale: phishing per email o chat, smishing per SMS, vishing per telefono."
           },
           {
-            "text": "L’età della vittima: ragazzi, adulti, anziani",
-            "right": false,
-            "why": "Chi ti truffa non ha bisogno di scoprire la tua password: gli basta convincerti a dargliela, di solito mettendoti fretta."
-          },
-          {
-            "text": "La banca: italiana, europea o straniera",
-            "right": false,
-            "why": "Chi ti truffa non ha bisogno di scoprire la tua password: gli basta convincerti a dargliela, di solito mettendoti fretta."
+            "left": "Vishing",
+            "right": "Telefonata",
+            "why": "Il nome dice il canale: phishing per email o chat, smishing per SMS, vishing per telefono."
           }
         ],
+        "code": "C02-L05-Q1",
         "theory": "Chi ti truffa non ha bisogno di scoprire la tua password: gli basta convincerti a dargliela, di solito mettendoti fretta.",
         "explain": "Lo smishing arriva per SMS, il vishing per telefonata. Cambia il canale, il meccanismo è lo stesso."
       },
@@ -3620,6 +3837,7 @@ export const LESSONS = {
             "right": true
           }
         ],
+        "code": "C02-L05-Q2",
         "explain": "Altro errore: fidarsi del nome del mittente o del numero, che si possono falsificare."
       },
       {
@@ -3637,22 +3855,25 @@ export const LESSONS = {
           {
             "text": "1 su 4",
             "right": false,
-            "why": "I tre segnali presenti sono urgenza, link e richiesta di dati."
+            "why": "Nell’SMS i segnali elencati sono più di uno: ricontali."
           },
           {
             "text": "4 su 4",
             "right": false,
-            "why": "I tre segnali presenti sono urgenza, link e richiesta di dati."
+            "why": "Hai contato un segnale in più di quelli che l’SMS ha."
           },
           {
             "text": "2 su 4",
             "right": false,
-            "why": "I tre segnali presenti sono urgenza, link e richiesta di dati."
+            "why": "Ne hai contato uno in meno di quelli elencati."
           }
         ],
+        "code": "C02-L05-Q3",
+        "each": true,
         "explain": "Quarto, la richiesta di dati che nessuno ti chiede davvero: password, PIN, codice OTP (il codice monouso che arriva per autorizzare un pagamento).",
         "variants": [
           {
+            "code": "C02-L05-RA",
             "type": "scelta",
             "mentor": "Ti arriva un SMS «Il tuo pacco è bloccato: paga subito a questo link». Cosa fai?",
             "table": null,
@@ -3660,12 +3881,12 @@ export const LESSONS = {
               {
                 "text": "Pago subito",
                 "right": false,
-                "why": "Il messaggio ha urgenza e link: possibile smishing."
+                "why": "L’urgenza serve a farti pagare senza controllare: è proprio il segnale da non seguire."
               },
               {
                 "text": "Rispondo con i miei dati",
                 "right": false,
-                "why": "Il messaggio ha urgenza e link: possibile smishing."
+                "why": "Dare i tuoi dati a chi ti scrive così è esattamente quello che vuole chi manda l’SMS."
               },
               {
                 "text": "Non apro il link e controllo dal sito ufficiale del corriere",
@@ -3674,10 +3895,11 @@ export const LESSONS = {
               {
                 "text": "Inoltro il link agli amici",
                 "right": false,
-                "why": "Il messaggio ha urgenza e link: possibile smishing."
+                "why": "Inoltrare il link agli amici sposta la trappola su di loro."
               }
             ],
-            "explain": "Lo smishing arriva per SMS, il vishing per telefonata. Cambia il canale, il meccanismo è lo stesso."
+            "explain": "Lo smishing arriva per SMS, il vishing per telefonata. Cambia il canale, il meccanismo è lo stesso.",
+            "each": true
           }
         ]
       },
@@ -3692,7 +3914,7 @@ export const LESSONS = {
           {
             "text": "89,90 €",
             "right": false,
-            "why": "1,99 + 89,90 = 91,89 €."
+            "why": "Manca il primo pagamento da 1,99 €: anche quello è soldi che perdi."
           },
           {
             "text": "91,89 €",
@@ -3701,17 +3923,20 @@ export const LESSONS = {
           {
             "text": "1,99 €",
             "right": false,
-            "why": "1,99 + 89,90 = 91,89 €."
+            "why": "Manca l’addebito grande: la perdita non è solo il primo pagamento."
           },
           {
             "text": "87,91 €",
             "right": false,
-            "why": "1,99 + 89,90 = 91,89 €."
+            "why": "Hai tolto invece di sommare: tutti e due sono soldi che escono."
           }
         ],
+        "code": "C02-L05-Q4",
+        "each": true,
         "explain": "Alcune truffe sono tipiche del mondo dei ragazzi: il «ciao, ho cambiato numero» che chiede soldi; il falso pacco che chiede 1,99 € per la consegna; l’account che propone un «premio» se inserisci i dati; l’acquirente di un oggetto in vendita che manda un link «errato» per ricevere il pagamento; la vendita di biglietti per un concerto a un prezzo troppo basso.",
         "variants": [
           {
+            "code": "C02-L05-RB",
             "type": "scelta",
             "mentor": "Una persona ti telefona dicendo di essere la banca e chiede il codice. Cosa fai?",
             "table": null,
@@ -3719,7 +3944,7 @@ export const LESSONS = {
               {
                 "text": "Do il codice",
                 "right": false,
-                "why": "La banca non chiede mai codici."
+                "why": "La banca non chiede mai codici per telefono: chi lo fa non è la banca."
               },
               {
                 "text": "Chiudo e richiamo il numero ufficiale",
@@ -3728,15 +3953,16 @@ export const LESSONS = {
               {
                 "text": "Chiedo il suo nome e do il codice",
                 "right": false,
-                "why": "La banca non chiede mai codici."
+                "why": "Un nome si dice in un attimo e non dimostra niente."
               },
               {
                 "text": "Do solo metà del codice",
                 "right": false,
-                "why": "La banca non chiede mai codici."
+                "why": "Anche mezzo codice è un pezzo utile al truffatore."
               }
             ],
-            "explain": "Quarto, la richiesta di dati che nessuno ti chiede davvero: password, PIN, codice OTP (il codice monouso che arriva per autorizzare un pagamento)."
+            "explain": "Quarto, la richiesta di dati che nessuno ti chiede davvero: password, PIN, codice OTP (il codice monouso che arriva per autorizzare un pagamento).",
+            "each": true
           }
         ]
       },
@@ -3751,26 +3977,29 @@ export const LESSONS = {
           {
             "text": "Niente: rispondere STOP è sempre sicuro",
             "right": false,
-            "why": "Chi ti truffa non ha bisogno di scoprire la tua password: gli basta convincerti a dargliela, di solito mettendoti fretta."
+            "why": "Con un mittente sconosciuto rispondere non è un gesto neutro."
           },
           {
             "text": "Bisognava scrivere in maiuscolo",
             "right": false,
-            "why": "Chi ti truffa non ha bisogno di scoprire la tua password: gli basta convincerti a dargliela, di solito mettendoti fretta."
+            "why": "La forma non conta: il problema è che rispondi."
           },
           {
             "text": "Bisognava rispondere due volte",
             "right": false,
-            "why": "Chi ti truffa non ha bisogno di scoprire la tua password: gli basta convincerti a dargliela, di solito mettendoti fretta."
+            "why": "Ripetere la risposta peggiora la cosa, non la risolve."
           },
           {
             "text": "Rispondere conferma che il numero è attivo",
             "right": true
           }
         ],
+        "code": "C02-L05-Q5",
+        "each": true,
         "explain": "Regola semplice: non rispondere al messaggio. Apri l’app o il sito che usi di solito, o chiama il numero che già conosci, e verifica lì.",
         "variants": [
           {
+            "code": "C02-L05-RC",
             "type": "scelta",
             "mentor": "Un’email dall’ufficio paghe chiede di cliccare per «confermare l’IBAN». Cosa fai?",
             "table": null,
@@ -3782,20 +4011,21 @@ export const LESSONS = {
               {
                 "text": "Clicco subito",
                 "right": false,
-                "why": "Verifica sempre dal canale ufficiale."
+                "why": "Cliccare su un link che chiede l’IBAN è proprio il modo in cui ti agganciano."
               },
               {
                 "text": "Rispondo con il PIN",
                 "right": false,
-                "why": "Verifica sempre dal canale ufficiale."
+                "why": "Il PIN non c’entra con la conferma dell’IBAN e non va mai comunicato."
               },
               {
                 "text": "Inoltro all’ufficio senza leggere",
                 "right": false,
-                "why": "Verifica sempre dal canale ufficiale."
+                "why": "Inoltrare senza leggere non verifica niente: allarga il problema."
               }
             ],
-            "explain": "Cambia il canale, il meccanismo è lo stesso. Primo, l’urgenza: «entro un’ora», «il conto sarà bloccato»."
+            "explain": "Cambia il canale, il meccanismo è lo stesso. Primo, l’urgenza: «entro un’ora», «il conto sarà bloccato».",
+            "each": true
           }
         ]
       },
@@ -3814,19 +4044,21 @@ export const LESSONS = {
           {
             "text": "Pago subito, perché è un amico",
             "right": false,
-            "why": "Chi ti truffa non ha bisogno di scoprire la tua password: gli basta convincerti a dargliela, di solito mettendoti fretta."
+            "why": "Un numero nuovo è proprio il segnale: il messaggio può non essere del tuo amico."
           },
           {
             "text": "Rispondo al messaggio e chiedo l’IBAN",
             "right": false,
-            "why": "Chi ti truffa non ha bisogno di scoprire la tua password: gli basta convincerti a dargliela, di solito mettendoti fretta."
+            "why": "Rispondi allo stesso numero che potrebbe essere del truffatore."
           },
           {
             "text": "Mando metà della cifra per rischiare meno",
             "right": false,
-            "why": "Chi ti truffa non ha bisogno di scoprire la tua password: gli basta convincerti a dargliela, di solito mettendoti fretta."
+            "why": "Anche 10 € persi sono persi: pagare a metà non verifica niente."
           }
         ],
+        "code": "C02-L05-Q6",
+        "each": true,
         "explain": "Secondo, un link o un numero da usare subito. Terzo, un mittente che non corrisponde (numero sconosciuto, indirizzo strano)."
       },
       {
@@ -3844,19 +4076,21 @@ export const LESSONS = {
           {
             "text": "La carta di debito del conto principale",
             "right": false,
-            "why": "Chi ti truffa non ha bisogno di scoprire la tua password: gli basta convincerti a dargliela, di solito mettendoti fretta."
+            "why": "La carta del conto principale è legata a più soldi: se i dati escono, c’è più da perdere."
           },
           {
             "text": "Qualsiasi carta: il rischio è uguale",
             "right": false,
-            "why": "Chi ti truffa non ha bisogno di scoprire la tua password: gli basta convincerti a dargliela, di solito mettendoti fretta."
+            "why": "Il rischio dipende da quanto denaro c’è sulla carta, quindi non è uguale."
           },
           {
             "text": "Nessuna carta: solo contanti online",
             "right": false,
-            "why": "Chi ti truffa non ha bisogno di scoprire la tua password: gli basta convincerti a dargliela, di solito mettendoti fretta."
+            "why": "Online i contanti non si possono usare."
           }
         ],
+        "code": "C02-L05-Q7",
+        "each": true,
         "explain": "Apri l’app o il sito che usi di solito, o chiama il numero che già conosci, e verifica lì. Pensare che una truffa si riconosca sempre dagli errori di scrittura: molte oggi sono scritte bene."
       }
     ],
@@ -3889,9 +4123,9 @@ export const LESSONS = {
           "Cambia le password"
         ],
         "why": "Prima si ferma il danno, poi si avvisa la banca, poi si denuncia; password per ultime.",
+        "code": "C02-L06-Q1",
         "theory": "Dopo una frode conta la velocità: prima si blocca, poi si avvisa la banca, poi si denuncia; e chi presta il proprio conto per «guadagni facili» rischia lui.",
-        "explain": "Se ti accorgi di un pagamento che non hai fatto: blocca la carta dall’app o dal numero verde; avvisa la banca e disconosci l’operazione, conservando la prova della comunicazione; conserva le prove (messaggi, schermate) e presenta denuncia alla Polizia Postale o ad altre forze dell’ordine; cambia le password e controlla gli altri conti.",
-        "help": "Tocca le voci nell’ordine giusto."
+        "explain": "Se ti accorgi di un pagamento che non hai fatto: blocca la carta dall’app o dal numero verde; avvisa la banca e disconosci l’operazione, conservando la prova della comunicazione; conserva le prove (messaggi, schermate) e presenta denuncia alla Polizia Postale o ad altre forze dell’ordine; cambia le password e controlla gli altri conti."
       },
       {
         "n": 2,
@@ -3911,6 +4145,7 @@ export const LESSONS = {
             "right": true
           }
         ],
+        "code": "C02-L06-Q2",
         "explain": "Il rischio è tuo: conto bloccato, indagini, conseguenze legali. Colpisce soprattutto giovani, anche minorenni."
       },
       {
@@ -3924,12 +4159,12 @@ export const LESSONS = {
           {
             "text": "500 €",
             "right": false,
-            "why": "500 − 50 = 450 €."
+            "why": "Non hai tolto la parte che tieni: i 500 € non vanno girati tutti."
           },
           {
             "text": "50 €",
             "right": false,
-            "why": "500 − 50 = 450 €."
+            "why": "50 € è la parte che tieni, non quella che giri."
           },
           {
             "text": "450 €",
@@ -3938,12 +4173,15 @@ export const LESSONS = {
           {
             "text": "550 €",
             "right": false,
-            "why": "500 − 50 = 450 €."
+            "why": "Hai sommato i 50 € invece di toglierli."
           }
         ],
+        "code": "C02-L06-Q3",
+        "each": true,
         "explain": null,
         "variants": [
           {
+            "code": "C02-L06-RA",
             "type": "scelta",
             "mentor": "Un amico ti chiede di ricevere 200 € sul tuo conto e girarli, tenendone 20. Cosa fai?",
             "table": null,
@@ -3951,24 +4189,25 @@ export const LESSONS = {
               {
                 "text": "Accetto: sono 20 € facili",
                 "right": false,
-                "why": "Prestare il conto per guadagni facili è rischioso e può essere reato."
+                "why": "Soldi facili in cambio del tuo conto sono proprio l’esca."
               },
               {
                 "text": "Accetto una sola volta",
                 "right": false,
-                "why": "Prestare il conto per guadagni facili è rischioso e può essere reato."
+                "why": "Basta una volta sola per finire in guai seri."
               },
               {
                 "text": "Accetto se mi paga prima",
                 "right": false,
-                "why": "Prestare il conto per guadagni facili è rischioso e può essere reato."
+                "why": "Che ti paghino prima non cambia il fatto che stai prestando il tuo conto."
               },
               {
                 "text": "Rifiuto: è un possibile money mule",
                 "right": true
               }
             ],
-            "explain": "C’è poi la truffa dei money mule (in italiano, «muli»): ti propongono, di solito sui social, di ricevere soldi sul tuo conto e di girarli o prelevarli, tenendo una percentuale."
+            "explain": "C’è poi la truffa dei money mule (in italiano, «muli»): ti propongono, di solito sui social, di ricevere soldi sul tuo conto e di girarli o prelevarli, tenendo una percentuale.",
+            "each": true
           }
         ]
       },
@@ -3987,22 +4226,25 @@ export const LESSONS = {
           {
             "text": "Entro lunedì",
             "right": false,
-            "why": "Il rimborso va fatto entro la giornata lavorativa successiva."
+            "why": "Entro la giornata lavorativa successiva, quindi non il giorno stesso."
           },
           {
             "text": "Entro venerdì",
             "right": false,
-            "why": "Il rimborso va fatto entro la giornata lavorativa successiva."
+            "why": "Venerdì è molto più in là di una sola giornata lavorativa."
           },
           {
             "text": "Entro il mese successivo",
             "right": false,
-            "why": "Il rimborso va fatto entro la giornata lavorativa successiva."
+            "why": "È una questione di giorni, non di un mese."
           }
         ],
+        "code": "C02-L06-Q4",
+        "each": true,
         "explain": "Per le operazioni non autorizzate, la regola è che la banca deve di norma rimborsare entro la giornata lavorativa successiva alla richiesta.",
         "variants": [
           {
+            "code": "C02-L06-RB",
             "type": "scelta",
             "mentor": "Ricevi 600 €, tieni 60 € e giri il resto: quanto giri?",
             "table": null,
@@ -4014,20 +4256,21 @@ export const LESSONS = {
               {
                 "text": "600 €",
                 "right": false,
-                "why": "600 − 60 = 540 €."
+                "why": "Non hai tolto i 60 € che tieni: i 600 € non vanno girati tutti."
               },
               {
                 "text": "60 €",
                 "right": false,
-                "why": "600 − 60 = 540 €."
+                "why": "60 € sono la parte che tieni, non quella che giri."
               },
               {
                 "text": "660 €",
                 "right": false,
-                "why": "600 − 60 = 540 €."
+                "why": "Hai sommato i 60 € invece di toglierli."
               }
             ],
-            "explain": null
+            "explain": null,
+            "each": true
           }
         ]
       },
@@ -4046,22 +4289,25 @@ export const LESSONS = {
           {
             "text": "Niente: se poi ti rimborsano, va bene",
             "right": false,
-            "why": "Il codice non si comunica mai: la banca può contestare il rimborso."
+            "why": "Una promessa di rimborso è l’esca, e la banca può contestarlo comunque."
           },
           {
             "text": "Il codice va dato solo per telefono",
             "right": false,
-            "why": "Il codice non si comunica mai: la banca può contestare il rimborso."
+            "why": "Nessun canale rende l’OTP un dato da dare: vale per telefono come per messaggio."
           },
           {
             "text": "L’OTP va dato a chi conosce il tuo nome",
             "right": false,
-            "why": "Il codice non si comunica mai: la banca può contestare il rimborso."
+            "why": "Un nome non dimostra chi è a chiedere: l’OTP non si dà a nessuno."
           }
         ],
+        "code": "C02-L06-Q5",
+        "each": true,
         "explain": "Se la banca rifiuta o non risponde, c’è il reclamo e poi il ricorso all’Arbitro Bancario Finanziario (ABF). Se sei minorenne, avvisa subito un genitore o chi ha il conto con te.",
         "variants": [
           {
+            "code": "C02-L06-RC",
             "type": "scelta",
             "mentor": "Hai perso il telefono con l’app della banca. Quale è il primo passo?",
             "table": null,
@@ -4073,20 +4319,21 @@ export const LESSONS = {
               {
                 "text": "Aspettare una settimana",
                 "right": false,
-                "why": "Prima si ferma il danno."
+                "why": "Ogni ora che aspetti, l’accesso resta aperto a chi ha il telefono."
               },
               {
                 "text": "Cambiare la foto profilo",
                 "right": false,
-                "why": "Prima si ferma il danno."
+                "why": "La foto profilo non protegge niente."
               },
               {
                 "text": "Ordinare un telefono nuovo",
                 "right": false,
-                "why": "Prima si ferma il danno."
+                "why": "Un telefono nuovo non ferma chi ha in mano quello perso."
               }
             ],
-            "explain": "L’altro errore: aspettare qualche giorno per «vedere se i soldi tornano» prima di avvisare la banca."
+            "explain": "L’altro errore: aspettare qualche giorno per «vedere se i soldi tornano» prima di avvisare la banca.",
+            "each": true
           }
         ]
       },
@@ -4101,12 +4348,12 @@ export const LESSONS = {
           {
             "text": "Sì: 80 € sono pochi",
             "right": false,
-            "why": "Dopo una frode conta la velocità: prima si blocca, poi si avvisa la banca, poi si denuncia; e chi presta il proprio conto per «guadagni facili» rischia lui."
+            "why": "Una cifra piccola è proprio l’esca per farti accettare."
           },
           {
             "text": "Sì, ma solo se lo conosci",
             "right": false,
-            "why": "Dopo una frode conta la velocità: prima si blocca, poi si avvisa la banca, poi si denuncia; e chi presta il proprio conto per «guadagni facili» rischia lui."
+            "why": "Conoscere chi chiede non rende pulito da dove arrivano i soldi."
           },
           {
             "text": "No: non si accetta e si segnala",
@@ -4115,9 +4362,11 @@ export const LESSONS = {
           {
             "text": "Sì, tenendo una parte",
             "right": false,
-            "why": "Dopo una frode conta la velocità: prima si blocca, poi si avvisa la banca, poi si denuncia; e chi presta il proprio conto per «guadagni facili» rischia lui."
+            "why": "Tenere una parte è proprio il meccanismo del money mule."
           }
         ],
+        "code": "C02-L06-Q6",
+        "each": true,
         "explain": "C’è poi la truffa dei money mule (in italiano, «muli»): ti propongono, di solito sui social, di ricevere soldi sul tuo conto e di girarli o prelevarli, tenendo una percentuale."
       },
       {
@@ -4131,12 +4380,12 @@ export const LESSONS = {
           {
             "text": "Sì: apro il link e poi decido",
             "right": false,
-            "why": "No, verifica dall’app o dal sito."
+            "why": "Aprire il link per controllare è già rischioso: basta un tocco."
           },
           {
             "text": "Sì: rispondo con i dati che chiedono",
             "right": false,
-            "why": "No, verifica dall’app o dal sito."
+            "why": "Rispondere con i dati è dare al truffatore quello che cerca."
           },
           {
             "text": "No: verifico dall’app o dal sito",
@@ -4145,9 +4394,11 @@ export const LESSONS = {
           {
             "text": "Sì, ma solo da un altro telefono",
             "right": false,
-            "why": "No, verifica dall’app o dal sito."
+            "why": "Cambiare telefono non cambia il link: il rischio è lo stesso."
           }
         ],
+        "code": "C02-L06-Q7",
+        "each": true,
         "explain": "Per le operazioni non autorizzate, la regola è che la banca deve di norma rimborsare entro la giornata lavorativa successiva alla richiesta."
       }
     ],
@@ -4182,6 +4433,7 @@ export const LESSONS = {
           "6 con un dado"
         ],
         "why": "Due teste di fila = ½ × ½ = 25%, più probabile di un 6 con un dado (1/6 ≈ 16,7%).",
+        "code": "C03-L01-Q1",
         "theory": "Un gioco in cui paghi per avere una probabilità di vincere ha un valore atteso: quanto ti restituisce in media ogni volta che paghi. Se ti restituisce meno di quanto paghi, nel lungo periodo perdi, anche se ogni singola partita può andare bene.",
         "explain": "Se esce testa cinque volte di fila, al sesto lancio la probabilità di testa è ancora 50%. Il valore atteso si calcola moltiplicando ogni possibile risultato per la sua probabilità e sommando."
       },
@@ -4203,6 +4455,7 @@ export const LESSONS = {
             "right": true
           }
         ],
+        "code": "C03-L01-Q2",
         "explain": "Con una moneta, testa ha probabilità 50%. Gli eventi come il lancio di un dado o di una moneta sono indipendenti: il lancio successivo non dipende da quelli passati."
       },
       {
@@ -4216,12 +4469,12 @@ export const LESSONS = {
           {
             "text": "Probabilità 4%; ritorno medio 20 €; vinci 17 €",
             "right": false,
-            "why": "4/40 = 10%; 20 × 0,10 = 2 €; 2 − 3 = −1 € a gioco."
+            "why": "Controlla la frazione: le carte buone sono 4 su 40. E 20 € è il premio, non quanto ti torna in media a ogni gioco."
           },
           {
             "text": "Probabilità 10%; ritorno medio 20 €; vinci 17 €",
             "right": false,
-            "why": "4/40 = 10%; 20 × 0,10 = 2 €; 2 − 3 = −1 € a gioco."
+            "why": "20 € lo prendi solo se peschi l’asso: il ritorno medio va pesato per la probabilità di pescarlo."
           },
           {
             "text": "Probabilità 10%; ritorno medio 2 €; perdi 1 € a gioco",
@@ -4230,12 +4483,15 @@ export const LESSONS = {
           {
             "text": "Probabilità 25%; ritorno medio 5 €; vinci 2 €",
             "right": false,
-            "why": "4/40 = 10%; 20 × 0,10 = 2 €; 2 − 3 = −1 € a gioco."
+            "why": "Il 25% sarebbe 4 carte su 16, non su 40: ricalcola la probabilità e poi il ritorno."
           }
         ],
+        "code": "C03-L01-Q3",
+        "each": true,
         "explain": "Se un gioco costa 2 € e con probabilità 1/6 ti dà 9 € (altrimenti niente), il ritorno medio è 9 × 1/6 = 1,50 €.",
         "variants": [
           {
+            "code": "C03-L01-RA",
             "type": "scelta",
             "mentor": "Estrai una carta da un mazzo di 40: vinci 10 € se è un asso (4 carte), pagando 2 €. Valore atteso del ritorno?",
             "table": null,
@@ -4243,24 +4499,25 @@ export const LESSONS = {
               {
                 "text": "10 €",
                 "right": false,
-                "why": "4/40 × 10 = 1 €."
+                "why": "10 € lo prendi solo se peschi l’asso: va pesato per la probabilità di pescarlo, che è molto più bassa di uno su uno."
               },
               {
                 "text": "0,40 €",
                 "right": false,
-                "why": "4/40 × 10 = 1 €."
+                "why": "0,40 è 4 diviso 10: il mazzo ha 40 carte, e poi la probabilità va moltiplicata per il premio."
               },
               {
                 "text": "4 €",
                 "right": false,
-                "why": "4/40 × 10 = 1 €."
+                "why": "Il ritorno medio è il premio pesato per la probabilità: ricontrolla di aver diviso le 4 carte per tutte le 40."
               },
               {
                 "text": "1 €",
                 "right": true
               }
             ],
-            "explain": "Una puntata di 1 € su un singolo numero paga 35 € più la puntata restituita: valore atteso = (1/37) × 36 € = 0,973 €."
+            "explain": "Una puntata di 1 € su un singolo numero paga 35 € più la puntata restituita: valore atteso = (1/37) × 36 € = 0,973 €.",
+            "each": true
           }
         ]
       },
@@ -4279,22 +4536,25 @@ export const LESSONS = {
           {
             "text": "Spendi 90 €, ritorno atteso 90 €, perdita 0 €",
             "right": false,
-            "why": "30 × 3 = 90; 30 × 2 = 60; 90 − 60 = 30 €."
+            "why": "Spendere 90 € va bene, ma tornarti 90 € vorrebbe dire un gioco alla pari: ogni partita ti restituisce meno di 3 €."
           },
           {
             "text": "Spendi 60 €, ritorno atteso 30 €, perdita 30 €",
             "right": false,
-            "why": "30 × 3 = 90; 30 × 2 = 60; 90 − 60 = 30 €."
+            "why": "Qui hai contato 2 € a partita come spesa, ma a partita paghi 3 €: la spesa totale non torna."
           },
           {
             "text": "Spendi 30 €, ritorno atteso 60 €, vinci 30 €",
             "right": false,
-            "why": "30 × 3 = 90; 30 × 2 = 60; 90 − 60 = 30 €."
+            "why": "Hai contato 1 € a partita di spesa, ma ne paghi 3; e un ritorno doppio della spesa sarebbe un gioco che regala soldi."
           }
         ],
+        "code": "C03-L01-Q4",
+        "each": true,
         "explain": "Perdita media: 0,027 € per euro, circa 2,7%. Il vantaggio del banco è un fatto aritmetico, verificabile con una calcolatrice: non è un’opinione.",
         "variants": [
           {
+            "code": "C03-L01-RB",
             "type": "scelta",
             "mentor": "Un gioco costa 4 € e restituisce in media 3,20 €. Quanto perdi in media in 25 giocate?",
             "table": null,
@@ -4302,7 +4562,7 @@ export const LESSONS = {
               {
                 "text": "80 €",
                 "right": false,
-                "why": "25 × 0,80 = 20 €."
+                "why": "80 € sono 25 giocate × 3,20 €: è quello che ti torna in media, non quello che perdi."
               },
               {
                 "text": "20 €",
@@ -4311,15 +4571,16 @@ export const LESSONS = {
               {
                 "text": "100 €",
                 "right": false,
-                "why": "25 × 0,80 = 20 €."
+                "why": "100 € è quanto spendi in 25 giocate: ma in media ne recuperi una parte, quindi la perdita è minore."
               },
               {
                 "text": "3,20 €",
                 "right": false,
-                "why": "25 × 0,80 = 20 €."
+                "why": "3,20 € è il ritorno medio di una giocata: la domanda chiede la perdita su 25 giocate, non il ritorno su una."
               }
             ],
-            "explain": "Se un gioco costa 2 € e con probabilità 1/6 ti dà 9 € (altrimenti niente), il ritorno medio è 9 × 1/6 = 1,50 €."
+            "explain": "Se un gioco costa 2 € e con probabilità 1/6 ti dà 9 € (altrimenti niente), il ritorno medio è 9 × 1/6 = 1,50 €.",
+            "each": true
           }
         ]
       },
@@ -4334,12 +4595,12 @@ export const LESSONS = {
           {
             "text": "Spendi 260 €, ritorno atteso 260 €, perdita 0 €",
             "right": false,
-            "why": "5 × 52 = 260; × 0,90 = 234; perdita 26 €."
+            "why": "Con un ritorno di 90 centesimi per euro non sei alla pari: ogni euro giocato ne restituisce meno di uno."
           },
           {
             "text": "Spendi 234 €, ritorno 260 €, vinci 26 €",
             "right": false,
-            "why": "5 × 52 = 260; × 0,90 = 234; perdita 26 €."
+            "why": "Hai scambiato spesa e ritorno: la spesa è quello che giochi, il ritorno è quello che ti torna, ed è meno."
           },
           {
             "text": "Spendi 260 €, ritorno atteso 234 €, perdita attesa 26 €",
@@ -4348,12 +4609,15 @@ export const LESSONS = {
           {
             "text": "Spendi 260 €, ritorno 90 €, perdita 170 €",
             "right": false,
-            "why": "5 × 52 = 260; × 0,90 = 234; perdita 26 €."
+            "why": "90 sono i centesimi per euro, non gli euro di tutto l’anno: il ritorno va calcolato su tutto quello che giochi."
           }
         ],
+        "code": "C03-L01-Q5",
+        "each": true,
         "explain": "Hai pagato 2 € per riavere in media 1,50 €: perdi in media 0,50 € a tiro, il 25% di quello che paghi. Quella quota che resta a chi organizza il gioco è il vantaggio del banco (in inglese house edge).",
         "variants": [
           {
+            "code": "C03-L01-RC",
             "type": "scelta",
             "mentor": "Un gratta e vinci da 5 € ha ritorno medio 70%. In 12 biglietti, perdita attesa?",
             "table": null,
@@ -4361,7 +4625,7 @@ export const LESSONS = {
               {
                 "text": "60 €",
                 "right": false,
-                "why": "60 × 0,30 = 18 €."
+                "why": "60 € è tutto quello che spendi in 12 biglietti, ma una parte ti torna indietro: la perdita è solo la differenza."
               },
               {
                 "text": "18 €",
@@ -4370,15 +4634,16 @@ export const LESSONS = {
               {
                 "text": "42 €",
                 "right": false,
-                "why": "60 × 0,30 = 18 €."
+                "why": "42 € è quanto ti torna in media su 60 €, non quanto perdi: la perdita è l’altra parte."
               },
               {
                 "text": "3,50 €",
                 "right": false,
-                "why": "60 × 0,30 = 18 €."
+                "why": "3,50 € è il ritorno medio di un biglietto: la domanda chiede la perdita su 12 biglietti."
               }
             ],
-            "explain": "Perdita media: 0,027 € per euro, circa 2,7%. Il vantaggio del banco è un fatto aritmetico, verificabile con una calcolatrice: non è un’opinione."
+            "explain": "Perdita media: 0,027 € per euro, circa 2,7%. Il vantaggio del banco è un fatto aritmetico, verificabile con una calcolatrice: non è un’opinione.",
+            "each": true
           }
         ]
       },
@@ -4393,7 +4658,7 @@ export const LESSONS = {
           {
             "text": "A è il gioco migliore: ha un valore atteso più alto",
             "right": false,
-            "why": "Entrambi hanno valore atteso 1,60 € su 2 €, cioè una perdita media di 0,40 € a gioco; cambia la variabilità: in 10 partite 0,8¹⁰ ≈ 10,7% di non vincere mai con A contro 0,98¹⁰ ≈ 81,7% con B."
+            "why": "Se il valore atteso è uguale, A non può essere migliore per questo motivo: la domanda parte proprio da lì."
           },
           {
             "text": "B è più rischioso: lunghi periodi senza vincere",
@@ -4402,14 +4667,16 @@ export const LESSONS = {
           {
             "text": "B è il gioco migliore: il premio è più alto",
             "right": false,
-            "why": "Entrambi hanno valore atteso 1,60 € su 2 €, cioè una perdita media di 0,40 € a gioco; cambia la variabilità: in 10 partite 0,8¹⁰ ≈ 10,7% di non vincere mai con A contro 0,98¹⁰ ≈ 81,7% con B."
+            "why": "Il premio alto va pesato per la probabilità di prenderlo: il testo dice che in media i due giochi rendono lo stesso."
           },
           {
             "text": "Cambia il valore atteso: A rende di più di B",
             "right": false,
-            "why": "Entrambi hanno valore atteso 1,60 € su 2 €, cioè una perdita media di 0,40 € a gioco; cambia la variabilità: in 10 partite 0,8¹⁰ ≈ 10,7% di non vincere mai con A contro 0,98¹⁰ ≈ 81,7% con B."
+            "why": "Qui il valore atteso è già dato come uguale, quindi a cambiare è qualcos’altro nell’esperienza di chi gioca."
           }
         ],
+        "code": "C03-L01-Q6",
+        "each": true,
         "explain": "Un investimento ha un rendimento atteso che deriva da qualcosa di produttivo (un’azienda che fa utili, un prestito che paga interessi); in un gioco a probabilità fissa il valore atteso per chi gioca è negativo per costruzione, perché deve coprire i premi, i costi e i guadagni di chi lo gestisce."
       },
       {
@@ -4423,7 +4690,7 @@ export const LESSONS = {
           {
             "text": "30 ore",
             "right": false,
-            "why": "30 ÷ 8 = 3,75 ore di lavoro."
+            "why": "30 ore vorrebbe dire guadagnare 1 € l’ora: qui si guadagnano 8 € l’ora, quindi le ore sono molte meno."
           },
           {
             "text": "3,75 ore",
@@ -4432,14 +4699,16 @@ export const LESSONS = {
           {
             "text": "8 ore",
             "right": false,
-            "why": "30 ÷ 8 = 3,75 ore di lavoro."
+            "why": "8 € è la paga di una sola ora: per arrivare a 30 € ne serve più di una."
           },
           {
             "text": "0,27 ore",
             "right": false,
-            "why": "30 ÷ 8 = 3,75 ore di lavoro."
+            "why": "Hai diviso 8 per 30 e non 30 per 8: le ore servono a coprire i 30 €, non il contrario."
           }
         ],
+        "code": "C03-L01-Q7",
+        "each": true,
         "explain": "Una puntata di 1 € su un singolo numero paga 35 € più la puntata restituita: valore atteso = (1/37) × 36 € = 0,973 €."
       }
     ],
@@ -4487,9 +4756,9 @@ export const LESSONS = {
             "why": "Il cervello non calcola il valore atteso: reagisce a emozioni e schemi."
           }
         ],
+        "code": "C03-L02-Q1",
         "theory": "Il cervello non calcola il valore atteso: reagisce a emozioni e schemi. Le trappole mentali spingono a giocare anche quando i numeri dicono il contrario, e i giochi sono costruiti per farle scattare.",
-        "explain": "La rincorsa delle perdite è giocare di più per «rifarsi». È il costo affondato in forma di comportamento: chi ha perso 20 € ne rigioca 20 e, se il gioco restituisce meno di quanto costa, in media perde altro denaro.",
-        "help": "Tocca una voce a sinistra, poi la sua a destra."
+        "explain": "La rincorsa delle perdite è giocare di più per «rifarsi». È il costo affondato in forma di comportamento: chi ha perso 20 € ne rigioca 20 e, se il gioco restituisce meno di quanto costa, in media perde altro denaro."
       },
       {
         "n": 2,
@@ -4509,6 +4778,7 @@ export const LESSONS = {
             "right": true
           }
         ],
+        "code": "C03-L02-Q2",
         "explain": "La quasi-vincita (near miss) è il risultato che sembra vicinissimo alla vittoria: due simboli uguali su tre, un numero sbagliato per una cifra."
       },
       {
@@ -4522,26 +4792,29 @@ export const LESSONS = {
           {
             "text": "Circa 88,6% di non trovarla in 6; al settimo la probabilità sale al 14%",
             "right": false,
-            "why": "0,98⁶ ≈ 88,6%; ogni pacchetto ha comunque il 2%."
+            "why": "Sommare 2% sette volte dà 14%, ma i pacchetti non si sommano: il settimo non sa nulla dei sei prima."
           },
           {
             "text": "Circa 12% di non trovarla in 6; al settimo resta 2%",
             "right": false,
-            "why": "0,98⁶ ≈ 88,6%; ogni pacchetto ha comunque il 2%."
+            "why": "12% è 6 volte 2%: somma le probabilità di trovarla invece di moltiplicare quelle di non trovarla a ogni pacchetto."
           },
           {
             "text": "Circa 98% di non trovarla in 6; al settimo sale al 100%",
             "right": false,
-            "why": "0,98⁶ ≈ 88,6%; ogni pacchetto ha comunque il 2%."
+            "why": "98% vale per un solo pacchetto: in 6 si moltiplica per sé stesso, e nessun pacchetto arriva mai al 100%."
           },
           {
             "text": "Circa 88,6% di non trovarla in 6; al settimo pacchetto la probabilità resta 2%",
             "right": true
           }
         ],
+        "code": "C03-L02-Q3",
+        "each": true,
         "explain": null,
         "variants": [
           {
+            "code": "C03-L02-RA",
             "type": "scelta",
             "mentor": "Hai perso 10 € in un gioco e vuoi rigiocarne 10 per «rifarti». Quale trappola è?",
             "table": null,
@@ -4549,12 +4822,12 @@ export const LESSONS = {
               {
                 "text": "Costo affondato",
                 "right": false,
-                "why": "Rigiocare per recuperare è inseguire le perdite."
+                "why": "Il costo affondato è restare perché hai già speso: qui la spinta è un’altra, cioè voler riavere subito i 10 €."
               },
               {
                 "text": "Fallacia del giocatore",
                 "right": false,
-                "why": "Rigiocare per recuperare è inseguire le perdite."
+                "why": "La fallacia del giocatore è credere che dopo una serie storta la sorte debba girare: qui non c’è nessuna serie."
               },
               {
                 "text": "Rincorsa delle perdite",
@@ -4563,10 +4836,11 @@ export const LESSONS = {
               {
                 "text": "Quasi-vincita",
                 "right": false,
-                "why": "Rigiocare per recuperare è inseguire le perdite."
+                "why": "La quasi-vincita nasce quando manca poco a vincere: qui non c’è nessun «quasi», c’è solo una perdita da riavere."
               }
             ],
-            "explain": "La rincorsa delle perdite è giocare di più per «rifarsi». È il costo affondato in forma di comportamento: chi ha perso 20 € ne rigioca 20 e, se il gioco restituisce meno di quanto costa, in media perde altro denaro."
+            "explain": "La rincorsa delle perdite è giocare di più per «rifarsi». È il costo affondato in forma di comportamento: chi ha perso 20 € ne rigioca 20 e, se il gioco restituisce meno di quanto costa, in media perde altro denaro.",
+            "each": true
           }
         ]
       },
@@ -4581,12 +4855,12 @@ export const LESSONS = {
           {
             "text": "2 pacchetti, cioè 4 € in media",
             "right": false,
-            "why": "1 ÷ 0,02 = 50 pacchetti × 2 € = 100 €; la variabilità è grande: in 50 pacchetti la trova solo circa il 63,6%."
+            "why": "2 è la percentuale, non il numero di pacchetti: con 2 probabilità su 100 la carta arriva dopo molti più pacchetti."
           },
           {
             "text": "20 pacchetti, cioè 40 € in media",
             "right": false,
-            "why": "1 ÷ 0,02 = 50 pacchetti × 2 € = 100 €; la variabilità è grande: in 50 pacchetti la trova solo circa il 63,6%."
+            "why": "20 pacchetti darebbero una probabilità del 5% per pacchetto, non del 2%: ricontrolla l’inverso della probabilità."
           },
           {
             "text": "50 pacchetti, cioè 100 € in media",
@@ -4595,12 +4869,15 @@ export const LESSONS = {
           {
             "text": "200 pacchetti, cioè 400 € in media",
             "right": false,
-            "why": "1 ÷ 0,02 = 50 pacchetti × 2 € = 100 €; la variabilità è grande: in 50 pacchetti la trova solo circa il 63,6%."
+            "why": "200 pacchetti sarebbero una probabilità dello 0,5% per pacchetto: la carta è meno rara di così."
           }
         ],
+        "code": "C03-L02-Q4",
+        "each": true,
         "explain": "Il costo affondato è il denaro già speso e non recuperabile: «ho già messo 30 €, non posso smettere ora». La decisione corretta si basa solo su quello che succede da adesso in poi: quanto costa il prossimo tentativo e cosa ci si può aspettare.",
         "variants": [
           {
+            "code": "C03-L02-RB",
             "type": "scelta",
             "mentor": "«Ho già pagato tre mesi di abbonamento, non lo disdico ora». Quale trappola?",
             "table": null,
@@ -4608,24 +4885,25 @@ export const LESSONS = {
               {
                 "text": "Quasi-vincita",
                 "right": false,
-                "why": "I soldi già spesi non tornano indietro."
+                "why": "La quasi-vincita c’entra con un «ci è mancato poco» a vincere: qui non stai per vincere niente, guardi a quanto hai già pagato."
               },
               {
                 "text": "Fallacia del giocatore",
                 "right": false,
-                "why": "I soldi già spesi non tornano indietro."
+                "why": "La fallacia del giocatore riguarda il credere che il caso debba girare dopo una serie: qui non c’è nessun caso, c’è un abbonamento."
               },
               {
                 "text": "Nessuna",
                 "right": false,
-                "why": "I soldi già spesi non tornano indietro."
+                "why": "Una trappola c’è: ragionare su quanto hai già pagato e non su quello che ti serve da qui in avanti."
               },
               {
                 "text": "Costo affondato",
                 "right": true
               }
             ],
-            "explain": "Il costo affondato è il denaro già speso e non recuperabile: «ho già messo 30 €, non posso smettere ora». La decisione corretta si basa solo su quello che succede da adesso in poi: quanto costa il prossimo tentativo e cosa ci si può aspettare."
+            "explain": "Il costo affondato è il denaro già speso e non recuperabile: «ho già messo 30 €, non posso smettere ora». La decisione corretta si basa solo su quello che succede da adesso in poi: quanto costa il prossimo tentativo e cosa ci si può aspettare.",
+            "each": true
           }
         ]
       },
@@ -4640,7 +4918,7 @@ export const LESSONS = {
           {
             "text": "20 €",
             "right": false,
-            "why": "La seconda puntata restituisce in media 15 €: perdi altri 5 €, totale 20 + 5 = 25 €."
+            "why": "20 € sono i soldi già persi: ora devi aggiungere quello che perdi in media con la nuova puntata."
           },
           {
             "text": "25 €",
@@ -4649,17 +4927,20 @@ export const LESSONS = {
           {
             "text": "5 €",
             "right": false,
-            "why": "La seconda puntata restituisce in media 15 €: perdi altri 5 €, totale 20 + 5 = 25 €."
+            "why": "5 € è solo la perdita attesa della seconda puntata: i 20 € di prima li hai già persi e vanno contati."
           },
           {
             "text": "40 €",
             "right": false,
-            "why": "La seconda puntata restituisce in media 15 €: perdi altri 5 €, totale 20 + 5 = 25 €."
+            "why": "40 € sarebbe perdere tutta la seconda puntata oltre ai 20 già persi, ma il gioco ti restituisce in media 75 centesimi per euro."
           }
         ],
+        "code": "C03-L02-Q5",
+        "each": true,
         "explain": "Per questo accettiamo un rischio maggiore pur di non «chiudere in perdita». Pensare che basti «conoscere le trappole» per non cadere.",
         "variants": [
           {
+            "code": "C03-L02-RC",
             "type": "scelta",
             "mentor": "Dopo cinque rossi di fila: «ora per forza il nero». Quale trappola?",
             "table": null,
@@ -4667,24 +4948,25 @@ export const LESSONS = {
               {
                 "text": "Costo affondato",
                 "right": false,
-                "why": "Ogni giro è indipendente."
+                "why": "Il costo affondato parla di soldi già spesi che ti tengono lì: qui conta l’idea che il nero debba uscire."
               },
               {
                 "text": "Rincorsa",
                 "right": false,
-                "why": "Ogni giro è indipendente."
+                "why": "La rincorsa è giocare per recuperare delle perdite: qui la frase parla del prossimo giro, non di riavere soldi."
               },
               {
                 "text": "Quasi-vincita",
                 "right": false,
-                "why": "Ogni giro è indipendente."
+                "why": "La quasi-vincita è quando manca poco a vincere: qui si parla di una serie di rossi e di cosa uscirà dopo."
               },
               {
                 "text": "Fallacia del giocatore",
                 "right": true
               }
             ],
-            "explain": "La fallacia del giocatore è credere che un evento casuale «debba» compensare quelli passati: dopo cinque rossi, «ora tocca al nero»."
+            "explain": "La fallacia del giocatore è credere che un evento casuale «debba» compensare quelli passati: dopo cinque rossi, «ora tocca al nero».",
+            "each": true
           }
         ]
       },
@@ -4699,12 +4981,12 @@ export const LESSONS = {
           {
             "text": "Continuo, altrimenti i 12 € sono sprecati",
             "right": false,
-            "why": "Il costo affondato non si recupera. Anche continuare solo fino a un limite deciso prima è accettabile, ma non per «rifarsi»."
+            "why": "Continuare per non «sprecare» i 12 € vuol dire ragionare su soldi già spariti: ora ti costa solo il prossimo pacchetto."
           },
           {
             "text": "Continuo finché non esce: ormai è più probabile",
             "right": false,
-            "why": "Il costo affondato non si recupera. Anche continuare solo fino a un limite deciso prima è accettabile, ma non per «rifarsi»."
+            "why": "Ogni pacchetto ha sempre la stessa probabilità: dopo tanti tentativi a vuoto non diventa più probabile, e intanto spendi altri soldi."
           },
           {
             "text": "Mi fermo e uso i 2 € per altro: i 12 € spesi sono persi in ogni caso",
@@ -4713,9 +4995,11 @@ export const LESSONS = {
           {
             "text": "Continuo senza limite, tanto il prossimo pacchetto è quello giusto",
             "right": false,
-            "why": "Il costo affondato non si recupera. Anche continuare solo fino a un limite deciso prima è accettabile, ma non per «rifarsi»."
+            "why": "Senza limite e con la certezza che il prossimo sia buono, rischi di spendere molto più dei 12 €: il pacchetto giusto non è mai garantito."
           }
         ],
+        "code": "C03-L02-Q6",
+        "each": true,
         "explain": "Non è una vittoria, e non dice nulla sulla prossima volta, ma viene vissuta come «quasi» e fa venire voglia di riprovare."
       },
       {
@@ -4729,12 +5013,12 @@ export const LESSONS = {
           {
             "text": "30 €",
             "right": false,
-            "why": "30 × 0,02 = 0,60 €, contro 2 € pagati: ritorno del 30% su quella parte."
+            "why": "30 € lo vale la carta, ma esce solo una volta su 50: il valore va pesato per la probabilità."
           },
           {
             "text": "2 €",
             "right": false,
-            "why": "30 × 0,02 = 0,60 €, contro 2 € pagati: ritorno del 30% su quella parte."
+            "why": "2 € è il prezzo del pacchetto, non il valore atteso del contenuto raro: sono due numeri diversi."
           },
           {
             "text": "0,60 €",
@@ -4743,9 +5027,11 @@ export const LESSONS = {
           {
             "text": "0,02 €",
             "right": false,
-            "why": "30 × 0,02 = 0,60 €, contro 2 € pagati: ritorno del 30% su quella parte."
+            "why": "0,02 è la probabilità scritta in decimale: manca di moltiplicarla per il valore della carta."
           }
         ],
+        "code": "C03-L02-Q7",
+        "each": true,
         "explain": null
       }
     ],
@@ -4779,6 +5065,7 @@ export const LESSONS = {
           "Scommessa con ritorno 94,6% (esempio)"
         ],
         "why": "Un ritorno più alto significa perdita media più bassa, non assenza di perdita.",
+        "code": "C03-L03-Q1",
         "theory": "Ogni gioco, legale o no, ha una percentuale di ritorno (payout) decisa a monte: la parte che non torna ai giocatori finisce a chi lo organizza, allo Stato e ai punti vendita. Conoscere il payout permette di calcolare in anticipo la perdita media.",
         "explain": "Una puntata obbligatoria di 2.000 € con ritorno medio 94,6% costa in media 108 € di perdita, più del bonus di 50 €."
       },
@@ -4800,6 +5087,7 @@ export const LESSONS = {
             "right": true
           }
         ],
+        "code": "C03-L03-Q2",
         "explain": "Significa che, su molte giocate, per ogni 100 € puntati tornano in media almeno 65 € (AWP) o 83 € (VLT): la perdita media è al massimo 35 € e 17 € ogni 100 €, ma si tratta di una media su moltissime giocate, non di quello che succede a una persona in una serata."
       },
       {
@@ -4813,7 +5101,7 @@ export const LESSONS = {
           {
             "text": "Spendi 50 €, ritorno atteso 50 €, perdita 0 €",
             "right": false,
-            "why": "5 × 10 = 50; 50 × 0,70 = 35; perdita 15 €."
+            "why": "Un ritorno del 70% vuol dire che il 30% non torna: la perdita non può essere zero."
           },
           {
             "text": "Spendi 50 €, ritorno atteso 35 €, perdita attesa 15 €",
@@ -4822,17 +5110,20 @@ export const LESSONS = {
           {
             "text": "Spendi 35 €, ritorno atteso 50 €, vinci 15 €",
             "right": false,
-            "why": "5 × 10 = 50; 50 × 0,70 = 35; perdita 15 €."
+            "why": "Hai scambiato spesa e ritorno: spendi 50 € e ti torna solo una parte, quindi non puoi vincere."
           },
           {
             "text": "Spendi 50 €, ritorno atteso 15 €, perdita 35 €",
             "right": false,
-            "why": "5 × 10 = 50; 50 × 0,70 = 35; perdita 15 €."
+            "why": "Il 70% è quanto ti torna, non quanto perdi: hai applicato la percentuale dalla parte sbagliata."
           }
         ],
+        "code": "C03-L03-Q3",
+        "each": true,
         "explain": "Con quote 2,00 / 3,40 / 3,80 la somma è 105,7%: il ritorno medio è circa 94,6% (1/1,057). I bonus di benvenuto dei siti online sembrano regali ma hanno condizioni, ad esempio puntare un multiplo dell’importo prima di poter prelevare.",
         "variants": [
           {
+            "code": "C03-L03-RA",
             "type": "scelta",
             "mentor": "Un pacchetto da 2 € ha il 2% di carta rara. In 10 pacchetti quanto spendi?",
             "table": null,
@@ -4840,7 +5131,7 @@ export const LESSONS = {
               {
                 "text": "2 €",
                 "right": false,
-                "why": "10 × 2 = 20 €."
+                "why": "2 € è il prezzo di un solo pacchetto: ne compri 10."
               },
               {
                 "text": "20 €",
@@ -4849,15 +5140,16 @@ export const LESSONS = {
               {
                 "text": "200 €",
                 "right": false,
-                "why": "10 × 2 = 20 €."
+                "why": "Hai moltiplicato per 100 invece che per 10: i pacchetti sono 10."
               },
               {
                 "text": "0,20 €",
                 "right": false,
-                "why": "10 × 2 = 20 €."
+                "why": "0,20 è 2 diviso 10, ma comprando 10 pacchetti la spesa cresce, non scende: va moltiplicata."
               }
             ],
-            "explain": "L’altro errore è considerare i pacchetti dei videogiochi «solo un gioco» perché l’oggetto non è denaro: il denaro per aprirli è vero."
+            "explain": "L’altro errore è considerare i pacchetti dei videogiochi «solo un gioco» perché l’oggetto non è denaro: il denaro per aprirli è vero.",
+            "each": true
           }
         ]
       },
@@ -4876,22 +5168,25 @@ export const LESSONS = {
           {
             "text": "800 € per la vincita da 1.000 €; 320 € per quella da 400 €",
             "right": false,
-            "why": "1.000 − 20% di 500 = 900 €; sotto i 500 € nessuna ritenuta."
+            "why": "La ritenuta è sulla parte oltre 500 €, non su tutta la vincita: così tassi anche i primi 500 €."
           },
           {
             "text": "1.000 € e 400 €: nessuna ritenuta",
             "right": false,
-            "why": "1.000 − 20% di 500 = 900 €; sotto i 500 € nessuna ritenuta."
+            "why": "Una ritenuta c’è: scatta sulla parte che supera 500 €, quindi la vincita da 1.000 € non resta intera."
           },
           {
             "text": "900 € per entrambe",
             "right": false,
-            "why": "1.000 − 20% di 500 = 900 €; sotto i 500 € nessuna ritenuta."
+            "why": "La soglia di 500 € conta anche per la vincita da 400 €: lì la ritenuta non scatta, quindi le due vincite non perdono lo stesso."
           }
         ],
+        "code": "C03-L03-Q4",
+        "each": true,
         "explain": "Su ogni vincita sopra i 500 € lo Stato trattiene il 20% della parte eccedente: una vincita di 1.000 € diventa 900 € netti.",
         "variants": [
           {
+            "code": "C03-L03-RB",
             "type": "scelta",
             "mentor": "Una slot ha payout 80% (dato fittizio). Su 200 € giocati, perdita media?",
             "table": null,
@@ -4903,20 +5198,21 @@ export const LESSONS = {
               {
                 "text": "160 €",
                 "right": false,
-                "why": "200 × 0,20 = 40 €."
+                "why": "160 € è quanto ti torna in media su 200 € giocati, non quanto perdi."
               },
               {
                 "text": "200 €",
                 "right": false,
-                "why": "200 × 0,20 = 40 €."
+                "why": "Con un payout dell'80% una parte dei soldi torna: la perdita media non è tutto quello che giochi."
               },
               {
                 "text": "80 €",
                 "right": false,
-                "why": "200 × 0,20 = 40 €."
+                "why": "80 è la percentuale di ritorno, non un importo: va calcolata sui 200 € e poi si guarda cosa non torna."
               }
             ],
-            "explain": "Significa che, su molte giocate, per ogni 100 € puntati tornano in media almeno 65 € (AWP) o 83 € (VLT): la perdita media è al massimo 35 € e 17 € ogni 100 €, ma si tratta di una media su moltissime giocate, non di quello che succede a una persona in una serata."
+            "explain": "Significa che, su molte giocate, per ogni 100 € puntati tornano in media almeno 65 € (AWP) o 83 € (VLT): la perdita media è al massimo 35 € e 17 € ogni 100 €, ma si tratta di una media su moltissime giocate, non di quello che succede a una persona in una serata.",
+            "each": true
           }
         ]
       },
@@ -4931,12 +5227,12 @@ export const LESSONS = {
           {
             "text": "Somma 100%; ritorno 100%; margine 0%",
             "right": false,
-            "why": "0,500 + 0,294 + 0,263 = 1,057; 1 ÷ 1,057 ≈ 94,6%."
+            "why": "Se la somma fosse 100% il bookmaker non guadagnerebbe niente: le quote servono a lasciargli un margine."
           },
           {
             "text": "Somma 94,6%; ritorno 105,7%; margine −5,4%",
             "right": false,
-            "why": "0,500 + 0,294 + 0,263 = 1,057; 1 ÷ 1,057 ≈ 94,6%."
+            "why": "Hai invertito i due numeri: la somma viene dalle probabilità 1/quota, il ritorno è 1 diviso quella somma."
           },
           {
             "text": "Somma 105,7%; ritorno 94,6%; margine 5,4%",
@@ -4945,12 +5241,15 @@ export const LESSONS = {
           {
             "text": "Somma 105,7%; ritorno 105,7%; margine 5,7%",
             "right": false,
-            "why": "0,500 + 0,294 + 0,263 = 1,057; 1 ÷ 1,057 ≈ 94,6%."
+            "why": "Hai messo lo stesso numero per somma e ritorno, ma il ritorno è 1 diviso la somma: così anche il margine non torna."
           }
         ],
+        "code": "C03-L03-Q5",
+        "each": true,
         "explain": "La quota 2,00 corrisponde a una probabilità implicita del 50% (1/2,00); se si sommano le probabilità implicite di tutti i risultati e si ottiene più di 100%, l’eccesso è il margine del bookmaker.",
         "variants": [
           {
+            "code": "C03-L03-RC",
             "type": "scelta",
             "mentor": "Una vincita da 700 € con ritenuta 20% sulla parte oltre 500 €: quanto resta?",
             "table": null,
@@ -4958,7 +5257,7 @@ export const LESSONS = {
               {
                 "text": "560 €",
                 "right": false,
-                "why": "700 − 20% di 200 = 660 €."
+                "why": "Hai tassato tutti i 700 €, ma la ritenuta è solo sulla parte oltre 500 €."
               },
               {
                 "text": "660 €",
@@ -4967,15 +5266,16 @@ export const LESSONS = {
               {
                 "text": "700 €",
                 "right": false,
-                "why": "700 − 20% di 200 = 660 €."
+                "why": "Una ritenuta c’è: scatta sulla parte che supera 500 €, quindi la vincita non resta intera."
               },
               {
                 "text": "600 €",
                 "right": false,
-                "why": "700 − 20% di 200 = 660 €."
+                "why": "Hai calcolato il 20% su 500 €, cioè sulla soglia: va calcolato sulla parte che la supera."
               }
             ],
-            "explain": "Su ogni vincita sopra i 500 € lo Stato trattiene il 20% della parte eccedente: una vincita di 1.000 € diventa 900 € netti."
+            "explain": "Su ogni vincita sopra i 500 € lo Stato trattiene il 20% della parte eccedente: una vincita di 1.000 € diventa 900 € netti.",
+            "each": true
           }
         ]
       },
@@ -4990,23 +5290,25 @@ export const LESSONS = {
           {
             "text": "Accetto: 50 € gratis sono un guadagno sicuro",
             "right": false,
-            "why": "Con ritorno medio 94,6% su 2.000 € di puntate la perdita attesa è circa 108 €, più del bonus; e il gioco online è vietato ai minorenni. Si declina e si controlla sempre la condizione di prelievo."
+            "why": "Il bonus non è tuo finché non punti 2.000 €: durante quelle puntate perdi in media, quindi non è un guadagno sicuro."
           },
           {
             "text": "Accetto, ma punto solo 100 € per non rischiare",
             "right": false,
-            "why": "Con ritorno medio 94,6% su 2.000 € di puntate la perdita attesa è circa 108 €, più del bonus; e il gioco online è vietato ai minorenni. Si declina e si controlla sempre la condizione di prelievo."
+            "why": "Puntare solo 100 € non ti fa prelevare: il bonus resta bloccato finché non arrivi alle puntate richieste."
           },
           {
             "text": "Accetto: se l’amico è maggiorenne, posso giocare anch’io",
             "right": false,
-            "why": "Con ritorno medio 94,6% su 2.000 € di puntate la perdita attesa è circa 108 €, più del bonus; e il gioco online è vietato ai minorenni. Si declina e si controlla sempre la condizione di prelievo."
+            "why": "L’età dell’amico non conta: il divieto di giocare online vale per te se sei minorenne."
           },
           {
             "text": "Declino: perdita attesa di circa 108 €, più del bonus",
             "right": true
           }
         ],
+        "code": "C03-L03-Q6",
+        "each": true,
         "explain": "In Italia il gioco con vincite in denaro è vietato ai minorenni. Gli adulti possono giocare solo a giochi autorizzati dall’Agenzia delle Dogane e dei Monopoli (ADM)."
       },
       {
@@ -5020,23 +5322,25 @@ export const LESSONS = {
           {
             "text": "La fallacia del giocatore",
             "right": false,
-            "why": "La quasi-vincita: non cambia la probabilità del prossimo tentativo."
+            "why": "La fallacia del giocatore riguarda le serie di risultati e cosa dovrebbe uscire dopo: qui il messaggio punta su un «quasi»."
           },
           {
             "text": "Il costo affondato",
             "right": false,
-            "why": "La quasi-vincita: non cambia la probabilità del prossimo tentativo."
+            "why": "Il costo affondato spinge a continuare per i soldi già spesi: il messaggio qui parla di essere arrivati vicini."
           },
           {
             "text": "La rincorsa delle perdite",
             "right": false,
-            "why": "La quasi-vincita: non cambia la probabilità del prossimo tentativo."
+            "why": "La rincorsa è giocare per riavere i soldi persi: qui il messaggio non cita perdite ma uno scarto minimo."
           },
           {
             "text": "La quasi-vincita",
             "right": true
           }
         ],
+        "code": "C03-L03-Q7",
+        "each": true,
         "explain": "L’autorizzazione dice che il gioco è regolare, non che restituisca più di quanto costa. L’altro errore è considerare i pacchetti dei videogiochi «solo un gioco» perché l’oggetto non è denaro: il denaro per aprirli è vero."
       }
     ],
@@ -5070,19 +5374,21 @@ export const LESSONS = {
           {
             "text": "Solo a)",
             "right": false,
-            "why": "Il punto è il controllo: giocare ogni tanto con gli amici senza soldi non è di per sé un segnale."
+            "why": "Giocare ogni tanto con gli amici, senza soldi, non è il problema: il punto è il controllo, non il fatto di giocare."
           },
           {
             "text": "a) e b)",
             "right": false,
-            "why": "Il punto è il controllo: giocare ogni tanto con gli amici senza soldi non è di per sé un segnale."
+            "why": "Mentire ai genitori è un segnale, ma con a) hai incluso un gioco senza soldi con gli amici, dove nessuno perde il controllo."
           },
           {
             "text": "Nessuna",
             "right": false,
-            "why": "Il punto è il controllo: giocare ogni tanto con gli amici senza soldi non è di per sé un segnale."
+            "why": "Alcune di queste situazioni mostrano che il gioco sta sfuggendo di mano: guarda soprattutto soldi, bugie e pensieri fissi."
           }
         ],
+        "code": "C03-L04-Q1",
+        "each": true,
         "theory": "Il problema non sta nell’importo in sé ma nella perdita di controllo: quando il gioco prende tempo, soldi e pensieri a scapito del resto, è il momento di parlarne.",
         "explain": "Giocare con soldi (o spendere in giochi con pacchetti a sorpresa) può diventare un problema anche senza perdite enormi."
       },
@@ -5104,6 +5410,7 @@ export const LESSONS = {
             "right": true
           }
         ],
+        "code": "C03-L04-Q2",
         "explain": "Pensare «smetto quando voglio» o «non ho un problema perché gioco poco». Il controllo si misura con i fatti: riesci a fermarti al limite che ti eri dato?"
       },
       {
@@ -5117,7 +5424,7 @@ export const LESSONS = {
           {
             "text": "15 €",
             "right": false,
-            "why": "15 × 52 = 780 €."
+            "why": "15 € è la spesa di una sola settimana: la domanda parla di 52 settimane."
           },
           {
             "text": "780 €",
@@ -5126,17 +5433,20 @@ export const LESSONS = {
           {
             "text": "520 €",
             "right": false,
-            "why": "15 × 52 = 780 €."
+            "why": "520 è 10 per 52: ricontrolla la cifra che moltiplichi, perché Marco spende 15 € a settimana."
           },
           {
             "text": "390 €",
             "right": false,
-            "why": "15 × 52 = 780 €."
+            "why": "390 è 15 per 26, cioè mezzo anno: le settimane sono 52."
           }
         ],
+        "code": "C03-L04-Q3",
+        "each": true,
         "explain": "Una spesa piccola ma regolare diventa grande sull’anno: 15 € a settimana sono 780 € in 52 settimane: con una paghetta di 40 € al mese (480 € l’anno) non basterebbero.",
         "variants": [
           {
+            "code": "C03-L04-RA",
             "type": "scelta",
             "mentor": "Un amico mente sui soldi spesi per i giochi. Che segnale è?",
             "table": null,
@@ -5148,20 +5458,21 @@ export const LESSONS = {
               {
                 "text": "Un segnale normale",
                 "right": false,
-                "why": "Mentire su quanto si spende è un segnale."
+                "why": "Mentire su quanto si spende non è normale: di solito si nasconde qualcosa che si sa che gli altri non approverebbero."
               },
               {
                 "text": "Un segnale di risparmio",
                 "right": false,
-                "why": "Mentire su quanto si spende è un segnale."
+                "why": "Chi risparmia non ha niente da nascondere: dire il falso sui soldi spesi va nella direzione opposta."
               },
               {
                 "text": "Nessun segnale",
                 "right": false,
-                "why": "Mentire su quanto si spende è un segnale."
+                "why": "Una bugia sui soldi spesi per giocare dice qualcosa: è uno dei segni da non lasciar passare."
               }
             ],
-            "explain": "Giocare con soldi (o spendere in giochi con pacchetti a sorpresa) può diventare un problema anche senza perdite enormi."
+            "explain": "Giocare con soldi (o spendere in giochi con pacchetti a sorpresa) può diventare un problema anche senza perdite enormi.",
+            "each": true
           }
         ]
       },
@@ -5176,7 +5487,7 @@ export const LESSONS = {
           {
             "text": "780 €",
             "right": false,
-            "why": "780 − 480 = 300 €."
+            "why": "780 € è quanto si spende in un anno, non quanto manca: da lì va tolto quello che hai già a disposizione."
           },
           {
             "text": "300 €",
@@ -5185,17 +5496,20 @@ export const LESSONS = {
           {
             "text": "480 €",
             "right": false,
-            "why": "780 − 480 = 300 €."
+            "why": "480 € è la paghetta di un anno: non è la differenza con la spesa, è solo un pezzo del conto."
           },
           {
             "text": "200 €",
             "right": false,
-            "why": "780 − 480 = 300 €."
+            "why": "200 non esce da questi numeri: fai la differenza tra la spesa annua e la paghetta dell’anno."
           }
         ],
+        "code": "C03-L04-Q4",
+        "each": true,
         "explain": "Quando la spesa supera le entrate, si arriva ai debiti, ai prestiti tra amici, ai soldi presi in famiglia. Per un amico, la cosa più utile è non giudicare e proporre di parlarne con un adulto, restando accanto.",
         "variants": [
           {
+            "code": "C03-L04-RB",
             "type": "scelta",
             "mentor": "Spendi 8 € a settimana in un gioco: quanto in un anno (52 settimane)?",
             "table": null,
@@ -5203,12 +5517,12 @@ export const LESSONS = {
               {
                 "text": "8 €",
                 "right": false,
-                "why": "8 × 52 = 416 €."
+                "why": "8 € è una sola settimana: l’anno ne ha 52."
               },
               {
                 "text": "208 €",
                 "right": false,
-                "why": "8 × 52 = 416 €."
+                "why": "208 è 4 per 52: hai usato 4 € a settimana invece di 8."
               },
               {
                 "text": "416 €",
@@ -5217,10 +5531,11 @@ export const LESSONS = {
               {
                 "text": "832 €",
                 "right": false,
-                "why": "8 × 52 = 416 €."
+                "why": "832 è 16 per 52: hai raddoppiato la spesa settimanale, che è di 8 €."
               }
             ],
-            "explain": "Una spesa piccola ma regolare diventa grande sull’anno: 15 € a settimana sono 780 € in 52 settimane: con una paghetta di 40 € al mese (480 € l’anno) non basterebbero."
+            "explain": "Una spesa piccola ma regolare diventa grande sull’anno: 15 € a settimana sono 780 € in 52 settimane: con una paghetta di 40 € al mese (480 € l’anno) non basterebbero.",
+            "each": true
           }
         ]
       },
@@ -5235,26 +5550,29 @@ export const LESSONS = {
           {
             "text": "Dirlo ad altri è sempre un errore",
             "right": false,
-            "why": "L’errore è pensare di dover fare tutto da soli: parlarne con un adulto di fiducia o con un servizio specializzato aiuta."
+            "why": "L’errore non sta nel dirlo: parlarne è spesso proprio quello che aiuta."
           },
           {
             "text": "La forza di volontà basta sempre",
             "right": false,
-            "why": "L’errore è pensare di dover fare tutto da soli: parlarne con un adulto di fiducia o con un servizio specializzato aiuta."
+            "why": "Qui l’errore non è sull’efficacia della forza di volontà: guarda la seconda parte della frase."
           },
           {
             "text": "Smettere non si può, quindi è inutile provarci",
             "right": false,
-            "why": "L’errore è pensare di dover fare tutto da soli: parlarne con un adulto di fiducia o con un servizio specializzato aiuta."
+            "why": "Nella frase nessuno dice che smettere sia impossibile: l’errore sta in come si pensa di riuscirci."
           },
           {
             "text": "Pensare di dover fare tutto da soli",
             "right": true
           }
         ],
+        "code": "C03-L04-Q5",
+        "each": true,
         "explain": "Per un amico, la cosa più utile è non giudicare e proporre di parlarne con un adulto, restando accanto. Pensare «smetto quando voglio» o «non ho un problema perché gioco poco».",
         "variants": [
           {
+            "code": "C03-L04-RC",
             "type": "scelta",
             "mentor": "Spendi 20 € a settimana. Il tuo stipendio mensile netto è 1.000 €. Quale quota va in gioco in un anno?",
             "table": null,
@@ -5262,24 +5580,25 @@ export const LESSONS = {
               {
                 "text": "20%",
                 "right": false,
-                "why": "20 × 52 = 1.040 €; 1.040 ÷ 12.000 ≈ 8,7%."
+                "why": "20 è la cifra settimanale in euro, non una percentuale: va confrontata con il totale dell’anno."
               },
               {
                 "text": "2%",
                 "right": false,
-                "why": "20 × 52 = 1.040 €; 1.040 ÷ 12.000 ≈ 8,7%."
+                "why": "2% verrebbe da 20 su 1.000, ma 20 € sono a settimana e 1.000 € al mese: i periodi vanno resi uguali."
               },
               {
                 "text": "Circa 87%",
                 "right": false,
-                "why": "20 × 52 = 1.040 €; 1.040 ÷ 12.000 ≈ 8,7%."
+                "why": "Hai confrontato la spesa dell’anno con un totale troppo piccolo: lo stipendio annuo è 12 mesi da 1.000 €."
               },
               {
                 "text": "Circa 8,7% (1.040 su 12.000)",
                 "right": true
               }
             ],
-            "explain": "Una spesa piccola ma regolare diventa grande sull’anno: 15 € a settimana sono 780 € in 52 settimane: con una paghetta di 40 € al mese (480 € l’anno) non basterebbero."
+            "explain": "Una spesa piccola ma regolare diventa grande sull’anno: 15 € a settimana sono 780 € in 52 settimane: con una paghetta di 40 € al mese (480 € l’anno) non basterebbero.",
+            "each": true
           }
         ]
       },
@@ -5294,23 +5613,25 @@ export const LESSONS = {
           {
             "text": "Prestargli i soldi così li rimette nel portafoglio",
             "right": false,
-            "why": "Prestargli i soldi peggiora il problema e crea un debito; far finta di niente lascia tutto com’è. Meglio dirgli che ti preoccupa e proporgli di parlarne con un adulto di fiducia, restando con lui."
+            "why": "Prestargli i soldi tappa il buco di oggi, ma gli lascia un debito con te e il gioco continua."
           },
           {
             "text": "Far finta di niente: sono solo affari suoi e di sua madre",
             "right": false,
-            "why": "Prestargli i soldi peggiora il problema e crea un debito; far finta di niente lascia tutto com’è. Meglio dirgli che ti preoccupa e proporgli di parlarne con un adulto di fiducia, restando con lui."
+            "why": "Far finta di niente lascia l’amico da solo con un problema che può solo crescere."
           },
           {
             "text": "Dirlo solo agli altri amici, così lo aiutano loro",
             "right": false,
-            "why": "Prestargli i soldi peggiora il problema e crea un debito; far finta di niente lascia tutto com’è. Meglio dirgli che ti preoccupa e proporgli di parlarne con un adulto di fiducia, restando con lui."
+            "why": "Se lo dici solo agli altri amici, lui non sa che lo hai fatto e nessun adulto può davvero aiutarlo."
           },
           {
             "text": "Proporgli di parlarne insieme a un adulto di fiducia",
             "right": true
           }
         ],
+        "code": "C03-L04-Q6",
+        "each": true,
         "explain": "Per un amico, la cosa più utile è non giudicare e proporre di parlarne con un adulto, restando accanto. Pensare «smetto quando voglio» o «non ho un problema perché gioco poco»."
       },
       {
@@ -5324,7 +5645,7 @@ export const LESSONS = {
           {
             "text": "780 €",
             "right": false,
-            "why": "15 × 0,30 = 4,50 € a settimana; × 52 = 234 €."
+            "why": "780 € è quanto spende in un anno, non quanto perde: con il ritorno del 70% una parte gli torna."
           },
           {
             "text": "234 €",
@@ -5333,14 +5654,16 @@ export const LESSONS = {
           {
             "text": "234 € a settimana",
             "right": false,
-            "why": "15 × 0,30 = 4,50 € a settimana; × 52 = 234 €."
+            "why": "La perdita di una sola settimana è molto più piccola di quella di un anno: controlla a che periodo si riferisce il numero."
           },
           {
             "text": "54 €",
             "right": false,
-            "why": "15 × 0,30 = 4,50 € a settimana; × 52 = 234 €."
+            "why": "Hai moltiplicato per 12 invece che per 52."
           }
         ],
+        "code": "C03-L04-Q7",
+        "each": true,
         "explain": "Una spesa piccola ma regolare diventa grande sull’anno: 15 € a settimana sono 780 € in 52 settimane: con una paghetta di 40 € al mese (480 € l’anno) non basterebbero."
       }
     ],
@@ -5384,6 +5707,7 @@ export const LESSONS = {
             "why": "Investire significa possedere qualcosa che nel tempo produce valore (utili, interessi) e tenere i costi bassi; fare trading con la leva significa scommettere su un movimento di prezzo in poco tempo, con un’esposizione molto più grande del capitale versato."
           }
         ],
+        "code": "C03-L05-Q1",
         "theory": "Investire significa possedere qualcosa che nel tempo produce valore (utili, interessi) e tenere i costi bassi; fare trading con la leva significa scommettere su un movimento di prezzo in poco tempo, con un’esposizione molto più grande del capitale versato. La leva non cambia la probabilità di vincere: cambia quanto si vince e quanto si perde.",
         "explain": "Pensare che la leva sia un «moltiplicatore di guadagni». È un moltiplicatore di tutto, perdite comprese."
       },
@@ -5405,6 +5729,7 @@ export const LESSONS = {
             "why": "Rispetto al capitale versato."
           }
         ],
+        "code": "C03-L05-Q2",
         "explain": "La leva finanziaria permette di controllare una posizione più grande del capitale versato."
       },
       {
@@ -5418,26 +5743,29 @@ export const LESSONS = {
           {
             "text": "+4 €",
             "right": false,
-            "why": "100 × 10 = 1.000; 1.000 × 4% = 40 €, cioè +40% sul capitale."
+            "why": "4 € sarebbe il guadagno senza leva: con 10:1 la posizione è dieci volte più grande."
           },
           {
             "text": "+400 €",
             "right": false,
-            "why": "100 × 10 = 1.000; 1.000 × 4% = 40 €, cioè +40% sul capitale."
+            "why": "Hai messo 4 come moltiplicatore invece che come 4%: il 4% si applica a tutta la posizione."
           },
           {
             "text": "+100 €",
             "right": false,
-            "why": "100 × 10 = 1.000; 1.000 × 4% = 40 €, cioè +40% sul capitale."
+            "why": "100 € è il capitale iniziale, non il guadagno: il prezzo è salito solo del 4%, anche se la posizione è più grande."
           },
           {
             "text": "+40 €",
             "right": true
           }
         ],
+        "code": "C03-L05-Q3",
+        "each": true,
         "explain": "Con leva 10:1 un capitale di 100 € controlla 1.000 €: se il prezzo sale del 4%, il guadagno è 40 € (+40% sul capitale); se scende del 10%, la perdita è 100 €, cioè tutto il capitale.",
         "variants": [
           {
+            "code": "C03-L05-RA",
             "type": "scelta",
             "mentor": "Leva 5:1 con 20 € di capitale e prezzo +2%: guadagno?",
             "table": null,
@@ -5445,24 +5773,25 @@ export const LESSONS = {
               {
                 "text": "0,40 €",
                 "right": false,
-                "why": "20 × 5 = 100; 100 × 2% = 2 €."
+                "why": "0,40 € è il 2% di 20 €, cioè senza leva: con 5:1 la posizione su cui si applica è cinque volte più grande."
               },
               {
                 "text": "10 €",
                 "right": false,
-                "why": "20 × 5 = 100; 100 × 2% = 2 €."
+                "why": "Sarebbe un guadagno del 50% sul capitale: con prezzo +2% e leva 5:1 il guadagno è molto più piccolo di così."
               },
               {
                 "text": "20 €",
                 "right": false,
-                "why": "20 × 5 = 100; 100 × 2% = 2 €."
+                "why": "20 € è il capitale che hai messo: un +2% sul prezzo non lo raddoppia, nemmeno con la leva."
               },
               {
                 "text": "2 €",
                 "right": true
               }
             ],
-            "explain": "Con leva 10:1 un capitale di 100 € controlla 1.000 €: se il prezzo sale del 4%, il guadagno è 40 € (+40% sul capitale); se scende del 10%, la perdita è 100 €, cioè tutto il capitale."
+            "explain": "Con leva 10:1 un capitale di 100 € controlla 1.000 €: se il prezzo sale del 4%, il guadagno è 40 € (+40% sul capitale); se scende del 10%, la perdita è 100 €, cioè tutto il capitale.",
+            "each": true
           }
         ]
       },
@@ -5477,26 +5806,29 @@ export const LESSONS = {
           {
             "text": "−10 €",
             "right": false,
-            "why": "1.000 × 10% = 100 €: tutto il capitale."
+            "why": "10 € sarebbe la perdita senza leva: con 10:1 il calo si applica a una posizione dieci volte più grande."
           },
           {
             "text": "−1.000 €",
             "right": false,
-            "why": "1.000 × 10% = 100 €: tutto il capitale."
+            "why": "1.000 € è la posizione intera, non la perdita: il prezzo scende del 10%, non di tutto."
           },
           {
             "text": "−40 €",
             "right": false,
-            "why": "1.000 × 10% = 100 €: tutto il capitale."
+            "why": "40 € vorrebbe dire una posizione da 400 €: con leva 10:1 sul capitale di 100 € è più grande."
           },
           {
             "text": "−100 €",
             "right": true
           }
         ],
+        "code": "C03-L05-Q4",
+        "each": true,
         "explain": "Nel 2018 l’ESMA, l’autorità europea dei mercati, ha limitato i CFD ai clienti al dettaglio: leva massima 30:1 sulle principali valute, 20:1 su oro e principali indici, 10:1 su altre materie prime, 5:1 sulle azioni, 2:1 sulle criptovalute; chiusura automatica della posizione se il margine scende al 50% di quello richiesto; protezione contro il saldo negativo; avviso di rischio che riporta la percentuale di clienti del fornitore che perde.",
         "variants": [
           {
+            "code": "C03-L05-RB",
             "type": "scelta",
             "mentor": "Leva 10:1 con 50 € e prezzo −5%: perdita?",
             "table": null,
@@ -5508,20 +5840,21 @@ export const LESSONS = {
               {
                 "text": "2,50 €",
                 "right": false,
-                "why": "50 × 10 = 500; 500 × 5% = 25 €."
+                "why": "2,50 € è il 5% di 50 €, quindi senza leva: la leva 10:1 rende la posizione dieci volte più grande."
               },
               {
                 "text": "5 €",
                 "right": false,
-                "why": "50 × 10 = 500; 500 × 5% = 25 €."
+                "why": "5 € è il 5% di 100 €: la posizione con leva 10:1 sul capitale di 50 € è più grande di quella."
               },
               {
                 "text": "50 €",
                 "right": false,
-                "why": "50 × 10 = 500; 500 × 5% = 25 €."
+                "why": "50 € è l’intero capitale: sarebbe un calo del 10% con questa leva, non del 5%."
               }
             ],
-            "explain": "Nel 2018 l’ESMA, l’autorità europea dei mercati, ha limitato i CFD ai clienti al dettaglio: leva massima 30:1 sulle principali valute, 20:1 su oro e principali indici, 10:1 su altre materie prime, 5:1 sulle azioni, 2:1 sulle criptovalute; chiusura automatica della posizione se il margine scende al 50% di quello richiesto; protezione contro il saldo negativo; avviso di rischio che riporta la percentuale di clienti del fornitore che perde."
+            "explain": "Nel 2018 l’ESMA, l’autorità europea dei mercati, ha limitato i CFD ai clienti al dettaglio: leva massima 30:1 sulle principali valute, 20:1 su oro e principali indici, 10:1 su altre materie prime, 5:1 sulle azioni, 2:1 sulle criptovalute; chiusura automatica della posizione se il margine scende al 50% di quello richiesto; protezione contro il saldo negativo; avviso di rischio che riporta la percentuale di clienti del fornitore che perde.",
+            "each": true
           }
         ]
       },
@@ -5540,22 +5873,25 @@ export const LESSONS = {
           {
             "text": "Esposizione 200 €; perdita 2 €",
             "right": false,
-            "why": "200 × 30 = 6.000; 6.000 × 1% = 60 €; 60 ÷ 200 = 30%."
+            "why": "200 € è il margine, non la posizione: con leva 30:1 la posizione è molto più grande."
           },
           {
             "text": "Esposizione 6.000 €; perdita di soli 6 €",
             "right": false,
-            "why": "200 × 30 = 6.000; 6.000 × 1% = 60 €; 60 ÷ 200 = 30%."
+            "why": "L'1% della posizione non dà quella perdita: è dieci volte di più, hai spostato la virgola."
           },
           {
             "text": "Esposizione 600 €; perdita 6 €",
             "right": false,
-            "why": "200 × 30 = 6.000; 6.000 × 1% = 60 €; 60 ÷ 200 = 30%."
+            "why": "Con leva 30:1 la posizione è 30 volte il margine, non 3 volte: così l’esposizione viene troppo bassa."
           }
         ],
+        "code": "C03-L05-Q5",
+        "each": true,
         "explain": "I CFD (contratti per differenza) sono strumenti derivati con cui si scommette sulla differenza di prezzo di un’attività (valuta, oro, azione, indice, cripto) senza possederla.",
         "variants": [
           {
+            "code": "C03-L05-RC",
             "type": "scelta",
             "mentor": "Leva 20:1 con 100 € e prezzo −5%: cosa succede?",
             "table": null,
@@ -5567,20 +5903,21 @@ export const LESSONS = {
               {
                 "text": "Perdi 5 €",
                 "right": false,
-                "why": "2.000 × 5% = 100 €."
+                "why": "5 € è il 5% del capitale, senza leva: con 20:1 il calo si applica a una posizione venti volte più grande."
               },
               {
                 "text": "Perdi 50 €",
                 "right": false,
-                "why": "2.000 × 5% = 100 €."
+                "why": "50 € sarebbe la perdita con leva 10:1: qui la leva è 20:1 e il calo pesa di più."
               },
               {
                 "text": "Guadagni 5 €",
                 "right": false,
-                "why": "2.000 × 5% = 100 €."
+                "why": "Il prezzo scende, quindi non si guadagna: la leva ingrandisce le perdite, non le trasforma in vincite."
               }
             ],
-            "explain": "Con leva 10:1 un capitale di 100 € controlla 1.000 €: se il prezzo sale del 4%, il guadagno è 40 € (+40% sul capitale); se scende del 10%, la perdita è 100 €, cioè tutto il capitale."
+            "explain": "Con leva 10:1 un capitale di 100 € controlla 1.000 €: se il prezzo sale del 4%, il guadagno è 40 € (+40% sul capitale); se scende del 10%, la perdita è 100 €, cioè tutto il capitale.",
+            "each": true
           }
         ]
       },
@@ -5599,19 +5936,21 @@ export const LESSONS = {
           {
             "text": "Provo con 100 €, tanto non è una cifra alta",
             "right": false,
-            "why": "Prima si controlla chi lo dice, se ha link affiliati e quanti conti perdono: le analisi ESMA parlano di 74–89% di conti in perdita. Le altre scelte si basano solo sulla promessa."
+            "why": "Provare «tanto è poco» non verifica la promessa: con la leva quei 100 € si possono perdere in fretta."
           },
           {
             "text": "Chiedo consiglio a chi lo segue da tempo",
             "right": false,
-            "why": "Prima si controlla chi lo dice, se ha link affiliati e quanti conti perdono: le analisi ESMA parlano di 74–89% di conti in perdita. Le altre scelte si basano solo sulla promessa."
+            "why": "Chi lo segue da tempo non è una fonte indipendente: può avere un interesse, per esempio link con commissione."
           },
           {
             "text": "Compro subito l’oro per non perdere l’occasione",
             "right": false,
-            "why": "Prima si controlla chi lo dice, se ha link affiliati e quanti conti perdono: le analisi ESMA parlano di 74–89% di conti in perdita. Le altre scelte si basano solo sulla promessa."
+            "why": "Comprare subito significa decidere sotto pressione: l'«occasione» da non perdere è proprio ciò che spinge a non controllare."
           }
         ],
+        "code": "C03-L05-Q6",
+        "each": true,
         "explain": "Per un teenager il tema è soprattutto culturale: video e canali che promettono «trading facile» mostrano i casi vincenti e quasi mai quelli in perdita, e spesso vivono di link affiliati e commissioni."
       },
       {
@@ -5625,12 +5964,12 @@ export const LESSONS = {
           {
             "text": "+9,50 € a operazione",
             "right": false,
-            "why": "0,45 × 40 − 0,55 × 50 = 18 − 27,50 = −9,50 €."
+            "why": "Il numero è quello, il segno no: confronta il guadagno pesato con la perdita pesata e guarda quale pesa di più."
           },
           {
             "text": "+18 € a operazione",
             "right": false,
-            "why": "0,45 × 40 − 0,55 × 50 = 18 − 27,50 = −9,50 €."
+            "why": "18 € è solo la parte che vinci, pesata per il 45%: manca la parte che perdi, da togliere."
           },
           {
             "text": "−9,50 € a operazione",
@@ -5639,9 +5978,11 @@ export const LESSONS = {
           {
             "text": "−27,50 € a operazione",
             "right": false,
-            "why": "0,45 × 40 − 0,55 × 50 = 18 − 27,50 = −9,50 €."
+            "why": "27,50 € è solo la perdita pesata del 55%: manca il guadagno pesato, da sommare."
           }
         ],
+        "code": "C03-L05-Q7",
+        "each": true,
         "explain": "Nel 2018 l’ESMA, l’autorità europea dei mercati, ha limitato i CFD ai clienti al dettaglio: leva massima 30:1 sulle principali valute, 20:1 su oro e principali indici, 10:1 su altre materie prime, 5:1 sulle azioni, 2:1 sulle criptovalute; chiusura automatica della posizione se il margine scende al 50% di quello richiesto; protezione contro il saldo negativo; avviso di rischio che riporta la percentuale di clienti del fornitore che perde."
       }
     ],
@@ -5673,7 +6014,7 @@ export const LESSONS = {
           {
             "text": "Solo a)",
             "right": false,
-            "why": "A) importo massimo, c) nessun prestito, d) pausa dopo una perdita; b) invece è rincorsa delle perdite."
+            "why": "Importo massimo mensile è una regola giusta, ma non è l’unica: ne mancano altre che proteggono dalle trappole."
           },
           {
             "text": "a), c) e d)",
@@ -5682,14 +6023,16 @@ export const LESSONS = {
           {
             "text": "b) e d)",
             "right": false,
-            "why": "A) importo massimo, c) nessun prestito, d) pausa dopo una perdita; b) invece è rincorsa delle perdite."
+            "why": "Decidere quanto spendere «se sto perdendo» non è una regola a mente fredda: è un modo di rincorrere le perdite."
           },
           {
             "text": "a), b), c) e d)",
             "right": false,
-            "why": "A) importo massimo, c) nessun prestito, d) pausa dopo una perdita; b) invece è rincorsa delle perdite."
+            "why": "Controlla b): decidere in anticipo quanto spendere «se sto perdendo» è già una scusa per continuare."
           }
         ],
+        "code": "C03-L06-Q1",
+        "each": true,
         "theory": "La protezione migliore è una regola decisa a mente fredda, prima: durante il gioco il cervello è meno lucido. Il limite non si ritocca per rifarsi.",
         "explain": "La regola funziona se è scritta, semplice e senza eccezioni: un importo mensile; stop quando lo raggiungi; nessun prestito da amici o da casa; pausa di 24 ore dopo una perdita; metodi di pagamento collegati al telefono tolti o limitati; notifiche del gioco spente."
       },
@@ -5711,6 +6054,7 @@ export const LESSONS = {
             "right": true
           }
         ],
+        "code": "C03-L06-Q2",
         "explain": "Se il limite si alza ogni volta che si perde, non è più un limite. Il rischio di rovina dipende da quanto è grande la puntata rispetto al capitale."
       },
       {
@@ -5728,22 +6072,25 @@ export const LESSONS = {
           {
             "text": "12 €",
             "right": false,
-            "why": "40 × 0,30 = 12 €; metà = 6 €."
+            "why": "12 € sono i desideri, ma il limite di gioco è la metà di quella cifra."
           },
           {
             "text": "40 €",
             "right": false,
-            "why": "40 × 0,30 = 12 €; metà = 6 €."
+            "why": "40 € è tutta la paghetta: il limite parte dalla quota dei desideri, che è solo una parte."
           },
           {
             "text": "3 €",
             "right": false,
-            "why": "40 × 0,30 = 12 €; metà = 6 €."
+            "why": "3 € è un quarto della quota desideri, non la metà: ricontrolla la divisione."
           }
         ],
+        "code": "C03-L06-Q3",
+        "each": true,
         "explain": "Con una paghetta di 40 € al mese e una quota desideri del 30%, i desideri sono 12 €; per giochi e acquisti in-game si può decidere di usarne al massimo la metà, cioè 6 €.",
         "variants": [
           {
+            "code": "C03-L06-RA",
             "type": "scelta",
             "mentor": "Paghetta 50 €, quota desideri 30%, limite di gioco pari a un terzo dei desideri: quanto?",
             "table": null,
@@ -5751,24 +6098,25 @@ export const LESSONS = {
               {
                 "text": "15 €",
                 "right": false,
-                "why": "50 × 0,30 = 15; ÷ 3 = 5 €."
+                "why": "15 € sono i desideri: il limite è solo un terzo di quella cifra."
               },
               {
                 "text": "10 €",
                 "right": false,
-                "why": "50 × 0,30 = 15; ÷ 3 = 5 €."
+                "why": "10 € sono due terzi dei desideri, non un terzo."
               },
               {
                 "text": "1,50 €",
                 "right": false,
-                "why": "50 × 0,30 = 15; ÷ 3 = 5 €."
+                "why": "1,50 € è un decimo dei desideri: un terzo è molto di più."
               },
               {
                 "text": "5 €",
                 "right": true
               }
             ],
-            "explain": "Con una paghetta di 40 € al mese e una quota desideri del 30%, i desideri sono 12 €; per giochi e acquisti in-game si può decidere di usarne al massimo la metà, cioè 6 €."
+            "explain": "Con una paghetta di 40 € al mese e una quota desideri del 30%, i desideri sono 12 €; per giochi e acquisti in-game si può decidere di usarne al massimo la metà, cioè 6 €.",
+            "each": true
           }
         ]
       },
@@ -5787,22 +6135,25 @@ export const LESSONS = {
           {
             "text": "20%",
             "right": false,
-            "why": "La protezione migliore è una regola decisa a mente fredda, prima: durante il gioco il cervello è meno lucido."
+            "why": "20% è la probabilità di vincere una volta: per perdere cinque volte di fila le probabilità si moltiplicano."
           },
           {
             "text": "80%",
             "right": false,
-            "why": "La protezione migliore è una regola decisa a mente fredda, prima: durante il gioco il cervello è meno lucido."
+            "why": "80% è la probabilità di perdere un solo tentativo: per cinque di fila va moltiplicata per sé stessa."
           },
           {
             "text": "Circa 67%",
             "right": false,
-            "why": "La protezione migliore è una regola decisa a mente fredda, prima: durante il gioco il cervello è meno lucido."
+            "why": "67% è l’opposto di perdere sempre: è la probabilità di vincere almeno una volta in cinque tentativi."
           }
         ],
+        "code": "C03-L06-Q4",
+        "each": true,
         "explain": "In un gioco che vince una volta su cinque, la probabilità di perdere 5 tentativi di fila è circa 32,8% (0,8⁵), mentre perderne 25 di fila è circa 0,4% (0,8²⁵).",
         "variants": [
           {
+            "code": "C03-L06-RB",
             "type": "scelta",
             "mentor": "Hai raggiunto il limite di gioco del mese. Cosa fai?",
             "table": null,
@@ -5810,7 +6161,7 @@ export const LESSONS = {
               {
                 "text": "Alzo il limite per recuperare",
                 "right": false,
-                "why": "Il limite non si ritocca per rifarsi."
+                "why": "Alzare il limite per recuperare è proprio ritoccarlo per rifarsi, ed è quello che il limite deve evitare."
               },
               {
                 "text": "Mi fermo fino al mese dopo",
@@ -5819,15 +6170,16 @@ export const LESSONS = {
               {
                 "text": "Prendo in prestito",
                 "right": false,
-                "why": "Il limite non si ritocca per rifarsi."
+                "why": "Con un prestito giochi soldi che non hai, e il debito resta anche se perdi."
               },
               {
                 "text": "Gioco una sola volta ancora",
                 "right": false,
-                "why": "Il limite non si ritocca per rifarsi."
+                "why": "Una volta ancora è la prima crepa nel limite: la regola vale perché non ha eccezioni decise sul momento."
               }
             ],
-            "explain": "Se il limite si alza ogni volta che si perde, non è più un limite. Il rischio di rovina dipende da quanto è grande la puntata rispetto al capitale."
+            "explain": "Se il limite si alza ogni volta che si perde, non è più un limite. Il rischio di rovina dipende da quanto è grande la puntata rispetto al capitale.",
+            "each": true
           }
         ]
       },
@@ -5842,12 +6194,12 @@ export const LESSONS = {
           {
             "text": "10 puntate da 10 € e 50 da 2 €; probabilità circa 2%",
             "right": false,
-            "why": "50 ÷ 10 = 5 puntate da 10 €; 50 ÷ 2 = 25 puntate da 2 €; 25 perdite di fila hanno probabilità 0,8²⁵ ≈ 0,4%."
+            "why": "Il numero di puntate è sempre il capitale diviso per la puntata: con questi numeri hai dimezzato la puntata nei conti."
           },
           {
             "text": "5 puntate da 10 € e 5 da 2 €; probabilità circa 33%",
             "right": false,
-            "why": "50 ÷ 10 = 5 puntate da 10 €; 50 ÷ 2 = 25 puntate da 2 €; 25 perdite di fila hanno probabilità 0,8²⁵ ≈ 0,4%."
+            "why": "Per due puntate di importo diverso non può uscire lo stesso numero di tentativi: con la più piccola ne servono molti di più."
           },
           {
             "text": "5 puntate da 10 € e 25 da 2 €; probabilità circa 0,4%",
@@ -5856,12 +6208,15 @@ export const LESSONS = {
           {
             "text": "25 puntate da 10 € e 5 da 2 €; probabilità circa 0,4%",
             "right": false,
-            "why": "50 ÷ 10 = 5 puntate da 10 €; 50 ÷ 2 = 25 puntate da 2 €; 25 perdite di fila hanno probabilità 0,8²⁵ ≈ 0,4%."
+            "why": "I numeri di puntate sono scambiati: con la puntata più grande il capitale finisce prima, non dopo."
           }
         ],
+        "code": "C03-L06-Q5",
+        "each": true,
         "explain": "Con 50 € e puntate da 10 € bastano 5 perdite di fila per azzerarsi; con puntate da 2 € ne servono 25.",
         "variants": [
           {
+            "code": "C03-L06-RC",
             "type": "scelta",
             "mentor": "Un gioco vince una volta su 10. Probabilità di perdere 3 tentativi di fila?",
             "table": null,
@@ -5869,12 +6224,12 @@ export const LESSONS = {
               {
                 "text": "30%",
                 "right": false,
-                "why": "0,9³ = 0,729."
+                "why": "30% è 10% sommato tre volte, cioè una probabilità di vincere: qui serve perdere tre volte di fila."
               },
               {
                 "text": "10%",
                 "right": false,
-                "why": "0,9³ = 0,729."
+                "why": "10% è la probabilità di vincere un tentativo: per perdere tre volte di fila serve quella di perdere, moltiplicata."
               },
               {
                 "text": "72,9%",
@@ -5883,10 +6238,11 @@ export const LESSONS = {
               {
                 "text": "27%",
                 "right": false,
-                "why": "0,9³ = 0,729."
+                "why": "27% è l’opposto di perdere tre volte di fila: è la probabilità di vincere almeno una volta."
               }
             ],
-            "explain": "In un gioco che vince una volta su cinque, la probabilità di perdere 5 tentativi di fila è circa 32,8% (0,8⁵), mentre perderne 25 di fila è circa 0,4% (0,8²⁵)."
+            "explain": "In un gioco che vince una volta su cinque, la probabilità di perdere 5 tentativi di fila è circa 32,8% (0,8⁵), mentre perderne 25 di fila è circa 0,4% (0,8²⁵).",
+            "each": true
           }
         ]
       },
@@ -5901,12 +6257,12 @@ export const LESSONS = {
           {
             "text": "Pago subito per non perdere l’occasione",
             "right": false,
-            "why": "Rendimento garantito, urgenza e richiesta di soldi anticipati sono segnali di truffa."
+            "why": "Pagare subito per paura di perdere l’occasione è l’urgenza che serve a farti agire senza pensare."
           },
           {
             "text": "Pago solo una parte dei 50 € e vedo come va",
             "right": false,
-            "why": "Rendimento garantito, urgenza e richiesta di soldi anticipati sono segnali di truffa."
+            "why": "Pagare una parte vuol dire comunque dare soldi a chi ti promette un guadagno garantito, e nessun guadagno è garantito."
           },
           {
             "text": "Non pago, non rispondo e lo dico a un adulto",
@@ -5915,9 +6271,11 @@ export const LESSONS = {
           {
             "text": "Rispondo e chiedo prove dei guadagni prima di pagare",
             "right": false,
-            "why": "Rendimento garantito, urgenza e richiesta di soldi anticipati sono segnali di truffa."
+            "why": "Chiedere prove ti lascia in contatto con chi cerca soldi, e le prove di guadagni si possono costruire facilmente."
           }
         ],
+        "code": "C03-L06-Q6",
+        "each": true,
         "explain": "Le promesse di guadagno facile hanno segnali ricorrenti: certezza o rendimento garantito, urgenza («ultimi posti»), gruppi privati, richiesta di soldi prima di vedere qualcosa, nessuna menzione di rischio, bonus o codici legati a un link."
       },
       {
@@ -5931,7 +6289,7 @@ export const LESSONS = {
           {
             "text": "Un normale errore di calcolo",
             "right": false,
-            "why": "Mentire su quanto si spende: perdita di controllo, il momento di parlarne."
+            "why": "Un errore di calcolo è una svista: qui hai detto a casa una cifra diversa da quella spesa."
           },
           {
             "text": "Un segnale di perdita di controllo",
@@ -5940,14 +6298,16 @@ export const LESSONS = {
           {
             "text": "Un segnale di buona gestione dei soldi",
             "right": false,
-            "why": "Mentire su quanto si spende: perdita di controllo, il momento di parlarne."
+            "why": "Una buona gestione dei soldi non ha bisogno di bugie: dire meno di quanto spendi è nascondere qualcosa."
           },
           {
             "text": "Nessun segnale, la cifra è troppo piccola",
             "right": false,
-            "why": "Mentire su quanto si spende: perdita di controllo, il momento di parlarne."
+            "why": "Anche una cifra piccola può contare: il punto è dire il falso su quanto spendi, non quanto è grande."
           }
         ],
+        "code": "C03-L06-Q7",
+        "each": true,
         "explain": "La perdita massima accettabile è la cifra che puoi perdere senza che cambi nulla nella tua vita. Per un teenager si lega al budget visto nel Piano 1: la parte di «desideri» della paghetta."
       }
     ],
@@ -5998,6 +6358,7 @@ export const LESSONS = {
             "why": "La pubblicità non ti dice solo cosa c’è da comprare: usa meccanismi ricorrenti per farti decidere in fretta."
           }
         ],
+        "code": "C04-L01-Q1",
         "theory": "La pubblicità non ti dice solo cosa c’è da comprare: usa meccanismi ricorrenti per farti decidere in fretta. Conoscerli non è diffidare di tutto, è rimettere il tempo di decidere nelle tue mani.",
         "explain": "Il problema nasce quando scarsità, urgenza o sconto sono inventati o non verificabili. Un modo semplice per difendersi è fare una pausa: aspettare 24 ore, confrontare il prezzo, chiedersi se si voleva davvero quella cosa prima di vedere l’annuncio."
       },
@@ -6019,6 +6380,7 @@ export const LESSONS = {
             "right": true
           }
         ],
+        "code": "C04-L01-Q2",
         "explain": "La prova sociale dice che molti altri lo fanno («2.000 persone lo stanno guardando»). L’ancoraggio mostra un prezzo alto vicino a uno basso («da 120 € a 79 €»), così il secondo sembra un affare."
       },
       {
@@ -6032,17 +6394,17 @@ export const LESSONS = {
           {
             "text": "41%",
             "right": false,
-            "why": "(120 − 79) ÷ 120 = 41 ÷ 120 ≈ 34,2%."
+            "why": "Hai preso la differenza di prezzo e l’hai letta come percentuale: mancano il confronto col prezzo da cui parti."
           },
           {
             "text": "79%",
             "right": false,
-            "why": "(120 − 79) ÷ 120 = 41 ÷ 120 ≈ 34,2%."
+            "why": "Quello è il prezzo in offerta rispetto al barrato, cioè quanto resta da pagare, non quanto hai risparmiato."
           },
           {
             "text": "65,8%",
             "right": false,
-            "why": "(120 − 79) ÷ 120 = 41 ÷ 120 ≈ 34,2%."
+            "why": "Quel numero è la quota di prezzo che paghi, non lo sconto: qui si cerca la parte tolta dal prezzo barrato."
           },
           {
             "text": "34,2%",
@@ -6067,9 +6429,12 @@ export const LESSONS = {
           ],
           "ask": "Sconto dichiarato?"
         },
+        "code": "C04-L01-Q3",
+        "each": true,
         "explain": "Nessuna di queste tecniche è di per sé illegale o disonesta: un’offerta limitata può essere vera.",
         "variants": [
           {
+            "code": "C04-L01-RA",
             "type": "scelta",
             "mentor": "Sneakers: prezzo barrato 100 €, offerta 70 €. Sconto dichiarato?",
             "table": {
@@ -6094,12 +6459,12 @@ export const LESSONS = {
               {
                 "text": "70%",
                 "right": false,
-                "why": "(100 − 70) ÷ 100 = 30%."
+                "why": "Il 70% è la parte di prezzo che paghi ancora, non quella che ti hanno tolto."
               },
               {
                 "text": "3%",
                 "right": false,
-                "why": "(100 − 70) ÷ 100 = 30%."
+                "why": "Un 3% non esce da questi numeri: rifai la differenza tra i due prezzi e confrontala con il prezzo da cui parti."
               },
               {
                 "text": "30%",
@@ -6108,10 +6473,11 @@ export const LESSONS = {
               {
                 "text": "43%",
                 "right": false,
-                "why": "(100 − 70) ÷ 100 = 30%."
+                "why": "Hai diviso lo sconto per il prezzo in offerta, ma la percentuale si calcola sul prezzo barrato."
               }
             ],
-            "explain": "Nessuna di queste tecniche è di per sé illegale o disonesta: un’offerta limitata può essere vera. Il problema nasce quando scarsità, urgenza o sconto sono inventati o non verificabili."
+            "explain": "Nessuna di queste tecniche è di per sé illegale o disonesta: un’offerta limitata può essere vera. Il problema nasce quando scarsità, urgenza o sconto sono inventati o non verificabili.",
+            "each": true
           }
         ]
       },
@@ -6130,22 +6496,25 @@ export const LESSONS = {
           {
             "text": "34,2%",
             "right": false,
-            "why": "(85 − 79) ÷ 85 = 6 ÷ 85 ≈ 7,1%."
+            "why": "Quel 34,2% è lo sconto che dichiara il cartellino, calcolato sul prezzo barrato, che qui non è quello vero."
           },
           {
             "text": "6%",
             "right": false,
-            "why": "(85 − 79) ÷ 85 = 6 ÷ 85 ≈ 7,1%."
+            "why": "Hai usato lo sconto in euro come se fosse una percentuale: va diviso per il prezzo di partenza."
           },
           {
             "text": "85%",
             "right": false,
-            "why": "(85 − 79) ÷ 85 = 6 ÷ 85 ≈ 7,1%."
+            "why": "L'85% è il prezzo medio delle ultime settimane in euro, non una percentuale di sconto."
           }
         ],
+        "code": "C04-L01-Q4",
+        "each": true,
         "explain": "La scarsità dice che c’è poco prodotto («ultimi 3 pezzi»). L’urgenza mette un limite di tempo («solo per 15 minuti», un conto alla rovescia).",
         "variants": [
           {
+            "code": "C04-L01-RB",
             "type": "scelta",
             "mentor": "Uno zaino «da 80 € a 60 €» costava in media 66 €. Sconto reale?",
             "table": null,
@@ -6153,7 +6522,7 @@ export const LESSONS = {
               {
                 "text": "25%",
                 "right": false,
-                "why": "(66 − 60) ÷ 66 ≈ 9,1%."
+                "why": "Il 25% è lo sconto che dichiara lo zaino, ma parte dal prezzo barrato, che non è quello di ieri."
               },
               {
                 "text": "9,1%",
@@ -6162,15 +6531,16 @@ export const LESSONS = {
               {
                 "text": "7,5%",
                 "right": false,
-                "why": "(66 − 60) ÷ 66 ≈ 9,1%."
+                "why": "Hai tenuto la differenza giusta ma dividendo per il prezzo barrato: qui il riferimento è quanto costava davvero."
               },
               {
                 "text": "20%",
                 "right": false,
-                "why": "(66 − 60) ÷ 66 ≈ 9,1%."
+                "why": "Un 20% non torna né col prezzo barrato né con quello medio: rifai la differenza e dividi per il prezzo giusto."
               }
             ],
-            "explain": "Il problema nasce quando scarsità, urgenza o sconto sono inventati o non verificabili. Un modo semplice per difendersi è fare una pausa: aspettare 24 ore, confrontare il prezzo, chiedersi se si voleva davvero quella cosa prima di vedere l’annuncio."
+            "explain": "Il problema nasce quando scarsità, urgenza o sconto sono inventati o non verificabili. Un modo semplice per difendersi è fare una pausa: aspettare 24 ore, confrontare il prezzo, chiedersi se si voleva davvero quella cosa prima di vedere l’annuncio.",
+            "each": true
           }
         ]
       },
@@ -6185,26 +6555,29 @@ export const LESSONS = {
           {
             "text": "20 € in più",
             "right": false,
-            "why": "12 × 10 = 120; 120 − 99 = 21 €; 21 ÷ 99 ≈ 21%."
+            "why": "Rifai la moltiplicazione: dodici rate da 10 € fanno una cifra più alta di quella che hai preso."
           },
           {
             "text": "10 € in più",
             "right": false,
-            "why": "12 × 10 = 120; 120 − 99 = 21 €; 21 ÷ 99 ≈ 21%."
+            "why": "Hai contato una rata sola, ma le rate sono dodici e vanno sommate tutte."
           },
           {
             "text": "120 € in più",
             "right": false,
-            "why": "12 × 10 = 120; 120 − 99 = 21 €; 21 ÷ 99 ≈ 21%."
+            "why": "Quello è il totale delle rate: per sapere quanto paghi in più va tolto quello che costerebbe in un colpo solo."
           },
           {
             "text": "21 € in più (circa 21%)",
             "right": true
           }
         ],
+        "code": "C04-L01-Q5",
+        "each": true,
         "explain": "La frizione ridotta toglie ostacoli al pagamento: un solo tocco, carta già salvata, pagamento a rate.",
         "variants": [
           {
+            "code": "C04-L01-RC",
             "type": "scelta",
             "mentor": "Un telefono costa 480 € o 12 rate da 42 €. Quanto in più con le rate?",
             "table": null,
@@ -6212,12 +6585,12 @@ export const LESSONS = {
               {
                 "text": "42 €",
                 "right": false,
-                "why": "42 × 12 = 504; 504 − 480 = 24 €."
+                "why": "È l’importo di una rata sola: le rate sono dodici, e poi va confrontato il totale con il prezzo intero."
               },
               {
                 "text": "504 €",
                 "right": false,
-                "why": "42 × 12 = 504; 504 − 480 = 24 €."
+                "why": "Quello è il totale delle rate, ma il prezzo intero resta da sottrarre."
               },
               {
                 "text": "24 €",
@@ -6226,10 +6599,11 @@ export const LESSONS = {
               {
                 "text": "0 €",
                 "right": false,
-                "why": "42 × 12 = 504; 504 − 480 = 24 €."
+                "why": "Il totale delle rate non coincide col prezzo intero: rifai la moltiplicazione e il confronto."
               }
             ],
-            "explain": "La frizione ridotta toglie ostacoli al pagamento: un solo tocco, carta già salvata, pagamento a rate."
+            "explain": "La frizione ridotta toglie ostacoli al pagamento: un solo tocco, carta già salvata, pagamento a rate.",
+            "each": true
           }
         ]
       },
@@ -6244,23 +6618,25 @@ export const LESSONS = {
           {
             "text": "Compro subito",
             "right": false,
-            "why": "La pubblicità non ti dice solo cosa c’è da comprare: usa meccanismi ricorrenti per farti decidere in fretta."
+            "why": "Il banner vuole proprio questo: decidere in fretta, prima di avere il tempo di confrontare."
           },
           {
             "text": "Chiedo a un amico di comprare per me",
             "right": false,
-            "why": "La pubblicità non ti dice solo cosa c’è da comprare: usa meccanismi ricorrenti per farti decidere in fretta."
+            "why": "Passare l’acquisto a un amico non toglie la fretta, la sposta soltanto su di lui."
           },
           {
             "text": "Condivido il banner",
             "right": false,
-            "why": "La pubblicità non ti dice solo cosa c’è da comprare: usa meccanismi ricorrenti per farti decidere in fretta."
+            "why": "Condividere il banner fa girare la pressione agli altri, ma il prezzo resta tutto da controllare."
           },
           {
             "text": "Chiudo, aspetto 24 ore e confronto il prezzo",
             "right": true
           }
         ],
+        "code": "C04-L01-Q6",
+        "each": true,
         "explain": "La prova sociale dice che molti altri lo fanno («2.000 persone lo stanno guardando»). L’ancoraggio mostra un prezzo alto vicino a uno basso («da 120 € a 79 €»), così il secondo sembra un affare."
       },
       {
@@ -6278,19 +6654,21 @@ export const LESSONS = {
           {
             "text": "79 ore",
             "right": false,
-            "why": "79 ÷ 8 ≈ 9,9 ore di lavoro."
+            "why": "Hai ottenuto un numero troppo grande: dividere vuol dire contare quante volte 8 € ci stanno in 79 €."
           },
           {
             "text": "Circa 1 ora",
             "right": false,
-            "why": "79 ÷ 8 ≈ 9,9 ore di lavoro."
+            "why": "Un’ora di lavoro vale 8 €, quindi 79 € non bastano a fare un’ora sola: rifai la divisione."
           },
           {
             "text": "Circa 99 ore",
             "right": false,
-            "why": "79 ÷ 8 ≈ 9,9 ore di lavoro."
+            "why": "Hai superato di molto il risultato: con 8 € l’ora, 99 ore ne farebbero circa 790."
           }
         ],
+        "code": "C04-L01-Q7",
+        "each": true,
         "explain": null
       }
     ],
@@ -6323,12 +6701,12 @@ export const LESSONS = {
           {
             "text": "b) e d)",
             "right": false,
-            "why": "A) e c). d) è trasparente: dice che c’è un interesse, ma non lo elimina."
+            "why": "Una dichiarazione trasparente dice che c’è un interesse, ma è un segnale diverso da quelli che spingono a fidarsi in fretta."
           },
           {
             "text": "Solo a)",
             "right": false,
-            "why": "A) e c). d) è trasparente: dice che c’è un interesse, ma non lo elimina."
+            "why": "Ne hai trovato uno, ma ce n’è almeno un altro che porta fuori dalle regole di un consiglio serio."
           },
           {
             "text": "a) e c)",
@@ -6337,9 +6715,11 @@ export const LESSONS = {
           {
             "text": "Nessuno",
             "right": false,
-            "why": "A) e c). d) è trasparente: dice che c’è un interesse, ma non lo elimina."
+            "why": "Qualche segnale c’è: basta chiedersi chi promette cosa e perché ti vuole fuori dai canali pubblici."
           }
         ],
+        "code": "C04-L02-Q1",
+        "each": true,
         "theory": "Chi parla di soldi online spesso guadagna da ciò che racconta: link, codici, iscrizioni, sponsor. Questo non lo rende per forza disonesto, ma devi sapere da dove arrivano i suoi guadagni prima di fidarti del suo consiglio.",
         "explain": "I segnali d’allarme più frequenti sono cinque: promesse certe («garantito», «nessun rischio»); urgenza («ultimi posti»); gruppi privati dove ti scrive qualcuno («messaggio in privato»); richiesta di soldi o dati prima di mostrare qualcosa; risultati senza perdite e senza spiegare il rischio."
       },
@@ -6361,6 +6741,7 @@ export const LESSONS = {
             "right": true
           }
         ],
+        "code": "C04-L02-Q2",
         "explain": "Questo è un conflitto d’interesse: il suo vantaggio può non coincidere con il tuo. La paura di perdere l’occasione (FOMO): «se non entri ora, resti fuori»."
       },
       {
@@ -6374,12 +6755,12 @@ export const LESSONS = {
           {
             "text": "200 €",
             "right": false,
-            "why": "200 × 10 = 2.000 €."
+            "why": "È il guadagno di una sola iscrizione: ne sono arrivate 200."
           },
           {
             "text": "10 €",
             "right": false,
-            "why": "200 × 10 = 2.000 €."
+            "why": "Hai preso l’importo di una commissione, ma ogni iscritto ne porta una."
           },
           {
             "text": "2.000 €",
@@ -6388,12 +6769,15 @@ export const LESSONS = {
           {
             "text": "210 €",
             "right": false,
-            "why": "200 × 10 = 2.000 €."
+            "why": "Hai sommato i due numeri invece di moltiplicarli: ogni iscritto porta una commissione."
           }
         ],
+        "code": "C04-L02-Q3",
+        "each": true,
         "explain": "Un finfluencer è un creator che parla di finanza e investimenti. Il suo guadagno può venire da sponsorizzazioni, da link affiliati (riceve una somma se ti iscrivi o apri un conto), da corsi o gruppi a pagamento.",
         "variants": [
           {
+            "code": "C04-L02-RA",
             "type": "scelta",
             "mentor": "Un creator dice «iscriviti con il mio codice: guadagno una commissione». È trasparente?",
             "table": null,
@@ -6405,20 +6789,21 @@ export const LESSONS = {
               {
                 "text": "No: non ha detto nulla",
                 "right": false,
-                "why": "Dichiarare è giusto ma non elimina il conflitto."
+                "why": "Ha detto qualcosa: dire che guadagna è già trasparenza, il punto è cosa cambia per il consiglio."
               },
               {
                 "text": "Sì, quindi il consiglio è neutrale",
                 "right": false,
-                "why": "Dichiarare è giusto ma non elimina il conflitto."
+                "why": "Dichiarare l’interesse è onesto, ma non lo fa sparire, quindi il consiglio non diventa neutrale."
               },
               {
                 "text": "No: è una truffa",
                 "right": false,
-                "why": "Dichiarare è giusto ma non elimina il conflitto."
+                "why": "Una commissione dichiarata non è una truffa: è un interesse messo in chiaro, che resta da pesare."
               }
             ],
-            "explain": "Questo è un conflitto d’interesse: il suo vantaggio può non coincidere con il tuo. La paura di perdere l’occasione (FOMO): «se non entri ora, resti fuori»."
+            "explain": "Questo è un conflitto d’interesse: il suo vantaggio può non coincidere con il tuo. La paura di perdere l’occasione (FOMO): «se non entri ora, resti fuori».",
+            "each": true
           }
         ]
       },
@@ -6433,26 +6818,41 @@ export const LESSONS = {
           {
             "text": "+120 €",
             "right": false,
-            "why": "3 × 40 = 120; 7 × 30 = 210; 120 − 210 = −90 €."
+            "why": "Hai contato solo le operazioni vinte e hai dimenticato le sette perse."
           },
           {
             "text": "+90 €",
             "right": false,
-            "why": "3 × 40 = 120; 7 × 30 = 210; 120 − 210 = −90 €."
+            "why": "Sette perdite da 30 € pesano più delle tre vincite da 40 €: guarda come si bilanciano."
           },
           {
             "text": "−210 €",
             "right": false,
-            "why": "3 × 40 = 120; 7 × 30 = 210; 120 − 210 = −90 €."
+            "why": "Hai tolto solo le perdite senza aggiungere le vincite: il saldo le somma tutte."
           },
           {
             "text": "−90 €",
             "right": true
           }
         ],
+        "code": "C04-L02-Q4",
+        "each": true,
+        "words": [
+          [
+            "saldo",
+            "quello che ti resta: entrate meno uscite"
+          ]
+        ],
         "explain": "La selezione dei casi migliori (in inglese cherry-picking): si mostrano le operazioni vinte e si nascondono quelle perse, e si vedono solo i creator che hanno avuto fortuna, non quelli che hanno perso e sono spariti.",
         "variants": [
           {
+            "code": "C04-L02-RB",
+            "words": [
+              [
+                "saldo",
+                "quello che ti resta: entrate meno uscite"
+              ]
+            ],
             "type": "scelta",
             "mentor": "Su 5 operazioni: 2 vinte da +30 € e 3 perse da −20 €. Saldo?",
             "table": null,
@@ -6464,20 +6864,21 @@ export const LESSONS = {
               {
                 "text": "+60 €",
                 "right": false,
-                "why": "60 − 60 = 0 €."
+                "why": "Hai tenuto conto solo delle vincite, ma ci sono anche tre perdite da sottrarre."
               },
               {
                 "text": "−60 €",
                 "right": false,
-                "why": "60 − 60 = 0 €."
+                "why": "Qui hai calcolato le perdite ma non le vincite, e il saldo le mette insieme."
               },
               {
                 "text": "+120 €",
                 "right": false,
-                "why": "60 − 60 = 0 €."
+                "why": "Hai sommato le due cifre in valore assoluto invece di sottrarre le perdite alle vincite."
               }
             ],
-            "explain": "La selezione dei casi migliori (in inglese cherry-picking): si mostrano le operazioni vinte e si nascondono quelle perse, e si vedono solo i creator che hanno avuto fortuna, non quelli che hanno perso e sono spariti."
+            "explain": "La selezione dei casi migliori (in inglese cherry-picking): si mostrano le operazioni vinte e si nascondono quelle perse, e si vedono solo i creator che hanno avuto fortuna, non quelli che hanno perso e sono spariti.",
+            "each": true
           }
         ]
       },
@@ -6496,22 +6897,31 @@ export const LESSONS = {
           {
             "text": "Vede −90 €, uguale al saldo vero",
             "right": false,
-            "why": "Lo spettatore vede +120 €, ma il saldo vero è −90 €: +120 − (−90) = 210 € non mostrati."
+            "why": "Il saldo vero tiene conto di tutte e dieci le operazioni, non solo di quelle che il creator decide di mostrare."
           },
           {
             "text": "Vede +90 €, differenza 0 €",
             "right": false,
-            "why": "Lo spettatore vede +120 €, ma il saldo vero è −90 €: +120 − (−90) = 210 € non mostrati."
+            "why": "Lo spettatore non vede le perse, quindi la cifra che gli arriva non è quella del saldo vero."
           },
           {
             "text": "Vede +120 €, differenza 120 €",
             "right": false,
-            "why": "Lo spettatore vede +120 €, ma il saldo vero è −90 €: +120 − (−90) = 210 € non mostrati."
+            "why": "Se vede solo le vincite, la cifra mostrata e il saldo vero sono lontani."
           }
+        ],
+        "code": "C04-L02-Q5",
+        "each": true,
+        "words": [
+          [
+            "saldo",
+            "quello che ti resta: entrate meno uscite"
+          ]
         ],
         "explain": "Pensare «se mostra i risultati, è bravo». Mostrare i guadagni non prova nulla: servono tutti i risultati, i costi, il periodo, e come guadagna chi parla.",
         "variants": [
           {
+            "code": "C04-L02-RC",
             "type": "scelta",
             "mentor": "Un finfluencer prende 8 € per ogni abbonato. 150 abbonati: quanto guadagna?",
             "table": null,
@@ -6523,20 +6933,21 @@ export const LESSONS = {
               {
                 "text": "8 €",
                 "right": false,
-                "why": "150 × 8 = 1.200 €."
+                "why": "Quello è il compenso di un solo abbonato: gli abbonati sono 150."
               },
               {
                 "text": "150 €",
                 "right": false,
-                "why": "150 × 8 = 1.200 €."
+                "why": "Hai preso il numero di abbonati senza moltiplicarlo per quello che ognuno porta."
               },
               {
                 "text": "158 €",
                 "right": false,
-                "why": "150 × 8 = 1.200 €."
+                "why": "Hai sommato abbonati e compenso, ma sono grandezze diverse: il guadagno si ottiene moltiplicandole."
               }
             ],
-            "explain": "Pensare «se mostra i risultati, è bravo». Mostrare i guadagni non prova nulla: servono tutti i risultati, i costi, il periodo, e come guadagna chi parla."
+            "explain": "Pensare «se mostra i risultati, è bravo». Mostrare i guadagni non prova nulla: servono tutti i risultati, i costi, il periodo, e come guadagna chi parla.",
+            "each": true
           }
         ]
       },
@@ -6551,12 +6962,12 @@ export const LESSONS = {
           {
             "text": "Pago un mese per provare: se il metodo è davvero sicuro come promette, al massimo ci perdo 29 € e poi esco",
             "right": false,
-            "why": "Un metodo «sicuro» non esiste: ogni investimento ha un rischio."
+            "why": "Il gruppo costa meno di un anno ma resta una scommessa su una promessa: «sicuro» non è un fatto che ti sei verificato."
           },
           {
             "text": "Lo segno e ci penso più avanti, quando avrò messo da parte abbastanza soldi per restare nel gruppo qualche mese",
             "right": false,
-            "why": "Un metodo «sicuro» non esiste: ogni investimento ha un rischio."
+            "why": "Aspettare di avere più soldi non risponde alla promessa: il problema è chi la fa e se si può controllare."
           },
           {
             "text": "Controllo come guadagna, se è autorizzato e se i risultati sono completi e verificabili; ne parlo con un adulto",
@@ -6565,9 +6976,11 @@ export const LESSONS = {
           {
             "text": "Invito degli amici per avere uno sconto: in tanti il costo scende sotto i 29 € e il rischio si divide tra tutti",
             "right": false,
-            "why": "Un metodo «sicuro» non esiste: ogni investimento ha un rischio."
+            "why": "Invitare amici porta a loro lo stesso rischio, e la promessa resta senza controlli."
           }
         ],
+        "code": "C04-L02-Q6",
+        "each": true,
         "explain": "Un finfluencer è un creator che parla di finanza e investimenti. Il suo guadagno può venire da sponsorizzazioni, da link affiliati (riceve una somma se ti iscrivi o apri un conto), da corsi o gruppi a pagamento."
       },
       {
@@ -6581,12 +6994,12 @@ export const LESSONS = {
           {
             "text": "Prova sociale",
             "right": false,
-            "why": "Scarsità (e urgenza): il tempo per decidere è il bersaglio."
+            "why": "Qui nessuno dice che molti stanno comprando: la leva è un’altra."
           },
           {
             "text": "Ancoraggio",
             "right": false,
-            "why": "Scarsità (e urgenza): il tempo per decidere è il bersaglio."
+            "why": "L’ancoraggio gioca su un prezzo di riferimento, mentre qui il messaggio parla di tempo e posti che finiscono."
           },
           {
             "text": "Scarsità e urgenza",
@@ -6595,9 +7008,11 @@ export const LESSONS = {
           {
             "text": "Nessuna, è solo un avviso",
             "right": false,
-            "why": "Scarsità (e urgenza): il tempo per decidere è il bersaglio."
+            "why": "Un semplice avviso informa e basta, ma «ultimi posti, iscriviti oggi» è scritto per farti correre."
           }
         ],
+        "code": "C04-L02-Q7",
+        "each": true,
         "explain": "I segnali d’allarme più frequenti sono cinque: promesse certe («garantito», «nessun rischio»); urgenza («ultimi posti»); gruppi privati dove ti scrive qualcuno («messaggio in privato»); richiesta di soldi o dati prima di mostrare qualcosa; risultati senza perdite e senza spiegare il rischio."
       }
     ],
@@ -6642,6 +7057,7 @@ export const LESSONS = {
             "why": "A) schema Ponzi; b) pump and dump; c) rendimento garantito alto (segnale di truffa)."
           }
         ],
+        "code": "C04-L03-Q1",
         "theory": "Rendimento e rischio vanno insieme: se qualcuno promette molto e garantito, qualcosa non torna. Le truffe finanziarie hanno poche forme ricorrenti, e conoscerle è la difesa più efficace.",
         "explain": "Nello schema Ponzi i rendimenti pagati ai primi investitori vengono presi dai soldi versati dai nuovi. Finché entrano nuovi soldi lo schema regge; quando rallenta, crolla e gli ultimi perdono tutto."
       },
@@ -6663,6 +7079,7 @@ export const LESSONS = {
             "right": true
           }
         ],
+        "code": "C04-L03-Q2",
         "explain": "Può pagare davvero per mesi: per questo il pagamento dei primi non è una prova. Un rendimento garantito alto è un segnale a sé."
       },
       {
@@ -6676,12 +7093,12 @@ export const LESSONS = {
           {
             "text": "2.200 €",
             "right": false,
-            "why": "1.000 × 1,1¹² ≈ 3.138,43 €."
+            "why": "Hai sommato 10% al mese per 12 mesi come se fosse sempre sul capitale di partenza: l’interesse composto cresce di più."
           },
           {
             "text": "1.120 €",
             "right": false,
-            "why": "1.000 × 1,1¹² ≈ 3.138,43 €."
+            "why": "Hai preso 12 come se fosse una percentuale: l’interesse si applica ogni mese al capitale che c’è in quel momento."
           },
           {
             "text": "Circa 3.138,43 € (+213,8%)",
@@ -6690,12 +7107,15 @@ export const LESSONS = {
           {
             "text": "12.000 €",
             "right": false,
-            "why": "1.000 × 1,1¹² ≈ 3.138,43 €."
+            "why": "Hai moltiplicato il capitale per dodici, ma ogni mese si applica il 10%, non una moltiplicazione per i mesi."
           }
         ],
+        "code": "C04-L03-Q3",
+        "each": true,
         "explain": "Un 10% al mese sembra poco, ma composto in 12 mesi diventa 1,1 elevato alla 12, cioè circa 3,14 volte il capitale: +213,8% in un anno.",
         "variants": [
           {
+            "code": "C04-L03-RA",
             "type": "scelta",
             "mentor": "Un gruppo ti scrive «compra subito, +300% domani». Cosa è?",
             "table": null,
@@ -6707,20 +7127,21 @@ export const LESSONS = {
               {
                 "text": "Un consiglio utile",
                 "right": false,
-                "why": "Promesse di aumenti certi e fretta sono segnali tipici."
+                "why": "È fatto apposta per sembrare un consiglio: promette un aumento enorme e immediato, e questo è il segnale."
               },
               {
                 "text": "Una notizia ufficiale",
                 "right": false,
-                "why": "Promesse di aumenti certi e fretta sono segnali tipici."
+                "why": "Chi sa davvero non promette un +300% a domani e non ti chiede di correre."
               },
               {
                 "text": "Un diritto del consumatore",
                 "right": false,
-                "why": "Promesse di aumenti certi e fretta sono segnali tipici."
+                "why": "Una notizia ufficiale non promette aumenti certi: qui c’è solo un messaggio che vuole farti comprare."
               }
             ],
-            "explain": "Nel pump and dump (letteralmente «gonfia e scarica») un gruppo spinge via chat o social l’acquisto di un titolo di una società piccola e poco scambiata."
+            "explain": "Nel pump and dump (letteralmente «gonfia e scarica») un gruppo spinge via chat o social l’acquisto di un titolo di una società piccola e poco scambiata.",
+            "each": true
           }
         ]
       },
@@ -6735,26 +7156,29 @@ export const LESSONS = {
           {
             "text": "−33,3%; restano 200 € e perdi 100 €",
             "right": false,
-            "why": "0,10 ÷ 0,30 = 1/3 → −66,7%; 300 × 1/3 = 100 €."
+            "why": "Hai calcolato la perdita come se il prezzo fosse sceso di un terzo: rifai il confronto tra quanto vale ora e quanto valeva."
           },
           {
             "text": "−20%; restano 240 €",
             "right": false,
-            "why": "0,10 ÷ 0,30 = 1/3 → −66,7%; 300 × 1/3 = 100 €."
+            "why": "Un calo del 20% non basta: il prezzo di oggi è molto più piccolo di quello di acquisto."
           },
           {
             "text": "−100%; restano 0 €",
             "right": false,
-            "why": "0,10 ÷ 0,30 = 1/3 → −66,7%; 300 × 1/3 = 100 €."
+            "why": "Se perdi tutto, il prezzo dovrebbe arrivare a zero, ma qui il titolo vale ancora qualcosa."
           },
           {
             "text": "−66,7%; restano 100 € e perdi 200 €",
             "right": true
           }
         ],
+        "code": "C04-L03-Q4",
+        "each": true,
         "explain": "Il prezzo ricade e chi è entrato tardi perde. Le società piccole e poco scambiate (poca liquidità) sono più facili da muovere e più difficili da rivendere.",
         "variants": [
           {
+            "code": "C04-L03-RB",
             "type": "scelta",
             "mentor": "100 € al 10% al mese per 6 mesi (composto): circa?",
             "table": null,
@@ -6762,24 +7186,25 @@ export const LESSONS = {
               {
                 "text": "160 €",
                 "right": false,
-                "why": "Rendimento e rischio vanno insieme: se qualcuno promette molto e garantito, qualcosa non torna."
+                "why": "Hai sommato 10% al mese per 6 mesi senza far crescere la base: ogni mese il 10% si calcola sul valore del mese prima."
               },
               {
                 "text": "110 €",
                 "right": false,
-                "why": "Rendimento e rischio vanno insieme: se qualcuno promette molto e garantito, qualcosa non torna."
+                "why": "Quello è solo un mese di crescita: ne passano sei."
               },
               {
                 "text": "600 €",
                 "right": false,
-                "why": "Rendimento e rischio vanno insieme: se qualcuno promette molto e garantito, qualcosa non torna."
+                "why": "Hai moltiplicato il capitale per sei, ma la crescita è del 10% al mese, non +100 €."
               },
               {
                 "text": "177,16 €",
                 "right": true
               }
             ],
-            "explain": "Un 10% al mese sembra poco, ma composto in 12 mesi diventa 1,1 elevato alla 12, cioè circa 3,14 volte il capitale: +213,8% in un anno."
+            "explain": "Un 10% al mese sembra poco, ma composto in 12 mesi diventa 1,1 elevato alla 12, cioè circa 3,14 volte il capitale: +213,8% in un anno.",
+            "each": true
           }
         ]
       },
@@ -6794,12 +7219,12 @@ export const LESSONS = {
           {
             "text": "100 mesi",
             "right": false,
-            "why": "1.000 € al mese su 10.000 € = 10 mesi. Poi i soldi sono finiti e non resta nulla investito."
+            "why": "Si sta dividendo l’intera cassa per quanto serve ogni mese: dieci mila euro non reggono cento mesi."
           },
           {
             "text": "12 mesi",
             "right": false,
-            "why": "1.000 € al mese su 10.000 € = 10 mesi. Poi i soldi sono finiti e non resta nulla investito."
+            "why": "Dodici mesi sarebbero più di quanto ci sia in cassa se ogni mese si pagano mille euro."
           },
           {
             "text": "10 mesi",
@@ -6808,12 +7233,15 @@ export const LESSONS = {
           {
             "text": "Per sempre",
             "right": false,
-            "why": "1.000 € al mese su 10.000 € = 10 mesi. Poi i soldi sono finiti e non resta nulla investito."
+            "why": "Senza nuovi investitori, i soldi finiscono: non si può pagare all’infinito."
           }
         ],
+        "code": "C04-L03-Q5",
+        "each": true,
         "explain": "Nessuna attività seria promette garantito un rendimento così. Pensare «ho visto che i primi sono stati pagati, quindi funziona», oppure «entro in fretta, esco prima degli altri»: nel pump and dump gli ultimi a vendere sono quasi sempre quelli che si fidano.",
         "variants": [
           {
+            "code": "C04-L03-RC",
             "type": "scelta",
             "mentor": "Compri a 0,50 € e il titolo scende a 0,20 €. Perdita percentuale?",
             "table": null,
@@ -6821,12 +7249,12 @@ export const LESSONS = {
               {
                 "text": "−30%",
                 "right": false,
-                "why": "(0,50 − 0,20) ÷ 0,50 = 60%."
+                "why": "Hai preso la differenza in euro come se fosse una percentuale: va confrontata con il prezzo di partenza."
               },
               {
                 "text": "−40%",
                 "right": false,
-                "why": "(0,50 − 0,20) ÷ 0,50 = 60%."
+                "why": "Una perdita del 40% è meno di quanto si perde qui: confronta la differenza col prezzo di acquisto."
               },
               {
                 "text": "−60%",
@@ -6835,10 +7263,11 @@ export const LESSONS = {
               {
                 "text": "−20%",
                 "right": false,
-                "why": "(0,50 − 0,20) ÷ 0,50 = 60%."
+                "why": "Hai calcolato il calo rispetto al prezzo di oggi invece che a quello a cui hai comprato."
               }
             ],
-            "explain": "Nel pump and dump (letteralmente «gonfia e scarica») un gruppo spinge via chat o social l’acquisto di un titolo di una società piccola e poco scambiata."
+            "explain": "Nel pump and dump (letteralmente «gonfia e scarica») un gruppo spinge via chat o social l’acquisto di un titolo di una società piccola e poco scambiata.",
+            "each": true
           }
         ]
       },
@@ -6853,23 +7282,25 @@ export const LESSONS = {
           {
             "text": "Compro una piccola somma: se è vero guadagno, se è falso perdo poco",
             "right": false,
-            "why": "Aumenti certi e fretta sono segnali tipici di truffa."
+            "why": "Una piccola somma è comunque soldi dati a un messaggio che non puoi verificare, e il rischio di truffa resta."
           },
           {
             "text": "Lo giro ai miei amici, così possono decidere da soli se comprare",
             "right": false,
-            "why": "Aumenti certi e fretta sono segnali tipici di truffa."
+            "why": "Inoltrarlo passa il problema ai tuoi amici e aiuta a far girare la truffa."
           },
           {
             "text": "Compro tutto subito, prima che il prezzo salga come dice il messaggio",
             "right": false,
-            "why": "Aumenti certi e fretta sono segnali tipici di truffa."
+            "why": "Il messaggio vuole proprio che tu compri di corsa, prima di verificare: la fretta è il segnale."
           },
           {
             "text": "Non compro, non lo inoltro, ne parlo con un adulto e posso segnalarlo",
             "right": true
           }
         ],
+        "code": "C04-L03-Q6",
+        "each": true,
         "explain": "Nel pump and dump (letteralmente «gonfia e scarica») un gruppo spinge via chat o social l’acquisto di un titolo di una società piccola e poco scambiata."
       },
       {
@@ -6883,12 +7314,12 @@ export const LESSONS = {
           {
             "text": "Sì: dichiararlo rende il consiglio neutrale",
             "right": false,
-            "why": "Rendimento e rischio vanno insieme: se qualcuno promette molto e garantito, qualcosa non torna."
+            "why": "Dichiarare un link è trasparente, ma non ripulisce l’interesse di chi lo mette."
           },
           {
             "text": "Sì, se è scritto in grande",
             "right": false,
-            "why": "Rendimento e rischio vanno insieme: se qualcuno promette molto e garantito, qualcosa non torna."
+            "why": "Scrivere in grande non cambia chi guadagna se ci clicchi."
           },
           {
             "text": "No: dichiararlo è trasparente, ma l’interesse resta",
@@ -6897,9 +7328,11 @@ export const LESSONS = {
           {
             "text": "Sì, se viene ripetuto",
             "right": false,
-            "why": "Rendimento e rischio vanno insieme: se qualcuno promette molto e garantito, qualcosa non torna."
+            "why": "Ripeterlo non cambia chi ci guadagna: l’interesse resta lo stesso."
           }
         ],
+        "code": "C04-L03-Q7",
+        "each": true,
         "explain": "Un 10% al mese sembra poco, ma composto in 12 mesi diventa 1,1 elevato alla 12, cioè circa 3,14 volte il capitale: +213,8% in un anno."
       }
     ],
@@ -6945,6 +7378,7 @@ export const LESSONS = {
             "why": "A) massimo possibile, non garantito; b) garanzia che dipende da chi la dà e dalla scadenza; c) i costi possono essere altrove, per esempio nel prezzo."
           }
         ],
+        "code": "C04-L04-Q1",
         "theory": "Una promessa commerciale è una frase scelta per vendere: dice poco di costi e rischi. Per decidere servono i numeri che la frase non riporta.",
         "explain": "«Capitale garantito a scadenza» dipende dalla solidità di chi lo garantisce e dall’aspettare la scadenza. «Zero commissioni» non vuol dire zero costi: i costi possono essere nascosti nel prezzo o in altre voci."
       },
@@ -6966,6 +7400,7 @@ export const LESSONS = {
             "right": true
           }
         ],
+        "code": "C04-L04-Q2",
         "explain": "Un indicatore di rischio basso non significa assenza di rischio. Il KID non sostituisce il confronto con alternative semplici, ma è il primo documento da chiedere."
       },
       {
@@ -6983,22 +7418,25 @@ export const LESSONS = {
           {
             "text": "480,24 €",
             "right": false,
-            "why": "1,04¹⁰ ≈ 1,4802; 1,02¹⁰ ≈ 1,2190; differenza 261,25 €."
+            "why": "Hai guardato solo la differenza tra i due tassi in percentuale, senza far crescere il capitale per dieci anni."
           },
           {
             "text": "20 €",
             "right": false,
-            "why": "1,04¹⁰ ≈ 1,4802; 1,02¹⁰ ≈ 1,2190; differenza 261,25 €."
+            "why": "Hai confrontato la crescita di una sola cifra: serve la differenza fra i due risultati finali."
           },
           {
             "text": "1.000 €",
             "right": false,
-            "why": "1,04¹⁰ ≈ 1,4802; 1,02¹⁰ ≈ 1,2190; differenza 261,25 €."
+            "why": "Quella cifra è un tasso moltiplicato per qualcosa, non la differenza tra i due capitali dopo dieci anni."
           }
         ],
+        "code": "C04-L04-Q3",
+        "each": true,
         "explain": "Tre domande da fare sempre: quanto costa in totale?",
         "variants": [
           {
+            "code": "C04-L04-RA",
             "type": "scelta",
             "mentor": "«Capitale garantito» significa che non puoi mai perdere?",
             "table": null,
@@ -7010,20 +7448,21 @@ export const LESSONS = {
               {
                 "text": "Sì, sempre",
                 "right": false,
-                "why": "La garanzia ha condizioni."
+                "why": "La garanzia ha condizioni, quindi non vale sempre e per tutti."
               },
               {
                 "text": "Sì, per i minorenni",
                 "right": false,
-                "why": "La garanzia ha condizioni."
+                "why": "Chi garantisce e per quanto tempo conta più dell’età di chi compra."
               },
               {
                 "text": "Sì, se è scritto in grande",
                 "right": false,
-                "why": "La garanzia ha condizioni."
+                "why": "Scriverlo in grande non cambia le condizioni scritte sotto, che sono quelle che contano."
               }
             ],
-            "explain": "«Capitale garantito a scadenza» dipende dalla solidità di chi lo garantisce e dall’aspettare la scadenza. «Zero commissioni» non vuol dire zero costi: i costi possono essere nascosti nel prezzo o in altre voci."
+            "explain": "«Capitale garantito a scadenza» dipende dalla solidità di chi lo garantisce e dall’aspettare la scadenza. «Zero commissioni» non vuol dire zero costi: i costi possono essere nascosti nel prezzo o in altre voci.",
+            "each": true
           }
         ]
       },
@@ -7038,12 +7477,12 @@ export const LESSONS = {
           {
             "text": "30 € contro 5 €",
             "right": false,
-            "why": "1% di 500 = 5; 6% di 500 = 30."
+            "why": "Hai invertito i due importi: il massimo promesso è il più grande, il rendimento effettivo è quello piccolo."
           },
           {
             "text": "25 € contro 30 €",
             "right": false,
-            "why": "1% di 500 = 5; 6% di 500 = 30."
+            "why": "Hai preso numeri che non sono né l'1% né il 6% di 500 €: rifai le due percentuali."
           },
           {
             "text": "5 € contro 30 € possibili",
@@ -7052,12 +7491,15 @@ export const LESSONS = {
           {
             "text": "1 € contro 6 €",
             "right": false,
-            "why": "1% di 500 = 5; 6% di 500 = 30."
+            "why": "Hai confrontato le percentuali ma la domanda chiede le cifre in euro su 500 €."
           }
         ],
+        "code": "C04-L04-Q4",
+        "each": true,
         "explain": "«Fino al 6%» indica un massimo, non quanto otterrai.",
         "variants": [
           {
+            "code": "C04-L04-RB",
             "type": "scelta",
             "mentor": "Versi 800 € e 100 € vanno in costi iniziali: di quanto deve crescere il capitale rimasto per tornare a 800 €?",
             "table": null,
@@ -7065,24 +7507,25 @@ export const LESSONS = {
               {
                 "text": "+12,5%",
                 "right": false,
-                "why": "800 ÷ 700 ≈ 1,143."
+                "why": "Stai dividendo per il capitale iniziale, ma dopo i costi il capitale rimasto è più piccolo."
               },
               {
                 "text": "+10%",
                 "right": false,
-                "why": "800 ÷ 700 ≈ 1,143."
+                "why": "Il 10% di quello che resta non basta a coprire tutta la perdita."
               },
               {
                 "text": "+100 €",
                 "right": false,
-                "why": "800 ÷ 700 ≈ 1,143."
+                "why": "I 100 € sono la cifra persa, non una percentuale: la crescita si calcola sul capitale che è rimasto."
               },
               {
                 "text": "Circa +14,3%",
                 "right": true
               }
             ],
-            "explain": "Tre domande da fare sempre: quanto costa in totale?"
+            "explain": "Tre domande da fare sempre: quanto costa in totale?",
+            "each": true
           }
         ]
       },
@@ -7097,7 +7540,7 @@ export const LESSONS = {
           {
             "text": "+15%",
             "right": false,
-            "why": "1.000 ÷ 850 ≈ 1,176."
+            "why": "Hai diviso i costi per il versamento, ma la crescita va calcolata sul capitale che resta dopo i costi."
           },
           {
             "text": "+17,6% (850 → 1.000)",
@@ -7106,17 +7549,20 @@ export const LESSONS = {
           {
             "text": "+150 €",
             "right": false,
-            "why": "1.000 ÷ 850 ≈ 1,176."
+            "why": "I 150 € sono i costi, non la crescita richiesta: va espressa in percentuale di quello che resta."
           },
           {
             "text": "+10%",
             "right": false,
-            "why": "1.000 ÷ 850 ≈ 1,176."
+            "why": "Il 10% non copre tutta la perdita: parte da un capitale più piccolo di quello versato."
           }
         ],
+        "code": "C04-L04-Q5",
+        "each": true,
         "explain": "Fermarsi al titolo: «capitale protetto», «zero commissioni», «fino a».",
         "variants": [
           {
+            "code": "C04-L04-RC",
             "type": "scelta",
             "mentor": "2.000 € per 10 anni al 3% oppure al 1,5%: quale differenza circa?",
             "table": null,
@@ -7124,24 +7570,25 @@ export const LESSONS = {
               {
                 "text": "60 €",
                 "right": false,
-                "why": "2.000 × (1,03¹⁰ − 1,015¹⁰) ≈ 2.688 − 2.321 = 367 €."
+                "why": "60 € è l’interesse di un anno solo al 3%: qui gli anni sono dieci."
               },
               {
                 "text": "300 €",
                 "right": false,
-                "why": "2.000 × (1,03¹⁰ − 1,015¹⁰) ≈ 2.688 − 2.321 = 367 €."
+                "why": "300 € è il conto senza interesse composto: gli interessi fanno altri interessi, anno dopo anno."
               },
               {
-                "text": "Circa 531 €",
+                "text": "Circa 367 €",
                 "right": true
               },
               {
                 "text": "1.000 €",
                 "right": false,
-                "why": "2.000 × (1,03¹⁰ − 1,015¹⁰) ≈ 2.688 − 2.321 = 367 €."
+                "why": "Troppo: anche al 3%, in dieci anni 2.000 € guadagnano meno di 700 €."
               }
             ],
-            "explain": null
+            "explain": null,
+            "each": true
           }
         ]
       },
@@ -7160,19 +7607,21 @@ export const LESSONS = {
           {
             "text": "Firmo subito: un prodotto «sicuro» recupera presto il 15% di costi iniziali",
             "right": false,
-            "why": "Senza costi e rischi non si può giudicare; un minorenne non firma da solo."
+            "why": "Un prodotto «sicuro» non ti dice quanto costa: con il 15% iniziale parti già in perdita."
           },
           {
             "text": "Ne parlo con un’amica che ne ha uno e mi fido della sua esperienza",
             "right": false,
-            "why": "Senza costi e rischi non si può giudicare; un minorenne non firma da solo."
+            "why": "Fidarsi dell’esperienza di una conoscente non ti dà i costi del tuo prodotto, che sono quelli da leggere."
           },
           {
             "text": "Firmo solo se il consulente mi conferma per iscritto che è sicuro",
             "right": false,
-            "why": "Senza costi e rischi non si può giudicare; un minorenne non firma da solo."
+            "why": "Una conferma scritta di «sicuro» non sostituisce costi e rischi, che si vedono nei documenti."
           }
         ],
+        "code": "C04-L04-Q6",
+        "each": true,
         "explain": "I prodotti complessi (certe polizze con parte di investimento, certi prodotti strutturati) sono più difficili da capire e possono avere costi doppi o penali di uscita."
       },
       {
@@ -7186,12 +7635,12 @@ export const LESSONS = {
           {
             "text": "Sì: sono sinonimi",
             "right": false,
-            "why": "No: il primo è un segnale di truffa se alto e certo; il secondo, in un prodotto regolare, ha limiti e costi."
+            "why": "Una promessa alta e certa e una protezione con limiti non sono la stessa cosa: una è un segnale di truffa."
           },
           {
             "text": "Sì, ma solo per prodotti di Stato",
             "right": false,
-            "why": "No: il primo è un segnale di truffa se alto e certo; il secondo, in un prodotto regolare, ha limiti e costi."
+            "why": "Anche con un prodotto di Stato la parola «alto» e «certo» insieme resta sospetta."
           },
           {
             "text": "No, sono due cose diverse",
@@ -7200,9 +7649,11 @@ export const LESSONS = {
           {
             "text": "No: sono entrambi sicuri",
             "right": false,
-            "why": "No: il primo è un segnale di truffa se alto e certo; il secondo, in un prodotto regolare, ha limiti e costi."
+            "why": "Un prodotto protetto ha limiti e costi: non è sicuro in assoluto, e le due frasi non sono equivalenti."
           }
         ],
+        "code": "C04-L04-Q7",
+        "each": true,
         "explain": "Le frasi più usate hanno un significato diverso da quello che sembra."
       }
     ],
@@ -7238,19 +7689,21 @@ export const LESSONS = {
           {
             "text": "Solo c)",
             "right": false,
-            "why": "Un’offerta va giudicata dal costo totale nel tempo, non dal titolo."
+            "why": "Il colore del pulsante non dice niente su quanto spendi: da leggere sono costi, durata e disdetta."
           },
           {
             "text": "a) e c)",
             "right": false,
-            "why": "Un’offerta va giudicata dal costo totale nel tempo, non dal titolo."
+            "why": "Il colore del pulsante non conta, e a) e c) lasciano fuori la durata e la disdetta, che invece contano."
           },
           {
             "text": "b) e c)",
             "right": false,
-            "why": "Un’offerta va giudicata dal costo totale nel tempo, non dal titolo."
+            "why": "La durata conta, ma il colore del pulsante no: ci sono altre voci da guardare."
           }
         ],
+        "code": "C04-L05-Q1",
+        "each": true,
         "theory": "Un’offerta va giudicata dal costo totale nel tempo, non dal titolo. Il «gratis» è quasi sempre un inizio: la spesa arriva dopo, quando l’attenzione è calata.",
         "explain": "Il bonus di benvenuto è di solito condizionato: devi spendere, depositare o restare iscritto per un certo tempo."
       },
@@ -7272,6 +7725,7 @@ export const LESSONS = {
             "right": true
           }
         ],
+        "code": "C04-L05-Q2",
         "explain": "La prova gratuita con rinnovo automatico dà accesso per qualche giorno e poi addebita il prezzo pieno, ogni mese, finché non si disdice."
       },
       {
@@ -7285,12 +7739,12 @@ export const LESSONS = {
           {
             "text": "9 € e 12 €",
             "right": false,
-            "why": "9 × 5 = 45; 9 × 12 = 108."
+            "why": "Hai preso una sola cifra: 9 € vanno moltiplicati per i mesi, due volte diversi."
           },
           {
             "text": "45 € e 45 €",
             "right": false,
-            "why": "9 × 5 = 45; 9 × 12 = 108."
+            "why": "Hai riportato lo stesso totale per entrambi: 5 mesi e 12 mesi non danno lo stesso conto."
           },
           {
             "text": "45 € e 108 €",
@@ -7299,12 +7753,15 @@ export const LESSONS = {
           {
             "text": "60 € e 108 €",
             "right": false,
-            "why": "9 × 5 = 45; 9 × 12 = 108."
+            "why": "Cinque mesi di 9 € non arrivano a sessanta, quel totale appartiene ad altri mesi."
           }
         ],
+        "code": "C04-L05-Q3",
+        "each": true,
         "explain": "Il costo non parte il giorno dell’iscrizione ma una settimana, due o un mese dopo, quando probabilmente ci si è dimenticati.",
         "variants": [
           {
+            "code": "C04-L05-RA",
             "type": "scelta",
             "mentor": "Prova gratis, poi 5 € al mese dimenticati per 4 mesi: quanto?",
             "table": null,
@@ -7316,20 +7773,21 @@ export const LESSONS = {
               {
                 "text": "5 €",
                 "right": false,
-                "why": "5 × 4 = 20 €."
+                "why": "Ti sei fermato a un solo mese: sono quattro mesi di addebito."
               },
               {
                 "text": "40 €",
                 "right": false,
-                "why": "5 × 4 = 20 €."
+                "why": "Hai moltiplicato troppo: il canone è 5 € e i mesi dimenticati sono quattro."
               },
               {
                 "text": "0 €",
                 "right": false,
-                "why": "5 × 4 = 20 €."
+                "why": "La prova gratuita è finita, quindi qualcosa si paga: sono mesi addebitati."
               }
             ],
-            "explain": "Il costo non parte il giorno dell’iscrizione ma una settimana, due o un mese dopo, quando probabilmente ci si è dimenticati."
+            "explain": "Il costo non parte il giorno dell’iscrizione ma una settimana, due o un mese dopo, quando probabilmente ci si è dimenticati.",
+            "each": true
           }
         ]
       },
@@ -7344,7 +7802,7 @@ export const LESSONS = {
           {
             "text": "+6 €",
             "right": false,
-            "why": "Cashback 1,50 × 12 = 18 €; canone 2 × 12 = 24 €; 18 − 24 = −6 €."
+            "why": "Il cashback non basta a coprire il canone: confronta quanto prendi con quanto spendi in un anno."
           },
           {
             "text": "−6 €",
@@ -7353,17 +7811,26 @@ export const LESSONS = {
           {
             "text": "+18 €",
             "right": false,
-            "why": "Cashback 1,50 × 12 = 18 €; canone 2 × 12 = 24 €; 18 − 24 = −6 €."
+            "why": "Hai contato solo il cashback e hai dimenticato il canone, che si paga tutti i mesi."
           },
           {
             "text": "−24 €",
             "right": false,
-            "why": "Cashback 1,50 × 12 = 18 €; canone 2 × 12 = 24 €; 18 − 24 = −6 €."
+            "why": "Hai contato solo il canone, ma l'1% di cashback su 150 € ogni mese qualcosa restituisce."
           }
+        ],
+        "code": "C04-L05-Q4",
+        "each": true,
+        "words": [
+          [
+            "saldo",
+            "quello che ti resta: entrate meno uscite"
+          ]
         ],
         "explain": "Per confrontare due offerte con costi diversi si calcola il costo totale sul periodo in cui userai davvero il servizio, e il punto di pareggio, cioè il numero di mesi dopo i quali un’offerta costa meno dell’altra.",
         "variants": [
           {
+            "code": "C04-L05-RB",
             "type": "scelta",
             "mentor": "Offerta A: 8 € al mese. B: 6 € al mese più 12 € di attivazione. Dopo quanti mesi conviene B?",
             "table": null,
@@ -7371,7 +7838,7 @@ export const LESSONS = {
               {
                 "text": "Subito",
                 "right": false,
-                "why": "6n + 12 = 8n → n = 6: da 7 mesi in poi B costa meno."
+                "why": "All’inizio B costa di più per i 12 € di attivazione, quindi non conviene subito."
               },
               {
                 "text": "Da 7 mesi in poi",
@@ -7380,15 +7847,16 @@ export const LESSONS = {
               {
                 "text": "Da 2 mesi",
                 "right": false,
-                "why": "6n + 12 = 8n → n = 6: da 7 mesi in poi B costa meno."
+                "why": "Due mesi non bastano a recuperare i 12 € di attivazione con soli 2 € di risparmio al mese."
               },
               {
                 "text": "Mai",
                 "right": false,
-                "why": "6n + 12 = 8n → n = 6: da 7 mesi in poi B costa meno."
+                "why": "B recupera i 12 € di attivazione risparmiando 2 € al mese, quindi prima o poi conviene."
               }
             ],
-            "explain": "Per confrontare due offerte con costi diversi si calcola il costo totale sul periodo in cui userai davvero il servizio, e il punto di pareggio, cioè il numero di mesi dopo i quali un’offerta costa meno dell’altra."
+            "explain": "Per confrontare due offerte con costi diversi si calcola il costo totale sul periodo in cui userai davvero il servizio, e il punto di pareggio, cioè il numero di mesi dopo i quali un’offerta costa meno dell’altra.",
+            "each": true
           }
         ]
       },
@@ -7403,7 +7871,7 @@ export const LESSONS = {
           {
             "text": "Da 3 mesi in poi conviene B",
             "right": false,
-            "why": "5n + 15 = 7n → n = 7,5: da 8 mesi in poi B costa meno. In 12 mesi A costa 84 € e B 75 €."
+            "why": "Tre mesi non bastano a recuperare i 15 € di attivazione, perché B fa risparmiare solo 2 € al mese."
           },
           {
             "text": "Da 8 mesi in poi conviene B",
@@ -7412,17 +7880,26 @@ export const LESSONS = {
           {
             "text": "Conviene sempre A",
             "right": false,
-            "why": "5n + 15 = 7n → n = 7,5: da 8 mesi in poi B costa meno. In 12 mesi A costa 84 € e B 75 €."
+            "why": "A costa di più al mese, quindi con il tempo B lo supera: non c’è una vittoria fissa."
           },
           {
             "text": "Solo da 12 mesi in poi conviene B",
             "right": false,
-            "why": "5n + 15 = 7n → n = 7,5: da 8 mesi in poi B costa meno. In 12 mesi A costa 84 € e B 75 €."
+            "why": "Dodici mesi sono più del necessario: B conviene prima, appena ha recuperato i 15 € di attivazione."
           }
         ],
+        "code": "C04-L05-Q5",
+        "each": true,
         "explain": "Conviene solo se non ti spinge a spendere di più e se i costi che comporta (per esempio un canone) sono più bassi di quanto ricevi.",
         "variants": [
           {
+            "code": "C04-L05-RC",
+            "words": [
+              [
+                "saldo",
+                "quello che ti resta: entrate meno uscite"
+              ]
+            ],
             "type": "scelta",
             "mentor": "Canone carta 3 € al mese, cashback 1% su 200 € al mese. Saldo annuo?",
             "table": null,
@@ -7430,7 +7907,7 @@ export const LESSONS = {
               {
                 "text": "+12 €",
                 "right": false,
-                "why": "24 − 36 = −12 €."
+                "why": "Il cashback non supera il canone: rifai quanto rende in un anno contro quanto costa la carta."
               },
               {
                 "text": "−12 €",
@@ -7439,15 +7916,16 @@ export const LESSONS = {
               {
                 "text": "−24 €",
                 "right": false,
-                "why": "24 − 36 = −12 €."
+                "why": "Hai preso un solo importo: il saldo mette insieme canone e cashback di tutto l’anno."
               },
               {
                 "text": "0 €",
                 "right": false,
-                "why": "24 − 36 = −12 €."
+                "why": "Con questi numeri i due importi non si annullano: rifai le due somme annuali."
               }
             ],
-            "explain": "Il cashback restituisce una piccola percentuale di quanto spendi. Qualcuno lo paga: spesso una quota del prezzo o delle commissioni del negozio."
+            "explain": "Il cashback restituisce una piccola percentuale di quanto spendi. Qualcuno lo paga: spesso una quota del prezzo o delle commissioni del negozio.",
+            "each": true
           }
         ]
       },
@@ -7462,7 +7940,7 @@ export const LESSONS = {
           {
             "text": "Mi iscrivo e non metto nessun promemoria, tanto lo userò solo per 2 mesi",
             "right": false,
-            "why": "Senza promemoria, dopo i 3 mesi gratis rischi di pagare 12 € al mese. Anche non iscriversi va bene, se il servizio non ti serve davvero."
+            "why": "Senza promemoria il rischio è proprio quello: i mesi passano e il rinnovo parte da solo."
           },
           {
             "text": "Mi iscrivo, ma segno subito il promemoria e verifico come si disdice",
@@ -7471,14 +7949,16 @@ export const LESSONS = {
           {
             "text": "Non iscriversi è sempre sbagliato: un’offerta gratis va presa",
             "right": false,
-            "why": "Senza promemoria, dopo i 3 mesi gratis rischi di pagare 12 € al mese. Anche non iscriversi va bene, se il servizio non ti serve davvero."
+            "why": "Un’offerta gratis non è da prendere a prescindere: dipende da cosa succede dopo la prova."
           },
           {
             "text": "Mi iscrivo con un secondo account, così i mesi gratis raddoppiano",
             "right": false,
-            "why": "Senza promemoria, dopo i 3 mesi gratis rischi di pagare 12 € al mese. Anche non iscriversi va bene, se il servizio non ti serve davvero."
+            "why": "Un secondo account per raddoppiare i mesi gratis aggira le regole e rischia di bloccare entrambi."
           }
         ],
+        "code": "C04-L05-Q6",
+        "each": true,
         "explain": "Pensare «la prova è gratis, quindi non rischio». L’altro errore è confrontare i prezzi mensili senza contare costi di attivazione o durata minima."
       },
       {
@@ -7492,23 +7972,25 @@ export const LESSONS = {
           {
             "text": "Sì: zero commissioni vuol dire zero costi",
             "right": false,
-            "why": "No: i costi possono stare in altre voci, nel prezzo o nel canone."
+            "why": "Zero commissioni parla di una voce sola: i costi possono comparire altrove."
           },
           {
             "text": "Sì, se chi lo usa è minorenne",
             "right": false,
-            "why": "No: i costi possono stare in altre voci, nel prezzo o nel canone."
+            "why": "Zero commissioni e l’età non c’entrano: dipende da dove sono messi i costi."
           },
           {
             "text": "No: di solito significa che costa il doppio",
             "right": false,
-            "why": "No: i costi possono stare in altre voci, nel prezzo o nel canone."
+            "why": "Un’offerta con zero commissioni non costa per forza il doppio: i costi stanno da un’altra parte."
           },
           {
             "text": "No: i costi possono stare in altre voci",
             "right": true
           }
         ],
+        "code": "C04-L05-Q7",
+        "each": true,
         "explain": "Qualcuno lo paga: spesso una quota del prezzo o delle commissioni del negozio."
       }
     ],
@@ -7556,6 +8038,7 @@ export const LESSONS = {
             "why": "A) recesso; b) garanzia legale; c) diritto alla cancellazione dei dati; d) segnalazione all’autorità competente."
           }
         ],
+        "code": "C04-L06-Q1",
         "theory": "Chi compra ha dei diritti per legge, anche se non li legge nessuno. Conoscerli trasforma «ho sbagliato io» in «posso chiedere indietro i soldi».",
         "explain": "La garanzia legale di conformità dura almeno 2 anni dalla consegna e copre i difetti che c’erano già alla consegna."
       },
@@ -7577,6 +8060,7 @@ export const LESSONS = {
             "right": true
           }
         ],
+        "code": "C04-L06-Q2",
         "explain": "Il diritto di recesso permette, per gli acquisti fatti online, per telefono o fuori da un negozio, di restituire il prodotto o annullare il servizio entro 14 giorni, senza dover dare un motivo."
       },
       {
@@ -7590,26 +8074,29 @@ export const LESSONS = {
           {
             "text": "10 dicembre",
             "right": false,
-            "why": "10 + 14 = 24 novembre."
+            "why": "Il conto parte dal giorno in cui ricevi le cuffie e va avanti di 14 giorni, non di un mese."
           },
           {
             "text": "20 novembre",
             "right": false,
-            "why": "10 + 14 = 24 novembre."
+            "why": "Dieci giorni dopo la consegna non bastano: il recesso dura due settimane."
           },
           {
             "text": "14 novembre",
             "right": false,
-            "why": "10 + 14 = 24 novembre."
+            "why": "Quattordici è la durata, non la data: va sommata a quella in cui hai ricevuto le cuffie."
           },
           {
             "text": "24 novembre",
             "right": true
           }
         ],
+        "code": "C04-L06-Q3",
+        "each": true,
         "explain": "Aspettare troppo (i termini passano) o non conservare le prove (ricevute, email, screenshot). L’altro errore è accettare tutte le richieste di dati senza leggerle.",
         "variants": [
           {
+            "code": "C04-L06-RA",
             "type": "scelta",
             "mentor": "Compri online il 3 marzo. Ultimo giorno per il recesso di 14 giorni?",
             "table": null,
@@ -7617,7 +8104,7 @@ export const LESSONS = {
               {
                 "text": "14 marzo",
                 "right": false,
-                "why": "3 + 14 = 17 marzo."
+                "why": "Hai preso la durata del recesso senza partire dalla data dell’acquisto."
               },
               {
                 "text": "17 marzo",
@@ -7626,15 +8113,16 @@ export const LESSONS = {
               {
                 "text": "3 aprile",
                 "right": false,
-                "why": "3 + 14 = 17 marzo."
+                "why": "Un mese è troppo: il recesso dura quattordici giorni."
               },
               {
                 "text": "10 marzo",
                 "right": false,
-                "why": "3 + 14 = 17 marzo."
+                "why": "Dieci giorni sono meno dei quattordici previsti dal recesso."
               }
             ],
-            "explain": "Il diritto di recesso permette, per gli acquisti fatti online, per telefono o fuori da un negozio, di restituire il prodotto o annullare il servizio entro 14 giorni, senza dover dare un motivo."
+            "explain": "Il diritto di recesso permette, per gli acquisti fatti online, per telefono o fuori da un negozio, di restituire il prodotto o annullare il servizio entro 14 giorni, senza dover dare un motivo.",
+            "each": true
           }
         ]
       },
@@ -7653,22 +8141,25 @@ export const LESSONS = {
           {
             "text": "8 mesi",
             "right": false,
-            "why": "24 − 8 = 16 mesi."
+            "why": "Hai preso i mesi già passati invece di quelli che restano."
           },
           {
             "text": "24 mesi",
             "right": false,
-            "why": "24 − 8 = 16 mesi."
+            "why": "I 24 mesi sono il totale della garanzia, non quello che resta dopo otto mesi."
           },
           {
             "text": "32 mesi",
             "right": false,
-            "why": "24 − 8 = 16 mesi."
+            "why": "Hai sommato invece di sottrarre: i mesi usati vanno tolti, non aggiunti."
           }
         ],
+        "code": "C04-L06-Q4",
+        "each": true,
         "explain": "La garanzia legale di conformità dura almeno 2 anni dalla consegna e copre i difetti che c’erano già alla consegna.",
         "variants": [
           {
+            "code": "C04-L06-RB",
             "type": "scelta",
             "mentor": "Garanzia di 24 mesi: il difetto compare dopo 10 mesi. Mesi residui?",
             "table": null,
@@ -7676,7 +8167,7 @@ export const LESSONS = {
               {
                 "text": "10",
                 "right": false,
-                "why": "24 − 10 = 14 mesi."
+                "why": "Quelli sono i mesi già passati con il difetto: la garanzia residua è quello che avanza."
               },
               {
                 "text": "14",
@@ -7685,15 +8176,16 @@ export const LESSONS = {
               {
                 "text": "24",
                 "right": false,
-                "why": "24 − 10 = 14 mesi."
+                "why": "Hai preso il totale della garanzia, senza togliere i mesi già trascorsi."
               },
               {
                 "text": "34",
                 "right": false,
-                "why": "24 − 10 = 14 mesi."
+                "why": "Hai sommato invece di sottrarre: i mesi trascorsi si tolgono."
               }
             ],
-            "explain": "La garanzia legale di conformità dura almeno 2 anni dalla consegna e copre i difetti che c’erano già alla consegna."
+            "explain": "La garanzia legale di conformità dura almeno 2 anni dalla consegna e copre i difetti che c’erano già alla consegna.",
+            "each": true
           }
         ]
       },
@@ -7708,7 +8200,7 @@ export const LESSONS = {
           {
             "text": "9 €",
             "right": false,
-            "why": "9 × 3 = 27 €."
+            "why": "Hai preso un solo addebito: ne sono stati fatti tre."
           },
           {
             "text": "27 €",
@@ -7717,17 +8209,20 @@ export const LESSONS = {
           {
             "text": "3 €",
             "right": false,
-            "why": "9 × 3 = 27 €."
+            "why": "Quello è il numero di mesi, non quanto è stato addebitato in tutto."
           },
           {
             "text": "36 €",
             "right": false,
-            "why": "9 × 3 = 27 €."
+            "why": "Hai contato un mese in più di quelli addebitati dopo la disdetta."
           }
         ],
+        "code": "C04-L06-Q5",
+        "each": true,
         "explain": "In genere si chiede prima la riparazione o la sostituzione; se non sono possibili si può chiedere una riduzione del prezzo o il rimborso.",
         "variants": [
           {
+            "code": "C04-L06-RC",
             "type": "scelta",
             "mentor": "Un’app chiede accesso a foto e contatti per un semplice gioco. Cosa fai?",
             "table": null,
@@ -7735,7 +8230,7 @@ export const LESSONS = {
               {
                 "text": "Accetto tutto",
                 "right": false,
-                "why": "Meno dati, meno rischi."
+                "why": "Accettare tutto vuol dire dare accesso a dati che il gioco non usa per funzionare."
               },
               {
                 "text": "Nego ciò che non serve e leggo l’informativa",
@@ -7744,15 +8239,16 @@ export const LESSONS = {
               {
                 "text": "Cambio telefono",
                 "right": false,
-                "why": "Meno dati, meno rischi."
+                "why": "Cambiare telefono non cambia cosa chiede l’app: i permessi si controllano dentro l’app stessa."
               },
               {
                 "text": "Disinstallo il sistema",
                 "right": false,
-                "why": "Meno dati, meno rischi."
+                "why": "Disinstallare il sistema non è possibile né utile: i permessi si gestiscono app per app."
               }
             ],
-            "explain": "Un’app o un gioco devono chiedere solo i dati che servono: se ti chiedono contatti e posizione per un gioco semplice, vale la pena rifiutare."
+            "explain": "Un’app o un gioco devono chiedere solo i dati che servono: se ti chiedono contatti e posizione per un gioco semplice, vale la pena rifiutare.",
+            "each": true
           }
         ]
       },
@@ -7767,12 +8263,12 @@ export const LESSONS = {
           {
             "text": "Accetto tutto, altrimenti il gioco non parte e non posso giocare",
             "right": false,
-            "why": "Meno dati condivisi, meno rischi."
+            "why": "Se il gioco chiede dati che non servono per giocare, accettare tutto vuol dire cedere informazioni senza motivo."
           },
           {
             "text": "Smetto di usare il telefono, così le app non possono più prendere i miei dati",
             "right": false,
-            "why": "Meno dati condivisi, meno rischi."
+            "why": "Smettere di usare il telefono è troppo: basta limitare i permessi alle app che li chiedono."
           },
           {
             "text": "Nego ciò che non serve, leggo l’informativa e controllo le impostazioni",
@@ -7781,9 +8277,11 @@ export const LESSONS = {
           {
             "text": "Do il microfono ma non la posizione, così condivido solo metà dei dati",
             "right": false,
-            "why": "Meno dati condivisi, meno rischi."
+            "why": "Dare solo il microfono non risolve: il microfono non serve a un gioco semplice e resta un dato in più."
           }
         ],
+        "code": "C04-L06-Q6",
+        "each": true,
         "explain": "Un’app o un gioco devono chiedere solo i dati che servono: se ti chiedono contatti e posizione per un gioco semplice, vale la pena rifiutare."
       },
       {
@@ -7797,23 +8295,25 @@ export const LESSONS = {
           {
             "text": "Aspettare che il servizio si cancelli da solo alla fine del mese",
             "right": false,
-            "why": "Disdire subito, poi scrivere al venditore e chiedere il rimborso con le prove."
+            "why": "Aspettare lascia aperta la possibilità di altri addebiti, che continuano finché non disdici."
           },
           {
             "text": "Cambiare password, così non possono addebitare altri soldi",
             "right": false,
-            "why": "Disdire subito, poi scrivere al venditore e chiedere il rimborso con le prove."
+            "why": "Cambiare password non annulla l’abbonamento: l’addebito parte lo stesso dal metodo di pagamento."
           },
           {
             "text": "Ignorare l’addebito: 9 € sono troppo pochi per chiedere un rimborso",
             "right": false,
-            "why": "Disdire subito, poi scrivere al venditore e chiedere il rimborso con le prove."
+            "why": "Anche 9 € si possono chiedere indietro, e tacere non aiuta."
           },
           {
             "text": "Disdire subito, poi chiedere il rimborso al venditore con le prove",
             "right": true
           }
         ],
+        "code": "C04-L06-Q7",
+        "each": true,
         "explain": "Hai diritto di sapere quali dati ha, correggerli, chiedere di cancellarli e di opporti all’uso per pubblicità."
       }
     ],
@@ -7858,19 +8358,21 @@ export const LESSONS = {
           {
             "text": "«Voglio risparmiare di più: almeno 40 € al mese, finché non ho abbastanza»",
             "right": false,
-            "why": "Ha importo, tempo e cifra mensile: si può controllare mese per mese."
+            "why": "Hai una cifra al mese, ma non dici quanto costa l’obiettivo né per quando: così non sai quando ci sei."
           },
           {
             "text": "«Prima o poi mi compro un telefono da 480 €, mettendo via qualcosa ogni mese»",
             "right": false,
-            "why": "Ha importo, tempo e cifra mensile: si può controllare mese per mese."
+            "why": "«Prima o poi» e «qualcosa» non sono numeri: mancano la scadenza e quanto metti via ogni mese."
           },
           {
             "text": "«Risparmierò quando posso, per avere un telefono nuovo entro 12 mesi»",
             "right": false,
-            "why": "Ha importo, tempo e cifra mensile: si può controllare mese per mese."
+            "why": "Hai una scadenza, ma né il costo né la cifra mensile: «quando posso» non si può controllare."
           }
         ],
+        "code": "C05-L01-Q1",
+        "each": true,
         "theory": "Un obiettivo di risparmio diventa reale quando ha tre numeri: quanto costa, entro quando, e quanto metti da parte ogni mese. Senza uno dei tre è solo un desiderio.",
         "explain": "Importo mensile = costo ÷ numero di mesi. Poi si controlla se l’importo è sostenibile rispetto a quello che entra ogni mese."
       },
@@ -7885,23 +8387,25 @@ export const LESSONS = {
           {
             "text": "40 € al mese",
             "right": false,
-            "why": "480 ÷ 8 = 60 €."
+            "why": "Con 40 € al mese in 8 mesi arrivi a 320 €: ti mancherebbe ancora un bel pezzo."
           },
           {
             "text": "8 € al mese",
             "right": false,
-            "why": "480 ÷ 8 = 60 €."
+            "why": "L'8 è il numero dei mesi, non una cifra in euro: serve come divisore, non come risultato."
           },
           {
             "text": "480 € al mese",
             "right": false,
-            "why": "480 ÷ 8 = 60 €."
+            "why": "480 € è tutto l’obiettivo: messi da parte in un mese solo non sono un piano su 8 mesi."
           },
           {
             "text": "60 € al mese",
             "right": true
           }
         ],
+        "code": "C05-L01-Q2",
+        "each": true,
         "explain": "Fissare la scadenza guardando solo il desiderio (\"lo voglio per Natale\") e non quello che si riesce davvero a mettere da parte."
       },
       {
@@ -7915,26 +8419,29 @@ export const LESSONS = {
           {
             "text": "60 € al mese, uguale al piano a 8 mesi",
             "right": false,
-            "why": "480 ÷ 12 = 40 €; 60 − 40 = 20 € in meno. Il costo è aspettare 4 mesi in più."
+            "why": "Con 12 mesi invece di 8 lo stesso costo si divide su più mesi, quindi la cifra non può restare identica."
           },
           {
             "text": "30 € al mese, cioè 30 € in meno",
             "right": false,
-            "why": "480 ÷ 12 = 40 €; 60 − 40 = 20 € in meno. Il costo è aspettare 4 mesi in più."
+            "why": "Con 30 € al mese in 12 mesi arrivi a 360 €: il telefono da 480 € non sarebbe coperto."
           },
           {
             "text": "40 € al mese, cioè 20 € in più",
             "right": false,
-            "why": "480 ÷ 12 = 40 €; 60 − 40 = 20 € in meno. Il costo è aspettare 4 mesi in più."
+            "why": "Il piano più lungo spalma lo stesso costo su più mesi: la cifra mensile non può salire."
           },
           {
             "text": "40 € al mese, cioè 20 € in meno",
             "right": true
           }
         ],
+        "code": "C05-L01-Q3",
+        "each": true,
         "explain": "Il piano si costruisce al contrario: si parte dal prezzo, si sceglie la scadenza e si divide.",
         "variants": [
           {
+            "code": "C05-L01-RA",
             "type": "scelta",
             "mentor": "Vuoi 300 € per un concerto in 6 mesi. Quanto metti da parte al mese?",
             "table": null,
@@ -7946,20 +8453,21 @@ export const LESSONS = {
               {
                 "text": "30 €",
                 "right": false,
-                "why": "300 ÷ 6 = 50 €."
+                "why": "Con 30 € al mese in 6 mesi metti via 180 €: per i 300 € del concerto non basta."
               },
               {
                 "text": "6 €",
                 "right": false,
-                "why": "300 ÷ 6 = 50 €."
+                "why": "Il 6 è il numero dei mesi: è il divisore, non la cifra da mettere da parte."
               },
               {
                 "text": "300 €",
                 "right": false,
-                "why": "300 ÷ 6 = 50 €."
+                "why": "300 € è il costo del concerto: tutto in un mese non è un piano su 6 mesi."
               }
             ],
-            "explain": "Importo mensile = costo ÷ numero di mesi. Poi si controlla se l’importo è sostenibile rispetto a quello che entra ogni mese."
+            "explain": "Importo mensile = costo ÷ numero di mesi. Poi si controlla se l’importo è sostenibile rispetto a quello che entra ogni mese.",
+            "each": true
           }
         ]
       },
@@ -7978,22 +8486,25 @@ export const LESSONS = {
           {
             "text": "Il piano da 60 €: di solito è meglio finire il prima possibile",
             "right": false,
-            "why": "Il piano da 60 € lascia solo 10 € (14,3% delle entrate), quello da 40 € ne lascia 30. Vale la pena scegliere il piano che si riesce a rispettare, non quello più veloce sulla carta."
+            "why": "Finire prima vuol dire 60 € al mese su 70: restano 10 € per tutto il resto e un imprevisto fa saltare il piano."
           },
           {
             "text": "Sempre il piano da 40 €: costa meno al mese, quindi è sempre il più giusto",
             "right": false,
-            "why": "Il piano da 60 € lascia solo 10 € (14,3% delle entrate), quello da 40 € ne lascia 30. Vale la pena scegliere il piano che si riesce a rispettare, non quello più veloce sulla carta."
+            "why": "40 € pesano meno ogni mese ma allungano l’attesa: «sempre» ignora i casi in cui si può fare di più."
           },
           {
             "text": "Nessuno dei due: con solo 70 € di entrate è meglio non risparmiare",
             "right": false,
-            "why": "Il piano da 60 € lascia solo 10 € (14,3% delle entrate), quello da 40 € ne lascia 30. Vale la pena scegliere il piano che si riesce a rispettare, non quello più veloce sulla carta."
+            "why": "Con 70 € di entrate qualcosa si mette comunque da parte: rinunciare del tutto lascia l’obiettivo senza gambe."
           }
         ],
+        "code": "C05-L01-Q4",
+        "each": true,
         "explain": "Importo mensile = costo ÷ numero di mesi. Poi si controlla se l’importo è sostenibile rispetto a quello che entra ogni mese.",
         "variants": [
           {
+            "code": "C05-L01-RB",
             "type": "scelta",
             "mentor": "Vuoi 1.800 € per un trasloco in 12 mesi. Quanto al mese?",
             "table": null,
@@ -8005,20 +8516,21 @@ export const LESSONS = {
               {
                 "text": "180 €",
                 "right": false,
-                "why": "1.800 ÷ 12 = 150 €."
+                "why": "180 € al mese per 12 mesi fanno 2.160 €: più di quello che serve per il trasloco."
               },
               {
                 "text": "1.800 €",
                 "right": false,
-                "why": "1.800 ÷ 12 = 150 €."
+                "why": "1.800 € è il costo totale: non è la cifra da mettere da parte ogni mese."
               },
               {
                 "text": "15 €",
                 "right": false,
-                "why": "1.800 ÷ 12 = 150 €."
+                "why": "15 € al mese per 12 mesi sono 180 €: siamo lontanissimi dai 1.800 €."
               }
             ],
-            "explain": "Importo mensile = costo ÷ numero di mesi. Poi si controlla se l’importo è sostenibile rispetto a quello che entra ogni mese."
+            "explain": "Importo mensile = costo ÷ numero di mesi. Poi si controlla se l’importo è sostenibile rispetto a quello che entra ogni mese.",
+            "each": true
           }
         ]
       },
@@ -8051,9 +8563,11 @@ export const LESSONS = {
             "why": "Con la 50/30/20, il 50% di 70 € va ai bisogni (35 €), il 30% ai desideri (21 €) e il 20% al risparmio (14 €). In 12 mesi: 14 × 12 = 168 €."
           }
         ],
+        "code": "C05-L01-Q5",
         "explain": "Una regola semplice per ripartire le entrate è la 50/30/20 (50% bisogni, 30% desideri, 20% risparmio): è una convenzione didattica, non una legge, e va adattata alla propria situazione.",
         "variants": [
           {
+            "code": "C05-L01-RC",
             "type": "scelta",
             "mentor": "Vuoi 3.000 € di anticipo per una macchina in 20 mesi. Quanto al mese?",
             "table": null,
@@ -8061,12 +8575,12 @@ export const LESSONS = {
               {
                 "text": "300 €",
                 "right": false,
-                "why": "3.000 ÷ 20 = 150 €."
+                "why": "300 € al mese per 20 mesi fanno 6.000 €: il doppio dell’anticipo che ti serve."
               },
               {
                 "text": "60 €",
                 "right": false,
-                "why": "3.000 ÷ 20 = 150 €."
+                "why": "60 € al mese per 20 mesi fanno 1.200 €: all’anticipo mancherebbe parecchio."
               },
               {
                 "text": "150 €",
@@ -8075,10 +8589,11 @@ export const LESSONS = {
               {
                 "text": "20 €",
                 "right": false,
-                "why": "3.000 ÷ 20 = 150 €."
+                "why": "Il 20 è il numero dei mesi: serve come divisore, non come cifra al mese."
               }
             ],
-            "explain": "Importo mensile = costo ÷ numero di mesi. Poi si controlla se l’importo è sostenibile rispetto a quello che entra ogni mese."
+            "explain": "Importo mensile = costo ÷ numero di mesi. Poi si controlla se l’importo è sostenibile rispetto a quello che entra ogni mese.",
+            "each": true
           }
         ]
       },
@@ -8093,12 +8608,12 @@ export const LESSONS = {
           {
             "text": "Abbandonare il piano: dopo un imprevisto non ha più senso continuarlo",
             "right": false,
-            "why": "Un piano serve proprio a essere ricalcolato quando cambia qualcosa."
+            "why": "Un imprevisto è proprio il caso in cui un piano si ricalcola: mollare butta via i mesi già fatti."
           },
           {
             "text": "Far finta di niente: 25 € in meno non cambiano il risultato finale",
             "right": false,
-            "why": "Un piano serve proprio a essere ricalcolato quando cambia qualcosa."
+            "why": "Quei 25 € in più sono 25 € in meno nel piano: se non li recuperi, l’obiettivo slitta senza che te ne accorga."
           },
           {
             "text": "Ridistribuire i 25 € sui mesi restanti o allungare di poco la scadenza",
@@ -8107,9 +8622,11 @@ export const LESSONS = {
           {
             "text": "Cancellare l’obiettivo e spendere il resto, visto che ormai il piano è saltato",
             "right": false,
-            "why": "Un piano serve proprio a essere ricalcolato quando cambia qualcosa."
+            "why": "Il piano non è saltato, ha solo un buco da 25 €: cancellarlo vuol dire buttare il lavoro già fatto."
           }
         ],
+        "code": "C05-L01-Q6",
+        "each": true,
         "explain": "Il piano si costruisce al contrario: si parte dal prezzo, si sceglie la scadenza e si divide. Importo mensile = costo ÷ numero di mesi."
       },
       {
@@ -8127,19 +8644,21 @@ export const LESSONS = {
           {
             "text": "Vero: più si risparmia, più in fretta si arriva all’obiettivo",
             "right": false,
-            "why": "Falso. Un piano senza margine per gli imprevisti e per qualche spesa piacevole è poco sostenibile e di solito si interrompe."
+            "why": "Più risparmi più corri, ma solo finché non arriva una spesa che non avevi messo in conto."
           },
           {
             "text": "Vero, se la cifra che entra supera i 100 € al mese",
             "right": false,
-            "why": "Falso. Un piano senza margine per gli imprevisti e per qualche spesa piacevole è poco sostenibile e di solito si interrompe."
+            "why": "Che le entrate siano sopra o sotto i 100 € non cambia la logica: pensa alla prima spesa non prevista."
           },
           {
             "text": "Falso: un piano di risparmio non serve a nulla",
             "right": false,
-            "why": "Falso. Un piano senza margine per gli imprevisti e per qualche spesa piacevole è poco sostenibile e di solito si interrompe."
+            "why": "Un piano di risparmio serve, eccome: guarda cosa succede quando entra una spesa non prevista."
           }
         ],
+        "code": "C05-L01-Q7",
+        "each": true,
         "explain": "Per un teenager con paghetta i \"bisogni\" sono pochi, quindi la quota risparmio può essere più alta, ma non conviene arrivare al 100%: serve spazio per gli imprevisti."
       }
     ],
@@ -8174,19 +8693,21 @@ export const LESSONS = {
           {
             "text": "Una felpa in saldo che da domani torna a prezzo pieno",
             "right": false,
-            "why": "È urgente, non prevista e non rimandabile."
+            "why": "Un’offerta non è un’emergenza: se la perdi, la vita va avanti uguale."
           },
           {
             "text": "Un biglietto per un concerto che sta per andare esaurito",
             "right": false,
-            "why": "È urgente, non prevista e non rimandabile."
+            "why": "Un biglietto che sta per esaurirsi mette fretta, ma il concerto è un desiderio, non un bisogno urgente."
           },
           {
             "text": "Un videogioco in promozione solo fino a stasera",
             "right": false,
-            "why": "È urgente, non prevista e non rimandabile."
+            "why": "Una promozione che scade stasera mette fretta, ma non è una spesa che non potevi prevedere né rimandare."
           }
         ],
+        "code": "C05-L02-Q1",
+        "each": true,
         "theory": "Il fondo di emergenza è una somma tenuta da parte solo per gli imprevisti. Non serve a comprare cose desiderate: serve a non dover chiedere soldi in prestito (o rinunciare a qualcosa di importante) quando succede qualcosa.",
         "explain": "Il fondo va tenuto separato dai soldi \"di tutti i giorni\" ma facile da raggiungere, e va ricostituito dopo ogni uso."
       },
@@ -8201,7 +8722,7 @@ export const LESSONS = {
           {
             "text": "90 € e 180 €",
             "right": false,
-            "why": "45 × 3 = 135; 45 × 6 = 270."
+            "why": "90 € sono 2 mesi di spese e 180 € sono 4: i mesi chiesti erano altri."
           },
           {
             "text": "135 € e 270 €",
@@ -8210,14 +8731,16 @@ export const LESSONS = {
           {
             "text": "45 € e 135 €",
             "right": false,
-            "why": "45 × 3 = 135; 45 × 6 = 270."
+            "why": "Qui il primo valore è un solo mese di spese: parti dal moltiplicare per il numero di mesi chiesto."
           },
           {
             "text": "135 € e 540 €",
             "right": false,
-            "why": "45 × 3 = 135; 45 × 6 = 270."
+            "why": "Per 6 mesi hai moltiplicato per un numero più grande di 6: controlla di aver usato proprio 6."
           }
         ],
+        "code": "C05-L02-Q2",
+        "each": true,
         "explain": "Per un adulto le spese essenziali sono affitto, bollette, cibo; per un teenager sono molto meno (trasporti, ricarica, merende, materiale scolastico), quindi il fondo è più piccolo e si può costruire in pochi mesi."
       },
       {
@@ -8231,7 +8754,7 @@ export const LESSONS = {
           {
             "text": "Mancano 75 €; servono 15 mesi",
             "right": false,
-            "why": "135 − 60 = 75; 75 ÷ 15 = 5."
+            "why": "I mesi si ottengono dividendo la cifra mancante per 15 €: qui sembra che tu abbia usato 15 come numero di mesi."
           },
           {
             "text": "Mancano 75 €; servono 5 mesi",
@@ -8240,17 +8763,20 @@ export const LESSONS = {
           {
             "text": "Mancano 60 €; servono 4 mesi",
             "right": false,
-            "why": "135 − 60 = 75; 75 ÷ 15 = 5."
+            "why": "60 € li ha già: quello che manca è la distanza dal fondo da 3 mesi, non la cifra che ha."
           },
           {
             "text": "Mancano 135 €; servono 9 mesi",
             "right": false,
-            "why": "135 − 60 = 75; 75 ÷ 15 = 5."
+            "why": "135 € è il fondo intero: Giulia ne ha già una parte, quindi la cifra mancante è più piccola."
           }
         ],
+        "code": "C05-L02-Q3",
+        "each": true,
         "explain": "Usare il fondo per un desiderio (\"è in offerta, tanto è solo per questa volta\"). Un imprevisto è qualcosa che non puoi rimandare e non avevi previsto: la scarpa in saldo non lo è.",
         "variants": [
           {
+            "code": "C05-L02-RA",
             "type": "scelta",
             "mentor": "Spese essenziali di 60 € al mese: quanto è un fondo di 3 mesi?",
             "table": null,
@@ -8258,24 +8784,25 @@ export const LESSONS = {
               {
                 "text": "60 €",
                 "right": false,
-                "why": "60 × 3 = 180 €."
+                "why": "60 € sono le spese di un solo mese: il fondo ne copre 3."
               },
               {
                 "text": "120 €",
                 "right": false,
-                "why": "60 × 3 = 180 €."
+                "why": "120 € sono le spese di due mesi: la domanda ne chiede tre."
               },
               {
                 "text": "360 €",
                 "right": false,
-                "why": "60 × 3 = 180 €."
+                "why": "Hai moltiplicato per 6 invece che per 3: rileggi quanti mesi chiede il fondo."
               },
               {
                 "text": "180 €",
                 "right": true
               }
             ],
-            "explain": "Usare il fondo per un desiderio (\"è in offerta, tanto è solo per questa volta\"). Un imprevisto è qualcosa che non puoi rimandare e non avevi previsto: la scarpa in saldo non lo è."
+            "explain": "Usare il fondo per un desiderio (\"è in offerta, tanto è solo per questa volta\"). Un imprevisto è qualcosa che non puoi rimandare e non avevi previsto: la scarpa in saldo non lo è.",
+            "each": true
           }
         ]
       },
@@ -8290,7 +8817,7 @@ export const LESSONS = {
           {
             "text": "Dedicare tutto al telefono: il fondo si farà dopo, a obiettivo raggiunto",
             "right": false,
-            "why": "Un primo cuscinetto è 1–2 mesi di spese essenziali, cioè 45–90 €. Senza fondo un imprevisto rischia di far saltare tutto il piano."
+            "why": "Tutto sul telefono senza fondo lascia scoperto il primo imprevisto, che può far saltare anche il piano del telefono."
           },
           {
             "text": "Costruire almeno un primo cuscinetto prima di accelerare sull’obiettivo",
@@ -8299,17 +8826,20 @@ export const LESSONS = {
           {
             "text": "Spendere tutto in desideri, tanto gli imprevisti capitano di rado",
             "right": false,
-            "why": "Un primo cuscinetto è 1–2 mesi di spese essenziali, cioè 45–90 €. Senza fondo un imprevisto rischia di far saltare tutto il piano."
+            "why": "Spendere tutto in desideri non lascia niente per quando l’imprevisto arriva, e prima o poi arriva."
           },
           {
             "text": "Non fare né fondo né obiettivo finché le entrate non aumentano",
             "right": false,
-            "why": "Un primo cuscinetto è 1–2 mesi di spese essenziali, cioè 45–90 €. Senza fondo un imprevisto rischia di far saltare tutto il piano."
+            "why": "Con entrate basse il fondo conta di più, non di meno: anche poco alla volta, qualcosa si può mettere via."
           }
         ],
+        "code": "C05-L02-Q4",
+        "each": true,
         "explain": "La misura tipica è un multiplo delle spese essenziali mensili: spesso si parla di 3–6 mesi, ma è una regola pratica divulgativa e non una norma.",
         "variants": [
           {
+            "code": "C05-L02-RB",
             "type": "scelta",
             "mentor": "Spese essenziali di 700 € al mese: quanto è un fondo di 4 mesi?",
             "table": null,
@@ -8317,12 +8847,12 @@ export const LESSONS = {
               {
                 "text": "700 €",
                 "right": false,
-                "why": "700 × 4 = 2.800 €."
+                "why": "700 € sono le spese di un solo mese: il fondo ne copre 4."
               },
               {
                 "text": "1.400 €",
                 "right": false,
-                "why": "700 × 4 = 2.800 €."
+                "why": "1.400 € sono le spese di due mesi: ne servono quattro."
               },
               {
                 "text": "2.800 €",
@@ -8331,10 +8861,11 @@ export const LESSONS = {
               {
                 "text": "4.200 €",
                 "right": false,
-                "why": "700 × 4 = 2.800 €."
+                "why": "4.200 € sono 6 mesi di spese: hai moltiplicato per 6 invece che per 4."
               }
             ],
-            "explain": "La misura tipica è un multiplo delle spese essenziali mensili: spesso si parla di 3–6 mesi, ma è una regola pratica divulgativa e non una norma."
+            "explain": "La misura tipica è un multiplo delle spese essenziali mensili: spesso si parla di 3–6 mesi, ma è una regola pratica divulgativa e non una norma.",
+            "each": true
           }
         ]
       },
@@ -8349,7 +8880,7 @@ export const LESSONS = {
           {
             "text": "Restano 90 €: 2 mesi",
             "right": false,
-            "why": "135 − 90 = 45 €; 45 ÷ 45 = 1 mese di spese essenziali. Il fondo va ricostituito."
+            "why": "90 € è quanto ha speso: quello che resta si ottiene togliendolo dal fondo, non ripetendolo."
           },
           {
             "text": "Restano 45 €: 1 mese",
@@ -8358,17 +8889,20 @@ export const LESSONS = {
           {
             "text": "Restano 225 €: 5 mesi",
             "right": false,
-            "why": "135 − 90 = 45 €; 45 ÷ 45 = 1 mese di spese essenziali. Il fondo va ricostituito."
+            "why": "225 € si ottiene sommando: ma il fondo si è svuotato in parte, non riempito."
           },
           {
             "text": "Restano 0 €: 0 mesi",
             "right": false,
-            "why": "135 − 90 = 45 €; 45 ÷ 45 = 1 mese di spese essenziali. Il fondo va ricostituito."
+            "why": "Qualcosa resta: il fondo era più grande della riparazione, quindi non si è svuotato del tutto."
           }
         ],
+        "code": "C05-L02-Q5",
+        "each": true,
         "explain": "Per un adulto le spese essenziali sono affitto, bollette, cibo; per un teenager sono molto meno (trasporti, ricarica, merende, materiale scolastico), quindi il fondo è più piccolo e si può costruire in pochi mesi.",
         "variants": [
           {
+            "code": "C05-L02-RC",
             "type": "scelta",
             "mentor": "Spese essenziali di 1.000 € al mese: quanto è un fondo di 6 mesi?",
             "table": null,
@@ -8376,12 +8910,12 @@ export const LESSONS = {
               {
                 "text": "3.000 €",
                 "right": false,
-                "why": "1.000 × 6 = 6.000 €."
+                "why": "3.000 € sono 3 mesi di spese: il fondo ne copre 6."
               },
               {
                 "text": "1.000 €",
                 "right": false,
-                "why": "1.000 × 6 = 6.000 €."
+                "why": "1.000 € sono le spese di un solo mese: il fondo ne copre 6."
               },
               {
                 "text": "6.000 €",
@@ -8390,10 +8924,11 @@ export const LESSONS = {
               {
                 "text": "12.000 €",
                 "right": false,
-                "why": "1.000 × 6 = 6.000 €."
+                "why": "12.000 € sono 12 mesi di spese: hai moltiplicato per 12 invece che per 6."
               }
             ],
-            "explain": "Per un adulto le spese essenziali sono affitto, bollette, cibo; per un teenager sono molto meno (trasporti, ricarica, merende, materiale scolastico), quindi il fondo è più piccolo e si può costruire in pochi mesi."
+            "explain": "Per un adulto le spese essenziali sono affitto, bollette, cibo; per un teenager sono molto meno (trasporti, ricarica, merende, materiale scolastico), quindi il fondo è più piccolo e si può costruire in pochi mesi.",
+            "each": true
           }
         ]
       },
@@ -8408,12 +8943,12 @@ export const LESSONS = {
           {
             "text": "In un investimento che può perdere valore, ma che nel tempo di solito rende più di un conto normale",
             "right": false,
-            "why": "La sua funzione è la sicurezza, non il rendimento."
+            "why": "Un investimento può valere meno proprio quando il fondo serve: qui conta avere i soldi interi, non farli rendere."
           },
           {
             "text": "In contanti nel cassetto di casa, senza mai controllare quanto ne resta",
             "right": false,
-            "why": "La sua funzione è la sicurezza, non il rendimento."
+            "why": "In un cassetto senza controllo i soldi si consumano senza accorgersene e non c’è un posto pensato per l’emergenza."
           },
           {
             "text": "Separato dai soldi di ogni giorno, raggiungibile in pochi giorni e senza rischio di perdita",
@@ -8422,9 +8957,11 @@ export const LESSONS = {
           {
             "text": "Prestato a un amico fidato, che può restituirlo appena ce n’è bisogno",
             "right": false,
-            "why": "La sua funzione è la sicurezza, non il rendimento."
+            "why": "Un prestito, anche a un amico fidato, non dipende da te: se il fondo serve oggi, potrebbe non esserci."
           }
         ],
+        "code": "C05-L02-Q6",
+        "each": true,
         "explain": "Il fondo va tenuto separato dai soldi \"di tutti i giorni\" ma facile da raggiungere, e va ricostituito dopo ogni uso."
       },
       {
@@ -8457,6 +8994,7 @@ export const LESSONS = {
           }
         ],
         "why": "Il fondo serve per spese urgenti e non previste, come lo zaino rotto o una riparazione. Il telefono e le occasioni come la felpa in saldo si pianificano con l’obiettivo di risparmio.",
+        "code": "C05-L02-Q7",
         "explain": "Un imprevisto è qualcosa che non puoi rimandare e non avevi previsto: la scarpa in saldo non lo è."
       }
     ],
@@ -8495,7 +9033,7 @@ export const LESSONS = {
           {
             "text": "Il composto si paga solo ai maggiorenni, il semplice anche ai minorenni",
             "right": false,
-            "why": "L’interesse semplice si calcola solo sul capitale iniziale; il composto anche sugli interessi già maturati."
+            "why": "L’età non c’entra: gli interessi si calcolano con una regola, uguale per tutti."
           },
           {
             "text": "Il semplice si calcola sul capitale iniziale, il composto anche sugli interessi maturati",
@@ -8504,14 +9042,16 @@ export const LESSONS = {
           {
             "text": "Non c’è differenza: sono due nomi per lo stesso calcolo",
             "right": false,
-            "why": "L’interesse semplice si calcola solo sul capitale iniziale; il composto anche sugli interessi già maturati."
+            "why": "I due nomi indicano due modi diversi di calcolare, e dopo qualche anno i numeri non coincidono."
           },
           {
             "text": "Il semplice è sempre più alto del composto, perché si calcola su capitale e interessi insieme",
             "right": false,
-            "why": "L’interesse semplice si calcola solo sul capitale iniziale; il composto anche sugli interessi già maturati."
+            "why": "Col tempo il composto supera il semplice, non il contrario: guarda su quale base si calcola ciascuno."
           }
         ],
+        "code": "C05-L03-Q1",
+        "each": true,
         "theory": "Il denaro fermo può produrre interessi, ma il numero che leggi (tasso lordo) non è quello che ti entra in tasca: tasse e imposte lo riducono. E con il tempo l’interesse si calcola anche sugli interessi già maturati: è l’interesse composto.",
         "explain": "Interesse composto: ogni anno si calcola sul capitale più gli interessi già maturati, quindi la formula è capitale × (1 + tasso)^anni."
       },
@@ -8526,7 +9066,7 @@ export const LESSONS = {
           {
             "text": "Lordo 15 €; imposta 15 €; netto 0 €",
             "right": false,
-            "why": "3% di 500 = 15; 26% di 15 = 3,90; 15 − 3,90 = 11,10 €."
+            "why": "L’imposta è il 26% dell’interesse, non tutto l’interesse: qui ne hai tolto troppo."
           },
           {
             "text": "Lordo 15 €; imposta 3,90 €; netto 11,10 €",
@@ -8535,14 +9075,16 @@ export const LESSONS = {
           {
             "text": "Lordo 15 €; imposta 3,90 €; netto 18,90 €",
             "right": false,
-            "why": "3% di 500 = 15; 26% di 15 = 3,90; 15 − 3,90 = 11,10 €."
+            "why": "Il netto è l’interesse meno l’imposta: qui hai sommato invece di togliere."
           },
           {
             "text": "Lordo 1,50 €; imposta 0,39 €; netto 1,11 €",
             "right": false,
-            "why": "3% di 500 = 15; 26% di 15 = 3,90; 15 − 3,90 = 11,10 €."
+            "why": "3% di 500 € non è 1,50 €: hai spostato la virgola di troppo."
           }
         ],
+        "code": "C05-L03-Q2",
+        "each": true,
         "explain": "Il tasso annuo lordo è quello pubblicizzato; per arrivare al netto si tolgono le imposte. Un conto vincolato paga di solito di più di uno libero, ma il denaro non è subito disponibile."
       },
       {
@@ -8556,7 +9098,7 @@ export const LESSONS = {
           {
             "text": "Bollo 0,20 €; restano 10,90 €, il 2,18%",
             "right": false,
-            "why": "0,20% di 500 = 1 €; 11,10 − 1 = 10,10 €; 10,10 ÷ 500 = 2,02%."
+            "why": "Lo 0,20% è una percentuale di 500 €, non 0,20 € in tutto: il bollo è più alto di così."
           },
           {
             "text": "Bollo 1,00 €; restano 10,10 €, il 2,02%",
@@ -8565,17 +9107,20 @@ export const LESSONS = {
           {
             "text": "Bollo 1,00 €; restano 14,00 €, il 2,80%",
             "right": false,
-            "why": "0,20% di 500 = 1 €; 11,10 − 1 = 10,10 €; 10,10 ÷ 500 = 2,02%."
+            "why": "Il bollo va tolto da quello che ti resta, non aggiunto: qui il netto risulta più alto di prima."
           },
           {
             "text": "Bollo 10,00 €; restano 1,10 €, lo 0,22%",
             "right": false,
-            "why": "0,20% di 500 = 1 €; 11,10 − 1 = 10,10 €; 10,10 ÷ 500 = 2,02%."
+            "why": "10 € sarebbe il 2% di 500 €, non lo 0,20%: controlla la virgola."
           }
         ],
+        "code": "C05-L03-Q3",
+        "each": true,
         "explain": "Interesse semplice: si calcola sempre sul capitale iniziale.",
         "variants": [
           {
+            "code": "C05-L03-RA",
             "type": "scelta",
             "mentor": "200 € al 2% lordo per un anno: interesse lordo?",
             "table": null,
@@ -8583,12 +9128,12 @@ export const LESSONS = {
               {
                 "text": "2 €",
                 "right": false,
-                "why": "200 × 0,02 = 4 €."
+                "why": "Il 2 è il tasso, non l’interesse: va applicato ai 200 €."
               },
               {
                 "text": "40 €",
                 "right": false,
-                "why": "200 × 0,02 = 4 €."
+                "why": "40 € sarebbe il 20% di 200 €, non il 2%."
               },
               {
                 "text": "4 €",
@@ -8597,10 +9142,11 @@ export const LESSONS = {
               {
                 "text": "0,40 €",
                 "right": false,
-                "why": "200 × 0,02 = 4 €."
+                "why": "0,40 € è un decimo del dovuto: hai spostato la virgola di troppo."
               }
             ],
-            "explain": "Interesse semplice: si calcola sempre sul capitale iniziale."
+            "explain": "Interesse semplice: si calcola sempre sul capitale iniziale.",
+            "each": true
           }
         ]
       },
@@ -8615,12 +9161,12 @@ export const LESSONS = {
           {
             "text": "Composto 218,00 €; semplice 218,55 €",
             "right": false,
-            "why": "200 × 1,03³ = 218,55; 200 + 3 × 6 = 218. La differenza (0,55 €) cresce con tempo e capitale."
+            "why": "Il composto conta anche gli interessi già maturati: non può restare sotto il semplice."
           },
           {
             "text": "Composto 209,00 €; semplice 218,00 €",
             "right": false,
-            "why": "200 × 1,03³ = 218,55; 200 + 3 × 6 = 218. La differenza (0,55 €) cresce con tempo e capitale."
+            "why": "Qui hai aggiunto 3 volte 3 € al capitale: il 3% di 200 € è un’altra cifra e nel composto cambia ogni anno."
           },
           {
             "text": "Composto 218,55 €; semplice 218,00 €",
@@ -8629,12 +9175,15 @@ export const LESSONS = {
           {
             "text": "Composto 236,00 €; semplice 218,00 €",
             "right": false,
-            "why": "200 × 1,03³ = 218,55; 200 + 3 × 6 = 218. La differenza (0,55 €) cresce con tempo e capitale."
+            "why": "236 € è molto più di quanto rendono 3 anni al 3%: hai contato troppi anni o un tasso troppo alto."
           }
         ],
+        "code": "C05-L03-Q4",
+        "each": true,
         "explain": "Confrontare i tassi lordi tra loro senza guardare vincoli, costi e tasse; oppure scegliere il conto più \"alto\" e scoprire dopo che non puoi prelevare quando serve.",
         "variants": [
           {
+            "code": "C05-L03-RB",
             "type": "scelta",
             "mentor": "1.000 € al 3% lordo: interesse netto dopo il 26% di imposta (senza bollo)?",
             "table": null,
@@ -8646,20 +9195,21 @@ export const LESSONS = {
               {
                 "text": "30 €",
                 "right": false,
-                "why": "30 − 26% di 30 = 22,20 €."
+                "why": "30 € è l’interesse lordo: manca ancora l’imposta."
               },
               {
                 "text": "7,80 €",
                 "right": false,
-                "why": "30 − 26% di 30 = 22,20 €."
+                "why": "7,80 € è l’imposta, non quello che resta a te."
               },
               {
                 "text": "26 €",
                 "right": false,
-                "why": "30 − 26% di 30 = 22,20 €."
+                "why": "Il 26 è la percentuale, non una cifra in euro: va applicata all’interesse lordo."
               }
             ],
-            "explain": "Il tasso annuo lordo è quello pubblicizzato; per arrivare al netto si tolgono le imposte. Un conto vincolato paga di solito di più di uno libero, ma il denaro non è subito disponibile."
+            "explain": "Il tasso annuo lordo è quello pubblicizzato; per arrivare al netto si tolgono le imposte. Un conto vincolato paga di solito di più di uno libero, ma il denaro non è subito disponibile.",
+            "each": true
           }
         ]
       },
@@ -8674,26 +9224,29 @@ export const LESSONS = {
           {
             "text": "Il fondo sul vincolato (A), perché rende di più; sul libero (B) il resto",
             "right": false,
-            "why": "Il vincolo vanifica la funzione del fondo; l’extra è di soli 5 € lordi."
+            "why": "Il fondo serve quando capita l’imprevisto, ma sul vincolato è bloccato 12 mesi: 5 € in più non valgono il rischio."
           },
           {
             "text": "Tutto sul vincolato (A), sempre: 5 € in più l’anno sono comunque un guadagno",
             "right": false,
-            "why": "Il vincolo vanifica la funzione del fondo; l’extra è di soli 5 € lordi."
+            "why": "Tutto bloccato 12 mesi lascia scoperto l’imprevisto: 5 € in più non compensano un fondo che non puoi usare."
           },
           {
             "text": "Tutto sul libero (B), mai sul vincolato, anche i soldi che non servono per un anno intero",
             "right": false,
-            "why": "Il vincolo vanifica la funzione del fondo; l’extra è di soli 5 € lordi."
+            "why": "Per soldi che non servono per un anno, il libero rinuncia a 5 € in più che avresti potuto avere."
           },
           {
             "text": "Il fondo sul libero (B); sul vincolato (A) solo i soldi che non servono per 12 mesi",
             "right": true
           }
         ],
+        "code": "C05-L03-Q5",
+        "each": true,
         "explain": "Un conto vincolato paga di solito di più di uno libero, ma il denaro non è subito disponibile. I minorenni, in genere, aprono i conti tramite un genitore o tutore: le regole variano e vanno verificate con la banca.",
         "variants": [
           {
+            "code": "C05-L03-RC",
             "type": "scelta",
             "mentor": "5.000 € al 2,5% lordo composto per 2 anni: valore finale?",
             "table": null,
@@ -8701,12 +9254,12 @@ export const LESSONS = {
               {
                 "text": "5.250 €",
                 "right": false,
-                "why": "5.000 × 1,025² = 5.253,13 €."
+                "why": "5.250 € è come se l’interesse fosse semplice, senza contare gli interessi sugli interessi."
               },
               {
                 "text": "5.125 €",
                 "right": false,
-                "why": "5.000 × 1,025² = 5.253,13 €."
+                "why": "5.125 € è il valore dopo un solo anno: qui gli anni sono due."
               },
               {
                 "text": "5.253,13 €",
@@ -8715,10 +9268,11 @@ export const LESSONS = {
               {
                 "text": "6.250 €",
                 "right": false,
-                "why": "5.000 × 1,025² = 5.253,13 €."
+                "why": "6.250 € è troppo: hai preso il 25% invece del 2,5%."
               }
             ],
-            "explain": "Interesse composto: ogni anno si calcola sul capitale più gli interessi già maturati, quindi la formula è capitale × (1 + tasso)^anni."
+            "explain": "Interesse composto: ogni anno si calcola sul capitale più gli interessi già maturati, quindi la formula è capitale × (1 + tasso)^anni.",
+            "each": true
           }
         ]
       },
@@ -8733,23 +9287,25 @@ export const LESSONS = {
           {
             "text": "Cresce: hai guadagnato il 2% di interessi",
             "right": false,
-            "why": "Con 100 € ottieni 102 €, ma ciò che costava 100 € ora costa 103 €."
+            "why": "Il 2% di interessi è vero, ma va confrontato con quanto crescono i prezzi nello stesso anno."
           },
           {
             "text": "Resta uguale: interessi e prezzi crescono quasi insieme",
             "right": false,
-            "why": "Con 100 € ottieni 102 €, ma ciò che costava 100 € ora costa 103 €."
+            "why": "Un punto di differenza sembra poco, ma ripetuto ogni anno conta: 2% e 3% non sono «quasi insieme»."
           },
           {
             "text": "Raddoppia: crescono sia i tuoi soldi sia i prezzi",
             "right": false,
-            "why": "Con 100 € ottieni 102 €, ma ciò che costava 100 € ora costa 103 €."
+            "why": "Raddoppiare vorrebbe dire +100%: qui si parla di 2% e 3%, quindi di pochi punti."
           },
           {
             "text": "Scende: gli interessi crescono meno dei prezzi",
             "right": true
           }
         ],
+        "code": "C05-L03-Q6",
+        "each": true,
         "explain": "I minorenni, in genere, aprono i conti tramite un genitore o tutore: le regole variano e vanno verificate con la banca."
       },
       {
@@ -8781,6 +9337,7 @@ export const LESSONS = {
             "why": "Il tasso lordo è il numero che leggi; il netto è quello che ti resta dopo l’imposta del 26% sugli interessi e il bollo, che si paga sul capitale (0,20% di 500 € nell’esempio di Giulia)."
           }
         ],
+        "code": "C05-L03-Q7",
         "explain": "I tassi usati qui sono cifre di esempio, non offerte reali."
       }
     ],
@@ -8823,7 +9380,7 @@ export const LESSONS = {
           {
             "text": "a-1, b-2, c-3, d-4",
             "right": false,
-            "why": "Premio = prezzo; franchigia = parte fissa a tuo carico; scoperto = quota percentuale a tuo carico; massimale = tetto."
+            "why": "Abbinare in fila non funziona: rileggi cosa dice la definizione 1 su quanto può pagare l’assicurazione."
           },
           {
             "text": "a-3, b-2, c-4, d-1",
@@ -8832,14 +9389,16 @@ export const LESSONS = {
           {
             "text": "a-2, b-3, c-1, d-4",
             "right": false,
-            "why": "Premio = prezzo; franchigia = parte fissa a tuo carico; scoperto = quota percentuale a tuo carico; massimale = tetto."
+            "why": "Qui al premio hai dato una parte del danno, ma il premio è quello che paghi tu per avere la polizza."
           },
           {
             "text": "a-4, b-1, c-2, d-3",
             "right": false,
-            "why": "Premio = prezzo; franchigia = parte fissa a tuo carico; scoperto = quota percentuale a tuo carico; massimale = tetto."
+            "why": "Hai dato al premio la quota percentuale del danno, ma il premio si paga prima, quando compri la polizza."
           }
         ],
+        "code": "C05-L04-Q1",
+        "each": true,
         "theory": "Con un’assicurazione paghi una somma certa e piccola (il premio) per far pagare a qualcun altro un danno grande ma poco probabile. Si assicurano i rischi che non potresti permetterti di pagare da solo, non quelli piccoli.",
         "explain": "Il massimale è il tetto massimo che l’assicurazione può pagare, anche se il danno è più alto. Un fatto onesto da dire: in media, una persona paga all’assicurazione più di quanto riceva in rimborsi, altrimenti l’assicurazione non potrebbe sostenere i costi."
       },
@@ -8854,12 +9413,12 @@ export const LESSONS = {
           {
             "text": "200 €",
             "right": false,
-            "why": "200 − 50 = 150 €."
+            "why": "200 € è il danno intero: la franchigia lo riduce, non lo lascia com’è."
           },
           {
             "text": "50 €",
             "right": false,
-            "why": "200 − 50 = 150 €."
+            "why": "50 € è la franchigia, cioè la parte che paghi tu, non quello che ti rimborsano."
           },
           {
             "text": "150 €",
@@ -8868,7 +9427,7 @@ export const LESSONS = {
           {
             "text": "250 €",
             "right": false,
-            "why": "200 − 50 = 150 €."
+            "why": "250 € è danno più franchigia: la franchigia va tolta, non aggiunta."
           }
         ],
         "table": {
@@ -8889,6 +9448,8 @@ export const LESSONS = {
           ],
           "ask": "Quanto rimborsa l’assicurazione?"
         },
+        "code": "C05-L04-Q2",
+        "each": true,
         "explain": "La franchigia è una parte fissa del danno che resta sempre a tuo carico (danno − franchigia = rimborso). Lo scoperto è una parte del danno espressa in percentuale che resta a tuo carico, spesso con un minimo in euro."
       },
       {
@@ -8906,22 +9467,25 @@ export const LESSONS = {
           {
             "text": "20 € a carico con 200 €; 50 € a carico con 500 €",
             "right": false,
-            "why": "10% di 200 = 20, ma il minimo è 30: rimborso 170 €. 10% di 500 = 50: rimborso 450 €."
+            "why": "20 € è il 10% di 200 €, ma il contratto ha anche un minimo: confrontali."
           },
           {
             "text": "30 € a carico con 200 €; 30 € a carico con 500 €",
             "right": false,
-            "why": "10% di 200 = 20, ma il minimo è 30: rimborso 170 €. 10% di 500 = 50: rimborso 450 €."
+            "why": "Il minimo vale solo quando il 10% è più basso: con 500 € controlla quale delle due cifre è maggiore."
           },
           {
             "text": "10 € a carico con 200 €; 10 € a carico con 500 €",
             "right": false,
-            "why": "10% di 200 = 20, ma il minimo è 30: rimborso 170 €. 10% di 500 = 50: rimborso 450 €."
+            "why": "Il 10% non è una cifra fissa di 10 €: è un decimo del danno e va confrontato con il minimo."
           }
         ],
+        "code": "C05-L04-Q3",
+        "each": true,
         "explain": "Per i danni piccoli conviene il fondo di emergenza. Credere che l’assicurazione «paghi tutto».",
         "variants": [
           {
+            "code": "C05-L04-RA",
             "type": "scelta",
             "mentor": "Danno 120 €, franchigia 20 €: rimborso?",
             "table": {
@@ -8946,7 +9510,7 @@ export const LESSONS = {
               {
                 "text": "120 €",
                 "right": false,
-                "why": "120 − 20 = 100 €."
+                "why": "120 € è il danno intero: la franchigia va tolta."
               },
               {
                 "text": "100 €",
@@ -8955,15 +9519,16 @@ export const LESSONS = {
               {
                 "text": "20 €",
                 "right": false,
-                "why": "120 − 20 = 100 €."
+                "why": "20 € è la franchigia: è la parte a tuo carico, non il rimborso."
               },
               {
                 "text": "140 €",
                 "right": false,
-                "why": "120 − 20 = 100 €."
+                "why": "140 € è danno più franchigia: la franchigia si toglie dal danno."
               }
             ],
-            "explain": "Per i danni piccoli conviene il fondo di emergenza. Credere che l’assicurazione «paghi tutto»."
+            "explain": "Per i danni piccoli conviene il fondo di emergenza. Credere che l’assicurazione «paghi tutto».",
+            "each": true
           }
         ]
       },
@@ -8978,17 +9543,17 @@ export const LESSONS = {
           {
             "text": "Rimborso 400 €; paghi 50 €",
             "right": false,
-            "why": "450 − 50 = 400, ma il tetto è 300 €: paghi 150 €."
+            "why": "Hai tolto la franchigia, ma 400 € superano il massimale: l’assicurazione non paga oltre il tetto."
           },
           {
             "text": "Rimborso 450 €; paghi 0 €",
             "right": false,
-            "why": "450 − 50 = 400, ma il tetto è 300 €: paghi 150 €."
+            "why": "Con un massimale di 300 € l’assicurazione non può rimborsare 450 €: il tetto vale anche per i danni più alti."
           },
           {
             "text": "Rimborso 300 €; paghi 50 €",
             "right": false,
-            "why": "450 − 50 = 400, ma il tetto è 300 €: paghi 150 €."
+            "why": "Paghi la franchigia, ma non solo: anche la parte di danno oltre il massimale resta a tuo carico."
           },
           {
             "text": "Rimborso 300 €; paghi 150 €",
@@ -9017,9 +9582,12 @@ export const LESSONS = {
           ],
           "ask": "Quanto rimborsa e quanto paghi tu?"
         },
+        "code": "C05-L04-Q4",
+        "each": true,
         "explain": "Franchigie, scoperti, massimali ed esclusioni riducono quello che arriva davvero, e vanno letti prima di firmare.",
         "variants": [
           {
+            "code": "C05-L04-RB",
             "type": "scelta",
             "mentor": "Danno 600 €, scoperto 10% con minimo 40 €: quanto resta a carico?",
             "table": null,
@@ -9027,7 +9595,7 @@ export const LESSONS = {
               {
                 "text": "40 €",
                 "right": false,
-                "why": "10% di 600 = 60, sopra il minimo."
+                "why": "40 € è il minimo, ma conta solo se il 10% del danno è più basso: confronta le due cifre."
               },
               {
                 "text": "60 €",
@@ -9036,15 +9604,16 @@ export const LESSONS = {
               {
                 "text": "10 €",
                 "right": false,
-                "why": "10% di 600 = 60, sopra il minimo."
+                "why": "10 € è la percentuale, non l’importo: il 10% va calcolato sul danno di 600 €."
               },
               {
                 "text": "540 €",
                 "right": false,
-                "why": "10% di 600 = 60, sopra il minimo."
+                "why": "La domanda chiede la parte a tuo carico: la cifra che hai scelto è quasi tutto il danno, cioè quella che paga l’assicurazione."
               }
             ],
-            "explain": "Lo scoperto è una parte del danno espressa in percentuale che resta a tuo carico, spesso con un minimo in euro."
+            "explain": "Lo scoperto è una parte del danno espressa in percentuale che resta a tuo carico, spesso con un minimo in euro.",
+            "each": true
           }
         ]
       },
@@ -9063,22 +9632,25 @@ export const LESSONS = {
           {
             "text": "36 € l’anno: in media pareggi",
             "right": false,
-            "why": "150 ÷ 5 = 30 € l’anno, contro 36 € di premio: 30 − 36 = −6 €."
+            "why": "Con un danno ogni cinque anni non ricevi il rimborso ogni anno: 36 € è il premio, non quanto ricevi."
           },
           {
             "text": "150 € l’anno: in media guadagni 114 €",
             "right": false,
-            "why": "150 ÷ 5 = 30 € l’anno, contro 36 € di premio: 30 − 36 = −6 €."
+            "why": "150 € è il rimborso quando si rompe, ma succede una volta ogni cinque anni: va spalmato sugli anni."
           },
           {
             "text": "7,50 € l’anno: in media perdi 28,50 €",
             "right": false,
-            "why": "150 ÷ 5 = 30 € l’anno, contro 36 € di premio: 30 − 36 = −6 €."
+            "why": "Hai diviso per 20 invece che per 5: un anno su cinque è un quinto, non un ventesimo."
           }
         ],
+        "code": "C05-L04-Q5",
+        "each": true,
         "explain": "Un fatto onesto da dire: in media, una persona paga all’assicurazione più di quanto riceva in rimborsi, altrimenti l’assicurazione non potrebbe sostenere i costi.",
         "variants": [
           {
+            "code": "C05-L04-RC",
             "type": "scelta",
             "mentor": "Massimale 1.000 €, franchigia 100 €, danno 1.400 €: rimborso?",
             "table": {
@@ -9111,20 +9683,21 @@ export const LESSONS = {
               {
                 "text": "1.300 €",
                 "right": false,
-                "why": "1.400 − 100 = 1.300, ma il tetto è 1.000 €."
+                "why": "1.300 € è danno meno franchigia, ma poi c’è il massimale: oltre quel tetto non si rimborsa."
               },
               {
                 "text": "1.400 €",
                 "right": false,
-                "why": "1.400 − 100 = 1.300, ma il tetto è 1.000 €."
+                "why": "Il danno intero non viene rimborsato: franchigia e massimale lo riducono."
               },
               {
                 "text": "900 €",
                 "right": false,
-                "why": "1.400 − 100 = 1.300, ma il tetto è 1.000 €."
+                "why": "900 € è il massimale meno la franchigia: la franchigia si toglie dal danno, poi si guarda il tetto."
               }
             ],
-            "explain": "La franchigia è una parte fissa del danno che resta sempre a tuo carico (danno − franchigia = rimborso). Lo scoperto è una parte del danno espressa in percentuale che resta a tuo carico, spesso con un minimo in euro."
+            "explain": "La franchigia è una parte fissa del danno che resta sempre a tuo carico (danno − franchigia = rimborso). Lo scoperto è una parte del danno espressa in percentuale che resta a tuo carico, spesso con un minimo in euro.",
+            "each": true
           }
         ]
       },
@@ -9143,19 +9716,21 @@ export const LESSONS = {
           {
             "text": "La rottura dello schermo di un telefono da 90 €, che capita più spesso",
             "right": false,
-            "why": "Se il danno è molto più grande di quello che puoi pagare, trasferire il rischio ha senso."
+            "why": "Uno schermo da 90 € lo puoi pagare da solo e il premio può costare quasi quanto la riparazione."
           },
           {
             "text": "Entrambi allo stesso modo: meglio assicurare ogni rischio, anche piccolo",
             "right": false,
-            "why": "Se il danno è molto più grande di quello che puoi pagare, trasferire il rischio ha senso."
+            "why": "Assicurare tutto vuol dire pagare tanti premi, anche per danni che puoi coprire da solo."
           },
           {
             "text": "Nessuno dei due: i danni grandi capitano troppo di rado",
             "right": false,
-            "why": "Se il danno è molto più grande di quello che puoi pagare, trasferire il rischio ha senso."
+            "why": "Raro non vuol dire innocuo: un danno grande, se capita, pesa molto più di quanto potresti pagare."
           }
         ],
+        "code": "C05-L04-Q6",
+        "each": true,
         "explain": "Il valore sta nel non dover affrontare da soli il danno grande, quando capita."
       },
       {
@@ -9169,12 +9744,12 @@ export const LESSONS = {
           {
             "text": "Sì: sono sinonimi",
             "right": false,
-            "why": "No. Il fondo copre gli imprevisti che puoi pagare; l’assicurazione quelli troppo grandi per essere pagati con i tuoi risparmi."
+            "why": "Fondo e assicurazione non sono due nomi per la stessa cosa: l’uno lo costruisci con i tuoi soldi, l’altra si compra."
           },
           {
             "text": "Sì, ma solo per gli adulti",
             "right": false,
-            "why": "No. Il fondo copre gli imprevisti che puoi pagare; l’assicurazione quelli troppo grandi per essere pagati con i tuoi risparmi."
+            "why": "L’età non è il punto: guarda a cosa serve ciascuno dei due, non a chi lo usa."
           },
           {
             "text": "No, sono due strumenti diversi",
@@ -9183,9 +9758,11 @@ export const LESSONS = {
           {
             "text": "No: l’assicurazione serve solo per le auto",
             "right": false,
-            "why": "No. Il fondo copre gli imprevisti che puoi pagare; l’assicurazione quelli troppo grandi per essere pagati con i tuoi risparmi."
+            "why": "L’assicurazione non è solo per le auto: ci sono polizze per il telefono, per i viaggi, per gli infortuni."
           }
         ],
+        "code": "C05-L04-Q7",
+        "each": true,
         "explain": "Per i danni piccoli conviene il fondo di emergenza. Credere che l’assicurazione «paghi tutto»."
       }
     ],
@@ -9216,12 +9793,12 @@ export const LESSONS = {
           {
             "text": "Polizza telefono",
             "right": false,
-            "why": "Tra queste, solo la responsabilità civile veicoli è obbligatoria per legge: copre i danni causati ad altri."
+            "why": "Una polizza telefono è una scelta tua: nessuna legge ti obbliga ad averla."
           },
           {
             "text": "Polizza infortuni del conducente",
             "right": false,
-            "why": "Tra queste, solo la responsabilità civile veicoli è obbligatoria per legge: copre i danni causati ad altri."
+            "why": "La polizza infortuni del conducente è facoltativa: la legge non la richiede per guidare."
           },
           {
             "text": "Responsabilità civile veicoli",
@@ -9230,9 +9807,11 @@ export const LESSONS = {
           {
             "text": "Polizza viaggio",
             "right": false,
-            "why": "Tra queste, solo la responsabilità civile veicoli è obbligatoria per legge: copre i danni causati ad altri."
+            "why": "Una polizza viaggio è facoltativa: per guidare un motorino non te la chiede nessuno."
           }
         ],
+        "code": "C05-L05-Q1",
+        "each": true,
         "theory": "Non serve una polizza per ogni rischio: serve partire da quelli che farebbero davvero male (danni causati ad altri, infortuni gravi, obblighi di legge) e ignorare quelli che si pagano con il fondo di emergenza. La domanda giusta è: «se succede, posso permettermi di pagare?».",
         "explain": "Altre sono facoltative: responsabilità civile verso terzi, infortuni, spese sanitarie, casa o affitto, dispositivi elettronici."
       },
@@ -9247,12 +9826,12 @@ export const LESSONS = {
           {
             "text": "90 €",
             "right": false,
-            "why": "90 ÷ 12 = 7,50 €."
+            "why": "90 € è il costo di tutto l’anno: la domanda chiede quanto pesa ogni mese."
           },
           {
             "text": "15 €",
             "right": false,
-            "why": "90 ÷ 12 = 7,50 €."
+            "why": "15 € sarebbe 90 diviso 6: l’anno ha 12 mesi, non 6."
           },
           {
             "text": "7,50 €",
@@ -9261,9 +9840,11 @@ export const LESSONS = {
           {
             "text": "1,08 €",
             "right": false,
-            "why": "90 ÷ 12 = 7,50 €."
+            "why": "Il costo al mese è una frazione di quello annuo, ma non così piccola: 1,08 € non torna con 12 mesi."
           }
         ],
+        "code": "C05-L05-Q2",
+        "each": true,
         "explain": "Elena, 19 anni: ha un motorino e un lavoretto estivo. Davide, 20 anni: studia fuori sede e vive in affitto con altri due coinquilini."
       },
       {
@@ -9277,7 +9858,7 @@ export const LESSONS = {
           {
             "text": "166 € in tutto: 46 € sotto il budget; restano 30 €",
             "right": false,
-            "why": "90 + 40 + 36 = 166; 166 − 120 = 46; 120 − 90 = 30."
+            "why": "Hai sommato 166 €, ma il budget è 120 €: se la somma è più alta del budget, lo supera, non resta sotto."
           },
           {
             "text": "166 € in tutto: 46 € oltre il budget; restano 30 €",
@@ -9286,17 +9867,20 @@ export const LESSONS = {
           {
             "text": "130 € in tutto: 10 € oltre il budget; restano 10 €",
             "right": false,
-            "why": "90 + 40 + 36 = 166; 166 − 120 = 46; 120 − 90 = 30."
+            "why": "130 € è solo la polizza obbligatoria più gli infortuni: manca quella del telefono."
           },
           {
             "text": "120 € in tutto: nessuno sforamento; restano 0 €",
             "right": false,
-            "why": "90 + 40 + 36 = 166; 166 − 120 = 46; 120 − 90 = 30."
+            "why": "Le tre polizze insieme costano più del budget di 120 €: dire che non c’è sforamento non torna con la somma."
           }
         ],
+        "code": "C05-L05-Q3",
+        "each": true,
         "explain": "Ci sono tre domande da fare: cosa copre davvero? cosa esclude? quanto pago e quanto mi resta a carico (franchigia, scoperto, massimale)?",
         "variants": [
           {
+            "code": "C05-L05-RA",
             "type": "scelta",
             "mentor": "Polizza a 48 € l’anno: quanto al mese?",
             "table": null,
@@ -9304,12 +9888,12 @@ export const LESSONS = {
               {
                 "text": "48 €",
                 "right": false,
-                "why": "48 ÷ 12 = 4 €."
+                "why": "48 € è il costo di tutto l’anno: serve il costo di un mese."
               },
               {
                 "text": "12 €",
                 "right": false,
-                "why": "48 ÷ 12 = 4 €."
+                "why": "12 € viene dividendo per il numero sbagliato: ripensa a quante volte si paga in un anno, se si paga ogni mese."
               },
               {
                 "text": "4 €",
@@ -9318,10 +9902,11 @@ export const LESSONS = {
               {
                 "text": "0,40 €",
                 "right": false,
-                "why": "48 ÷ 12 = 4 €."
+                "why": "0,40 € è un decimo del giusto: hai spostato la virgola di troppo."
               }
             ],
-            "explain": "Elena, 19 anni: ha un motorino e un lavoretto estivo. Davide, 20 anni: studia fuori sede e vive in affitto con altri due coinquilini."
+            "explain": "Elena, 19 anni: ha un motorino e un lavoretto estivo. Davide, 20 anni: studia fuori sede e vive in affitto con altri due coinquilini.",
+            "each": true
           }
         ]
       },
@@ -9338,9 +9923,11 @@ export const LESSONS = {
           "Assicura solo i rischi che non potrebbe pagare"
         ],
         "why": "Prima si verifica cosa è già coperto. Poi, per ogni rischio scoperto, ci si chiede: «se succede, posso permettermi di pagare?». Si assicura solo quello che non si potrebbe pagare.",
+        "code": "C05-L05-Q4",
         "explain": "Comprare polizze «piccole» per tanti oggetti e restare scoperti sul rischio grande, oppure firmare una polizza già coperta da un’altra.",
         "variants": [
           {
+            "code": "C05-L05-RB",
             "type": "scelta",
             "mentor": "Danno a terzi di 8.000 € e massimale di 3.000 €: quanto resta a carico?",
             "table": {
@@ -9369,20 +9956,21 @@ export const LESSONS = {
               {
                 "text": "8.000 €",
                 "right": false,
-                "why": "8.000 − 3.000 = 5.000 €."
+                "why": "8.000 € è il danno intero: il massimale ne paga una parte."
               },
               {
                 "text": "3.000 €",
                 "right": false,
-                "why": "8.000 − 3.000 = 5.000 €."
+                "why": "3.000 € è la parte che paga l’assicurazione: la domanda chiede quella che resta a te."
               },
               {
                 "text": "11.000 €",
                 "right": false,
-                "why": "8.000 − 3.000 = 5.000 €."
+                "why": "11.000 € si ottiene sommando danno e massimale: il massimale si toglie, non si aggiunge."
               }
             ],
-            "explain": "Ci sono tre domande da fare: cosa copre davvero? cosa esclude? quanto pago e quanto mi resta a carico (franchigia, scoperto, massimale)?"
+            "explain": "Ci sono tre domande da fare: cosa copre davvero? cosa esclude? quanto pago e quanto mi resta a carico (franchigia, scoperto, massimale)?",
+            "each": true
           }
         ]
       },
@@ -9397,12 +9985,12 @@ export const LESSONS = {
           {
             "text": "12.000 €",
             "right": false,
-            "why": "12.000 − 5.000 = 7.000 €."
+            "why": "12.000 € è il danno intero: la polizza ne paga una parte, quindi a te non resta tutto."
           },
           {
             "text": "5.000 €",
             "right": false,
-            "why": "12.000 − 5.000 = 7.000 €."
+            "why": "5.000 € è la parte che paga la polizza, cioè il massimale: a carico resta il resto."
           },
           {
             "text": "7.000 €",
@@ -9411,12 +9999,15 @@ export const LESSONS = {
           {
             "text": "17.000 €",
             "right": false,
-            "why": "12.000 − 5.000 = 7.000 €."
+            "why": "17.000 € è danno più massimale: il massimale si toglie dal danno, non si aggiunge."
           }
         ],
+        "code": "C05-L05-Q5",
+        "each": true,
         "explain": "Prima di comprarne una conviene chiedere se il rischio è già coperto da qualcosa che c’è già (per esempio una polizza della famiglia, la scuola, lo sport o una carta): pagare due volte per lo stesso rischio non raddoppia il rimborso.",
         "variants": [
           {
+            "code": "C05-L05-RC",
             "type": "scelta",
             "mentor": "Un dipendente ha già un’assicurazione infortuni dal datore di lavoro. Cosa verifica prima di comprarne un’altra?",
             "table": null,
@@ -9424,24 +10015,25 @@ export const LESSONS = {
               {
                 "text": "Il colore del contratto",
                 "right": false,
-                "why": "Si verifica prima ciò che è già coperto."
+                "why": "Il colore del contratto non dice niente sulle coperture: prima di comprare serve guardare altro."
               },
               {
                 "text": "Il costo del caffè",
                 "right": false,
-                "why": "Si verifica prima ciò che è già coperto."
+                "why": "Il caffè non c’entra con la polizza: la verifica riguarda la protezione che hai già."
               },
               {
                 "text": "Niente: si compra a prescindere",
                 "right": false,
-                "why": "Si verifica prima ciò che è già coperto."
+                "why": "Comprare a prescindere può farti pagare due volte lo stesso rischio: prima serve un controllo."
               },
               {
                 "text": "Cosa copre già",
                 "right": true
               }
             ],
-            "explain": "Prima di comprarne una conviene chiedere se il rischio è già coperto da qualcosa che c’è già (per esempio una polizza della famiglia, la scuola, lo sport o una carta): pagare due volte per lo stesso rischio non raddoppia il rimborso."
+            "explain": "Prima di comprarne una conviene chiedere se il rischio è già coperto da qualcosa che c’è già (per esempio una polizza della famiglia, la scuola, lo sport o una carta): pagare due volte per lo stesso rischio non raddoppia il rimborso.",
+            "each": true
           }
         ]
       },
@@ -9460,19 +10052,21 @@ export const LESSONS = {
           {
             "text": "Vero: ogni polizza rimborsa il danno per intero",
             "right": false,
-            "why": "Falso, in generale. Il rimborso copre il danno una volta sola; due polizze significano due premi."
+            "why": "Ogni polizza rimborsa solo il danno che c’è: il danno non diventa più grande perché hai due polizze."
           },
           {
             "text": "Vero, in generale, se le polizze sono di compagnie diverse",
             "right": false,
-            "why": "Falso, in generale. Il rimborso copre il danno una volta sola; due polizze significano due premi."
+            "why": "La compagnia diversa non cambia il conto: il danno resta uno solo."
           },
           {
             "text": "Falso: con due polizze nessuna delle due rimborsa",
             "right": false,
-            "why": "Falso, in generale. Il rimborso copre il danno una volta sola; due polizze significano due premi."
+            "why": "Con due polizze il rimborso c’è: il guaio è che paghi due premi, non che si annullino."
           }
         ],
+        "code": "C05-L05-Q6",
+        "each": true,
         "explain": "Prima di comprarne una conviene chiedere se il rischio è già coperto da qualcosa che c’è già (per esempio una polizza della famiglia, la scuola, lo sport o una carta): pagare due volte per lo stesso rischio non raddoppia il rimborso."
       },
       {
@@ -9486,23 +10080,25 @@ export const LESSONS = {
           {
             "text": "80 €",
             "right": false,
-            "why": "Con franchigia 100 € e danno 80 € il rimborso è zero: il danno non supera la franchigia."
+            "why": "80 € sarebbe il rimborso pieno, ma con una franchigia di 100 € quella cifra non basta a farla scattare."
           },
           {
             "text": "20 €",
             "right": false,
-            "why": "Con franchigia 100 € e danno 80 € il rimborso è zero: il danno non supera la franchigia."
+            "why": "20 € è la differenza fra 100 e 80, ma il rimborso non si calcola così."
           },
           {
             "text": "100 €",
             "right": false,
-            "why": "Con franchigia 100 € e danno 80 € il rimborso è zero: il danno non supera la franchigia."
+            "why": "100 € è la franchigia: è la parte a tuo carico, non quello che ti rimborsa la polizza."
           },
           {
             "text": "0 €",
             "right": true
           }
         ],
+        "code": "C05-L05-Q7",
+        "each": true,
         "explain": "Prima di comprarne una conviene chiedere se il rischio è già coperto da qualcosa che c’è già (per esempio una polizza della famiglia, la scuola, lo sport o una carta): pagare due volte per lo stesso rischio non raddoppia il rimborso."
       }
     ],
@@ -9532,7 +10128,7 @@ export const LESSONS = {
           {
             "text": "Solo b)",
             "right": false,
-            "why": "Una polizza è un contratto: conta quello che c’è scritto, non quello che dice chi la vende."
+            "why": "Solo b) lascia fuori i segnali che contano davvero: il logo non dice niente su cosa copre."
           },
           {
             "text": "a), c) e d)",
@@ -9541,14 +10137,16 @@ export const LESSONS = {
           {
             "text": "b) e c)",
             "right": false,
-            "why": "Una polizza è un contratto: conta quello che c’è scritto, non quello che dice chi la vende."
+            "why": "Mettere il logo insieme alla durata ignora gli altri segnali, e il logo è l’unico che non dice nulla."
           },
           {
             "text": "Tutti e quattro",
             "right": false,
-            "why": "Una polizza è un contratto: conta quello che c’è scritto, non quello che dice chi la vende."
+            "why": "Tra le quattro voci ce n’è una che riguarda solo l’estetica: non può contare quanto un’esclusione."
           }
         ],
+        "code": "C05-L06-Q1",
+        "each": true,
         "theory": "Una polizza è un contratto: conta quello che c’è scritto, non quello che dice chi la vende. Prima di firmare si leggono quattro cose: quanto costa in totale, cosa esclude, per quanto tempo vincola e come si esce.",
         "explain": "Guardare solo il premio mensile e saltare le esclusioni, la durata minima e il costo di uscita."
       },
@@ -9563,23 +10161,25 @@ export const LESSONS = {
           {
             "text": "216 €",
             "right": false,
-            "why": "9 × 24 = 216; 216 + 30 = 246 €."
+            "why": "216 € sono solo le mensilità: manca ancora un costo che paghi una volta."
           },
           {
             "text": "30 €",
             "right": false,
-            "why": "9 × 24 = 216; 216 + 30 = 246 €."
+            "why": "30 € è solo l’attivazione: il costo include anche le 24 mensilità."
           },
           {
             "text": "270 €",
             "right": false,
-            "why": "9 × 24 = 216; 216 + 30 = 246 €."
+            "why": "270 € somiglia a 9 per 30, ma i mesi sono 24 e i 30 € sono l’attivazione."
           },
           {
             "text": "246 €",
             "right": true
           }
         ],
+        "code": "C05-L06-Q2",
+        "each": true,
         "explain": "«ProteggiTutto» costa 9 € al mese, 30 € di costo di attivazione, durata minima 24 mesi, carenza 60 giorni, scoperto 20%, massimale 300 €."
       },
       {
@@ -9593,7 +10193,7 @@ export const LESSONS = {
           {
             "text": "30%",
             "right": false,
-            "why": "246 ÷ 300 = 0,82."
+            "why": "30% somiglia ai 30 € dell’attivazione: la percentuale si ottiene dividendo il costo totale per il massimo."
           },
           {
             "text": "82%",
@@ -9602,17 +10202,20 @@ export const LESSONS = {
           {
             "text": "100%",
             "right": false,
-            "why": "246 ÷ 300 = 0,82."
+            "why": "100% vorrebbe dire che costo e massimo coincidono, e non è così."
           },
           {
             "text": "124%",
             "right": false,
-            "why": "246 ÷ 300 = 0,82."
+            "why": "Sopra il 100% vorrebbe dire aver pagato più del massimo: controlla quale numero va diviso per quale."
           }
         ],
+        "code": "C05-L06-Q3",
+        "each": true,
         "explain": "Il costo totale nei 24 mesi è 9 × 24 + 30 = 246 €; il massimo rimborsabile è 300 €, quindi il costo è l'82% del massimo che si può ottenere.",
         "variants": [
           {
+            "code": "C05-L06-RA",
             "type": "scelta",
             "mentor": "Polizza da 5 € al mese per 12 mesi più 20 € di attivazione: costo totale?",
             "table": null,
@@ -9620,24 +10223,25 @@ export const LESSONS = {
               {
                 "text": "60 €",
                 "right": false,
-                "why": "5 × 12 + 20 = 80 €."
+                "why": "60 € sono solo le mensilità: manca l’attivazione."
               },
               {
                 "text": "20 €",
                 "right": false,
-                "why": "5 × 12 + 20 = 80 €."
+                "why": "20 € è solo l’attivazione: mancano i 12 mesi di premio."
               },
               {
                 "text": "100 €",
                 "right": false,
-                "why": "5 × 12 + 20 = 80 €."
+                "why": "100 € torna con 5 € per 20 mesi: i mesi sono 12 e i 20 € vanno aggiunti una volta sola."
               },
               {
                 "text": "80 €",
                 "right": true
               }
             ],
-            "explain": "Il costo totale nei 24 mesi è 9 × 24 + 30 = 246 €; il massimo rimborsabile è 300 €, quindi il costo è l'82% del massimo che si può ottenere."
+            "explain": "Il costo totale nei 24 mesi è 9 × 24 + 30 = 246 €; il massimo rimborsabile è 300 €, quindi il costo è l'82% del massimo che si può ottenere.",
+            "each": true
           }
         ]
       },
@@ -9652,7 +10256,7 @@ export const LESSONS = {
           {
             "text": "Al giorno 45 sì; al giorno 70 sì",
             "right": false,
-            "why": "La carenza dura 60 giorni: il giorno 45 è dentro la carenza, quindi niente copertura. Al giorno 70 il danno è coperto, salvo esclusioni."
+            "why": "Il giorno 45 cade dentro i 60 giorni di carenza: in quel periodo la copertura non vale."
           },
           {
             "text": "Al giorno 45 no; al giorno 70 sì",
@@ -9661,17 +10265,20 @@ export const LESSONS = {
           {
             "text": "Al giorno 45 sì; al giorno 70 no",
             "right": false,
-            "why": "La carenza dura 60 giorni: il giorno 45 è dentro la carenza, quindi niente copertura. Al giorno 70 il danno è coperto, salvo esclusioni."
+            "why": "Vanno confrontati i due giorni con i 60 di carenza: uno è prima e uno dopo, e la copertura cambia di conseguenza."
           },
           {
             "text": "Né al giorno 45 né al giorno 70",
             "right": false,
-            "why": "La carenza dura 60 giorni: il giorno 45 è dentro la carenza, quindi niente copertura. Al giorno 70 il danno è coperto, salvo esclusioni."
+            "why": "Una carenza finisce: dopo i 60 giorni la polizza vale, quindi «né l’uno né l’altro» non può essere vero."
           }
         ],
+        "code": "C05-L06-Q4",
+        "each": true,
         "explain": "Se il danno è 400 €, lo scoperto vale 80 € e il rimborso è 320 €, ma il massimale lo porta a 300 €.",
         "variants": [
           {
+            "code": "C05-L06-RB",
             "type": "scelta",
             "mentor": "Che cos’è il periodo di carenza?",
             "table": null,
@@ -9683,20 +10290,21 @@ export const LESSONS = {
               {
                 "text": "Uno sconto sul premio",
                 "right": false,
-                "why": "Prima dell’inizio effettivo il danno non è coperto."
+                "why": "Lo sconto sul premio non c’entra: la carenza riguarda quando la polizza comincia a valere."
               },
               {
                 "text": "Il massimo rimborsabile",
                 "right": false,
-                "why": "Prima dell’inizio effettivo il danno non è coperto."
+                "why": "Il massimo rimborsabile è il tetto, cioè il massimale: la carenza parla di tempo, non di soldi."
               },
               {
                 "text": "La quota a carico dell’assicurato",
                 "right": false,
-                "why": "Prima dell’inizio effettivo il danno non è coperto."
+                "why": "La quota a carico dell’assicurato è franchigia o scoperto: la carenza riguarda i giorni iniziali, non il danno."
               }
             ],
-            "explain": "Un incidente al giorno 45 non è coperto (carenza). Guardare solo il premio mensile e saltare le esclusioni, la durata minima e il costo di uscita."
+            "explain": "Un incidente al giorno 45 non è coperto (carenza). Guardare solo il premio mensile e saltare le esclusioni, la durata minima e il costo di uscita.",
+            "each": true
           }
         ]
       },
@@ -9713,9 +10321,11 @@ export const LESSONS = {
           "Se serve riduci la cifra al massimale"
         ],
         "why": "Esempio: scoperto 20%, danno 400 €, massimale 300 €. 20% di 400 = 80; 400 − 80 = 320; ma il massimale è 300 €, quindi il rimborso è 300 €.",
+        "code": "C05-L06-Q5",
         "explain": "Le polizze-trappola non sono necessariamente illegali: sono poco chiare o poco convenienti. Si confronta il costo totale sulla durata con il massimo che si può ottenere.",
         "variants": [
           {
+            "code": "C05-L06-RC",
             "type": "scelta",
             "mentor": "Scoperto 15%, danno 800 €, massimale 600 €: rimborso?",
             "table": {
@@ -9744,7 +10354,7 @@ export const LESSONS = {
               {
                 "text": "680 €",
                 "right": false,
-                "why": "800 − 120 = 680, ma il massimale è 600 €."
+                "why": "680 € è danno meno scoperto, ma poi c’è il massimale da rispettare: oltre quel tetto non si paga."
               },
               {
                 "text": "600 €",
@@ -9753,15 +10363,16 @@ export const LESSONS = {
               {
                 "text": "120 €",
                 "right": false,
-                "why": "800 − 120 = 680, ma il massimale è 600 €."
+                "why": "120 € è lo scoperto, cioè la parte a tuo carico: la domanda chiede il rimborso."
               },
               {
                 "text": "800 €",
                 "right": false,
-                "why": "800 − 120 = 680, ma il massimale è 600 €."
+                "why": "800 € è il danno intero: scoperto e massimale lo riducono."
               }
             ],
-            "explain": "Se il danno è 400 €, lo scoperto vale 80 € e il rimborso è 320 €, ma il massimale lo porta a 300 €. Un incidente al giorno 45 non è coperto (carenza)."
+            "explain": "Se il danno è 400 €, lo scoperto vale 80 € e il rimborso è 320 €, ma il massimale lo porta a 300 €. Un incidente al giorno 45 non è coperto (carenza).",
+            "each": true
           }
         ]
       },
@@ -9780,19 +10391,21 @@ export const LESSONS = {
           {
             "text": "Firmo per non perdere l’offerta: se il negozio dice che è obbligatoria, sarà davvero così",
             "right": false,
-            "why": "Una polizza che non nasce da un tuo bisogno va verificata."
+            "why": "Se firmi solo perché «è obbligatoria», non sai se lo è davvero né quanto costa: ti fidi di una frase."
           },
           {
             "text": "Me ne vado senza chiedere nulla: se insistono così, è di sicuro una truffa",
             "right": false,
-            "why": "Una polizza che non nasce da un tuo bisogno va verificata."
+            "why": "Insistere non vuol dire truffa: può essere un’offerta lecita, da capire prima di rifiutare in blocco."
           },
           {
             "text": "Firmo subito e la disdico dopo un anno, quando le rate sono già partite",
             "right": false,
-            "why": "Una polizza che non nasce da un tuo bisogno va verificata."
+            "why": "Disdire dopo un anno vuol dire pagare un anno di polizza che forse non ti serve, mentre le rate corrono."
           }
         ],
+        "code": "C05-L06-Q6",
+        "each": true,
         "explain": "Le polizze-trappola non sono necessariamente illegali: sono poco chiare o poco convenienti. Si confronta il costo totale sulla durata con il massimo che si può ottenere."
       },
       {
@@ -9806,23 +10419,25 @@ export const LESSONS = {
           {
             "text": "Firmare subito, se il premio è basso",
             "right": false,
-            "why": "Controllare se il rischio è già coperto da qualcos’altro."
+            "why": "Un premio basso non dice se ti serve: prima di firmare conta cosa hai già."
           },
           {
             "text": "Confrontare il colore del logo",
             "right": false,
-            "why": "Controllare se il rischio è già coperto da qualcos’altro."
+            "why": "Il colore del logo non dice niente su cosa copre la polizza."
           },
           {
             "text": "Chiedere un secondo preventivo uguale al primo",
             "right": false,
-            "why": "Controllare se il rischio è già coperto da qualcos’altro."
+            "why": "Un secondo preventivo uguale al primo non aggiunge niente: manca il confronto con quello che hai già."
           },
           {
             "text": "Controllare se il rischio è già coperto",
             "right": true
           }
         ],
+        "code": "C05-L06-Q7",
+        "each": true,
         "explain": "Un incidente al giorno 45 non è coperto (carenza)."
       }
     ],
@@ -9858,19 +10473,21 @@ export const LESSONS = {
           {
             "text": "a-1, b-2, c-3",
             "right": false,
-            "why": "Lordo = prima delle trattenute; netto = quanto arriva sul conto; costo per chi paga = lordo più contributi a suo carico."
+            "why": "Qui il lordo è la cifra che arriva sul conto: ripensa a cosa viene tolto prima che i soldi arrivino a te."
           },
           {
             "text": "a-3, b-1, c-2",
             "right": false,
-            "why": "Lordo = prima delle trattenute; netto = quanto arriva sul conto; costo per chi paga = lordo più contributi a suo carico."
+            "why": "Lordo e costo per chi paga sono scambiati: nel costo ci sono anche i contributi che versa il datore."
           },
           {
             "text": "a-2, b-3, c-1",
             "right": false,
-            "why": "Lordo = prima delle trattenute; netto = quanto arriva sul conto; costo per chi paga = lordo più contributi a suo carico."
+            "why": "Netto e costo per chi paga sono invertiti: uno è ciò che resta a te, l’altro è ciò che esce dall’azienda."
           }
         ],
+        "code": "C06-L01-Q1",
+        "each": true,
         "theory": "Il compenso scritto nel contratto (lordo) non è quello che arriva sul conto (netto), e non è nemmeno quanto costa a chi paga. Sono tre numeri diversi per la stessa persona.",
         "explain": "Il lordo è la retribuzione prima delle trattenute. Dal lordo si tolgono i contributi a carico del lavoratore (che finanziano la futura pensione e altre tutele) e le imposte sul reddito: quello che resta è il netto."
       },
@@ -9885,7 +10502,7 @@ export const LESSONS = {
           {
             "text": "80 €",
             "right": false,
-            "why": "800 × 0,0919 = 73,52 €."
+            "why": "Hai usato il 10% invece del 9,19%: la percentuale della domanda è un’altra."
           },
           {
             "text": "73,52 €",
@@ -9894,12 +10511,12 @@ export const LESSONS = {
           {
             "text": "9,19 €",
             "right": false,
-            "why": "800 × 0,0919 = 73,52 €."
+            "why": "Hai preso 9,19 come se fosse in euro: è una percentuale, va applicata al lordo."
           },
           {
             "text": "726,48 €",
             "right": false,
-            "why": "800 × 0,0919 = 73,52 €."
+            "why": "Hai già tolto i contributi dal lordo, ma la domanda chiede la cifra trattenuta, non quella che rimane."
           }
         ],
         "table": {
@@ -9920,6 +10537,8 @@ export const LESSONS = {
           ],
           "ask": "Quanto trattengono?"
         },
+        "code": "C06-L01-Q2",
+        "each": true,
         "explain": "Chi paga, in più, versa a sua volta contributi a proprio carico: lordo più contributi del datore è il costo per chi paga."
       },
       {
@@ -9933,7 +10552,7 @@ export const LESSONS = {
           {
             "text": "184 €",
             "right": false,
-            "why": "726,48 × 0,23 = 167,09 €."
+            "why": "Hai applicato il 23% al lordo intero: il testo dice di partire dal lordo meno i contributi."
           },
           {
             "text": "167,09 €",
@@ -9942,17 +10561,20 @@ export const LESSONS = {
           {
             "text": "23 €",
             "right": false,
-            "why": "726,48 × 0,23 = 167,09 €."
+            "why": "Il 23 è la percentuale, non l’importo: va moltiplicata per la cifra su cui si calcola l’imposta."
           },
           {
             "text": "559,39 €",
             "right": false,
-            "why": "726,48 × 0,23 = 167,09 €."
+            "why": "Qui l’imposta è già stata tolta dai 726,48 €: la domanda chiede solo quanto vale quell’imposta."
           }
         ],
+        "code": "C06-L01-Q3",
+        "each": true,
         "explain": "Nelle buste paga reali le detrazioni abbassano l’imposta, quindi il netto può essere più alto. Pensare che «il bar mi dà 800 €» e restare sorpresi dai 559,39 €.",
         "variants": [
           {
+            "code": "C06-L01-RA",
             "type": "scelta",
             "mentor": "Lordo 400 € e contributi del lavoratore 9,19%: quanto trattengono?",
             "table": {
@@ -9977,24 +10599,25 @@ export const LESSONS = {
               {
                 "text": "40 €",
                 "right": false,
-                "why": "400 × 0,0919 = 36,76 €."
+                "why": "Hai calcolato il 10%: la percentuale della domanda è il 9,19%."
               },
               {
                 "text": "9,19 €",
                 "right": false,
-                "why": "400 × 0,0919 = 36,76 €."
+                "why": "Hai preso la percentuale come se fosse una cifra in euro: va applicata ai 400 €."
               },
               {
                 "text": "363,24 €",
                 "right": false,
-                "why": "400 × 0,0919 = 36,76 €."
+                "why": "Hai già tolto i contributi dal lordo: la domanda chiede quanto viene trattenuto, non quanto rimane."
               },
               {
                 "text": "36,76 €",
                 "right": true
               }
             ],
-            "explain": "Dal lordo si tolgono i contributi a carico del lavoratore (che finanziano la futura pensione e altre tutele) e le imposte sul reddito: quello che resta è il netto."
+            "explain": "Dal lordo si tolgono i contributi a carico del lavoratore (che finanziano la futura pensione e altre tutele) e le imposte sul reddito: quello che resta è il netto.",
+            "each": true
           }
         ]
       },
@@ -10013,22 +10636,25 @@ export const LESSONS = {
           {
             "text": "Netto 800 €; trattenuti 0 € (0%)",
             "right": false,
-            "why": "800 − 73,52 − 167,09 = 559,39 €; 240,61 ÷ 800 = 30,1%."
+            "why": "Così non c’è nessuna trattenuta, ma contributi e imposta sono due cifre date e vanno tolte dal lordo."
           },
           {
             "text": "Netto 640 €; trattenuti 160 € (20%)",
             "right": false,
-            "why": "800 − 73,52 − 167,09 = 559,39 €; 240,61 ÷ 800 = 30,1%."
+            "why": "Il 20% è una cifra tonda che non esce dai numeri della domanda: contributi e imposta vanno tolti esatti."
           },
           {
             "text": "Netto 726,48 €; trattenuti 73,52 € di contributi (9,2%)",
             "right": false,
-            "why": "800 − 73,52 − 167,09 = 559,39 €; 240,61 ÷ 800 = 30,1%."
+            "why": "Hai tolto solo i contributi: manca l’imposta, che porta via ancora una parte del lordo."
           }
         ],
+        "code": "C06-L01-Q4",
+        "each": true,
         "explain": "L’altro errore è credere che le trattenute siano una perdita: una parte (i contributi) è un diritto futuro.",
         "variants": [
           {
+            "code": "C06-L01-RB",
             "type": "scelta",
             "mentor": "Lordo 1.200 €, contributi 110,28 € e imposta 250 €. Netto?",
             "table": {
@@ -10057,24 +10683,25 @@ export const LESSONS = {
               {
                 "text": "1.200 €",
                 "right": false,
-                "why": "1.200 − 110,28 − 250 = 839,72 €."
+                "why": "Il lordo è il punto di partenza, non il netto: contributi e imposta vanno tolti."
               },
               {
                 "text": "1.089,72 €",
                 "right": false,
-                "why": "1.200 − 110,28 − 250 = 839,72 €."
+                "why": "Hai tolto solo i contributi: manca l’imposta."
               },
               {
                 "text": "360,28 €",
                 "right": false,
-                "why": "1.200 − 110,28 − 250 = 839,72 €."
+                "why": "Hai sommato le due trattenute e ti sei fermato lì: vanno sottratte dal lordo."
               },
               {
                 "text": "839,72 €",
                 "right": true
               }
             ],
-            "explain": "L’altro errore è credere che le trattenute siano una perdita: una parte (i contributi) è un diritto futuro."
+            "explain": "L’altro errore è credere che le trattenute siano una perdita: una parte (i contributi) è un diritto futuro.",
+            "each": true
           }
         ]
       },
@@ -10089,26 +10716,29 @@ export const LESSONS = {
           {
             "text": "800 €",
             "right": false,
-            "why": "800 × 0,2381 = 190,48; 800 + 190,48 = 990,48 €."
+            "why": "Così ignori i contributi che versa il bar: il costo per chi paga non può essere uguale al lordo."
           },
           {
             "text": "190,48 €",
             "right": false,
-            "why": "800 × 0,2381 = 190,48; 800 + 190,48 = 990,48 €."
+            "why": "Questi sono solo i contributi del bar: il costo comprende anche il lordo."
           },
           {
             "text": "1.600 €",
             "right": false,
-            "why": "800 × 0,2381 = 190,48; 800 + 190,48 = 990,48 €."
+            "why": "Hai raddoppiato il lordo: i contributi sono il 23,81% di 800 €, non tutti gli 800 €."
           },
           {
             "text": "990,48 €",
             "right": true
           }
         ],
+        "code": "C06-L01-Q5",
+        "each": true,
         "explain": "Chi paga, in più, versa a sua volta contributi a proprio carico: lordo più contributi del datore è il costo per chi paga.",
         "variants": [
           {
+            "code": "C06-L01-RC",
             "type": "scelta",
             "mentor": "Lordo 1.800 €: con contributi del datore al 23,81%, quanto costa al datore?",
             "table": null,
@@ -10116,24 +10746,25 @@ export const LESSONS = {
               {
                 "text": "1.800 €",
                 "right": false,
-                "why": "1.800 × 0,2381 = 428,58; 1.800 + 428,58 = 2.228,58 €."
+                "why": "Il lordo da solo non è il costo: il datore versa anche i contributi."
               },
               {
                 "text": "428,58 €",
                 "right": false,
-                "why": "1.800 × 0,2381 = 428,58; 1.800 + 428,58 = 2.228,58 €."
+                "why": "Hai calcolato solo i contributi del datore: vanno sommati al lordo."
               },
               {
                 "text": "1.371,42 €",
                 "right": false,
-                "why": "1.800 × 0,2381 = 428,58; 1.800 + 428,58 = 2.228,58 €."
+                "why": "Qui i contributi del datore sono stati tolti dal lordo invece di essere aggiunti."
               },
               {
                 "text": "2.228,58 €",
                 "right": true
               }
             ],
-            "explain": "Chi paga, in più, versa a sua volta contributi a proprio carico: lordo più contributi del datore è il costo per chi paga."
+            "explain": "Chi paga, in più, versa a sua volta contributi a proprio carico: lordo più contributi del datore è il costo per chi paga.",
+            "each": true
           }
         ]
       },
@@ -10148,7 +10779,7 @@ export const LESSONS = {
           {
             "text": "Prendere i 600 € in contanti, che arrivano interi e subito",
             "right": false,
-            "why": "600 € sembrano più di 559,39 €, ma il lavoro senza contratto è irregolare. Senza contratto mancano contributi, tutela per infortunio e malattia e la prova del lavoro."
+            "why": "Arrivano interi, ma senza contratto non hai contributi, tutele per infortunio e malattia né prova del lavoro."
           },
           {
             "text": "Confrontare tutela e netto reale, non solo la cifra del mese",
@@ -10157,14 +10788,16 @@ export const LESSONS = {
           {
             "text": "Scegliere sempre l’offerta con contratto, a prescindere dai numeri",
             "right": false,
-            "why": "600 € sembrano più di 559,39 €, ma il lavoro senza contratto è irregolare. Senza contratto mancano contributi, tutela per infortunio e malattia e la prova del lavoro."
+            "why": "Il contratto conta, ma se non guardi i numeri non sai quanto ti resta davvero né se il confronto regge."
           },
           {
             "text": "Rifiutare tutti e due i lavori, così non si sbaglia",
             "right": false,
-            "why": "600 € sembrano più di 559,39 €, ma il lavoro senza contratto è irregolare. Senza contratto mancano contributi, tutela per infortunio e malattia e la prova del lavoro."
+            "why": "Rifiutare tutto evita l’errore ma anche il lavoro: per scegliere va confrontata l’offerta, non scartata."
           }
         ],
+        "code": "C06-L01-Q6",
+        "each": true,
         "explain": "Dal lordo si tolgono i contributi a carico del lavoratore (che finanziano la futura pensione e altre tutele) e le imposte sul reddito: quello che resta è il netto."
       },
       {
@@ -10182,19 +10815,21 @@ export const LESSONS = {
           {
             "text": "Vero: il lordo è proprio quello che incassi",
             "right": false,
-            "why": "Falso. Sul conto arriva il netto, dopo contributi e imposte."
+            "why": "Il lordo è la cifra scritta nel contratto, prima delle trattenute: non è quella che ti arriva."
           },
           {
             "text": "Vero, ma solo per i minorenni",
             "right": false,
-            "why": "Falso. Sul conto arriva il netto, dopo contributi e imposte."
+            "why": "L’età non c’entra: il lordo è prima delle trattenute per tutti."
           },
           {
             "text": "Falso: sul conto arriva il costo per chi paga",
             "right": false,
-            "why": "Falso. Sul conto arriva il netto, dopo contributi e imposte."
+            "why": "Il costo per chi paga è più alto del lordo, perché ci sono anche i contributi del datore: non è ciò che ti arriva."
           }
         ],
+        "code": "C06-L01-Q7",
+        "each": true,
         "explain": "Dal lordo si tolgono i contributi a carico del lavoratore (che finanziano la futura pensione e altre tutele) e le imposte sul reddito: quello che resta è il netto."
       }
     ],
@@ -10229,19 +10864,21 @@ export const LESSONS = {
           {
             "text": "a-2, b-1",
             "right": false,
-            "why": "Le trattenute sono di due tipi: i contributi, che finanziano pensione e altre tutele di chi lavora, e le imposte, che finanziano i servizi pubblici."
+            "why": "I due sono scambiati: pensa a quale dei due è un’imposta sul reddito."
           },
           {
             "text": "Entrambi finanziano la pensione",
             "right": false,
-            "why": "Le trattenute sono di due tipi: i contributi, che finanziano pensione e altre tutele di chi lavora, e le imposte, che finanziano i servizi pubblici."
+            "why": "Solo uno dei due finanzia pensione e tutele: l’altro va ai servizi pubblici."
           },
           {
             "text": "Entrambi sono imposte sul reddito",
             "right": false,
-            "why": "Le trattenute sono di due tipi: i contributi, che finanziano pensione e altre tutele di chi lavora, e le imposte, che finanziano i servizi pubblici."
+            "why": "I contributi non sono un’imposta sul reddito: servono a pensione e tutele di chi lavora."
           }
         ],
+        "code": "C06-L02-Q1",
+        "each": true,
         "theory": "Le trattenute sono di due tipi: i contributi, che finanziano pensione e altre tutele di chi lavora, e le imposte, che finanziano i servizi pubblici. L’imposta sul reddito (IRPEF) è progressiva: l’aliquota più alta si applica solo alla parte di reddito che supera la soglia, non a tutto.",
         "explain": "L’IRPEF è l’imposta sul reddito delle persone: si calcola per scaglioni."
       },
@@ -10260,17 +10897,17 @@ export const LESSONS = {
           {
             "text": "1.838 € al mese",
             "right": false,
-            "why": "20.000 × 0,0919 = 1.838 €."
+            "why": "Il lordo e la percentuale sono annui, quindi anche il risultato lo è: non c’entra il mese."
           },
           {
             "text": "9.190 €",
             "right": false,
-            "why": "20.000 × 0,0919 = 1.838 €."
+            "why": "Quasi metà del lordo è troppo: con il 9,19% se ne va molto meno."
           },
           {
             "text": "18.162 €",
             "right": false,
-            "why": "20.000 × 0,0919 = 1.838 €."
+            "why": "Questa è la cifra che resta dopo i contributi, non quella trattenuta."
           }
         ],
         "table": {
@@ -10291,6 +10928,8 @@ export const LESSONS = {
           ],
           "ask": "Quanto vengono trattenuti?"
         },
+        "code": "C06-L02-Q2",
+        "each": true,
         "explain": "I contributi vanno agli enti previdenziali (in Italia soprattutto l’INPS) e servono per pensione, malattia, maternità e altre prestazioni."
       },
       {
@@ -10304,12 +10943,12 @@ export const LESSONS = {
           {
             "text": "IRPEF 4.600 €; netto annuo 15.400 €",
             "right": false,
-            "why": "18.162 × 0,23 = 4.177,26; 20.000 − 1.838 − 4.177,26 = 13.984,74 €."
+            "why": "Hai applicato il 23% al lordo intero: l’imposta si calcola sul reddito dopo i contributi."
           },
           {
             "text": "IRPEF 4.177,26 €; netto annuo 18.162 €",
             "right": false,
-            "why": "18.162 × 0,23 = 4.177,26; 20.000 − 1.838 − 4.177,26 = 13.984,74 €."
+            "why": "Guarda il netto annuo: è uguale al reddito dopo i contributi, quindi l’imposta non è stata sottratta."
           },
           {
             "text": "IRPEF 4.177,26 €; netto annuo 13.984,74 €",
@@ -10318,12 +10957,15 @@ export const LESSONS = {
           {
             "text": "IRPEF 6.440 €; netto annuo 11.722 €",
             "right": false,
-            "why": "18.162 × 0,23 = 4.177,26; 20.000 − 1.838 − 4.177,26 = 13.984,74 €."
+            "why": "6.440 € è il 23% di 28.000 €, ma qui il reddito è 18.162 €, non la soglia."
           }
         ],
+        "code": "C06-L02-Q3",
+        "each": true,
         "explain": "Ogni aliquota si applica solo alla parte di reddito che cade nel suo scaglione. Oltre all’IRPEF esistono detrazioni, addizionali regionali e comunali: qui le lasciamo fuori per semplicità.",
         "variants": [
           {
+            "code": "C06-L02-RA",
             "type": "scelta",
             "mentor": "Lordo annuo 10.000 € e contributi 9,19%: quanti trattenuti?",
             "table": {
@@ -10348,7 +10990,7 @@ export const LESSONS = {
               {
                 "text": "9.190 €",
                 "right": false,
-                "why": "10.000 × 0,0919 = 919 €."
+                "why": "Hai spostato la virgola di troppo: il 9,19% di 10.000 € è molto meno."
               },
               {
                 "text": "919 €",
@@ -10357,15 +10999,16 @@ export const LESSONS = {
               {
                 "text": "91,90 €",
                 "right": false,
-                "why": "10.000 × 0,0919 = 919 €."
+                "why": "Hai spostato la virgola dall’altra parte: così calcoli un decimo di quanto serve."
               },
               {
                 "text": "1.000 €",
                 "right": false,
-                "why": "10.000 × 0,0919 = 919 €."
+                "why": "1.000 € è il 10%: la percentuale della domanda è il 9,19%."
               }
             ],
-            "explain": "I contributi vanno agli enti previdenziali (in Italia soprattutto l’INPS) e servono per pensione, malattia, maternità e altre prestazioni."
+            "explain": "I contributi vanno agli enti previdenziali (in Italia soprattutto l’INPS) e servono per pensione, malattia, maternità e altre prestazioni.",
+            "each": true
           }
         ]
       },
@@ -10384,22 +11027,25 @@ export const LESSONS = {
           {
             "text": "12.540 €",
             "right": false,
-            "why": "28.000 × 23% = 6.440; 10.000 × 33% = 3.300; totale 9.740 €, cioè un’aliquota media del 25,6%."
+            "why": "Hai applicato il 33% a tutto il reddito: scatta solo sulla parte oltre i 28.000 €."
           },
           {
             "text": "6.440 €",
             "right": false,
-            "why": "28.000 × 23% = 6.440; 10.000 × 33% = 3.300; totale 9.740 €, cioè un’aliquota media del 25,6%."
+            "why": "Hai tassato solo i primi 28.000 €: i 10.000 € sopra hanno un’altra aliquota."
           },
           {
             "text": "9.500 €",
             "right": false,
-            "why": "28.000 × 23% = 6.440; 10.000 × 33% = 3.300; totale 9.740 €, cioè un’aliquota media del 25,6%."
+            "why": "Questa è una cifra tonda, come con un’aliquota unica del 25%: qui servono i due scaglioni, uno alla volta."
           }
         ],
+        "code": "C06-L02-Q4",
+        "each": true,
         "explain": "Credere che passare a un reddito più alto «faccia perdere soldi» perché si entra in uno scaglione con aliquota maggiore.",
         "variants": [
           {
+            "code": "C06-L02-RB",
             "type": "scelta",
             "mentor": "Imponibile 20.000 € con aliquota 23%: imposta?",
             "table": null,
@@ -10407,7 +11053,7 @@ export const LESSONS = {
               {
                 "text": "2.000 €",
                 "right": false,
-                "why": "20.000 × 0,23 = 4.600 €."
+                "why": "Hai calcolato il 10%: l’aliquota della domanda è il 23%."
               },
               {
                 "text": "4.600 €",
@@ -10416,15 +11062,16 @@ export const LESSONS = {
               {
                 "text": "6.440 €",
                 "right": false,
-                "why": "20.000 × 0,23 = 4.600 €."
+                "why": "6.440 € è l’imposta su 28.000 €: qui il reddito è 20.000 € e c’è una sola aliquota."
               },
               {
                 "text": "20.000 €",
                 "right": false,
-                "why": "20.000 × 0,23 = 4.600 €."
+                "why": "Questo è tutto il reddito: l’imposta ne è solo il 23%."
               }
             ],
-            "explain": "Credere che passare a un reddito più alto «faccia perdere soldi» perché si entra in uno scaglione con aliquota maggiore."
+            "explain": "Credere che passare a un reddito più alto «faccia perdere soldi» perché si entra in uno scaglione con aliquota maggiore.",
+            "each": true
           }
         ]
       },
@@ -10439,7 +11086,7 @@ export const LESSONS = {
           {
             "text": "+1.000 €: dell’aumento non resta nulla",
             "right": false,
-            "why": "Solo i 1.000 € in più sono tassati al 33%: 330 €."
+            "why": "L’aumento non viene tassato per intero: il 33% non si prende tutti i 1.000 €."
           },
           {
             "text": "+330 €: dell’aumento restano 670 €",
@@ -10448,17 +11095,20 @@ export const LESSONS = {
           {
             "text": "+230 €: dell’aumento restano 770 €",
             "right": false,
-            "why": "Solo i 1.000 € in più sono tassati al 33%: 330 €."
+            "why": "Il 23% vale fino ai 28.000 €: i 1.000 € in più stanno sopra, con un’altra aliquota."
           },
           {
             "text": "+330 €: dell’aumento restano 330 €",
             "right": false,
-            "why": "Solo i 1.000 € in più sono tassati al 33%: 330 €."
+            "why": "Rifai la sottrazione finale: fra l’aumento di reddito e quello d’imposta il resto non è questo."
           }
         ],
+        "code": "C06-L02-Q5",
+        "each": true,
         "explain": "L’IRPEF è l’imposta sul reddito delle persone: si calcola per scaglioni. Ogni aliquota si applica solo alla parte di reddito che cade nel suo scaglione.",
         "variants": [
           {
+            "code": "C06-L02-RC",
             "type": "scelta",
             "mentor": "Imponibile 30.000 € (23% fino a 28.000, 33% oltre): imposta?",
             "table": null,
@@ -10466,7 +11116,7 @@ export const LESSONS = {
               {
                 "text": "9.900 €",
                 "right": false,
-                "why": "6.440 + 2.000 × 0,33 = 7.100 €."
+                "why": "Il 33% è stato applicato a tutti i 30.000 €: scatta solo sulla parte oltre i 28.000 €."
               },
               {
                 "text": "7.100 €",
@@ -10475,15 +11125,16 @@ export const LESSONS = {
               {
                 "text": "6.440 €",
                 "right": false,
-                "why": "6.440 + 2.000 × 0,33 = 7.100 €."
+                "why": "Hai tassato solo i primi 28.000 €: i 2.000 € oltre la soglia hanno un’aliquota più alta."
               },
               {
                 "text": "6.900 €",
                 "right": false,
-                "why": "6.440 + 2.000 × 0,33 = 7.100 €."
+                "why": "Hai applicato il 23% a tutto il reddito: oltre i 28.000 € l’aliquota cambia."
               }
             ],
-            "explain": "L’IRPEF è l’imposta sul reddito delle persone: si calcola per scaglioni. Ogni aliquota si applica solo alla parte di reddito che cade nel suo scaglione."
+            "explain": "L’IRPEF è l’imposta sul reddito delle persone: si calcola per scaglioni. Ogni aliquota si applica solo alla parte di reddito che cade nel suo scaglione.",
+            "each": true
           }
         ]
       },
@@ -10498,12 +11149,12 @@ export const LESSONS = {
           {
             "text": "Hai ragione: con il 33% il netto finale scende rispetto a prima dell’aumento",
             "right": false,
-            "why": "L’aliquota del 33% si applica solo alla parte di reddito oltre i 28.000 €. Con un aumento il netto sale sempre, anche se meno di quanto sale il lordo."
+            "why": "Se fosse così, un aumento ti farebbe guadagnare meno di prima: controlla su quale parte del reddito scatta il 33%."
           },
           {
             "text": "Il 33% si applica a tutto il reddito: conviene restare sotto i 28.000 €",
             "right": false,
-            "why": "L’aliquota del 33% si applica solo alla parte di reddito oltre i 28.000 €. Con un aumento il netto sale sempre, anche se meno di quanto sale il lordo."
+            "why": "Se il 33% toccasse tutto il reddito, passare la soglia farebbe saltare l’imposta in un colpo: gli scaglioni non lavorano così."
           },
           {
             "text": "Il 33% si applica solo alla parte oltre i 28.000 €: il netto sale sempre",
@@ -10512,9 +11163,11 @@ export const LESSONS = {
           {
             "text": "Conviene rifiutare solo se l’aumento è piccolo: il 33% se lo mangia",
             "right": false,
-            "why": "L’aliquota del 33% si applica solo alla parte di reddito oltre i 28.000 €. Con un aumento il netto sale sempre, anche se meno di quanto sale il lordo."
+            "why": "Piccolo o grande, l’aumento segue la stessa regola: conta su quale parte scatta l’aliquota più alta."
           }
         ],
+        "code": "C06-L02-Q6",
+        "each": true,
         "explain": "Così non è: l’aliquota più alta tocca solo l’euro in più oltre la soglia."
       },
       {
@@ -10528,12 +11181,12 @@ export const LESSONS = {
           {
             "text": "800 €",
             "right": false,
-            "why": "800 − 73,52 = 726,48 €."
+            "why": "Il lordo è prima dei contributi: l’importo cercato è dopo averli tolti."
           },
           {
             "text": "73,52 €",
             "right": false,
-            "why": "800 − 73,52 = 726,48 €."
+            "why": "Questi sono i contributi trattenuti, non quello che rimane."
           },
           {
             "text": "726,48 €",
@@ -10542,9 +11195,11 @@ export const LESSONS = {
           {
             "text": "559,39 €",
             "right": false,
-            "why": "800 − 73,52 = 726,48 €."
+            "why": "Questo è il netto: ha già tolto anche l’imposta, mentre la domanda si ferma ai contributi."
           }
         ],
+        "code": "C06-L02-Q7",
+        "each": true,
         "explain": "I contributi vanno agli enti previdenziali (in Italia soprattutto l’INPS) e servono per pensione, malattia, maternità e altre prestazioni."
       }
     ],
@@ -10578,19 +11233,21 @@ export const LESSONS = {
           {
             "text": "b) accantonamento TFR e d) livello di inquadramento",
             "right": false,
-            "why": "A) e c). Il TFR non riduce il netto, il livello è solo un’informazione."
+            "why": "Qui ci sono due voci che non sono trattenute: una è un accantonamento a favore di chi lavora, l’altra solo un’informazione."
           },
           {
             "text": "a) e b)",
             "right": false,
-            "why": "A) e c). Il TFR non riduce il netto, il livello è solo un’informazione."
+            "why": "Il contributo riduce il netto, ma l’accantonamento TFR è messo da parte per te e non è una trattenuta."
           },
           {
             "text": "Tutte e quattro",
             "right": false,
-            "why": "A) e c). Il TFR non riduce il netto, il livello è solo un’informazione."
+            "why": "Il livello di inquadramento è solo un’etichetta del contratto: non toglie niente dal netto."
           }
         ],
+        "code": "C06-L03-Q1",
+        "each": true,
         "theory": "La busta paga è il documento che mostra come si arriva dal lordo al netto. Si legge dall’alto verso il basso e si può controllare con due moltiplicazioni e una sottrazione.",
         "explain": "Una busta paga ha di solito quattro blocchi: i dati (chi paga, chi riceve, il mese, il livello e il contratto collettivo applicato), la retribuzione lorda con le sue voci (stipendio base, eventuali straordinari, ferie e permessi), le trattenute (contributi del lavoratore e imposte) e il netto."
       },
@@ -10608,6 +11265,7 @@ export const LESSONS = {
           "Togli l’imposta e trovi il netto"
         ],
         "why": "Si parte dal lordo e si tolgono i contributi: resta l’imponibile. Sull’imponibile si calcola l’imposta e, togliendo anche quella, si arriva al netto.",
+        "code": "C06-L03-Q2",
         "explain": "Il controllo di base è: lordo − contributi = imponibile fiscale; imponibile fiscale − imposta = netto. Qui usiamo il modello semplificato, senza detrazioni e addizionali: in una busta reale compaiono anche queste."
       },
       {
@@ -10621,12 +11279,12 @@ export const LESSONS = {
           {
             "text": "1.634,58 €",
             "right": false,
-            "why": "1.800 − 165,42 − 375,95 = 1.258,63 €."
+            "why": "Questo è l’imponibile, cioè la base su cui si calcola l’imposta: il netto parte dal lordo."
           },
           {
             "text": "375,95 €",
             "right": false,
-            "why": "1.800 − 165,42 − 375,95 = 1.258,63 €."
+            "why": "Questa è solo l’imposta: il netto è ciò che resta dopo aver tolto tutte le trattenute."
           },
           {
             "text": "1.258,63 €",
@@ -10635,12 +11293,15 @@ export const LESSONS = {
           {
             "text": "1.800 €",
             "right": false,
-            "why": "1.800 − 165,42 − 375,95 = 1.258,63 €."
+            "why": "Il lordo non è il netto: da lì vanno tolti contributi e imposta."
           }
         ],
+        "code": "C06-L03-Q3",
+        "each": true,
         "explain": "Guardare solo il netto e non controllare mai il resto: ore, giorni di ferie, contributi e livello possono contenere errori.",
         "variants": [
           {
+            "code": "C06-L03-RA",
             "type": "scelta",
             "mentor": "Quale voce non riduce il netto in busta paga?",
             "table": null,
@@ -10648,12 +11309,12 @@ export const LESSONS = {
               {
                 "text": "I contributi del lavoratore",
                 "right": false,
-                "why": "Il TFR è un accantonamento a favore del lavoratore."
+                "why": "I contributi del lavoratore sono una trattenuta: portano via soldi dalla busta."
               },
               {
                 "text": "L’imposta sul reddito",
                 "right": false,
-                "why": "Il TFR è un accantonamento a favore del lavoratore."
+                "why": "L’imposta sul reddito viene trattenuta in busta: riduce il netto."
               },
               {
                 "text": "Il TFR accantonato",
@@ -10662,10 +11323,11 @@ export const LESSONS = {
               {
                 "text": "Le addizionali",
                 "right": false,
-                "why": "Il TFR è un accantonamento a favore del lavoratore."
+                "why": "Le addizionali sono imposte in più, trattenute come l’IRPEF: riducono il netto."
               }
             ],
-            "explain": "Una busta paga ha di solito quattro blocchi: i dati (chi paga, chi riceve, il mese, il livello e il contratto collettivo applicato), la retribuzione lorda con le sue voci (stipendio base, eventuali straordinari, ferie e permessi), le trattenute (contributi del lavoratore e imposte) e il netto."
+            "explain": "Una busta paga ha di solito quattro blocchi: i dati (chi paga, chi riceve, il mese, il livello e il contratto collettivo applicato), la retribuzione lorda con le sue voci (stipendio base, eventuali straordinari, ferie e permessi), le trattenute (contributi del lavoratore e imposte) e il netto.",
+            "each": true
           }
         ]
       },
@@ -10680,7 +11342,7 @@ export const LESSONS = {
           {
             "text": "1.800 €",
             "right": false,
-            "why": "1.800 ÷ 13,5 = 133,33 €."
+            "why": "Hai preso l’intero lordo: il TFR è solo una parte piccola, un tredicesimo e mezzo."
           },
           {
             "text": "133,33 € al mese",
@@ -10689,17 +11351,20 @@ export const LESSONS = {
           {
             "text": "13,50 €",
             "right": false,
-            "why": "1.800 ÷ 13,5 = 133,33 €."
+            "why": "Hai usato 13,5 come se fosse una cifra in euro: è il numero per cui dividere il lordo."
           },
           {
             "text": "240 €",
             "right": false,
-            "why": "1.800 ÷ 13,5 = 133,33 €."
+            "why": "Hai diviso per 7,5 invece che per 13,5."
           }
         ],
+        "code": "C06-L03-Q4",
+        "each": true,
         "explain": "Una busta paga ha di solito quattro blocchi: i dati (chi paga, chi riceve, il mese, il livello e il contratto collettivo applicato), la retribuzione lorda con le sue voci (stipendio base, eventuali straordinari, ferie e permessi), le trattenute (contributi del lavoratore e imposte) e il netto.",
         "variants": [
           {
+            "code": "C06-L03-RB",
             "type": "scelta",
             "mentor": "Lordo 1.000 € e contributi 91,90 €: imponibile?",
             "table": {
@@ -10724,12 +11389,12 @@ export const LESSONS = {
               {
                 "text": "1.000 €",
                 "right": false,
-                "why": "1.000 − 91,90 = 908,10 €."
+                "why": "Il lordo è prima dei contributi: l’imponibile è dopo averli tolti."
               },
               {
                 "text": "91,90 €",
                 "right": false,
-                "why": "1.000 − 91,90 = 908,10 €."
+                "why": "Questi sono i contributi: l’imponibile è ciò che resta dopo averli tolti."
               },
               {
                 "text": "908,10 €",
@@ -10738,10 +11403,11 @@ export const LESSONS = {
               {
                 "text": "1.091,90 €",
                 "right": false,
-                "why": "1.000 − 91,90 = 908,10 €."
+                "why": "Hai sommato i contributi invece di sottrarli."
               }
             ],
-            "explain": "Una busta paga ha di solito quattro blocchi: i dati (chi paga, chi riceve, il mese, il livello e il contratto collettivo applicato), la retribuzione lorda con le sue voci (stipendio base, eventuali straordinari, ferie e permessi), le trattenute (contributi del lavoratore e imposte) e il netto."
+            "explain": "Una busta paga ha di solito quattro blocchi: i dati (chi paga, chi riceve, il mese, il livello e il contratto collettivo applicato), la retribuzione lorda con le sue voci (stipendio base, eventuali straordinari, ferie e permessi), le trattenute (contributi del lavoratore e imposte) e il netto.",
+            "each": true
           }
         ]
       },
@@ -10756,12 +11422,12 @@ export const LESSONS = {
           {
             "text": "Sì: lordo meno trattenute fa proprio 1.290 €",
             "right": false,
-            "why": "No. Il netto atteso è 1.258,63 €: ci sono 31,37 € in più senza una voce che li spieghi. Va chiesto un chiarimento."
+            "why": "Rifai la sottrazione: 1.800 − 165,42 − 375,95 non dà quella cifra."
           },
           {
             "text": "Sì, perché un netto più alto va a favore di chi lavora",
             "right": false,
-            "why": "No. Il netto atteso è 1.258,63 €: ci sono 31,37 € in più senza una voce che li spieghi. Va chiesto un chiarimento."
+            "why": "Un netto più alto sembra un regalo, ma una cifra che non torna con le trattenute si chiede, non si accetta."
           },
           {
             "text": "No: il netto atteso è 1.258,63 €, non 1.290 €",
@@ -10770,12 +11436,15 @@ export const LESSONS = {
           {
             "text": "No: il netto dovrebbe essere uguale al lordo, 1.800 €",
             "right": false,
-            "why": "No. Il netto atteso è 1.258,63 €: ci sono 31,37 € in più senza una voce che li spieghi. Va chiesto un chiarimento."
+            "why": "Finché ci sono trattenute da togliere, il netto non può essere uguale al lordo."
           }
         ],
+        "code": "C06-L03-Q5",
+        "each": true,
         "explain": "L’altro errore è pensare che il TFR sia «trattenuto»: è un accantonamento a favore del lavoratore.",
         "variants": [
           {
+            "code": "C06-L03-RC",
             "type": "scelta",
             "mentor": "Lordo 1.500 €, contributi 137,85 € e imposta 313 €: netto?",
             "table": {
@@ -10804,12 +11473,12 @@ export const LESSONS = {
               {
                 "text": "1.362,15 €",
                 "right": false,
-                "why": "1.500 − 137,85 − 313 = 1.049,15 €."
+                "why": "Hai tolto solo i contributi: manca l’imposta."
               },
               {
                 "text": "1.500 €",
                 "right": false,
-                "why": "1.500 − 137,85 − 313 = 1.049,15 €."
+                "why": "Il lordo è il punto di partenza: contributi e imposta vanno tolti."
               },
               {
                 "text": "1.049,15 €",
@@ -10818,10 +11487,11 @@ export const LESSONS = {
               {
                 "text": "450,85 €",
                 "right": false,
-                "why": "1.500 − 137,85 − 313 = 1.049,15 €."
+                "why": "Questa è la somma delle trattenute, non quello che resta dopo averle tolte dal lordo."
               }
             ],
-            "explain": "Il controllo di base è: lordo − contributi = imponibile fiscale; imponibile fiscale − imposta = netto. Qui usiamo il modello semplificato, senza detrazioni e addizionali: in una busta reale compaiono anche queste."
+            "explain": "Il controllo di base è: lordo − contributi = imponibile fiscale; imponibile fiscale − imposta = netto. Qui usiamo il modello semplificato, senza detrazioni e addizionali: in una busta reale compaiono anche queste.",
+            "each": true
           }
         ]
       },
@@ -10836,7 +11506,7 @@ export const LESSONS = {
           {
             "text": "Lascio perdere: per 6 ore non vale la pena discutere",
             "right": false,
-            "why": "Una richiesta scritta lascia traccia."
+            "why": "Sono ore che hai lavorato e ti spettano: lasciar perdere vuol dire regalarle all’azienda."
           },
           {
             "text": "Chiedo spiegazioni per iscritto al personale e tengo busta e appunti",
@@ -10845,14 +11515,16 @@ export const LESSONS = {
           {
             "text": "Mi lamento con i colleghi e aspetto che la busta del mese dopo si sistemi",
             "right": false,
-            "why": "Una richiesta scritta lascia traccia."
+            "why": "Aspettare che si sistemi da sola non lascia traccia: se non lo segnali, il buco può restare."
           },
           {
             "text": "Smetto di andare al lavoro finché non mi pagano le ore",
             "right": false,
-            "why": "Una richiesta scritta lascia traccia."
+            "why": "Smettere di lavorare ti mette dalla parte del torto e non fa comparire le ore mancanti."
           }
         ],
+        "code": "C06-L03-Q6",
+        "each": true,
         "explain": "Qui usiamo il modello semplificato, senza detrazioni e addizionali: in una busta reale compaiono anche queste."
       },
       {
@@ -10866,23 +11538,25 @@ export const LESSONS = {
           {
             "text": "20.000 €",
             "right": false,
-            "why": "20.000 × 0,23 = 4.600 €."
+            "why": "Questo è tutto il reddito: l’imposta ne è solo una parte."
           },
           {
             "text": "5.600 €",
             "right": false,
-            "why": "20.000 × 0,23 = 4.600 €."
+            "why": "Hai applicato il 28%, non il 23%."
           },
           {
             "text": "2.300 €",
             "right": false,
-            "why": "20.000 × 0,23 = 4.600 €."
+            "why": "Questo è il 23% di 10.000 €: il reddito della domanda è 20.000 €."
           },
           {
             "text": "4.600 €",
             "right": true
           }
         ],
+        "code": "C06-L03-Q7",
+        "each": true,
         "explain": "Il controllo di base è: lordo − contributi = imponibile fiscale; imponibile fiscale − imposta = netto. Qui usiamo il modello semplificato, senza detrazioni e addizionali: in una busta reale compaiono anche queste."
       }
     ],
@@ -10912,23 +11586,25 @@ export const LESSONS = {
           {
             "text": "a-1, b-2, c-3",
             "right": false,
-            "why": "La stessa cifra può voler dire cose molto diverse a seconda del tipo di lavoro: cambiano chi versa i contributi, chi paga le imposte, quali tutele ci sono (ferie, malattia, infortunio) e quanto resta davvero."
+            "why": "Dipendente e autonomo sono scambiati: guarda chi ha orari e direttive e chi emette fatture."
           },
           {
             "text": "a-3, b-2, c-1",
             "right": false,
-            "why": "La stessa cifra può voler dire cose molto diverse a seconda del tipo di lavoro: cambiano chi versa i contributi, chi paga le imposte, quali tutele ci sono (ferie, malattia, infortunio) e quanto resta davvero."
+            "why": "Qui nessun abbinamento torna: parti da quello che hai più chiaro e vai per esclusione."
           },
           {
             "text": "a-2, b-3, c-1",
             "right": false,
-            "why": "La stessa cifra può voler dire cose molto diverse a seconda del tipo di lavoro: cambiano chi versa i contributi, chi paga le imposte, quali tutele ci sono (ferie, malattia, infortunio) e quanto resta davvero."
+            "why": "Il dipendente è a posto, ma gli altri due sono scambiati: pensa a chi paga imposte e contributi da sé."
           },
           {
             "text": "a-2, b-1, c-3",
             "right": true
           }
         ],
+        "code": "C06-L04-Q1",
+        "each": true,
         "theory": "La stessa cifra può voler dire cose molto diverse a seconda del tipo di lavoro: cambiano chi versa i contributi, chi paga le imposte, quali tutele ci sono (ferie, malattia, infortunio) e quanto resta davvero.",
         "explain": "Il lavoratore dipendente lavora per un datore, con orari e direttive: il datore versa i contributi, trattiene le imposte e ci sono ferie, malattia e altre tutele."
       },
@@ -10947,19 +11623,21 @@ export const LESSONS = {
           {
             "text": "Solo c)",
             "right": false,
-            "why": "La stessa cifra può voler dire cose molto diverse a seconda del tipo di lavoro: cambiano chi versa i contributi, chi paga le imposte, quali tutele ci sono (ferie, malattia, infortunio) e quanto resta davvero."
+            "why": "Lavorare per tre clienti è tipico di chi è davvero autonomo, non un segnale di falsa autonomia."
           },
           {
             "text": "b) e c)",
             "right": false,
-            "why": "La stessa cifra può voler dire cose molto diverse a seconda del tipo di lavoro: cambiano chi versa i contributi, chi paga le imposte, quali tutele ci sono (ferie, malattia, infortunio) e quanto resta davvero."
+            "why": "Tre clienti diversi vanno nella direzione opposta alla falsa autonomia, e ne mancano altri di segnali."
           },
           {
             "text": "Nessuno",
             "right": false,
-            "why": "La stessa cifra può voler dire cose molto diverse a seconda del tipo di lavoro: cambiano chi versa i contributi, chi paga le imposte, quali tutele ci sono (ferie, malattia, infortunio) e quanto resta davvero."
+            "why": "Orari decisi dall’azienda e strumenti dell’azienda sono cose da dipendente: qualche segnale c’è."
           }
         ],
+        "code": "C06-L04-Q2",
+        "each": true,
         "explain": "Un tirocinio non è un lavoro: è un periodo di formazione, con indennità e regole proprie."
       },
       {
@@ -10973,7 +11651,7 @@ export const LESSONS = {
           {
             "text": "1.000 €",
             "right": false,
-            "why": "1.000 − 91,90 − 208,86 = 699,24 €."
+            "why": "Il lordo non è il netto: contributi e imposta vanno tolti."
           },
           {
             "text": "699,24 €",
@@ -10982,17 +11660,20 @@ export const LESSONS = {
           {
             "text": "908,10 €",
             "right": false,
-            "why": "1.000 − 91,90 − 208,86 = 699,24 €."
+            "why": "Hai tolto solo i contributi: manca l’imposta sul resto."
           },
           {
             "text": "808,10 €",
             "right": false,
-            "why": "1.000 − 91,90 − 208,86 = 699,24 €."
+            "why": "Hai tolto una cifra tonda di 100 €: l’imposta è il 23% di quello che resta dopo i contributi."
           }
         ],
+        "code": "C06-L04-Q3",
+        "each": true,
         "explain": "Confrontare le offerte guardando solo la cifra: il dipendente vede il netto sul conto, l’autonomo deve ancora pagare imposte e contributi, e chi lavora senza regole non ha tutele.",
         "variants": [
           {
+            "code": "C06-L04-RA",
             "type": "scelta",
             "mentor": "Chi versa i contributi per un lavoratore dipendente?",
             "table": null,
@@ -11004,20 +11685,21 @@ export const LESSONS = {
               {
                 "text": "Solo il lavoratore autonomo",
                 "right": false,
-                "why": "Il datore versa i contributi."
+                "why": "Il lavoratore autonomo versa da sé, ma la domanda parla del dipendente, che ha un datore."
               },
               {
                 "text": "Il Comune",
                 "right": false,
-                "why": "Il datore versa i contributi."
+                "why": "Il Comune non c’entra con i contributi di chi lavora: serve qualcuno legato al contratto."
               },
               {
                 "text": "Nessuno",
                 "right": false,
-                "why": "Il datore versa i contributi."
+                "why": "Per un dipendente regolare i contributi ci sono sempre: è proprio ciò che lo distingue dal lavoro in nero."
               }
             ],
-            "explain": "Confrontare le offerte guardando solo la cifra: il dipendente vede il netto sul conto, l’autonomo deve ancora pagare imposte e contributi, e chi lavora senza regole non ha tutele."
+            "explain": "Confrontare le offerte guardando solo la cifra: il dipendente vede il netto sul conto, l’autonomo deve ancora pagare imposte e contributi, e chi lavora senza regole non ha tutele.",
+            "each": true
           }
         ]
       },
@@ -11036,22 +11718,25 @@ export const LESSONS = {
           {
             "text": "Ricevi 1.000 €",
             "right": false,
-            "why": "20% di 1.000 = 200; 1.000 − 200 = 800 €."
+            "why": "Con una ritenuta di mezzo, il lordo non arriva intero."
           },
           {
             "text": "Ricevi 200 €",
             "right": false,
-            "why": "20% di 1.000 = 200; 1.000 − 200 = 800 €."
+            "why": "Questa è la ritenuta, cioè quanto trattengono, non quanto ricevi."
           },
           {
             "text": "Ricevi 900 €",
             "right": false,
-            "why": "20% di 1.000 = 200; 1.000 − 200 = 800 €."
+            "why": "Hai tolto il 10%: la ritenuta della domanda è il 20%."
           }
         ],
+        "code": "C06-L04-Q4",
+        "each": true,
         "explain": null,
         "variants": [
           {
+            "code": "C06-L04-RB",
             "type": "scelta",
             "mentor": "Prestazione occasionale da 500 € con ritenuta 20%: quanto ricevi?",
             "table": null,
@@ -11059,12 +11744,12 @@ export const LESSONS = {
               {
                 "text": "500 €",
                 "right": false,
-                "why": "500 − 100 = 400 €."
+                "why": "La ritenuta del 20% porta via una parte: l’importo non arriva intero."
               },
               {
                 "text": "100 €",
                 "right": false,
-                "why": "500 − 100 = 400 €."
+                "why": "Questa è la ritenuta, non quanto rimane."
               },
               {
                 "text": "400 €",
@@ -11073,10 +11758,11 @@ export const LESSONS = {
               {
                 "text": "450 €",
                 "right": false,
-                "why": "500 − 100 = 400 €."
+                "why": "Hai tolto il 10%: qui la ritenuta è del 20%."
               }
             ],
-            "explain": null
+            "explain": null,
+            "each": true
           }
         ]
       },
@@ -11091,26 +11777,29 @@ export const LESSONS = {
           {
             "text": "850 €",
             "right": false,
-            "why": "1.000 − 150 = 850; 25% di 850 = 212,50; 850 − 212,50 = 637,50 €."
+            "why": "Hai tolto le spese, ma manca l’accantonamento del 25% per imposte e contributi."
           },
           {
             "text": "1.000 €",
             "right": false,
-            "why": "1.000 − 150 = 850; 25% di 850 = 212,50; 850 − 212,50 = 637,50 €."
+            "why": "È la fattura intera: spese e accantonamento vanno tolti."
           },
           {
             "text": "212,50 €",
             "right": false,
-            "why": "1.000 − 150 = 850; 25% di 850 = 212,50; 850 − 212,50 = 637,50 €."
+            "why": "Questa è solo la cifra da accantonare: la domanda chiede quanto resta."
           },
           {
             "text": "637,50 €",
             "right": true
           }
         ],
+        "code": "C06-L04-Q5",
+        "each": true,
         "explain": "Il lavoratore autonomo (per esempio con partita IVA) organizza il proprio lavoro, emette fatture e paga da sé imposte e contributi: non ha ferie o malattia retribuite.",
         "variants": [
           {
+            "code": "C06-L04-RC",
             "type": "scelta",
             "mentor": "Quale è un segnale di falsa partita IVA?",
             "table": null,
@@ -11118,24 +11807,25 @@ export const LESSONS = {
               {
                 "text": "Tre clienti diversi",
                 "right": false,
-                "why": "Orari decisi dall’azienda e un solo cliente."
+                "why": "Avere più clienti è proprio quello che ci si aspetta da una vera partita IVA."
               },
               {
                 "text": "Fatture emesse a clienti diversi",
                 "right": false,
-                "why": "Orari decisi dall’azienda e un solo cliente."
+                "why": "Fatturare a clienti diversi è normale per chi è autonomo: non è un campanello d’allarme."
               },
               {
                 "text": "Orario libero",
                 "right": false,
-                "why": "Orari decisi dall’azienda e un solo cliente."
+                "why": "Un orario libero è tipico dell’autonomia vera, non un segnale di falsa partita IVA."
               },
               {
                 "text": "Orari fissi e un solo cliente",
                 "right": true
               }
             ],
-            "explain": "Il lavoratore dipendente lavora per un datore, con orari e direttive: il datore versa i contributi, trattiene le imposte e ci sono ferie, malattia e altre tutele."
+            "explain": "Il lavoratore dipendente lavora per un datore, con orari e direttive: il datore versa i contributi, trattiene le imposte e ci sono ferie, malattia e altre tutele.",
+            "each": true
           }
         ]
       },
@@ -11150,7 +11840,7 @@ export const LESSONS = {
           {
             "text": "Accetto senza fare domande, tanto il lavoro da fare è lo stesso",
             "right": false,
-            "why": "Orari fissi e un solo cliente sono segnali di lavoro dipendente."
+            "why": "Il lavoro sarà lo stesso, ma orari fissi, divisa e un solo cliente cambiano chi versa i contributi e quali tutele hai."
           },
           {
             "text": "Chiedo se è lavoro dipendente e mi informo prima di firmare",
@@ -11159,14 +11849,16 @@ export const LESSONS = {
           {
             "text": "Accetto, ma senza emettere fatture per non pagare tasse",
             "right": false,
-            "why": "Orari fissi e un solo cliente sono segnali di lavoro dipendente."
+            "why": "Non emettere fatture ti mette fuori regola e senza tutele: il problema è il tipo di contratto, non le tasse."
           },
           {
             "text": "Accetto e se poi non mi trovo bene cambio idea",
             "right": false,
-            "why": "Orari fissi e un solo cliente sono segnali di lavoro dipendente."
+            "why": "Dopo la firma cambiare idea può non essere semplice: le informazioni servono prima, non dopo."
           }
         ],
+        "code": "C06-L04-Q6",
+        "each": true,
         "explain": "Il lavoratore dipendente lavora per un datore, con orari e direttive: il datore versa i contributi, trattiene le imposte e ci sono ferie, malattia e altre tutele."
       },
       {
@@ -11180,23 +11872,25 @@ export const LESSONS = {
           {
             "text": "Sì: è una trattenuta come i contributi",
             "right": false,
-            "why": "No. È un accantonamento a favore del lavoratore."
+            "why": "Il TFR non è una trattenuta come i contributi: è una cifra messa da parte per te."
           },
           {
             "text": "Sì, ma solo per chi lavora come autonomo",
             "right": false,
-            "why": "No. È un accantonamento a favore del lavoratore."
+            "why": "La domanda parla di busta paga, quindi di lavoro dipendente: il TFR non toglie niente dal netto."
           },
           {
             "text": "No: è un’imposta pagata dall’azienda",
             "right": false,
-            "why": "No. È un accantonamento a favore del lavoratore."
+            "why": "Il TFR non è un’imposta: è un accantonamento che resta a favore di chi lavora."
           },
           {
             "text": "No: è un accantonamento per chi lavora",
             "right": true
           }
         ],
+        "code": "C06-L04-Q7",
+        "each": true,
         "explain": "Il lavoratore autonomo (per esempio con partita IVA) organizza il proprio lavoro, emette fatture e paga da sé imposte e contributi: non ha ferie o malattia retribuite."
       }
     ],
@@ -11227,12 +11921,12 @@ export const LESSONS = {
           {
             "text": "a-1, b-2",
             "right": false,
-            "why": "Dopo l’anno di lavoro si fa i conti con il fisco: chi guadagna dichiara i propri redditi, e alcune spese o situazioni familiari riducono l’imposta."
+            "why": "Detrazione e deduzione sono scambiate: una agisce sul reddito prima dell’imposta, l’altra sull’imposta già calcolata."
           },
           {
             "text": "Sono la stessa cosa",
             "right": false,
-            "why": "Dopo l’anno di lavoro si fa i conti con il fisco: chi guadagna dichiara i propri redditi, e alcune spese o situazioni familiari riducono l’imposta."
+            "why": "Non sono la stessa cosa: agiscono in due momenti diversi del calcolo."
           },
           {
             "text": "a-2, b-1",
@@ -11241,9 +11935,11 @@ export const LESSONS = {
           {
             "text": "Nessuna delle due esiste",
             "right": false,
-            "why": "Dopo l’anno di lavoro si fa i conti con il fisco: chi guadagna dichiara i propri redditi, e alcune spese o situazioni familiari riducono l’imposta."
+            "why": "Entrambe esistono e riducono l’imposta, ognuna a modo suo."
           }
         ],
+        "code": "C06-L05-Q1",
+        "each": true,
         "theory": "Dopo l’anno di lavoro si fa i conti con il fisco: chi guadagna dichiara i propri redditi, e alcune spese o situazioni familiari riducono l’imposta. Anche un lavoretto estivo può avere effetti sulla famiglia, perché chi guadagna troppo non risulta più «a carico» dei genitori.",
         "explain": "Una detrazione si sottrae dall’imposta già calcolata; una deduzione si sottrae dal reddito prima di calcolare l’imposta."
       },
@@ -11258,23 +11954,25 @@ export const LESSONS = {
           {
             "text": "1.000 €",
             "right": false,
-            "why": "1.000 × 0,19 = 190 €."
+            "why": "È l’intera spesa: la detrazione ne è solo il 19%."
           },
           {
             "text": "19 €",
             "right": false,
-            "why": "1.000 × 0,19 = 190 €."
+            "why": "Hai preso 19 come se fosse in euro: è una percentuale da applicare ai 1.000 €."
           },
           {
             "text": "810 €",
             "right": false,
-            "why": "1.000 × 0,19 = 190 €."
+            "why": "810 € è ciò che resta dopo aver tolto il 19%: la detrazione è il 19% stesso."
           },
           {
             "text": "190 €",
             "right": true
           }
         ],
+        "code": "C06-L05-Q2",
+        "each": true,
         "explain": "Conserva sempre le ricevute di spese importanti. Non dire in famiglia che si ha un reddito, oppure credere che la dichiarazione serva solo «se si deve pagare»: in molti casi è la dichiarazione che porta un rimborso o una detrazione."
       },
       {
@@ -11288,12 +11986,12 @@ export const LESSONS = {
           {
             "text": "190 €, la stessa cifra della detrazione",
             "right": false,
-            "why": "1.000 × 0,23 = 230 €, contro i 190 € della detrazione. Quale conviene dipende dall’aliquota."
+            "why": "190 € è la detrazione: la deduzione lavora con l’aliquota, che qui è diversa."
           },
           {
             "text": "23 €, meno dei 190 € della detrazione",
             "right": false,
-            "why": "1.000 × 0,23 = 230 €, contro i 190 € della detrazione. Quale conviene dipende dall’aliquota."
+            "why": "Hai preso 23 come se fosse in euro: è l’aliquota, da applicare ai 1.000 €."
           },
           {
             "text": "230 €, più dei 190 € della detrazione",
@@ -11302,12 +12000,15 @@ export const LESSONS = {
           {
             "text": "1.000 €, più dei 190 € della detrazione",
             "right": false,
-            "why": "1.000 × 0,23 = 230 €, contro i 190 € della detrazione. Quale conviene dipende dall’aliquota."
+            "why": "Una deduzione non cancella l’imposta per intero: riduce il reddito su cui si paga, con l’aliquota."
           }
         ],
+        "code": "C06-L05-Q3",
+        "each": true,
         "explain": "Superare la soglia fa perdere ai genitori le detrazioni per quel figlio: per questo conviene parlarne in famiglia prima di accettare lavori più lunghi.",
         "variants": [
           {
+            "code": "C06-L05-RA",
             "type": "scelta",
             "mentor": "Detrazione del 19% su 500 € di spese sanitarie: di quanto scende l’imposta?",
             "table": null,
@@ -11315,24 +12016,25 @@ export const LESSONS = {
               {
                 "text": "500 €",
                 "right": false,
-                "why": "500 × 0,19 = 95 €."
+                "why": "È l’intera spesa: la detrazione ne è solo il 19%."
               },
               {
                 "text": "19 €",
                 "right": false,
-                "why": "500 × 0,19 = 95 €."
+                "why": "Hai preso 19 come se fosse una cifra in euro: è una percentuale."
               },
               {
                 "text": "190 €",
                 "right": false,
-                "why": "500 × 0,19 = 95 €."
+                "why": "Questo è il 19% di 1.000 €: qui la spesa è di 500 €."
               },
               {
                 "text": "95 €",
                 "right": true
               }
             ],
-            "explain": "Una detrazione si sottrae dall’imposta già calcolata; una deduzione si sottrae dal reddito prima di calcolare l’imposta."
+            "explain": "Una detrazione si sottrae dall’imposta già calcolata; una deduzione si sottrae dal reddito prima di calcolare l’imposta.",
+            "each": true
           }
         ]
       },
@@ -11351,22 +12053,25 @@ export const LESSONS = {
           {
             "text": "No: con 2.400 € in un anno si supera già la soglia",
             "right": false,
-            "why": "Sì: 2.400 € è sotto 4.000 €, con un margine di 1.600 €."
+            "why": "2.400 € è ancora lontano dalla soglia di 4.000 €: confronta i due numeri."
           },
           {
             "text": "Sì, ma con un margine di soli 400 € sotto la soglia",
             "right": false,
-            "why": "Sì: 2.400 € è sotto 4.000 €, con un margine di 1.600 €."
+            "why": "Il margine è la differenza fra soglia e reddito: ricalcola, non è questa cifra."
           },
           {
             "text": "No: chi ha un lavoro non può più restare a carico dei genitori",
             "right": false,
-            "why": "Sì: 2.400 € è sotto 4.000 €, con un margine di 1.600 €."
+            "why": "Avere un lavoro non basta a cambiare le cose: conta quanto si guadagna rispetto alla soglia."
           }
         ],
+        "code": "C06-L05-Q4",
+        "each": true,
         "explain": "La dichiarazione dei redditi (per esempio il modello 730 per i lavoratori dipendenti) riepiloga i redditi dell’anno, le imposte già pagate e quelle dovute: si può risultare a credito (rimborso) o a debito.",
         "variants": [
           {
+            "code": "C06-L05-RB",
             "type": "scelta",
             "mentor": "Soglia a carico 4.000 €, reddito 3.200 €: margine?",
             "table": {
@@ -11391,12 +12096,12 @@ export const LESSONS = {
               {
                 "text": "3.200 €",
                 "right": false,
-                "why": "4.000 − 3.200 = 800 €."
+                "why": "Questo è il reddito: il margine è lo spazio che resta fino alla soglia."
               },
               {
                 "text": "4.000 €",
                 "right": false,
-                "why": "4.000 − 3.200 = 800 €."
+                "why": "Questa è la soglia: il margine è la differenza con il reddito."
               },
               {
                 "text": "800 €",
@@ -11405,10 +12110,11 @@ export const LESSONS = {
               {
                 "text": "7.200 €",
                 "right": false,
-                "why": "4.000 − 3.200 = 800 €."
+                "why": "Hai sommato reddito e soglia invece di sottrarre."
               }
             ],
-            "explain": "La dichiarazione dei redditi (per esempio il modello 730 per i lavoratori dipendenti) riepiloga i redditi dell’anno, le imposte già pagate e quelle dovute: si può risultare a credito (rimborso) o a debito."
+            "explain": "La dichiarazione dei redditi (per esempio il modello 730 per i lavoratori dipendenti) riepiloga i redditi dell’anno, le imposte già pagate e quelle dovute: si può risultare a credito (rimborso) o a debito.",
+            "each": true
           }
         ]
       },
@@ -11427,22 +12133,25 @@ export const LESSONS = {
           {
             "text": "1.600 € sopra la soglia: non sarebbe più a carico",
             "right": false,
-            "why": "4.500 − 4.000 = 500 €. Sopra la soglia non sarebbe più a carico dei genitori."
+            "why": "1.600 € era il margine dell’esempio di prima, con 2.400 €: qui il reddito è 4.500 €."
           },
           {
             "text": "500 € sopra la soglia, ma resterebbe comunque a carico",
             "right": false,
-            "why": "4.500 − 4.000 = 500 €. Sopra la soglia non sarebbe più a carico dei genitori."
+            "why": "Superata la soglia, la condizione di essere a carico non regge più."
           },
           {
             "text": "500 € sotto la soglia: resterebbe a carico",
             "right": false,
-            "why": "4.500 − 4.000 = 500 €. Sopra la soglia non sarebbe più a carico dei genitori."
+            "why": "4.500 € è più di 4.000 €, quindi non può essere sotto la soglia."
           }
         ],
+        "code": "C06-L05-Q5",
+        "each": true,
         "explain": "Superare la soglia fa perdere ai genitori le detrazioni per quel figlio: per questo conviene parlarne in famiglia prima di accettare lavori più lunghi.",
         "variants": [
           {
+            "code": "C06-L05-RC",
             "type": "scelta",
             "mentor": "Quale spesa può dare diritto a una detrazione?",
             "table": null,
@@ -11450,24 +12159,25 @@ export const LESSONS = {
               {
                 "text": "Un videogioco",
                 "right": false,
-                "why": "Le spese sanitarie rientrano di norma tra le detrazioni."
+                "why": "Un videogioco è una spesa di svago: non è tra quelle che riducono l’imposta."
               },
               {
                 "text": "Un caffè",
                 "right": false,
-                "why": "Le spese sanitarie rientrano di norma tra le detrazioni."
+                "why": "Un caffè è una spesa di tutti i giorni: non dà diritto a detrazione."
               },
               {
                 "text": "Una vacanza",
                 "right": false,
-                "why": "Le spese sanitarie rientrano di norma tra le detrazioni."
+                "why": "Una vacanza è una scelta di piacere: non è tra le spese che il fisco riconosce."
               },
               {
                 "text": "Una spesa sanitaria",
                 "right": true
               }
             ],
-            "explain": "Conserva sempre le ricevute di spese importanti. Non dire in famiglia che si ha un reddito, oppure credere che la dichiarazione serva solo «se si deve pagare»: in molti casi è la dichiarazione che porta un rimborso o una detrazione."
+            "explain": "Conserva sempre le ricevute di spese importanti. Non dire in famiglia che si ha un reddito, oppure credere che la dichiarazione serva solo «se si deve pagare»: in molti casi è la dichiarazione che porta un rimborso o una detrazione.",
+            "each": true
           }
         ]
       },
@@ -11482,12 +12192,12 @@ export const LESSONS = {
           {
             "text": "Non ne parlo in famiglia, tanto la dichiarazione la fanno i genitori",
             "right": false,
-            "why": "Serve saperlo per decidere con i numeri."
+            "why": "I genitori fanno la dichiarazione, ma contano su di te: se non lo sanno, non possono valutare cosa cambia."
           },
           {
             "text": "Rifiuto sempre i lavori che fanno superare la soglia",
             "right": false,
-            "why": "Serve saperlo per decidere con i numeri."
+            "why": "Rifiutare a prescindere butta via un’occasione: serve capire quanto cambia davvero, con i numeri."
           },
           {
             "text": "Ne parlo con i genitori e valutiamo l’impatto sulla dichiarazione",
@@ -11496,9 +12206,11 @@ export const LESSONS = {
           {
             "text": "Aspetto che la soglia venga alzata prima di decidere",
             "right": false,
-            "why": "Serve saperlo per decidere con i numeri."
+            "why": "Aspettare che la regola cambi non è un piano: si decide con la soglia che c’è."
           }
         ],
+        "code": "C06-L05-Q6",
+        "each": true,
         "explain": "Superare la soglia fa perdere ai genitori le detrazioni per quel figlio: per questo conviene parlarne in famiglia prima di accettare lavori più lunghi."
       },
       {
@@ -11516,19 +12228,21 @@ export const LESSONS = {
           {
             "text": "Sempre il cliente, come il datore di lavoro per i dipendenti",
             "right": false,
-            "why": "Dopo l’anno di lavoro si fa i conti con il fisco: chi guadagna dichiara i propri redditi, e alcune spese o situazioni familiari riducono l’imposta."
+            "why": "Per i dipendenti paga il datore, ma l’autonomo non ha un datore: il cliente non versa niente per lui."
           },
           {
             "text": "Il Comune, di solito una volta l’anno",
             "right": false,
-            "why": "Dopo l’anno di lavoro si fa i conti con il fisco: chi guadagna dichiara i propri redditi, e alcune spese o situazioni familiari riducono l’imposta."
+            "why": "Il Comune non fa parte del rapporto di lavoro: non versa niente per l’autonomo."
           },
           {
             "text": "Nessuno: chi è autonomo non ha trattenute",
             "right": false,
-            "why": "Dopo l’anno di lavoro si fa i conti con il fisco: chi guadagna dichiara i propri redditi, e alcune spese o situazioni familiari riducono l’imposta."
+            "why": "Anche chi è autonomo paga imposte e contributi: cambia solo che non c’è un datore a trattenerli."
           }
         ],
+        "code": "C06-L05-Q7",
+        "each": true,
         "explain": "La dichiarazione dei redditi (per esempio il modello 730 per i lavoratori dipendenti) riepiloga i redditi dell’anno, le imposte già pagate e quelle dovute: si può risultare a credito (rimborso) o a debito."
       }
     ],
@@ -11556,23 +12270,25 @@ export const LESSONS = {
           {
             "text": "Solo c)",
             "right": false,
-            "why": "Chi lavora ha diritti anche se non li legge nessuno: un contratto, una retribuzione dovuta, regole sull’orario, la sicurezza e le tutele in caso di infortunio e malattia."
+            "why": "Restare senza prova del lavoro è una mancanza, non un diritto: è quello che succede in nero."
           },
           {
             "text": "c) e d)",
             "right": false,
-            "why": "Chi lavora ha diritti anche se non li legge nessuno: un contratto, una retribuzione dovuta, regole sull’orario, la sicurezza e le tutele in caso di infortunio e malattia."
+            "why": "Il limite di orario è un diritto, ma c) è una mancanza, non una tutela."
           },
           {
             "text": "Nessuna",
             "right": false,
-            "why": "Chi lavora ha diritti anche se non li legge nessuno: un contratto, una retribuzione dovuta, regole sull’orario, la sicurezza e le tutele in caso di infortunio e malattia."
+            "why": "Contratto, contributi e limiti di orario sono tutele di chi lavora regolarmente: qualcuna c’è."
           },
           {
             "text": "a), b) e d)",
             "right": true
           }
         ],
+        "code": "C06-L06-Q1",
+        "each": true,
         "theory": "Chi lavora ha diritti anche se non li legge nessuno: un contratto, una retribuzione dovuta, regole sull’orario, la sicurezza e le tutele in caso di infortunio e malattia. Il lavoro senza contratto (in nero) toglie quasi tutto questo e, per i minorenni, ha regole ancora più severe.",
         "explain": "Il lavoro nero è un’attività senza contratto né contributi: se ti fai male non hai la copertura prevista, non maturi pensione e non hai prova del lavoro svolto."
       },
@@ -11591,19 +12307,21 @@ export const LESSONS = {
           {
             "text": "A 12 anni, con il permesso dei genitori",
             "right": false,
-            "why": "A 16 anni, dopo l’obbligo di istruzione; a 15 anni solo con apprendistato per la qualifica o alternanza scuola-lavoro."
+            "why": "12 anni è troppo presto: prima viene l’obbligo di istruzione."
           },
           {
             "text": "A 14 anni, senza limiti di orario",
             "right": false,
-            "why": "A 16 anni, dopo l’obbligo di istruzione; a 15 anni solo con apprendistato per la qualifica o alternanza scuola-lavoro."
+            "why": "Per i minorenni valgono regole su orari e tutele: non esistono lavori senza limiti."
           },
           {
             "text": "A 18 anni, quando si diventa maggiorenni",
             "right": false,
-            "why": "A 16 anni, dopo l’obbligo di istruzione; a 15 anni solo con apprendistato per la qualifica o alternanza scuola-lavoro."
+            "why": "18 anni è la maggiore età, ma in generale si può iniziare prima, con le regole per i minorenni."
           }
         ],
+        "code": "C06-L06-Q2",
+        "each": true,
         "explain": "Pensare che il lavoro in nero «conviene a tutti» perché il netto sembra più alto: il costo arriva dopo, in caso di problemi, e ricade quasi sempre sul lavoratore."
       },
       {
@@ -11617,26 +12335,29 @@ export const LESSONS = {
           {
             "text": "40 € e 400 €",
             "right": false,
-            "why": "4 × 40 = 160 € al mese; 160 × 10 = 1.600 € in 10 mesi, senza contributi."
+            "why": "Hai contato un solo sabato: in un mese ce ne sono 4."
           },
           {
             "text": "160 € e 160 €",
             "right": false,
-            "why": "4 × 40 = 160 € al mese; 160 × 10 = 1.600 € in 10 mesi, senza contributi."
+            "why": "Il secondo valore non può essere uguale al primo: in 10 mesi si accumula molto di più."
           },
           {
             "text": "1.600 € al mese",
             "right": false,
-            "why": "4 × 40 = 160 € al mese; 160 × 10 = 1.600 € in 10 mesi, senza contributi."
+            "why": "Per un mese di 4 sabati questa cifra è troppo alta: rifai 4 per 40."
           },
           {
             "text": "160 € e 1.600 €",
             "right": true
           }
         ],
+        "code": "C06-L06-Q3",
+        "each": true,
         "explain": "Il lavoro nero è un’attività senza contratto né contributi: se ti fai male non hai la copertura prevista, non maturi pensione e non hai prova del lavoro svolto.",
         "variants": [
           {
+            "code": "C06-L06-RA",
             "type": "scelta",
             "mentor": "Un lavoro in nero toglie quale tutela?",
             "table": null,
@@ -11644,24 +12365,25 @@ export const LESSONS = {
               {
                 "text": "Nessuna",
                 "right": false,
-                "why": "Senza contratto mancano contributi, infortunio e prova del lavoro."
+                "why": "Il lavoro in nero toglie quasi tutte le tutele: dire nessuna non torna."
               },
               {
                 "text": "Solo le ferie",
                 "right": false,
-                "why": "Senza contratto mancano contributi, infortunio e prova del lavoro."
+                "why": "Le ferie sono poca cosa rispetto a tutto quello che manca senza contratto."
               },
               {
                 "text": "Solo il caffè",
                 "right": false,
-                "why": "Senza contratto mancano contributi, infortunio e prova del lavoro."
+                "why": "Il caffè non è una tutela: pensa a cosa serve se ti fai male o quando arriva il momento della pensione."
               },
               {
                 "text": "Contributi e prova del lavoro",
                 "right": true
               }
             ],
-            "explain": "Il lavoro nero è un’attività senza contratto né contributi: se ti fai male non hai la copertura prevista, non maturi pensione e non hai prova del lavoro svolto."
+            "explain": "Il lavoro nero è un’attività senza contratto né contributi: se ti fai male non hai la copertura prevista, non maturi pensione e non hai prova del lavoro svolto.",
+            "each": true
           }
         ]
       },
@@ -11695,9 +12417,11 @@ export const LESSONS = {
           }
         ],
         "why": "Per un minorenne il massimo è 8 ore al giorno e 40 a settimana: 8 ore il venerdì e 36 ore in una settimana vanno bene, 9 ore il sabato e 42 ore in una settimana superano il limite.",
+        "code": "C06-L06-Q4",
         "explain": "Orari, riposi e ferie hanno limiti di legge.",
         "variants": [
           {
+            "code": "C06-L06-RB",
             "type": "scelta",
             "mentor": "40 € a sabato per 6 sabati: totale?",
             "table": null,
@@ -11709,20 +12433,21 @@ export const LESSONS = {
               {
                 "text": "40 €",
                 "right": false,
-                "why": "40 × 6 = 240 €."
+                "why": "È un solo sabato: ne servono 6."
               },
               {
                 "text": "120 €",
                 "right": false,
-                "why": "40 × 6 = 240 €."
+                "why": "Hai contato solo 3 sabati: sono 6."
               },
               {
                 "text": "600 €",
                 "right": false,
-                "why": "40 × 6 = 240 €."
+                "why": "Hai moltiplicato per 15 invece che per 6."
               }
             ],
-            "explain": null
+            "explain": null,
+            "each": true
           }
         ]
       },
@@ -11737,7 +12462,7 @@ export const LESSONS = {
           {
             "text": "Vero: i soldi in più arrivano subito e non si perde nulla",
             "right": false,
-            "why": "Falso. Senza contratto e contributi mancano tutele in caso di infortunio, prova del lavoro e pensione futura."
+            "why": "Più soldi oggi non vuol dire più soldi in tutto: guarda cosa manca se qualcosa va storto o quando serve la pensione."
           },
           {
             "text": "Falso: senza contratto mancano tutele e pensione futura",
@@ -11746,17 +12471,20 @@ export const LESSONS = {
           {
             "text": "Vero, se il lavoro dura solo qualche mese",
             "right": false,
-            "why": "Falso. Senza contratto e contributi mancano tutele in caso di infortunio, prova del lavoro e pensione futura."
+            "why": "Anche pochi mesi senza contratto restano mesi senza tutele e senza contributi."
           },
           {
             "text": "Falso: in nero si pagano più tasse che con il contratto",
             "right": false,
-            "why": "Falso. Senza contratto e contributi mancano tutele in caso di infortunio, prova del lavoro e pensione futura."
+            "why": "In nero di solito non si versano né imposte né contributi: il problema sono le tutele che mancano, non le tasse."
           }
         ],
+        "code": "C06-L06-Q5",
+        "each": true,
         "explain": "Il lavoro nero è un’attività senza contratto né contributi: se ti fai male non hai la copertura prevista, non maturi pensione e non hai prova del lavoro svolto.",
         "variants": [
           {
+            "code": "C06-L06-RC",
             "type": "scelta",
             "mentor": "Cosa fai se il datore rifiuta un contratto scritto?",
             "table": null,
@@ -11764,12 +12492,12 @@ export const LESSONS = {
               {
                 "text": "Accetto: va bene",
                 "right": false,
-                "why": "Il rifiuto è un segnale."
+                "why": "Non avere nulla di scritto ti lascia senza prova del lavoro: accettare così è rischioso."
               },
               {
                 "text": "Lavoro di più",
                 "right": false,
-                "why": "Il rifiuto è un segnale."
+                "why": "Lavorare di più non aggiunge tutele: senza contratto sono solo più ore senza prova."
               },
               {
                 "text": "Lo considero un segnale di lavoro irregolare e mi informo",
@@ -11778,10 +12506,11 @@ export const LESSONS = {
               {
                 "text": "Chiedo meno soldi",
                 "right": false,
-                "why": "Il rifiuto è un segnale."
+                "why": "Pagare meno non rende regolare il lavoro: il problema è il contratto, non la cifra."
               }
             ],
-            "explain": "Il lavoro nero è un’attività senza contratto né contributi: se ti fai male non hai la copertura prevista, non maturi pensione e non hai prova del lavoro svolto."
+            "explain": "Il lavoro nero è un’attività senza contratto né contributi: se ti fai male non hai la copertura prevista, non maturi pensione e non hai prova del lavoro svolto.",
+            "each": true
           }
         ]
       },
@@ -11796,12 +12525,12 @@ export const LESSONS = {
           {
             "text": "Accetto: 40 € al giorno in contanti sono soldi sicuri e subito",
             "right": false,
-            "why": "Se il datore rifiuta, è un segnale che il lavoro non è regolare."
+            "why": "Sono soldi subito, ma senza contratto non c’è prova del lavoro né tutela se ti fai male."
           },
           {
             "text": "Accetto, ma non lo dico a nessuno così non ci sono problemi",
             "right": false,
-            "why": "Se il datore rifiuta, è un segnale che il lavoro non è regolare."
+            "why": "Tenerlo nascosto non lo rende più sicuro: se qualcosa va storto resti solo, senza tutele."
           },
           {
             "text": "Chiedo un contratto regolare e ne parlo con i genitori o un orientatore",
@@ -11810,9 +12539,11 @@ export const LESSONS = {
           {
             "text": "Accetto solo se mi pagano di più, perché senza contratto rischio parecchio",
             "right": false,
-            "why": "Se il datore rifiuta, è un segnale che il lavoro non è regolare."
+            "why": "Una paga più alta non risolve la mancanza di contratto: i rischi restano gli stessi."
           }
         ],
+        "code": "C06-L06-Q6",
+        "each": true,
         "explain": "Il lavoro nero è un’attività senza contratto né contributi: se ti fai male non hai la copertura prevista, non maturi pensione e non hai prova del lavoro svolto."
       },
       {
@@ -11826,7 +12557,7 @@ export const LESSONS = {
           {
             "text": "Sì: la supera di 1.600 €",
             "right": false,
-            "why": "Chi lavora ha diritti anche se non li legge nessuno: un contratto, una retribuzione dovuta, regole sull’orario, la sicurezza e le tutele in caso di infortunio e malattia."
+            "why": "Qui reddito e soglia sono al contrario: guarda quale dei due numeri è più grande."
           },
           {
             "text": "No: è sotto la soglia",
@@ -11835,14 +12566,16 @@ export const LESSONS = {
           {
             "text": "Sì: 2.400 € superano 4.000 €",
             "right": false,
-            "why": "Chi lavora ha diritti anche se non li legge nessuno: un contratto, una retribuzione dovuta, regole sull’orario, la sicurezza e le tutele in caso di infortunio e malattia."
+            "why": "Confronta bene i numeri: 2.400 e 4.000 non stanno come dice questa risposta."
           },
           {
             "text": "Dipende dal mese",
             "right": false,
-            "why": "Chi lavora ha diritti anche se non li legge nessuno: un contratto, una retribuzione dovuta, regole sull’orario, la sicurezza e le tutele in caso di infortunio e malattia."
+            "why": "La soglia si confronta con il reddito dell’anno, non con un mese: dal confronto esce una risposta secca."
           }
         ],
+        "code": "C06-L06-Q7",
+        "each": true,
         "explain": null
       }
     ],
@@ -11874,7 +12607,7 @@ export const LESSONS = {
           {
             "text": "a-1, b-2, c-3",
             "right": false,
-            "why": "Le tasse sono un costo diretto di studio, l’affitto è costo di vita, i libri sono materiali."
+            "why": "Il «costo di vita» è quello che pagheresti comunque per vivere: ricontrolla a quale voce hai dato l’affitto."
           },
           {
             "text": "a-2, b-1, c-3",
@@ -11883,14 +12616,16 @@ export const LESSONS = {
           {
             "text": "a-3, b-1, c-2",
             "right": false,
-            "why": "Le tasse sono un costo diretto di studio, l’affitto è costo di vita, i libri sono materiali."
+            "why": "Le tasse non sono materiali: quello che paghi all’ateneo non è carta, libri o attrezzi."
           },
           {
             "text": "a-2, b-3, c-1",
             "right": false,
-            "why": "Le tasse sono un costo diretto di studio, l’affitto è costo di vita, i libri sono materiali."
+            "why": "L’affitto non è un materiale di studio, e i libri non sono una spesa per vivere: due voci sono scambiate."
           }
         ],
+        "code": "C07-L01-Q1",
+        "each": true,
         "theory": "Il costo di un percorso di studi non è solo la tassa: ci sono i materiali, gli spostamenti e, se si studia lontano da casa, l’affitto e la vita quotidiana. Spesso le spese di vita pesano più delle tasse.",
         "explain": "Si distinguono i costi diretti (tasse e contributi, libri e materiali, trasporti) e i costi di vita (affitto, cibo, bollette, quando si vive fuori sede)."
       },
@@ -11909,17 +12644,17 @@ export const LESSONS = {
           {
             "text": "1.500 €",
             "right": false,
-            "why": "1.200 + 300 + 400 = 1.900 €."
+            "why": "Hai sommato solo due delle tre voci: ricontrolla di non aver lasciato fuori qualcosa."
           },
           {
             "text": "1.200 €",
             "right": false,
-            "why": "1.200 + 300 + 400 = 1.900 €."
+            "why": "Questa è la sola tassa: libri e trasporti fanno parte del costo dell’anno e vanno aggiunti."
           },
           {
             "text": "2.300 €",
             "right": false,
-            "why": "1.200 + 300 + 400 = 1.900 €."
+            "why": "Sembra che una voce sia entrata due volte: rifai la somma con le tre cifre, una sola volta ciascuna."
           }
         ],
         "table": {
@@ -11944,6 +12679,8 @@ export const LESSONS = {
           ],
           "ask": "Quanto costa un anno vicino a casa?"
         },
+        "code": "C07-L01-Q2",
+        "each": true,
         "explain": "Per stimare il totale si calcola un costo annuo e lo si moltiplica per gli anni del percorso. Poi si controlla da dove arrivano i soldi: famiglia, lavoro, borse di studio, prestiti."
       },
       {
@@ -11957,7 +12694,7 @@ export const LESSONS = {
           {
             "text": "1.900 €",
             "right": false,
-            "why": "1.900 × 3 = 5.700 €."
+            "why": "Questo è il costo di un anno solo: la domanda ne chiede tre."
           },
           {
             "text": "5.700 €",
@@ -11966,17 +12703,20 @@ export const LESSONS = {
           {
             "text": "3.800 €",
             "right": false,
-            "why": "1.900 × 3 = 5.700 €."
+            "why": "Così hai contato due anni, non tre."
           },
           {
             "text": "7.600 €",
             "right": false,
-            "why": "1.900 × 3 = 5.700 €."
+            "why": "Qui hai contato quattro anni invece di tre."
           }
         ],
+        "code": "C07-L01-Q3",
+        "each": true,
         "explain": "Un costo meno visibile è quello opportunità: i mesi in cui non si lavora perché si studia; lo citiamo ma non lo calcoliamo.",
         "variants": [
           {
+            "code": "C07-L01-RA",
             "type": "scelta",
             "mentor": "Un master costa 1.500 € di tasse e 300 € di libri all’anno per due anni. Totale?",
             "table": null,
@@ -11988,20 +12728,21 @@ export const LESSONS = {
               {
                 "text": "1.800 €",
                 "right": false,
-                "why": "(1.500 + 300) × 2 = 3.600 €."
+                "why": "È il costo di un anno solo: il master dura due anni."
               },
               {
                 "text": "3.000 €",
                 "right": false,
-                "why": "(1.500 + 300) × 2 = 3.600 €."
+                "why": "Hai raddoppiato solo le tasse: anche i libri si comprano ogni anno."
               },
               {
                 "text": "900 €",
                 "right": false,
-                "why": "(1.500 + 300) × 2 = 3.600 €."
+                "why": "Qui hai diviso per due invece di moltiplicare: per due anni il costo cresce."
               }
             ],
-            "explain": "Per stimare il totale si calcola un costo annuo e lo si moltiplica per gli anni del percorso. Poi si controlla da dove arrivano i soldi: famiglia, lavoro, borse di studio, prestiti."
+            "explain": "Per stimare il totale si calcola un costo annuo e lo si moltiplica per gli anni del percorso. Poi si controlla da dove arrivano i soldi: famiglia, lavoro, borse di studio, prestiti.",
+            "each": true
           }
         ]
       },
@@ -12016,7 +12757,7 @@ export const LESSONS = {
           {
             "text": "6.000 € l’anno; 18.000 € in tre anni",
             "right": false,
-            "why": "(350 + 250) × 10 = 6.000; 6.000 + 1.200 + 300 = 7.500 €."
+            "why": "Hai contato affitto e spese di vita per i 10 mesi, ma tasse e libri sono rimasti fuori."
           },
           {
             "text": "7.500 € l’anno; 22.500 € in tre anni",
@@ -12025,17 +12766,20 @@ export const LESSONS = {
           {
             "text": "7.500 € l’anno; 7.500 € in tre anni",
             "right": false,
-            "why": "(350 + 250) × 10 = 6.000; 6.000 + 1.200 + 300 = 7.500 €."
+            "why": "Il totale per tre anni non può essere uguale a quello di un anno: ricontrolla la seconda cifra."
           },
           {
             "text": "9.000 € l’anno; 27.000 € in tre anni",
             "right": false,
-            "why": "(350 + 250) × 10 = 6.000; 6.000 + 1.200 + 300 = 7.500 €."
+            "why": "Il conto è troppo alto: ricontrolla per quanti mesi si pagano affitto e spese, e se una voce è entrata due volte."
           }
         ],
+        "code": "C07-L01-Q4",
+        "each": true,
         "explain": "Guardare solo la retta e dimenticare affitto e spostamenti, oppure pensare che i costi siano fissi: cambiano molto tra città e atenei.",
         "variants": [
           {
+            "code": "C07-L01-RB",
             "type": "scelta",
             "mentor": "Affitto 380 € e vita 220 € al mese per 10 mesi, più 1.000 € di tasse. Costo dell’anno?",
             "table": null,
@@ -12047,20 +12791,21 @@ export const LESSONS = {
               {
                 "text": "6.000 €",
                 "right": false,
-                "why": "600 × 10 + 1.000 = 7.000 €."
+                "why": "Hai contato i 10 mesi di affitto e vita, ma le tasse da 1.000 € sono rimaste fuori."
               },
               {
                 "text": "600 €",
                 "right": false,
-                "why": "600 × 10 + 1.000 = 7.000 €."
+                "why": "Questo è il costo di un solo mese: l’anno ne ha dieci da contare, più le tasse."
               },
               {
                 "text": "10.000 €",
                 "right": false,
-                "why": "600 × 10 + 1.000 = 7.000 €."
+                "why": "Hai moltiplicato per 10 le tasse, ma si pagano una volta sola, e affitto e vita sono rimasti fuori."
               }
             ],
-            "explain": "Guardare solo la retta e dimenticare affitto e spostamenti, oppure pensare che i costi siano fissi: cambiano molto tra città e atenei."
+            "explain": "Guardare solo la retta e dimenticare affitto e spostamenti, oppure pensare che i costi siano fissi: cambiano molto tra città e atenei.",
+            "each": true
           }
         ]
       },
@@ -12075,26 +12820,29 @@ export const LESSONS = {
           {
             "text": "5.700 € in più: a pesare sono soprattutto le tasse universitarie",
             "right": false,
-            "why": "22.500 − 5.700 = 16.800 €."
+            "why": "5.700 € è il costo vicino a casa: la domanda chiede quanto si aggiunge andando fuori, non quanto costa restare."
           },
           {
             "text": "22.500 € in più: a pesare sono tasse e materiali",
             "right": false,
-            "why": "22.500 − 5.700 = 16.800 €."
+            "why": "22.500 € è il costo totale fuori sede: per sapere il «in più» devi togliere quello che spenderesti comunque."
           },
           {
             "text": "6.000 € in più: a pesare sono soprattutto i materiali",
             "right": false,
-            "why": "22.500 − 5.700 = 16.800 €."
+            "why": "I materiali sono la voce più leggera: la differenza tra i due totali è ben più alta di 6.000 €."
           },
           {
             "text": "16.800 € in più: a pesare è il costo di vivere altrove",
             "right": true
           }
         ],
+        "code": "C07-L01-Q5",
+        "each": true,
         "explain": "Si distinguono i costi diretti (tasse e contributi, libri e materiali, trasporti) e i costi di vita (affitto, cibo, bollette, quando si vive fuori sede).",
         "variants": [
           {
+            "code": "C07-L01-RC",
             "type": "scelta",
             "mentor": "Corso serale 2.400 € l’anno per 2 anni più 200 € di materiali l’anno. Totale?",
             "table": null,
@@ -12102,24 +12850,25 @@ export const LESSONS = {
               {
                 "text": "4.800 €",
                 "right": false,
-                "why": "(2.400 + 200) × 2 = 5.200 €."
+                "why": "Hai contato solo le tasse dei due anni: i materiali da 200 € l’anno si pagano ogni anno."
               },
               {
                 "text": "2.600 €",
                 "right": false,
-                "why": "(2.400 + 200) × 2 = 5.200 €."
+                "why": "Questo è il costo di un anno solo: il corso dura due anni."
               },
               {
                 "text": "400 €",
                 "right": false,
-                "why": "(2.400 + 200) × 2 = 5.200 €."
+                "why": "Hai sommato solo i materiali dei due anni: mancano le tasse."
               },
               {
                 "text": "5.200 €",
                 "right": true
               }
             ],
-            "explain": "Per stimare il totale si calcola un costo annuo e lo si moltiplica per gli anni del percorso. Poi si controlla da dove arrivano i soldi: famiglia, lavoro, borse di studio, prestiti."
+            "explain": "Per stimare il totale si calcola un costo annuo e lo si moltiplica per gli anni del percorso. Poi si controlla da dove arrivano i soldi: famiglia, lavoro, borse di studio, prestiti.",
+            "each": true
           }
         ]
       },
@@ -12134,23 +12883,25 @@ export const LESSONS = {
           {
             "text": "Fuori sede, con i 6.000 € e i 150 € al mese che dà la famiglia",
             "right": false,
-            "why": "Vicino a casa: i 6.000 € di risparmi coprono i 5.700 €. Fuori sede: 6.000 € più 150 € per 36 mesi fanno 11.400 €, meno dei 22.500 € necessari; il resto va cercato con borse, lavoro o prestiti."
+            "why": "Rifai il conto: risparmi più 150 € al mese per tutti i mesi non arrivano al costo del fuori sede."
           },
           {
             "text": "Nessuno dei due: servono borse o prestiti anche vicino a casa",
             "right": false,
-            "why": "Vicino a casa: i 6.000 € di risparmi coprono i 5.700 €. Fuori sede: 6.000 € più 150 € per 36 mesi fanno 11.400 €, meno dei 22.500 € necessari; il resto va cercato con borse, lavoro o prestiti."
+            "why": "Prima di dire che servono prestiti ovunque, confronta i 6.000 € di risparmi con il costo più basso."
           },
           {
             "text": "Entrambi, con i risparmi e l’aiuto della famiglia",
             "right": false,
-            "why": "Vicino a casa: i 6.000 € di risparmi coprono i 5.700 €. Fuori sede: 6.000 € più 150 € per 36 mesi fanno 11.400 €, meno dei 22.500 € necessari; il resto va cercato con borse, lavoro o prestiti."
+            "why": "Sommando risparmi e aiuto della famiglia in tre anni, il costo più alto resta fuori portata: rifai il confronto."
           },
           {
             "text": "Vicino a casa; per fuori sede servono borse, lavoro o prestiti",
             "right": true
           }
         ],
+        "code": "C07-L01-Q6",
+        "each": true,
         "explain": "Poi si controlla da dove arrivano i soldi: famiglia, lavoro, borse di studio, prestiti. Un costo meno visibile è quello opportunità: i mesi in cui non si lavora perché si studia; lo citiamo ma non lo calcoliamo."
       },
       {
@@ -12164,12 +12915,12 @@ export const LESSONS = {
           {
             "text": "190 € al mese",
             "right": false,
-            "why": "5.700 ÷ 36 = 158,33 €."
+            "why": "Per 36 mesi, 190 € al mese fanno 6.840 €: più dei 5.700 € da coprire, quindi la rata è troppo alta."
           },
           {
             "text": "5.700 € al mese",
             "right": false,
-            "why": "5.700 ÷ 36 = 158,33 €."
+            "why": "Questa è la somma totale: va divisa tra i 36 mesi, non chiesta ogni mese."
           },
           {
             "text": "158,33 € al mese",
@@ -12178,9 +12929,11 @@ export const LESSONS = {
           {
             "text": "15,83 € al mese",
             "right": false,
-            "why": "5.700 ÷ 36 = 158,33 €."
+            "why": "Hai diviso per 360 invece che per 36: la rata viene dieci volte troppo piccola."
           }
         ],
+        "code": "C07-L01-Q7",
+        "each": true,
         "explain": "Un costo meno visibile è quello opportunità: i mesi in cui non si lavora perché si studia; lo citiamo ma non lo calcoliamo."
       }
     ],
@@ -12208,23 +12961,25 @@ export const LESSONS = {
           {
             "text": "Solo c)",
             "right": false,
-            "why": "L’ISEE è un numero che misura la situazione economica di una famiglia, non solo il reddito: tiene conto anche del patrimonio e di quante persone compongono il nucleo."
+            "why": "Il voto di maturità non entra nell’ISEE, che guarda i soldi della famiglia, non i risultati scolastici."
           },
           {
             "text": "b) e c)",
             "right": false,
-            "why": "L’ISEE è un numero che misura la situazione economica di una famiglia, non solo il reddito: tiene conto anche del patrimonio e di quante persone compongono il nucleo."
+            "why": "Una voce giusta c’è, ma il voto di maturità non c’entra: l’ISEE guarda i soldi della famiglia, non i voti."
           },
           {
             "text": "Solo a)",
             "right": false,
-            "why": "L’ISEE è un numero che misura la situazione economica di una famiglia, non solo il reddito: tiene conto anche del patrimonio e di quante persone compongono il nucleo."
+            "why": "Una voce giusta l’hai trovata, ma ne manca almeno un’altra: rileggi b) e c) con calma."
           },
           {
             "text": "a) e b)",
             "right": true
           }
         ],
+        "code": "C07-L02-Q1",
+        "each": true,
         "theory": "L’ISEE è un numero che misura la situazione economica di una famiglia, non solo il reddito: tiene conto anche del patrimonio e di quante persone compongono il nucleo. Serve per accedere a tasse ridotte, borse di studio e altre agevolazioni.",
         "explain": "Pensare che l’ISEE sia il reddito: è un indicatore che include patrimonio e composizione del nucleo."
       },
@@ -12239,7 +12994,7 @@ export const LESSONS = {
           {
             "text": "50.000 €",
             "right": false,
-            "why": "30.000 + 20% di 20.000 = 34.000 €."
+            "why": "Hai sommato tutto il patrimonio, ma ne conta solo il 20%."
           },
           {
             "text": "34.000 €",
@@ -12248,14 +13003,16 @@ export const LESSONS = {
           {
             "text": "30.000 €",
             "right": false,
-            "why": "30.000 + 20% di 20.000 = 34.000 €."
+            "why": "Hai contato solo il reddito: il patrimonio, per la sua quota, va aggiunto."
           },
           {
             "text": "54.000 €",
             "right": false,
-            "why": "30.000 + 20% di 20.000 = 34.000 €."
+            "why": "Hai contato il patrimonio intero e poi anche il suo 20%: ne conta solo la quota."
           }
         ],
+        "code": "C07-L02-Q2",
+        "each": true,
         "explain": "Primo: l’ISE (indicatore della situazione economica) è la somma dei redditi del nucleo e del 20% del patrimonio (mobiliare e immobiliare, al netto di franchigie e detrazioni che qui trascuriamo)."
       },
       {
@@ -12269,12 +13026,12 @@ export const LESSONS = {
           {
             "text": "34.000 €",
             "right": false,
-            "why": "34.000 ÷ 2,46 = 13.821,14 €."
+            "why": "Questo è l’ISE: per arrivare all’ISEE manca ancora la divisione per il parametro."
           },
           {
             "text": "8.292,68 €",
             "right": false,
-            "why": "34.000 ÷ 2,46 = 13.821,14 €."
+            "why": "Non esce dividendo l’ISE per 2,46: rifai il conto con il parametro dato, senza altri passaggi."
           },
           {
             "text": "13.821,14 €",
@@ -12283,12 +13040,15 @@ export const LESSONS = {
           {
             "text": "16.666,67 €",
             "right": false,
-            "why": "34.000 ÷ 2,46 = 13.821,14 €."
+            "why": "Questo è il risultato con 3 componenti (parametro 2,04): qui sono 4, con parametro 2,46."
           }
         ],
+        "code": "C07-L02-Q3",
+        "each": true,
         "explain": "A parità di reddito, una famiglia più numerosa ha quindi un ISEE più basso. L’ISEE si ottiene presentando una DSU (dichiarazione sostitutiva unica) all’INPS o tramite CAF.",
         "variants": [
           {
+            "code": "C07-L02-RA",
             "type": "scelta",
             "mentor": "L’ISEE misura soltanto il reddito?",
             "table": null,
@@ -12296,12 +13056,12 @@ export const LESSONS = {
               {
                 "text": "Sì: solo il reddito",
                 "right": false,
-                "why": "L’ISEE considera reddito, patrimonio e nucleo."
+                "why": "L’ISEE guarda più cose del reddito: due famiglie con lo stesso stipendio possono avere un ISEE diverso."
               },
               {
                 "text": "Sì: solo il patrimonio",
                 "right": false,
-                "why": "L’ISEE considera reddito, patrimonio e nucleo."
+                "why": "Il «Sì» non regge: l’ISEE non si limita al reddito, e il patrimonio da solo non basta a descriverlo."
               },
               {
                 "text": "No: tiene conto anche di patrimonio e componenti",
@@ -12310,10 +13070,11 @@ export const LESSONS = {
               {
                 "text": "No: solo i voti",
                 "right": false,
-                "why": "L’ISEE considera reddito, patrimonio e nucleo."
+                "why": "I voti scolastici non entrano nell’ISEE: guarda quanto ha la famiglia e quante persone sono."
               }
             ],
-            "explain": "Pensare che l’ISEE sia il reddito: è un indicatore che include patrimonio e composizione del nucleo."
+            "explain": "Pensare che l’ISEE sia il reddito: è un indicatore che include patrimonio e composizione del nucleo.",
+            "each": true
           }
         ]
       },
@@ -12328,26 +13089,29 @@ export const LESSONS = {
           {
             "text": "11.929,82 €",
             "right": false,
-            "why": "34.000 ÷ 2,04 = 16.666,67 €: con meno persone l’ISEE è più alto."
+            "why": "Il parametro per 3 componenti è 2,04, non quello che hai usato: rifai la divisione."
           },
           {
             "text": "13.821,14 €",
             "right": false,
-            "why": "34.000 ÷ 2,04 = 16.666,67 €: con meno persone l’ISEE è più alto."
+            "why": "Questo è il risultato con 4 componenti e parametro 2,46: qui i componenti sono 3."
           },
           {
             "text": "10.000 €",
             "right": false,
-            "why": "34.000 ÷ 2,04 = 16.666,67 €: con meno persone l’ISEE è più alto."
+            "why": "Non esce da nessuna divisione per il parametro dato: dividi l’ISE per quello giusto, senza arrotondare."
           },
           {
             "text": "16.666,67 €",
             "right": true
           }
         ],
+        "code": "C07-L02-Q4",
+        "each": true,
         "explain": "A parità di reddito, una famiglia più numerosa ha quindi un ISEE più basso. L’ISEE si ottiene presentando una DSU (dichiarazione sostitutiva unica) all’INPS o tramite CAF.",
         "variants": [
           {
+            "code": "C07-L02-RB",
             "type": "scelta",
             "mentor": "ISE 24.000 € con parametro 2,04: ISEE?",
             "table": null,
@@ -12355,12 +13119,12 @@ export const LESSONS = {
               {
                 "text": "24.000 €",
                 "right": false,
-                "why": "24.000 ÷ 2,04 = 11.764,71 €."
+                "why": "Questo è l’ISE così com’è: per l’ISEE va ancora diviso per il parametro."
               },
               {
                 "text": "48.960 €",
                 "right": false,
-                "why": "24.000 ÷ 2,04 = 11.764,71 €."
+                "why": "Hai moltiplicato invece di dividere: con più componenti l’ISEE scende, non sale."
               },
               {
                 "text": "11.764,71 €",
@@ -12369,10 +13133,11 @@ export const LESSONS = {
               {
                 "text": "2,04 €",
                 "right": false,
-                "why": "24.000 ÷ 2,04 = 11.764,71 €."
+                "why": "Questo è il parametro, non il risultato: serve dividere l’ISE per lui."
               }
             ],
-            "explain": "A parità di reddito, una famiglia più numerosa ha quindi un ISEE più basso. L’ISEE si ottiene presentando una DSU (dichiarazione sostitutiva unica) all’INPS o tramite CAF."
+            "explain": "A parità di reddito, una famiglia più numerosa ha quindi un ISEE più basso. L’ISEE si ottiene presentando una DSU (dichiarazione sostitutiva unica) all’INPS o tramite CAF.",
+            "each": true
           }
         ]
       },
@@ -12400,9 +13165,11 @@ export const LESSONS = {
             "why": "ISEE = ISE ÷ parametro: 34.000 ÷ 2,04 = 16.666,67 €; 34.000 ÷ 2,46 = 13.821,14 €; 34.000 ÷ 2,85 = 11.929,82 €. Più persone nel nucleo, ISEE più basso."
           }
         ],
+        "code": "C07-L02-Q5",
         "explain": "A parità di reddito, una famiglia più numerosa ha quindi un ISEE più basso. L’ISEE si ottiene presentando una DSU (dichiarazione sostitutiva unica) all’INPS o tramite CAF.",
         "variants": [
           {
+            "code": "C07-L02-RC",
             "type": "scelta",
             "mentor": "Reddito 22.000 € e patrimonio 10.000 € (conta il 20%): ISE?",
             "table": {
@@ -12428,24 +13195,25 @@ export const LESSONS = {
               {
                 "text": "32.000 €",
                 "right": false,
-                "why": "22.000 + 2.000 = 24.000 €."
+                "why": "Hai sommato il patrimonio intero: ne conta solo il 20%."
               },
               {
                 "text": "22.000 €",
                 "right": false,
-                "why": "22.000 + 2.000 = 24.000 €."
+                "why": "È il solo reddito: il 20% del patrimonio va aggiunto."
               },
               {
                 "text": "2.000 €",
                 "right": false,
-                "why": "22.000 + 2.000 = 24.000 €."
+                "why": "È solo il 20% del patrimonio: il reddito va sommato."
               },
               {
                 "text": "24.000 €",
                 "right": true
               }
             ],
-            "explain": "A parità di reddito, una famiglia più numerosa ha quindi un ISEE più basso. L’ISEE si ottiene presentando una DSU (dichiarazione sostitutiva unica) all’INPS o tramite CAF."
+            "explain": "A parità di reddito, una famiglia più numerosa ha quindi un ISEE più basso. L’ISEE si ottiene presentando una DSU (dichiarazione sostitutiva unica) all’INPS o tramite CAF.",
+            "each": true
           }
         ]
       },
@@ -12460,23 +13228,25 @@ export const LESSONS = {
           {
             "text": "Fino a 36.900 € di reddito",
             "right": false,
-            "why": "ISE massimo = 15.000 × 2,46 = 36.900 €; il patrimonio conta 4.000 €, quindi il reddito può arrivare a 32.900 €: oltre i 2.900 € in più rispetto a oggi si esce dalla soglia. Va controllato prima di accettare un lavoro in più in famiglia, ma senza rinunciare a un aumento solo per la soglia: i numeri decidono."
+            "why": "36.900 € è il tetto dell’ISE, non del reddito: il patrimonio, per la sua parte, occupa già un pezzo."
           },
           {
             "text": "Fino a 15.000 € di reddito",
             "right": false,
-            "why": "ISE massimo = 15.000 × 2,46 = 36.900 €; il patrimonio conta 4.000 €, quindi il reddito può arrivare a 32.900 €: oltre i 2.900 € in più rispetto a oggi si esce dalla soglia. Va controllato prima di accettare un lavoro in più in famiglia, ma senza rinunciare a un aumento solo per la soglia: i numeri decidono."
+            "why": "15.000 € è il limite dell’ISEE, non del reddito: l’ISEE è già diviso per il parametro della famiglia."
           },
           {
             "text": "Fino a 20.000 € di reddito",
             "right": false,
-            "why": "ISE massimo = 15.000 × 2,46 = 36.900 €; il patrimonio conta 4.000 €, quindi il reddito può arrivare a 32.900 €: oltre i 2.900 € in più rispetto a oggi si esce dalla soglia. Va controllato prima di accettare un lavoro in più in famiglia, ma senza rinunciare a un aumento solo per la soglia: i numeri decidono."
+            "why": "Questo è il patrimonio, non il reddito: dal limite devi ricavare quanto spazio resta dopo averlo contato."
           },
           {
             "text": "Fino a 32.900 € di reddito",
             "right": true
           }
         ],
+        "code": "C07-L02-Q6",
+        "each": true,
         "explain": "A parità di reddito, una famiglia più numerosa ha quindi un ISEE più basso. L’ISEE si ottiene presentando una DSU (dichiarazione sostitutiva unica) all’INPS o tramite CAF."
       },
       {
@@ -12490,7 +13260,7 @@ export const LESSONS = {
           {
             "text": "7.500 €",
             "right": false,
-            "why": "7.500 × 3 = 22.500 €."
+            "why": "È il costo di un anno: per tre anni va moltiplicato."
           },
           {
             "text": "22.500 €",
@@ -12499,14 +13269,16 @@ export const LESSONS = {
           {
             "text": "67.500 €",
             "right": false,
-            "why": "7.500 × 3 = 22.500 €."
+            "why": "Hai moltiplicato per 9 invece che per 3."
           },
           {
             "text": "10.500 €",
             "right": false,
-            "why": "7.500 × 3 = 22.500 €."
+            "why": "Hai fatto una somma: per ripetere un costo per tre anni si moltiplica."
           }
         ],
+        "code": "C07-L02-Q7",
+        "each": true,
         "explain": null
       }
     ],
@@ -12537,7 +13309,7 @@ export const LESSONS = {
           {
             "text": "Perché la DSU è obbligatoria per tutti gli studenti",
             "right": false,
-            "why": "Perché l’ISEE può abbassare le tasse e dare accesso a esoneri e riduzioni; senza ISEE di solito si paga la fascia massima."
+            "why": "La DSU non è obbligatoria per tutti: la presenta chi vuole un ISEE, per tasse ridotte o borse."
           },
           {
             "text": "Perché l’ISEE può abbassare le tasse e dare esoneri",
@@ -12546,14 +13318,16 @@ export const LESSONS = {
           {
             "text": "Perché la DSU può far guadagnare interessi sul conto",
             "right": false,
-            "why": "Perché l’ISEE può abbassare le tasse e dare accesso a esoneri e riduzioni; senza ISEE di solito si paga la fascia massima."
+            "why": "La DSU non fa guadagnare interessi: con lei non si muovono soldi sul conto."
           },
           {
             "text": "Non conviene: senza borsa l’ISEE non serve a nulla",
             "right": false,
-            "why": "Perché l’ISEE può abbassare le tasse e dare accesso a esoneri e riduzioni; senza ISEE di solito si paga la fascia massima."
+            "why": "Anche senza una borsa, l’ISEE può servire ad altro: pensa a cosa dipende dalla tua fascia."
           }
         ],
+        "code": "C07-L03-Q1",
+        "each": true,
         "theory": "Molti atenei fanno pagare tasse diverse a seconda dell’ISEE: chi ha un ISEE basso paga meno o niente, chi ha un ISEE alto paga di più. Conoscere la propria fascia permette di stimare la spesa e di vedere quanto vale presentare la DSU in tempo.",
         "explain": "Non presentare la DSU entro i termini e pagare la tassa massima, oppure dare per scontato che esista un’agevolazione senza controllarla sul regolamento."
       },
@@ -12581,6 +13355,7 @@ export const LESSONS = {
             "why": "10.000 € rientra ancora nella fascia «fino a 10.000 €»: 0 €. 13.821,14 € sta tra 10.000,01 e 20.000 €: 600 €. 20.150 € supera i 20.000 €: 1.200 €."
           }
         ],
+        "code": "C07-L03-Q2",
         "explain": "ISEE Tassa annua fino a 10.000 € 0 € da 10.000,01 a 20.000 € 600 € da 20.000,01 a 30.000 € 1.200 € oltre 30.000 € 2.000 €"
       },
       {
@@ -12598,22 +13373,25 @@ export const LESSONS = {
           {
             "text": "1.400 €",
             "right": false,
-            "why": "(2.000 − 600) × 3 = 4.200 €."
+            "why": "È il risparmio di un anno: i tre anni vanno contati."
           },
           {
             "text": "1.800 €",
             "right": false,
-            "why": "(2.000 − 600) × 3 = 4.200 €."
+            "why": "Questo è quello che paghi in tre anni, non il risparmio: va confrontato con la tassa massima."
           },
           {
             "text": "6.000 €",
             "right": false,
-            "why": "(2.000 − 600) × 3 = 4.200 €."
+            "why": "Questo è quanto costerebbero tre anni a 2.000 € l’anno: dal massimo devi togliere quello che paghi davvero."
           }
         ],
+        "code": "C07-L03-Q3",
+        "each": true,
         "explain": "Attenzione agli effetti a soglia: in una tabella a fasce, un euro di ISEE in più può far passare alla fascia successiva e cambiare la tassa di molto; molti atenei usano invece formule continue, e le regole vanno sempre lette sul regolamento del proprio ateneo.",
         "variants": [
           {
+            "code": "C07-L03-RA",
             "type": "scelta",
             "mentor": "Tassa 600 € contro 2.000 €: quanto risparmi in due anni?",
             "table": null,
@@ -12625,20 +13403,21 @@ export const LESSONS = {
               {
                 "text": "1.400 €",
                 "right": false,
-                "why": "(2.000 − 600) × 2 = 2.800 €."
+                "why": "È il risparmio di un anno: i due anni vanno contati."
               },
               {
                 "text": "600 €",
                 "right": false,
-                "why": "(2.000 − 600) × 2 = 2.800 €."
+                "why": "È solo la tassa che si paga: il risparmio è la differenza con quella massima."
               },
               {
                 "text": "4.000 €",
                 "right": false,
-                "why": "(2.000 − 600) × 2 = 2.800 €."
+                "why": "Sono due anni della tassa massima: dal massimo devi togliere quello che paghi davvero."
               }
             ],
-            "explain": "Attenzione agli effetti a soglia: in una tabella a fasce, un euro di ISEE in più può far passare alla fascia successiva e cambiare la tassa di molto; molti atenei usano invece formule continue, e le regole vanno sempre lette sul regolamento del proprio ateneo."
+            "explain": "Attenzione agli effetti a soglia: in una tabella a fasce, un euro di ISEE in più può far passare alla fascia successiva e cambiare la tassa di molto; molti atenei usano invece formule continue, e le regole vanno sempre lette sul regolamento del proprio ateneo.",
+            "each": true
           }
         ]
       },
@@ -12657,22 +13436,25 @@ export const LESSONS = {
           {
             "text": "Fascia da 20.000,01 a 30.000 €: 1.200 €",
             "right": false,
-            "why": "16.666,67 € resta tra 10.000,01 e 20.000 €."
+            "why": "Quella fascia comincia sopra i 20.000 €: confronta con 16.666,67 €."
           },
           {
             "text": "Fascia fino a 10.000 €: 0 €",
             "right": false,
-            "why": "16.666,67 € resta tra 10.000,01 e 20.000 €."
+            "why": "Quella fascia finisce a 10.000 € e l’ISEE è sopra: confronta le due cifre."
           },
           {
             "text": "Fascia oltre 30.000 €: 2.000 €",
             "right": false,
-            "why": "16.666,67 € resta tra 10.000,01 e 20.000 €."
+            "why": "Per stare in quella fascia l’ISEE dovrebbe superare 30.000 €: qui è molto più basso."
           }
         ],
+        "code": "C07-L03-Q4",
+        "each": true,
         "explain": "Tabella dell’ateneo fittizio (tassa annua).",
         "variants": [
           {
+            "code": "C07-L03-RB",
             "type": "scelta",
             "mentor": "Perché si presenta la DSU?",
             "table": null,
@@ -12680,7 +13462,7 @@ export const LESSONS = {
               {
                 "text": "Per pagare di più",
                 "right": false,
-                "why": "L’ISEE può abbassare le tasse."
+                "why": "Non serve a pagare di più: il suo effetto va nella direzione opposta."
               },
               {
                 "text": "Per avere un ISEE e accedere a riduzioni",
@@ -12689,15 +13471,16 @@ export const LESSONS = {
               {
                 "text": "Per perdere la borsa",
                 "right": false,
-                "why": "L’ISEE può abbassare le tasse."
+                "why": "Presentarla non toglie niente: la borsa si chiede proprio con l’ISEE."
               },
               {
                 "text": "Non serve a nulla",
                 "right": false,
-                "why": "L’ISEE può abbassare le tasse."
+                "why": "Serve eccome: dall’ISEE dipendono tasse e agevolazioni."
               }
             ],
-            "explain": "ISEE Tassa annua fino a 10.000 € 0 € da 10.000,01 a 20.000 € 600 € da 20.000,01 a 30.000 € 1.200 € oltre 30.000 € 2.000 €"
+            "explain": "ISEE Tassa annua fino a 10.000 € 0 € da 10.000,01 a 20.000 € 600 € da 20.000,01 a 30.000 € 1.200 € oltre 30.000 € 2.000 €",
+            "each": true
           }
         ]
       },
@@ -12712,26 +13495,29 @@ export const LESSONS = {
           {
             "text": "1 € in più",
             "right": false,
-            "why": "1.200 − 600 = 600 €: è l’effetto a soglia delle fasce."
+            "why": "Un euro è la differenza fra i due ISEE, non fra le tasse: le tasse cambiano di fascia, non di euro."
           },
           {
             "text": "6 € in più",
             "right": false,
-            "why": "1.200 − 600 = 600 €: è l’effetto a soglia delle fasce."
+            "why": "Non è un costo per euro: la tassa salta a blocchi, quindi guarda la differenza tra le due cifre."
           },
           {
             "text": "1.200 € in più",
             "right": false,
-            "why": "1.200 − 600 = 600 €: è l’effetto a soglia delle fasce."
+            "why": "1.200 € è la tassa sopra la soglia, non quanto aumenta: togli quella che pagavi prima."
           },
           {
             "text": "600 € in più",
             "right": true
           }
         ],
+        "code": "C07-L03-Q5",
+        "each": true,
         "explain": "Per ottenere le agevolazioni di solito serve presentare la DSU e l’ISEE entro le date indicate.",
         "variants": [
           {
+            "code": "C07-L03-RC",
             "type": "scelta",
             "mentor": "ISEE 20.001 € paga 1.200 €; 20.000 € paga 600 €. Differenza?",
             "table": null,
@@ -12739,7 +13525,7 @@ export const LESSONS = {
               {
                 "text": "1 €",
                 "right": false,
-                "why": "1.200 − 600 = 600 €."
+                "why": "L’ISEE cambia di 1 €, ma la domanda parla della tassa: confronta le due tasse."
               },
               {
                 "text": "600 €",
@@ -12748,15 +13534,16 @@ export const LESSONS = {
               {
                 "text": "1.200 €",
                 "right": false,
-                "why": "1.200 − 600 = 600 €."
+                "why": "È la tassa più alta, non la differenza: togli quella pagata prima."
               },
               {
                 "text": "0 €",
                 "right": false,
-                "why": "1.200 − 600 = 600 €."
+                "why": "Le due tasse sono diverse, quindi la differenza non può essere zero."
               }
             ],
-            "explain": "Per ottenere le agevolazioni di solito serve presentare la DSU e l’ISEE entro le date indicate."
+            "explain": "Per ottenere le agevolazioni di solito serve presentare la DSU e l’ISEE entro le date indicate.",
+            "each": true
           }
         ]
       },
@@ -12771,23 +13558,25 @@ export const LESSONS = {
           {
             "text": "Tolgo un conto dalla dichiarazione per scendere sotto 20.000 €",
             "right": false,
-            "why": "Omettere dati nella DSU è una dichiarazione falsa. La strada giusta è controllare che i dati siano corretti e completi e verificare se una variazione recente permette di aggiornare l’ISEE."
+            "why": "Togliere un conto vuol dire dichiarare il falso, e il rischio non vale una fascia di tasse."
           },
           {
             "text": "Rinuncio all’agevolazione, tanto sono sopra la soglia",
             "right": false,
-            "why": "Omettere dati nella DSU è una dichiarazione falsa. La strada giusta è controllare che i dati siano corretti e completi e verificare se una variazione recente permette di aggiornare l’ISEE."
+            "why": "Lasciar perdere subito vuol dire non guardare se i dati sono giusti o se qualcosa è cambiato."
           },
           {
             "text": "Ne parlo con un amico e poi lascio tutto com’è",
             "right": false,
-            "why": "Omettere dati nella DSU è una dichiarazione falsa. La strada giusta è controllare che i dati siano corretti e completi e verificare se una variazione recente permette di aggiornare l’ISEE."
+            "why": "Parlarne non cambia i 150 € sopra la soglia: prima conviene guardare se qualcosa nei dati si può verificare."
           },
           {
             "text": "Controllo i dati e verifico se posso aggiornare l’ISEE",
             "right": true
           }
         ],
+        "code": "C07-L03-Q6",
+        "each": true,
         "explain": "In questo capitolo usiamo una tabella di un ateneo inventato per far esercitare il calcolo."
       },
       {
@@ -12801,23 +13590,25 @@ export const LESSONS = {
           {
             "text": "34.000 €",
             "right": false,
-            "why": "34.000 ÷ 2,46 = 13.821,14 €."
+            "why": "Questo è l’ISE: manca la divisione per 2,46."
           },
           {
             "text": "8.292,68 €",
             "right": false,
-            "why": "34.000 ÷ 2,46 = 13.821,14 €."
+            "why": "Dividere per 2,46 dà un altro numero: ricontrolla il conto con il parametro dato."
           },
           {
             "text": "16.666,67 €",
             "right": false,
-            "why": "34.000 ÷ 2,46 = 13.821,14 €."
+            "why": "È l’ISEE con 3 componenti (parametro 2,04): qui sono 4, parametro 2,46."
           },
           {
             "text": "13.821,14 €",
             "right": true
           }
         ],
+        "code": "C07-L03-Q7",
+        "each": true,
         "explain": "ISEE Tassa annua fino a 10.000 € 0 € da 10.000,01 a 20.000 € 600 € da 20.000,01 a 30.000 € 1.200 € oltre 30.000 € 2.000 €"
       }
     ],
@@ -12847,7 +13638,7 @@ export const LESSONS = {
           {
             "text": "a) e c)",
             "right": false,
-            "why": "Le borse di studio non sono regali: sono aiuti a chi rispetta requisiti economici (di solito legati all’ISEE) e di merito, e vanno chiesti entro scadenze precise."
+            "why": "La simpatia non è un requisito: nessun bando guarda quanto piaci."
           },
           {
             "text": "a) e b)",
@@ -12856,14 +13647,16 @@ export const LESSONS = {
           {
             "text": "b) e c)",
             "right": false,
-            "why": "Le borse di studio non sono regali: sono aiuti a chi rispetta requisiti economici (di solito legati all’ISEE) e di merito, e vanno chiesti entro scadenze precise."
+            "why": "Un requisito lo hai trovato, ma la simpatia non conta: nessun bando la valuta."
           },
           {
             "text": "Solo c)",
             "right": false,
-            "why": "Le borse di studio non sono regali: sono aiuti a chi rispetta requisiti economici (di solito legati all’ISEE) e di merito, e vanno chiesti entro scadenze precise."
+            "why": "Qui c’è solo la simpatia, che nei bandi non pesa: i requisiti sono altri due."
           }
         ],
+        "code": "C07-L04-Q1",
+        "each": true,
         "theory": "Le borse di studio non sono regali: sono aiuti a chi rispetta requisiti economici (di solito legati all’ISEE) e di merito, e vanno chiesti entro scadenze precise. Conoscerli per tempo può cambiare molto il costo di un percorso.",
         "explain": "I requisiti sono di due tipi: economici (soglie di ISEE e a volte di patrimonio) e di merito (per esempio un numero minimo di crediti formativi, i CFU, da conseguire ogni anno)."
       },
@@ -12878,23 +13671,25 @@ export const LESSONS = {
           {
             "text": "3.000 €",
             "right": false,
-            "why": "3.000 × 3 = 9.000 €."
+            "why": "È l’importo di un anno: la borsa dura tre anni."
           },
           {
             "text": "6.000 €",
             "right": false,
-            "why": "3.000 × 3 = 9.000 €."
+            "why": "Hai contato due anni, non tre."
           },
           {
             "text": "12.000 €",
             "right": false,
-            "why": "3.000 × 3 = 9.000 €."
+            "why": "Hai contato quattro anni, non tre."
           },
           {
             "text": "9.000 €",
             "right": true
           }
         ],
+        "code": "C07-L04-Q2",
+        "each": true,
         "explain": "Elia (ISEE 13.821,14 €) la ottiene: in tre anni sono 9.000 € di borsa più 1.800 € di tasse non pagate, 10.800 € in tutto."
       },
       {
@@ -12921,9 +13716,11 @@ export const LESSONS = {
             "why": "3.000 × 3 = 9.000 €; 600 × 3 = 1.800 €; insieme 9.000 + 1.800 = 10.800 €."
           }
         ],
+        "code": "C07-L04-Q3",
         "explain": "Se in un anno fa solo 30 CFU, rischia di non averla più per quell’anno. Credere che la borsa sia garantita una volta ottenuta: serve il merito ogni anno.",
         "variants": [
           {
+            "code": "C07-L04-RA",
             "type": "scelta",
             "mentor": "Borsa da 2.500 € l’anno per 3 anni: totale?",
             "table": null,
@@ -12935,20 +13732,21 @@ export const LESSONS = {
               {
                 "text": "2.500 €",
                 "right": false,
-                "why": "2.500 × 3 = 7.500 €."
+                "why": "È l’importo di un anno solo."
               },
               {
                 "text": "5.000 €",
                 "right": false,
-                "why": "2.500 × 3 = 7.500 €."
+                "why": "Sono due anni: la borsa ne copre tre."
               },
               {
                 "text": "10.000 €",
                 "right": false,
-                "why": "2.500 × 3 = 7.500 €."
+                "why": "Hai contato quattro anni, ma sono tre."
               }
             ],
-            "explain": "Se in un anno fa solo 30 CFU, rischia di non averla più per quell’anno. Credere che la borsa sia garantita una volta ottenuta: serve il merito ogni anno."
+            "explain": "Se in un anno fa solo 30 CFU, rischia di non averla più per quell’anno. Credere che la borsa sia garantita una volta ottenuta: serve il merito ogni anno.",
+            "each": true
           }
         ]
       },
@@ -12963,7 +13761,7 @@ export const LESSONS = {
           {
             "text": "Ne mancano 30: il 75%",
             "right": false,
-            "why": "40 − 30 = 10; 10 ÷ 40 = 25%."
+            "why": "30 sono i CFU già presi, non quelli mancanti: i mancanti sono la distanza dal numero richiesto."
           },
           {
             "text": "Ne mancano 10: il 25%",
@@ -12972,17 +13770,20 @@ export const LESSONS = {
           {
             "text": "Ne mancano 10: il 10%",
             "right": false,
-            "why": "40 − 30 = 10; 10 ÷ 40 = 25%."
+            "why": "Il 10% è il numero dei CFU scritto con il segno: la percentuale va calcolata sul totale richiesto."
           },
           {
             "text": "Ne mancano 40: il 100%",
             "right": false,
-            "why": "40 − 30 = 10; 10 ÷ 40 = 25%."
+            "why": "40 sono i CFU richiesti, non quelli che mancano: Elia ne ha già consegnati alcuni."
           }
         ],
+        "code": "C07-L04-Q4",
+        "each": true,
         "explain": "Una borsa dell’ente fittizio dà 3.000 € l’anno e l’esonero dalle tasse (600 € nella fascia) a chi ha ISEE fino a 15.000 € e consegue 40 CFU all’anno.",
         "variants": [
           {
+            "code": "C07-L04-RB",
             "type": "scelta",
             "mentor": "Servono 36 CFU e ne hai 27: quanti mancano e che percentuale?",
             "table": null,
@@ -12990,7 +13791,7 @@ export const LESSONS = {
               {
                 "text": "9; 9%",
                 "right": false,
-                "why": "36 − 27 = 9; 9 ÷ 36 = 25%."
+                "why": "La percentuale non è il numero dei mancanti con un %: va rapportata al totale richiesto."
               },
               {
                 "text": "9; 25%",
@@ -12999,15 +13800,16 @@ export const LESSONS = {
               {
                 "text": "27; 75%",
                 "right": false,
-                "why": "36 − 27 = 9; 9 ÷ 36 = 25%."
+                "why": "27 sono i CFU già fatti: i mancanti sono quelli che separano 27 da 36."
               },
               {
                 "text": "36; 100%",
                 "right": false,
-                "why": "36 − 27 = 9; 9 ÷ 36 = 25%."
+                "why": "Ne hai già 27 su 36: non può mancare tutto il richiesto."
               }
             ],
-            "explain": null
+            "explain": null,
+            "each": true
           }
         ]
       },
@@ -13026,22 +13828,25 @@ export const LESSONS = {
           {
             "text": "22.500 €",
             "right": false,
-            "why": "22.500 − 10.800 = 11.700 €."
+            "why": "È il costo totale: borsa ed esonero ne coprono una parte, e vanno tolti."
           },
           {
             "text": "10.800 €",
             "right": false,
-            "why": "22.500 − 10.800 = 11.700 €."
+            "why": "Questo è quello che coprono borsa ed esonero, non quello che resta da pagare."
           },
           {
             "text": "33.300 €",
             "right": false,
-            "why": "22.500 − 10.800 = 11.700 €."
+            "why": "Hai sommato la borsa al costo invece di toglierla: gli aiuti riducono il conto."
           }
         ],
+        "code": "C07-L04-Q5",
+        "each": true,
         "explain": "In Italia gli aiuti per studiare sono di più tipi: borse di studio (somme di denaro), servizi (mensa, alloggio), esoneri o riduzioni delle tasse, contributi per chi studia in condizioni particolari.",
         "variants": [
           {
+            "code": "C07-L04-RC",
             "type": "scelta",
             "mentor": "Dove cerchi i bandi di borse di studio?",
             "table": null,
@@ -13053,20 +13858,21 @@ export const LESSONS = {
               {
                 "text": "In un sito a pagamento",
                 "right": false,
-                "why": "I bandi ufficiali sono pubblici e gratuiti."
+                "why": "I bandi ufficiali sono pubblici e gratuiti: non serve pagare qualcuno per trovarli."
               },
               {
                 "text": "In una chat anonima",
                 "right": false,
-                "why": "I bandi ufficiali sono pubblici e gratuiti."
+                "why": "Una chat anonima non è una fonte affidabile: nessuno ti garantisce che un bando sia vero o ancora aperto."
               },
               {
                 "text": "Non esistono bandi",
                 "right": false,
-                "why": "I bandi ufficiali sono pubblici e gratuiti."
+                "why": "I bandi esistono, con scadenze precise: basta sapere dove sono pubblicati."
               }
             ],
-            "explain": "Diffida di chi chiede soldi per «trovarti» una borsa: i bandi ufficiali sono gratuiti. Una borsa dell’ente fittizio dà 3.000 € l’anno e l’esonero dalle tasse (600 € nella fascia) a chi ha ISEE fino a 15.000 € e consegue 40 CFU all’anno."
+            "explain": "Diffida di chi chiede soldi per «trovarti» una borsa: i bandi ufficiali sono gratuiti. Una borsa dell’ente fittizio dà 3.000 € l’anno e l’esonero dalle tasse (600 € nella fascia) a chi ha ISEE fino a 15.000 € e consegue 40 CFU all’anno.",
+            "each": true
           }
         ]
       },
@@ -13081,12 +13887,12 @@ export const LESSONS = {
           {
             "text": "Pago i 150 €, così il sito trova per me le borse giuste",
             "right": false,
-            "why": "I bandi ufficiali sono pubblici e gratuiti."
+            "why": "Quello che il sito vende è pubblico: pagare 150 € per qualcosa che si trova gratis sono soldi buttati."
           },
           {
             "text": "Ignoro il sito e anche le borse: troppo complicate",
             "right": false,
-            "why": "I bandi ufficiali sono pubblici e gratuiti."
+            "why": "Lasciar perdere le borse vuol dire pagare tutto il conto da solo: vale la pena capire come funzionano."
           },
           {
             "text": "Cerco i bandi gratuiti dell’ente regionale e dell’ateneo",
@@ -13095,9 +13901,11 @@ export const LESSONS = {
           {
             "text": "Chiedo un prestito per pagare la ricerca personalizzata del sito",
             "right": false,
-            "why": "I bandi ufficiali sono pubblici e gratuiti."
+            "why": "Un prestito per pagare un servizio che si trova gratis aggiunge interessi a una spesa che non serve."
           }
         ],
+        "code": "C07-L04-Q6",
+        "each": true,
         "explain": "Diffida di chi chiede soldi per «trovarti» una borsa: i bandi ufficiali sono gratuiti."
       },
       {
@@ -13111,12 +13919,12 @@ export const LESSONS = {
           {
             "text": "1.200 €",
             "right": false,
-            "why": "L’ISEE 13.821,14 € paga 600 €."
+            "why": "Quella fascia comincia sopra i 20.000 €: l’ISEE è più basso."
           },
           {
             "text": "2.000 €",
             "right": false,
-            "why": "L’ISEE 13.821,14 € paga 600 €."
+            "why": "Quella è la fascia sopra i 30.000 €: l’ISEE è molto lontano."
           },
           {
             "text": "600 €",
@@ -13125,9 +13933,11 @@ export const LESSONS = {
           {
             "text": "0 €",
             "right": false,
-            "why": "L’ISEE 13.821,14 € paga 600 €."
+            "why": "Si paga zero solo fino a 10.000 €: 13.821,14 € è già sopra."
           }
         ],
+        "code": "C07-L04-Q7",
+        "each": true,
         "explain": "Una borsa dell’ente fittizio dà 3.000 € l’anno e l’esonero dalle tasse (600 € nella fascia) a chi ha ISEE fino a 15.000 € e consegue 40 CFU all’anno."
       }
     ],
@@ -13158,12 +13968,12 @@ export const LESSONS = {
           {
             "text": "La somma ricevuta dalla banca all’inizio",
             "right": false,
-            "why": "La somma delle rate meno la somma ricevuta, cioè gli interessi e le eventuali spese."
+            "why": "È la cifra che ricevi, non quello che costa: il costo è quanto restituisci in più."
           },
           {
             "text": "La somma di tutte le rate da restituire",
             "right": false,
-            "why": "La somma delle rate meno la somma ricevuta, cioè gli interessi e le eventuali spese."
+            "why": "Le rate comprendono anche i soldi ricevuti: il costo è solo la parte che si aggiunge."
           },
           {
             "text": "La somma delle rate meno la somma ricevuta",
@@ -13172,9 +13982,11 @@ export const LESSONS = {
           {
             "text": "Il tasso scritto in grande nella pubblicità",
             "right": false,
-            "why": "La somma delle rate meno la somma ricevuta, cioè gli interessi e le eventuali spese."
+            "why": "Il tasso è solo una parte, e in pubblicità spesso è la più piccola: il costo si vede dalle rate."
           }
         ],
+        "code": "C07-L05-Q1",
+        "each": true,
         "theory": "Un prestito dà oggi soldi che si restituiscono domani con gli interessi: il costo vero è la somma delle rate meno quanto si è ricevuto. Può aiutare a completare un percorso, ma va usato dopo aver cercato borse e aiuti, e per costi davvero necessari.",
         "explain": "Scegliere la rata più bassa senza guardare il costo totale, oppure indebitarsi per spese non necessarie (un telefono nuovo, un viaggio) con la scusa che «serve per studiare»."
       },
@@ -13189,23 +14001,25 @@ export const LESSONS = {
           {
             "text": "6.000 € in totale; interessi 0 €",
             "right": false,
-            "why": "1.347,76 × 5 = 6.738,80; 6.738,80 − 6.000 = 738,80 €."
+            "why": "Un prestito con interessi non si ripaga con la sola somma ricevuta: ci sono delle rate da sommare."
           },
           {
             "text": "1.347,76 € in totale; interessi 1.347,76 €",
             "right": false,
-            "why": "1.347,76 × 5 = 6.738,80; 6.738,80 − 6.000 = 738,80 €."
+            "why": "È una sola rata: le rate sono cinque."
           },
           {
             "text": "7.397,50 € in totale; interessi 1.397,50 €",
             "right": false,
-            "why": "1.347,76 × 5 = 6.738,80; 6.738,80 − 6.000 = 738,80 €."
+            "why": "Questo è il conto di un prestito in 10 rate da 739,75 €: qui le rate sono 5."
           },
           {
             "text": "6.738,80 € in totale; interessi 738,80 €",
             "right": true
           }
         ],
+        "code": "C07-L05-Q2",
+        "each": true,
         "explain": "A parità di tasso, durata più lunga significa rata più bassa ma interessi totali più alti. Per calcolare una rata costante annua si usa la formula rata = capitale × tasso ÷ (1 − (1 + tasso)^−anni)."
       },
       {
@@ -13223,22 +14037,25 @@ export const LESSONS = {
           {
             "text": "7.397,50 € in totale; interessi 739,75 €",
             "right": false,
-            "why": "739,75 × 10 = 7.397,50; 7.397,50 − 6.000 = 1.397,50 €, quasi il doppio dei 738,80 € del prestito in 5 rate."
+            "why": "Gli interessi non coincidono con una rata: sono la differenza tra il totale restituito e il prestito."
           },
           {
             "text": "6.738,80 € in totale; interessi 738,80 €",
             "right": false,
-            "why": "739,75 × 10 = 7.397,50; 7.397,50 − 6.000 = 1.397,50 €, quasi il doppio dei 738,80 € del prestito in 5 rate."
+            "why": "Questi sono i numeri del prestito in 5 rate, ma qui le rate sono 10."
           },
           {
             "text": "13.397,50 € in totale; interessi 7.397,50 €",
             "right": false,
-            "why": "739,75 × 10 = 7.397,50; 7.397,50 − 6.000 = 1.397,50 €, quasi il doppio dei 738,80 € del prestito in 5 rate."
+            "why": "Hai sommato al totale la somma già ricevuta, ma le rate la comprendono già."
           }
         ],
+        "code": "C07-L05-Q3",
+        "each": true,
         "explain": "Il tasso è il prezzo del prestito in percentuale annua; la rata è quanto si paga a scadenze regolari; la durata è il tempo di restituzione.",
         "variants": [
           {
+            "code": "C07-L05-RA",
             "type": "scelta",
             "mentor": "Prestito di 2.000 €, rimborsi totali 2.150 €: interessi?",
             "table": {
@@ -13263,12 +14080,12 @@ export const LESSONS = {
               {
                 "text": "2.000 €",
                 "right": false,
-                "why": "2.150 − 2.000 = 150 €."
+                "why": "È la somma ricevuta, non il costo: gli interessi sono quello che si restituisce in più."
               },
               {
                 "text": "2.150 €",
                 "right": false,
-                "why": "2.150 − 2.000 = 150 €."
+                "why": "È il totale restituito: gli interessi sono la parte che supera i 2.000 € ricevuti."
               },
               {
                 "text": "150 €",
@@ -13277,10 +14094,11 @@ export const LESSONS = {
               {
                 "text": "15 €",
                 "right": false,
-                "why": "2.150 − 2.000 = 150 €."
+                "why": "Qui si è perso un pezzo: la differenza fra totale restituito e somma ricevuta è più grande di 15 €."
               }
             ],
-            "explain": "Il tasso è il prezzo del prestito in percentuale annua; la rata è quanto si paga a scadenze regolari; la durata è il tempo di restituzione."
+            "explain": "Il tasso è il prezzo del prestito in percentuale annua; la rata è quanto si paga a scadenze regolari; la durata è il tempo di restituzione.",
+            "each": true
           }
         ]
       },
@@ -13308,9 +14126,11 @@ export const LESSONS = {
             "why": "Interessi = somma delle rate meno 6.000 €: 1.347,76 × 5 = 6.738,80, cioè 738,80 €; 739,75 × 10 = 7.397,50, cioè 1.397,50 €; 1.502,74 × 5 = 7.513,70, cioè 1.513,70 €. Più tempo o tasso più alto, più interessi."
           }
         ],
+        "code": "C07-L05-Q4",
         "explain": "A parità di tasso, durata più lunga significa rata più bassa ma interessi totali più alti. Per calcolare una rata costante annua si usa la formula rata = capitale × tasso ÷ (1 − (1 + tasso)^−anni).",
         "variants": [
           {
+            "code": "C07-L05-RB",
             "type": "scelta",
             "mentor": "Una rata annua di 800 € su un netto annuo di 12.000 €: che percentuale?",
             "table": null,
@@ -13318,7 +14138,7 @@ export const LESSONS = {
               {
                 "text": "8%",
                 "right": false,
-                "why": "800 ÷ 12.000 ≈ 6,7%."
+                "why": "L'8% di 12.000 € sarebbe 960 €, non 800: ripercorri la divisione tra rata e netto."
               },
               {
                 "text": "6,7%",
@@ -13327,15 +14147,16 @@ export const LESSONS = {
               {
                 "text": "66,7%",
                 "right": false,
-                "why": "800 ÷ 12.000 ≈ 6,7%."
+                "why": "La virgola è nel posto sbagliato: la rata è una piccola parte del netto, non due terzi."
               },
               {
                 "text": "0,7%",
                 "right": false,
-                "why": "800 ÷ 12.000 ≈ 6,7%."
+                "why": "La virgola è spostata dall’altra parte: la rata pesa più di così sul netto."
               }
             ],
-            "explain": "A parità di tasso, durata più lunga significa rata più bassa ma interessi totali più alti. Per calcolare una rata costante annua si usa la formula rata = capitale × tasso ÷ (1 − (1 + tasso)^−anni)."
+            "explain": "A parità di tasso, durata più lunga significa rata più bassa ma interessi totali più alti. Per calcolare una rata costante annua si usa la formula rata = capitale × tasso ÷ (1 − (1 + tasso)^−anni).",
+            "each": true
           }
         ]
       },
@@ -13350,7 +14171,7 @@ export const LESSONS = {
           {
             "text": "1,3%",
             "right": false,
-            "why": "1.347,76 ÷ 13.984,74 ≈ 9,6%."
+            "why": "1,3 è l’inizio della cifra della rata, non una percentuale: va divisa per il netto."
           },
           {
             "text": "9,6%",
@@ -13359,17 +14180,20 @@ export const LESSONS = {
           {
             "text": "96%",
             "right": false,
-            "why": "1.347,76 ÷ 13.984,74 ≈ 9,6%."
+            "why": "Con la virgola spostata: una rata che pesa il 96% del netto lascerebbe quasi nulla da spendere."
           },
           {
             "text": "19,2%",
             "right": false,
-            "why": "1.347,76 ÷ 13.984,74 ≈ 9,6%."
+            "why": "Il numero è troppo alto: la rata pesa meno di così sul netto, rifai la divisione."
           }
         ],
+        "code": "C07-L05-Q5",
+        "each": true,
         "explain": "Il tasso è il prezzo del prestito in percentuale annua; la rata è quanto si paga a scadenze regolari; la durata è il tempo di restituzione.",
         "variants": [
           {
+            "code": "C07-L05-RC",
             "type": "scelta",
             "mentor": "Quando ha senso un prestito per studiare?",
             "table": null,
@@ -13381,20 +14205,21 @@ export const LESSONS = {
               {
                 "text": "Per un viaggio",
                 "right": false,
-                "why": "Si valuta come spesa essenziale con costi chiari."
+                "why": "Un viaggio non è una spesa essenziale: lo pagheresti con interessi per qualcosa che non serve a studiare."
               },
               {
                 "text": "Per un telefono",
                 "right": false,
-                "why": "Si valuta come spesa essenziale con costi chiari."
+                "why": "Un telefono si può comprare anche dopo: non è una spesa che serve per studiare."
               },
               {
                 "text": "Sempre",
                 "right": false,
-                "why": "Si valuta come spesa essenziale con costi chiari."
+                "why": "Un prestito si valuta spesa per spesa: se hai altre strade, costa più del necessario."
               }
             ],
-            "explain": "Scegliere la rata più bassa senza guardare il costo totale, oppure indebitarsi per spese non necessarie (un telefono nuovo, un viaggio) con la scusa che «serve per studiare»."
+            "explain": "Scegliere la rata più bassa senza guardare il costo totale, oppure indebitarsi per spese non necessarie (un telefono nuovo, un viaggio) con la scusa che «serve per studiare».",
+            "each": true
           }
         ]
       },
@@ -13409,23 +14234,25 @@ export const LESSONS = {
           {
             "text": "Per comprare un telefono nuovo, se la rata è bassa",
             "right": false,
-            "why": "Il prestito si valuta come una spesa essenziale, con tutti i costi chiari: prima si cercano altri aiuti e si leggono TAEG, rata e regole del rimborso anticipato."
+            "why": "Anche con la rata bassa, un telefono non è una spesa di studio: la rata dura anni."
           },
           {
             "text": "Per pagare un intermediario che promette di trovare altre borse di studio",
             "right": false,
-            "why": "Il prestito si valuta come una spesa essenziale, con tutti i costi chiari: prima si cercano altri aiuti e si leggono TAEG, rata e regole del rimborso anticipato."
+            "why": "Chi promette borse a pagamento ti toglie soldi: i bandi sono pubblici e si cercano gratis, senza prestiti."
           },
           {
             "text": "Per una vacanza dopo gli esami, se poi si lavora per ripagarlo",
             "right": false,
-            "why": "Il prestito si valuta come una spesa essenziale, con tutti i costi chiari: prima si cercano altri aiuti e si leggono TAEG, rata e regole del rimborso anticipato."
+            "why": "Una vacanza dopo gli esami si paga con rate e interessi per anni, ma non fa parte dello studio."
           },
           {
             "text": "Per una spesa di studio essenziale, dopo aver cercato altri aiuti",
             "right": true
           }
         ],
+        "code": "C07-L05-Q6",
+        "each": true,
         "explain": "Scegliere la rata più bassa senza guardare il costo totale, oppure indebitarsi per spese non necessarie (un telefono nuovo, un viaggio) con la scusa che «serve per studiare»."
       },
       {
@@ -13439,12 +14266,12 @@ export const LESSONS = {
           {
             "text": "22.500 €",
             "right": false,
-            "why": "22.500 − 10.800 = 11.700 €."
+            "why": "È il costo di tutto il percorso: gli aiuti ne coprono una parte."
           },
           {
             "text": "10.800 €",
             "right": false,
-            "why": "22.500 − 10.800 = 11.700 €."
+            "why": "Questi sono gli aiuti ricevuti, non quello che resta da pagare."
           },
           {
             "text": "11.700 €",
@@ -13453,9 +14280,11 @@ export const LESSONS = {
           {
             "text": "33.300 €",
             "right": false,
-            "why": "22.500 − 10.800 = 11.700 €."
+            "why": "Hai sommato gli aiuti al costo: invece vanno tolti."
           }
         ],
+        "code": "C07-L05-Q7",
+        "each": true,
         "explain": "Scegliere la rata più bassa senza guardare il costo totale, oppure indebitarsi per spese non necessarie (un telefono nuovo, un viaggio) con la scusa che «serve per studiare»."
       }
     ],
@@ -13495,12 +14324,12 @@ export const LESSONS = {
           {
             "text": "Solo b)",
             "right": false,
-            "why": "Un percorso di formazione si sceglie guardando costo totale, riconoscimento, contenuti e tempo di recupero dell’investimento, non la promessa."
+            "why": "Il programma dettagliato e il riconoscimento verificabile sono segni buoni, non allarmi: i segnali sono altri."
           },
           {
             "text": "b) e d)",
             "right": false,
-            "why": "Un percorso di formazione si sceglie guardando costo totale, riconoscimento, contenuti e tempo di recupero dell’investimento, non la promessa."
+            "why": "In questa coppia c’è un segno buono, che non va contato tra i segnali di allarme."
           },
           {
             "text": "a), c) e d)",
@@ -13509,9 +14338,11 @@ export const LESSONS = {
           {
             "text": "Nessuno",
             "right": false,
-            "why": "Un percorso di formazione si sceglie guardando costo totale, riconoscimento, contenuti e tempo di recupero dell’investimento, non la promessa."
+            "why": "Almeno una di queste frasi ha l’aria di un trucco per vendere in fretta: rileggile."
           }
         ],
+        "code": "C07-L06-Q1",
+        "each": true,
         "theory": "Un percorso di formazione si sceglie guardando costo totale, riconoscimento, contenuti e tempo di recupero dell’investimento, non la promessa. Chi garantisce un lavoro o mette fretta spesso vende più di quanto promette.",
         "explain": "Segnali di corsi-trappola: «lavoro garantito», «sconto solo oggi», pagamento anticipato dell’intero importo, titolo non riconosciuto, difficoltà a ottenere il contratto scritto, pressione a decidere subito."
       },
@@ -13526,23 +14357,25 @@ export const LESSONS = {
           {
             "text": "4.800 €",
             "right": false,
-            "why": "400 × 12 = 4.800; + 150 = 4.950 €."
+            "why": "Le 12 rate le hai contate, ma l’iscrizione da 150 € si paga in più."
           },
           {
             "text": "550 €",
             "right": false,
-            "why": "400 × 12 = 4.800; + 150 = 4.950 €."
+            "why": "Questa è una rata più l’iscrizione: le rate sono dodici."
           },
           {
             "text": "5.200 €",
             "right": false,
-            "why": "400 × 12 = 4.800; + 150 = 4.950 €."
+            "why": "Il conto è troppo alto: le rate sono 12, e l’iscrizione costa 150 €, non una rata in più."
           },
           {
             "text": "4.950 €",
             "right": true
           }
         ],
+        "code": "C07-L06-Q2",
+        "each": true,
         "explain": "Il tempo di recupero è il costo diviso per l’aumento mensile atteso del reddito netto: se serve molto tempo per recuperare, o l’aumento è solo una speranza, l’investimento è debole."
       },
       {
@@ -13569,9 +14402,11 @@ export const LESSONS = {
             "why": "Rate: 400 × 12 = 4.800 €. Costo totale: 4.800 + 150 = 4.950 €. Media al mese: 4.950 ÷ 12 = 412,50 €."
           }
         ],
+        "code": "C07-L06-Q3",
         "explain": "Il tempo di recupero è il costo diviso per l’aumento mensile atteso del reddito netto: se serve molto tempo per recuperare, o l’aumento è solo una speranza, l’investimento è debole.",
         "variants": [
           {
+            "code": "C07-L06-RA",
             "type": "scelta",
             "mentor": "Corso da 10 rate da 250 € più 90 € di iscrizione: totale?",
             "table": null,
@@ -13579,7 +14414,7 @@ export const LESSONS = {
               {
                 "text": "2.500 €",
                 "right": false,
-                "why": "2.500 + 90 = 2.590 €."
+                "why": "Sono solo le rate: l’iscrizione da 90 € va aggiunta."
               },
               {
                 "text": "2.590 €",
@@ -13588,15 +14423,16 @@ export const LESSONS = {
               {
                 "text": "340 €",
                 "right": false,
-                "why": "2.500 + 90 = 2.590 €."
+                "why": "Questa è una rata più l’iscrizione: le rate sono dieci."
               },
               {
                 "text": "2.340 €",
                 "right": false,
-                "why": "2.500 + 90 = 2.590 €."
+                "why": "Qui le rate sono nove invece di dieci."
               }
             ],
-            "explain": "Segnali di corsi-trappola: «lavoro garantito», «sconto solo oggi», pagamento anticipato dell’intero importo, titolo non riconosciuto, difficoltà a ottenere il contratto scritto, pressione a decidere subito."
+            "explain": "Segnali di corsi-trappola: «lavoro garantito», «sconto solo oggi», pagamento anticipato dell’intero importo, titolo non riconosciuto, difficoltà a ottenere il contratto scritto, pressione a decidere subito.",
+            "each": true
           }
         ]
       },
@@ -13611,26 +14447,29 @@ export const LESSONS = {
           {
             "text": "2.200 € l’anno in più",
             "right": false,
-            "why": "4.950 − 2.200 = 2.750 € in più l’anno, per un corso di cui non si conosce il riconoscimento."
+            "why": "2.200 € è il costo del corso riconosciuto: va tolto dal costo del privato, non preso come differenza."
           },
           {
             "text": "4.950 € l’anno in più",
             "right": false,
-            "why": "4.950 − 2.200 = 2.750 € in più l’anno, per un corso di cui non si conosce il riconoscimento."
+            "why": "Questo è il costo del corso privato intero: la domanda vuole di quanto supera quello riconosciuto."
           },
           {
             "text": "550 € l’anno in più",
             "right": false,
-            "why": "4.950 − 2.200 = 2.750 € in più l’anno, per un corso di cui non si conosce il riconoscimento."
+            "why": "Non è la differenza fra i due costi: rifai la sottrazione cifra per cifra."
           },
           {
             "text": "2.750 € l’anno in più",
             "right": true
           }
         ],
+        "code": "C07-L06-Q4",
+        "each": true,
         "explain": "Segnali di corsi-trappola: «lavoro garantito», «sconto solo oggi», pagamento anticipato dell’intero importo, titolo non riconosciuto, difficoltà a ottenere il contratto scritto, pressione a decidere subito.",
         "variants": [
           {
+            "code": "C07-L06-RB",
             "type": "scelta",
             "mentor": "Corso da 3.000 € che fa crescere il netto di 150 € al mese: mesi per recuperarlo?",
             "table": null,
@@ -13638,12 +14477,12 @@ export const LESSONS = {
               {
                 "text": "15",
                 "right": false,
-                "why": "3.000 ÷ 150 = 20 mesi."
+                "why": "Con 15 mesi recuperi solo 2.250 €, e il corso ne costa 3.000."
               },
               {
                 "text": "200",
                 "right": false,
-                "why": "3.000 ÷ 150 = 20 mesi."
+                "why": "Hai diviso il costo per 15 invece che per 150: la crescita è mensile e di 150 € al mese."
               },
               {
                 "text": "20",
@@ -13652,10 +14491,11 @@ export const LESSONS = {
               {
                 "text": "30",
                 "right": false,
-                "why": "3.000 ÷ 150 = 20 mesi."
+                "why": "Con 30 mesi avresti recuperato 4.500 €, più dei 3.000 € spesi: ne basta meno."
               }
             ],
-            "explain": "Il tempo di recupero è il costo diviso per l’aumento mensile atteso del reddito netto: se serve molto tempo per recuperare, o l’aumento è solo una speranza, l’investimento è debole."
+            "explain": "Il tempo di recupero è il costo diviso per l’aumento mensile atteso del reddito netto: se serve molto tempo per recuperare, o l’aumento è solo una speranza, l’investimento è debole.",
+            "each": true
           }
         ]
       },
@@ -13674,22 +14514,25 @@ export const LESSONS = {
           {
             "text": "12 mesi",
             "right": false,
-            "why": "4.950 ÷ 100 = 49,5 mesi, circa 4 anni e un mese."
+            "why": "In 12 mesi, con 100 € in più, recuperi 1.200 €: lontano dai 4.950 € spesi."
           },
           {
             "text": "4,95 mesi",
             "right": false,
-            "why": "4.950 ÷ 100 = 49,5 mesi, circa 4 anni e un mese."
+            "why": "Hai diviso per 1.000 invece che per 100."
           },
           {
             "text": "495 mesi",
             "right": false,
-            "why": "4.950 ÷ 100 = 49,5 mesi, circa 4 anni e un mese."
+            "why": "Hai diviso per 10 invece che per 100."
           }
         ],
+        "code": "C07-L06-Q5",
+        "each": true,
         "explain": "Il tempo di recupero è il costo diviso per l’aumento mensile atteso del reddito netto: se serve molto tempo per recuperare, o l’aumento è solo una speranza, l’investimento è debole.",
         "variants": [
           {
+            "code": "C07-L06-RC",
             "type": "scelta",
             "mentor": "Una scuola promette «assunzione garantita». Cosa chiedi?",
             "table": null,
@@ -13701,20 +14544,21 @@ export const LESSONS = {
               {
                 "text": "Nulla: la promessa basta",
                 "right": false,
-                "why": "Una promessa non è un impegno scritto."
+                "why": "Una promessa a voce non vale niente se non c’è niente di scritto."
               },
               {
                 "text": "Lo sconto più alto",
                 "right": false,
-                "why": "Una promessa non è un impegno scritto."
+                "why": "Lo sconto non dice se la scuola mantiene la promessa: conta cosa mettono per iscritto."
               },
               {
                 "text": "Di firmare oggi",
                 "right": false,
-                "why": "Una promessa non è un impegno scritto."
+                "why": "Firmare oggi è proprio quello che vuole chi mette fretta: di solito si firma dopo aver letto."
               }
             ],
-            "explain": "Segnali di corsi-trappola: «lavoro garantito», «sconto solo oggi», pagamento anticipato dell’intero importo, titolo non riconosciuto, difficoltà a ottenere il contratto scritto, pressione a decidere subito."
+            "explain": "Segnali di corsi-trappola: «lavoro garantito», «sconto solo oggi», pagamento anticipato dell’intero importo, titolo non riconosciuto, difficoltà a ottenere il contratto scritto, pressione a decidere subito.",
+            "each": true
           }
         ]
       },
@@ -13733,19 +14577,21 @@ export const LESSONS = {
           {
             "text": "Firmo subito, così non perdo lo sconto del 30%",
             "right": false,
-            "why": "Una promessa di lavoro non è un impegno scritto e la fretta è un segnale di allarme. Prima di firmare si chiedono per iscritto accreditamento, programma, costo totale, condizioni di recesso e dati sugli esiti."
+            "why": "Lo sconto del 30% è l’esca: un’offerta che sparisce se non firmi ti toglie il tempo di leggere."
           },
           {
             "text": "Pago solo l’iscrizione oggi e il resto lo decido dopo",
             "right": false,
-            "why": "Una promessa di lavoro non è un impegno scritto e la fretta è un segnale di allarme. Prima di firmare si chiedono per iscritto accreditamento, programma, costo totale, condizioni di recesso e dati sugli esiti."
+            "why": "Anche l’iscrizione ti lega alla scuola: pagarla oggi è già una scelta presa in fretta."
           },
           {
             "text": "Firmo se mi dicono che l’offerta vale solo fino a stasera",
             "right": false,
-            "why": "Una promessa di lavoro non è un impegno scritto e la fretta è un segnale di allarme. Prima di firmare si chiedono per iscritto accreditamento, programma, costo totale, condizioni di recesso e dati sugli esiti."
+            "why": "Una scadenza «fino a stasera» è la stessa fretta di prima: più la spingono, più serve leggere con calma."
           }
         ],
+        "code": "C07-L06-Q6",
+        "each": true,
         "explain": "Fidarsi di una testimonianza o di una promessa senza chiedere dati e contratto, o firmare subito per non perdere lo sconto."
       },
       {
@@ -13759,7 +14605,7 @@ export const LESSONS = {
           {
             "text": "1.347,76 €",
             "right": false,
-            "why": "6.738,80 − 6.000 = 738,80 €."
+            "why": "È una sola rata: le rate sono cinque, e gli interessi sono quello che si paga in più."
           },
           {
             "text": "738,80 €",
@@ -13768,14 +14614,16 @@ export const LESSONS = {
           {
             "text": "6.738,80 €",
             "right": false,
-            "why": "6.738,80 − 6.000 = 738,80 €."
+            "why": "È il totale delle rate: gli interessi sono quello che resta togliendo la somma ricevuta."
           },
           {
             "text": "6.000 €",
             "right": false,
-            "why": "6.738,80 − 6.000 = 738,80 €."
+            "why": "Questa è la somma ricevuta: gli interessi sono quello che si restituisce oltre a lei."
           }
         ],
+        "code": "C07-L06-Q7",
+        "each": true,
         "explain": null
       }
     ],
@@ -13806,23 +14654,25 @@ export const LESSONS = {
           {
             "text": "Il valore scritto sulle banconote e sulle monete",
             "right": false,
-            "why": "Quante cose si possono comprare con una somma di denaro; scende se i prezzi salgono più in fretta dei soldi."
+            "why": "Quello è il valore nominale: la scritta sulla banconota non cambia, anche se con 10 € compri meno."
           },
           {
             "text": "Quanto denaro si tiene depositato in banca",
             "right": false,
-            "why": "Quante cose si possono comprare con una somma di denaro; scende se i prezzi salgono più in fretta dei soldi."
+            "why": "Quanto hai in banca è la cifra del conto: non dice cosa ci riesci a comprare con quei soldi."
           },
           {
             "text": "Il tasso di interesse pagato dal conto",
             "right": false,
-            "why": "Quante cose si possono comprare con una somma di denaro; scende se i prezzi salgono più in fretta dei soldi."
+            "why": "Il tasso dice quanto cresce il conto, ma non misura cosa riesci a comprare con i soldi."
           },
           {
             "text": "Quante cose si possono comprare con una somma",
             "right": true
           }
         ],
+        "code": "C08-L01-Q1",
+        "each": true,
         "theory": "Con l’inflazione i prezzi salgono nel tempo: la stessa somma compra meno cose. Per capire se i soldi crescono davvero non basta guardare gli interessi, bisogna confrontarli con l’aumento dei prezzi.",
         "explain": "Al contrario, il potere d’acquisto di una somma futura si calcola dividendo per 1,03ⁿ: quanto vale oggi, in termini di cose che si possono comprare."
       },
@@ -13841,19 +14691,21 @@ export const LESSONS = {
           {
             "text": "130,00 €",
             "right": false,
-            "why": "100 × 1,03¹⁰ = 134,39 €."
+            "why": "Hai sommato 3 € ogni anno: ma ogni anno il 3% si applica anche agli aumenti già fatti."
           },
           {
             "text": "103,00 €",
             "right": false,
-            "why": "100 × 1,03¹⁰ = 134,39 €."
+            "why": "Quello è l’aumento di un solo anno: qui ne passano dieci, e ognuno parte dal prezzo già salito."
           },
           {
             "text": "113,44 €",
             "right": false,
-            "why": "100 × 1,03¹⁰ = 134,39 €."
+            "why": "Così l’aumento viene piccolo: rifai il conto con il 3% applicato dieci volte di fila."
           }
         ],
+        "code": "C08-L01-Q2",
+        "each": true,
         "explain": "Se l’inflazione è il 3% all’anno, un prezzo di 100 € diventa 100 × 1,03 dopo un anno, e dopo n anni 100 × 1,03ⁿ."
       },
       {
@@ -13880,9 +14732,11 @@ export const LESSONS = {
             "why": "Il prezzo cresce: 100 × 1,03¹⁰ = 134,39 €. Il valore di oggi scende: 100 ÷ 1,03¹⁰ = 74,41 € e 50 ÷ 1,03⁵ = 43,13 €."
           }
         ],
+        "code": "C08-L01-Q3",
         "explain": "L’inflazione è l’aumento generale dei prezzi in un periodo; si misura con indici (in Italia soprattutto quelli dell’ISTAT; i valori reali vanno reperiti con fonte e data).",
         "variants": [
           {
+            "code": "C08-L01-RA",
             "type": "scelta",
             "mentor": "Un prezzo di 200 € con inflazione al 2% annuo per 5 anni: quanto diventa?",
             "table": null,
@@ -13894,20 +14748,21 @@ export const LESSONS = {
               {
                 "text": "220,00 €",
                 "right": false,
-                "why": "200 × 1,02⁵ = 220,82 €."
+                "why": "Hai sommato ogni anno lo stesso 4 €, il 2% di 200: dal secondo anno il 2% si calcola sul prezzo già salito."
               },
               {
                 "text": "210,00 €",
                 "right": false,
-                "why": "200 × 1,02⁵ = 220,82 €."
+                "why": "Sembra un aumento unico e piccolo: il 2% va applicato cinque volte, una dopo l’altra."
               },
               {
                 "text": "202,00 €",
                 "right": false,
-                "why": "200 × 1,02⁵ = 220,82 €."
+                "why": "Quello è l’aumento di un solo anno: qui ne passano cinque."
               }
             ],
-            "explain": "L’inflazione è l’aumento generale dei prezzi in un periodo; si misura con indici (in Italia soprattutto quelli dell’ISTAT; i valori reali vanno reperiti con fonte e data)."
+            "explain": "L’inflazione è l’aumento generale dei prezzi in un periodo; si misura con indici (in Italia soprattutto quelli dell’ISTAT; i valori reali vanno reperiti con fonte e data).",
+            "each": true
           }
         ]
       },
@@ -13922,7 +14777,7 @@ export const LESSONS = {
           {
             "text": "50,00 €; non serve cambiare nulla",
             "right": false,
-            "why": "50 ÷ 1,03⁵ = 43,13 €. Per mantenere lo stesso potere d’acquisto dovrebbe salire a 57,96 €."
+            "why": "La cifra resta 50 € sulla carta, ma i prezzi salgono: con gli stessi soldi compri meno, quindi cambia qualcosa."
           },
           {
             "text": "43,13 €; dovrebbe salire a 57,96 €",
@@ -13931,17 +14786,20 @@ export const LESSONS = {
           {
             "text": "46,25 €; dovrebbe salire a 53,75 €",
             "right": false,
-            "why": "50 ÷ 1,03⁵ = 43,13 €. Per mantenere lo stesso potere d’acquisto dovrebbe salire a 57,96 €."
+            "why": "Perdita e aumento qui coincidono, ma non dovrebbero: i prezzi crescono ogni anno sul valore già salito."
           },
           {
             "text": "35,00 €; dovrebbe salire a 65,00 €",
             "right": false,
-            "why": "50 ÷ 1,03⁵ = 43,13 €. Per mantenere lo stesso potere d’acquisto dovrebbe salire a 57,96 €."
+            "why": "Un calo di 15 € su 50 sarebbe il 30%, cioè il 6% l’anno: troppo per un’inflazione del 3%."
           }
         ],
+        "code": "C08-L01-Q4",
+        "each": true,
         "explain": "Il rendimento reale è quanto cresce il potere d’acquisto: grosso modo rendimento nominale meno inflazione. Se i soldi crescono meno dei prezzi, il rendimento reale è negativo anche se il numero sul conto sale.",
         "variants": [
           {
+            "code": "C08-L01-RB",
             "type": "scelta",
             "mentor": "Una paghetta di 40 € resta ferma per 3 anni con inflazione al 3%. Quanto vale in potere d’acquisto di oggi?",
             "table": null,
@@ -13949,7 +14807,7 @@ export const LESSONS = {
               {
                 "text": "40,00 €",
                 "right": false,
-                "why": "40 ÷ 1,03³ = 36,61 €."
+                "why": "Sulla carta sono sempre 40 €, ma con prezzi più alti ci compri meno: il potere d’acquisto non è la cifra."
               },
               {
                 "text": "36,61 €",
@@ -13958,15 +14816,16 @@ export const LESSONS = {
               {
                 "text": "43,64 €",
                 "right": false,
-                "why": "40 ÷ 1,03³ = 36,61 €."
+                "why": "Qui la cifra sale, ma la paghetta è ferma: con i prezzi in aumento non può valere di più."
               },
               {
                 "text": "37,60 €",
                 "right": false,
-                "why": "40 ÷ 1,03³ = 36,61 €."
+                "why": "Hai tolto 2,40 €, cioè il 6%: gli anni sono tre e ogni 3% si calcola sul valore già sceso."
               }
             ],
-            "explain": "Il rendimento reale è quanto cresce il potere d’acquisto: grosso modo rendimento nominale meno inflazione. Se i soldi crescono meno dei prezzi, il rendimento reale è negativo anche se il numero sul conto sale."
+            "explain": "Il rendimento reale è quanto cresce il potere d’acquisto: grosso modo rendimento nominale meno inflazione. Se i soldi crescono meno dei prezzi, il rendimento reale è negativo anche se il numero sul conto sale.",
+            "each": true
           }
         ]
       },
@@ -13981,7 +14840,7 @@ export const LESSONS = {
           {
             "text": "1.104,08 €: gli interessi battono l’inflazione",
             "right": false,
-            "why": "1.104,08 ÷ 1,03⁵ = 952,39 €."
+            "why": "1.104,08 € è il risultato dopo gli interessi, ma i prezzi sono saliti più del 2%: il confronto va fatto con l’inflazione."
           },
           {
             "text": "952,39 €: il rendimento reale è negativo",
@@ -13990,17 +14849,20 @@ export const LESSONS = {
           {
             "text": "1.020,00 €",
             "right": false,
-            "why": "1.104,08 ÷ 1,03⁵ = 952,39 €."
+            "why": "Quello è un solo anno di interesse e ignora l’inflazione: qui passano cinque anni e vanno considerati entrambi."
           },
           {
             "text": "1.000,00 €",
             "right": false,
-            "why": "1.104,08 ÷ 1,03⁵ = 952,39 €."
+            "why": "Così ignori sia gli interessi sia l’inflazione, come se niente cambiasse: invece lavorano entrambi per cinque anni."
           }
         ],
+        "code": "C08-L01-Q5",
+        "each": true,
         "explain": "Pensare che «+10% di interesse» sia sempre un guadagno senza guardare l’inflazione. L’altro errore è credere che l’inflazione sia solo un problema degli adulti: tocca la paghetta, i risparmi e gli obiettivi.",
         "variants": [
           {
+            "code": "C08-L01-RC",
             "type": "scelta",
             "mentor": "I tuoi soldi crescono dell'1% e i prezzi del 3%: cosa succede al potere d’acquisto?",
             "table": null,
@@ -14008,7 +14870,7 @@ export const LESSONS = {
               {
                 "text": "Sale",
                 "right": false,
-                "why": "I prezzi crescono più dei soldi."
+                "why": "Confronta le due percentuali: il potere d’acquisto sale solo quando i soldi crescono più dei prezzi."
               },
               {
                 "text": "Scende",
@@ -14017,15 +14879,16 @@ export const LESSONS = {
               {
                 "text": "Resta uguale",
                 "right": false,
-                "why": "I prezzi crescono più dei soldi."
+                "why": "Resterebbe uguale solo se soldi e prezzi crescessero allo stesso ritmo, e qui le percentuali sono diverse."
               },
               {
                 "text": "Dipende solo dal conto",
                 "right": false,
-                "why": "I prezzi crescono più dei soldi."
+                "why": "Il conto è solo metà del confronto: conta anche quanto salgono i prezzi."
               }
             ],
-            "explain": "Se i soldi crescono meno dei prezzi, il rendimento reale è negativo anche se il numero sul conto sale. Pensare che «+10% di interesse» sia sempre un guadagno senza guardare l’inflazione."
+            "explain": "Se i soldi crescono meno dei prezzi, il rendimento reale è negativo anche se il numero sul conto sale. Pensare che «+10% di interesse» sia sempre un guadagno senza guardare l’inflazione.",
+            "each": true
           }
         ]
       },
@@ -14040,23 +14903,25 @@ export const LESSONS = {
           {
             "text": "Spostarli tutti in un investimento rischioso, che rende più del 3%",
             "right": false,
-            "why": "Il fondo ha una funzione di sicurezza; l’inflazione è un costo da conoscere, non un motivo per rischiare i soldi necessari a breve. Si investono solo i soldi che non servono a breve."
+            "why": "Il fondo serve proprio per gli imprevisti: con un investimento rischioso può valere meno nel giorno in cui ti serve."
           },
           {
             "text": "Tenerli in contanti a casa, sempre a portata di mano",
             "right": false,
-            "why": "Il fondo ha una funzione di sicurezza; l’inflazione è un costo da conoscere, non un motivo per rischiare i soldi necessari a breve. Si investono solo i soldi che non servono a breve."
+            "why": "I contanti a casa sono comodi, ma non rendono nulla e l’inflazione li erode senza che tu possa farci niente."
           },
           {
             "text": "Spenderli subito, prima che l’inflazione li mangi",
             "right": false,
-            "why": "Il fondo ha una funzione di sicurezza; l’inflazione è un costo da conoscere, non un motivo per rischiare i soldi necessari a breve. Si investono solo i soldi che non servono a breve."
+            "why": "Spenderli li svuota e al primo imprevisto non hai più niente: l’inflazione è un costo da conoscere, non un’urgenza."
           },
           {
             "text": "Tenerli disponibili e sicuri, anche se perdono un po’ di valore",
             "right": true
           }
         ],
+        "code": "C08-L01-Q6",
+        "each": true,
         "explain": "Se i soldi crescono meno dei prezzi, il rendimento reale è negativo anche se il numero sul conto sale. Pensare che «+10% di interesse» sia sempre un guadagno senza guardare l’inflazione."
       },
       {
@@ -14070,7 +14935,7 @@ export const LESSONS = {
           {
             "text": "150 €",
             "right": false,
-            "why": "500 × 3% = 15 €."
+            "why": "Hai preso il 30% invece del 3%: ricontrolla dove va la virgola quando passi dalla percentuale alla cifra."
           },
           {
             "text": "15 €",
@@ -14079,14 +14944,16 @@ export const LESSONS = {
           {
             "text": "1,5 €",
             "right": false,
-            "why": "500 × 3% = 15 €."
+            "why": "Hai diviso per 1.000 invece che per 100: il 3% di 500 viene più grande di così."
           },
           {
             "text": "515 €",
             "right": false,
-            "why": "500 × 3% = 15 €."
+            "why": "Hai incluso anche i 500 € di partenza, ma la domanda chiede solo quanto rende l’interesse."
           }
         ],
+        "code": "C08-L01-Q7",
+        "each": true,
         "explain": "Se l’inflazione è il 3% all’anno, un prezzo di 100 € diventa 100 × 1,03 dopo un anno, e dopo n anni 100 × 1,03ⁿ."
       }
     ],
@@ -14117,23 +14984,25 @@ export const LESSONS = {
           {
             "text": "Perché la banca arrotonda sempre per eccesso gli interessi del mese",
             "right": false,
-            "why": "Perché gli interessi di ogni mese si aggiungono al debito e producono a loro volta interessi (interesse composto)."
+            "why": "La banca non c’entra con gli arrotondamenti: il motivo sta in come si calcolano gli interessi mese dopo mese."
           },
           {
             "text": "Perché il tasso sale un po’ ogni mese che passa",
             "right": false,
-            "why": "Perché gli interessi di ogni mese si aggiungono al debito e producono a loro volta interessi (interesse composto)."
+            "why": "Il tasso resta il 18% annuo per tutto il tempo: non cambia lui, cambia la cifra su cui viene calcolato."
           },
           {
             "text": "Non è più alto: con il TAN il costo è sempre il 18%",
             "right": false,
-            "why": "Perché gli interessi di ogni mese si aggiungono al debito e producono a loro volta interessi (interesse composto)."
+            "why": "Il 18% è solo il punto di partenza: calcolare gli interessi ogni mese cambia il costo finale."
           },
           {
             "text": "Perché gli interessi di ogni mese producono altri interessi",
             "right": true
           }
         ],
+        "code": "C08-L02-Q1",
+        "each": true,
         "theory": "Un debito cresce con gli interessi, e gli interessi si calcolano anche sugli interessi non pagati. Più il tasso è alto e più tempo passa, più il debito pesa: pagare solo gli interessi tiene il debito fermo, non lo riduce.",
         "explain": "Il TAN (tasso annuo nominale) è il tasso dichiarato su base annua; se gli interessi vengono aggiunti al debito ogni mese, il costo reale su un anno è un po’ più alto del TAN."
       },
@@ -14148,12 +15017,12 @@ export const LESSONS = {
           {
             "text": "180 €",
             "right": false,
-            "why": "18% ÷ 12 = 1,5%; 1.000 × 0,015 = 15 €."
+            "why": "Sono gli interessi di un anno intero: la domanda chiede solo il primo mese."
           },
           {
             "text": "1,50 €",
             "right": false,
-            "why": "18% ÷ 12 = 1,5%; 1.000 × 0,015 = 15 €."
+            "why": "1,5 è la percentuale mensile, non i soldi: manca l’ultimo passaggio, applicarla al debito."
           },
           {
             "text": "15 €",
@@ -14162,7 +15031,7 @@ export const LESSONS = {
           {
             "text": "150 €",
             "right": false,
-            "why": "18% ÷ 12 = 1,5%; 1.000 × 0,015 = 15 €."
+            "why": "La virgola è andata un posto più in là: il tasso di un mese è una frazione piccola del 18% annuo."
           }
         ],
         "table": {
@@ -14183,6 +15052,8 @@ export const LESSONS = {
           ],
           "ask": "Quanto è l’interesse del primo mese?"
         },
+        "code": "C08-L02-Q2",
+        "each": true,
         "explain": "Con un TAN del 18% il tasso mensile è 1,5%; senza pagamenti, in 12 mesi il debito diventa capitale × (1,015)¹²."
       },
       {
@@ -14196,7 +15067,7 @@ export const LESSONS = {
           {
             "text": "1.180,00 €; interessi 180 €",
             "right": false,
-            "why": "1.000 × 1,015¹² = 1.195,62 €."
+            "why": "Così il 18% è preso una volta sola, come interesse semplice: qui ogni mese gli interessi si sommano al debito."
           },
           {
             "text": "1.195,62 €; interessi 195,62 €",
@@ -14205,17 +15076,20 @@ export const LESSONS = {
           {
             "text": "1.215,62 €; interessi 215,62 €",
             "right": false,
-            "why": "1.000 × 1,015¹² = 1.195,62 €."
+            "why": "La cifra è troppo alta: dodici mesi di interessi composti non arrivano a tanto, ricontrolla il tasso mensile."
           },
           {
             "text": "1.018,00 €; interessi 18 €",
             "right": false,
-            "why": "1.000 × 1,015¹² = 1.195,62 €."
+            "why": "Hai preso solo l'1,8% del debito: ma il TAN è 18% e gli interessi si aggiungono ogni mese."
           }
         ],
+        "code": "C08-L02-Q3",
+        "each": true,
         "explain": "Pagare solo l’importo minimo richiesto e pensare di «stare a posto»: se si paga solo l’interesse mensile, il capitale non scende mai.",
         "variants": [
           {
+            "code": "C08-L02-RA",
             "type": "scelta",
             "mentor": "Debito di 500 €, TAN 12%: interesse del primo mese?",
             "table": {
@@ -14240,24 +15114,25 @@ export const LESSONS = {
               {
                 "text": "60 €",
                 "right": false,
-                "why": "12% ÷ 12 = 1%; 500 × 1% = 5 €."
+                "why": "Sono gli interessi di un anno intero: la domanda chiede solo il primo mese."
               },
               {
                 "text": "12 €",
                 "right": false,
-                "why": "12% ÷ 12 = 1%; 500 × 1% = 5 €."
+                "why": "12 è la percentuale annua, non i soldi: manca di dividerla per i mesi e di applicarla ai 500 €."
               },
               {
                 "text": "50 €",
                 "right": false,
-                "why": "12% ÷ 12 = 1%; 500 × 1% = 5 €."
+                "why": "Hai usato il 10% invece dell'1%: il 12% annuo diviso per 12 mesi è molto meno."
               },
               {
                 "text": "5 €",
                 "right": true
               }
             ],
-            "explain": "Pagare solo l’importo minimo richiesto e pensare di «stare a posto»: se si paga solo l’interesse mensile, il capitale non scende mai."
+            "explain": "Pagare solo l’importo minimo richiesto e pensare di «stare a posto»: se si paga solo l’interesse mensile, il capitale non scende mai.",
+            "each": true
           }
         ]
       },
@@ -14272,7 +15147,7 @@ export const LESSONS = {
           {
             "text": "195,62 €",
             "right": false,
-            "why": "195,62 − 180 = 15,62 €."
+            "why": "Quello è l’interesse composto totale, non la differenza: va confrontato con l’interesse semplice."
           },
           {
             "text": "15,62 €",
@@ -14281,17 +15156,20 @@ export const LESSONS = {
           {
             "text": "180,00 €",
             "right": false,
-            "why": "195,62 − 180 = 15,62 €."
+            "why": "Quelli sono gli interessi semplici: la domanda chiede quanto in più dà il composto."
           },
           {
             "text": "1,56 €",
             "right": false,
-            "why": "195,62 − 180 = 15,62 €."
+            "why": "Sembra uno slittamento di virgola: la differenza tra i due calcoli è più grande di così."
           }
         ],
+        "code": "C08-L02-Q4",
+        "each": true,
         "explain": "Forme di debito molto care sono per esempio lo scoperto di conto e la rateizzazione di una carta ricaricabile a saldo (cifre e condizioni variano e vanno lette sul contratto).",
         "variants": [
           {
+            "code": "C08-L02-RB",
             "type": "scelta",
             "mentor": "1.000 € al TAN 12% con interessi mensili, senza pagare per 12 mesi: debito finale?",
             "table": null,
@@ -14299,12 +15177,12 @@ export const LESSONS = {
               {
                 "text": "1.120,00 €",
                 "right": false,
-                "why": "1.000 × 1,01¹² = 1.126,83 €."
+                "why": "Così hai preso il 12% una volta sola: con gli interessi mensili ogni mese si somma al debito e cresce di più."
               },
               {
                 "text": "1.012,00 €",
                 "right": false,
-                "why": "1.000 × 1,01¹² = 1.126,83 €."
+                "why": "Hai preso solo l'1,2%: il 12% annuo diviso per 12 mesi dà l'1% al mese, da ripetere dodici volte."
               },
               {
                 "text": "1.126,83 €",
@@ -14313,10 +15191,11 @@ export const LESSONS = {
               {
                 "text": "1.200,00 €",
                 "right": false,
-                "why": "1.000 × 1,01¹² = 1.126,83 €."
+                "why": "Quella cifra è il 20% in più: è troppo per un 12% annuo, anche con gli interessi composti."
               }
             ],
-            "explain": "Con un TAN del 18% il tasso mensile è 1,5%; senza pagamenti, in 12 mesi il debito diventa capitale × (1,015)¹²."
+            "explain": "Con un TAN del 18% il tasso mensile è 1,5%; senza pagamenti, in 12 mesi il debito diventa capitale × (1,015)¹².",
+            "each": true
           }
         ]
       },
@@ -14347,9 +15226,11 @@ export const LESSONS = {
           }
         ],
         "why": "Se non paghi nulla, gli interessi si aggiungono al debito e producono altri interessi. Pagare solo gli interessi tiene il debito fermo. Solo pagando una parte del capitale il debito scende.",
+        "code": "C08-L02-Q5",
         "explain": "Pagare solo l’importo minimo richiesto e pensare di «stare a posto»: se si paga solo l’interesse mensile, il capitale non scende mai.",
         "variants": [
           {
+            "code": "C08-L02-RC",
             "type": "scelta",
             "mentor": "Perché pagare solo gli interessi non riduce il debito?",
             "table": null,
@@ -14357,24 +15238,25 @@ export const LESSONS = {
               {
                 "text": "Perché gli interessi sono capitale",
                 "right": false,
-                "why": "Gli interessi pagano il costo, non il capitale."
+                "why": "Gli interessi sono il costo del prestito, non una parte del debito che hai preso."
               },
               {
                 "text": "Perché il tasso sale",
                 "right": false,
-                "why": "Gli interessi pagano il costo, non il capitale."
+                "why": "Il tasso resta quello: il punto è dove vanno a finire i soldi che paghi."
               },
               {
                 "text": "Perché la banca lo vieta",
                 "right": false,
-                "why": "Gli interessi pagano il costo, non il capitale."
+                "why": "Nessun divieto: la banca accetta il pagamento, ma quei soldi coprono una cosa diversa da quella che pensi."
               },
               {
                 "text": "Perché il capitale resta invariato",
                 "right": true
               }
             ],
-            "explain": "Pagare solo l’importo minimo richiesto e pensare di «stare a posto»: se si paga solo l’interesse mensile, il capitale non scende mai."
+            "explain": "Pagare solo l’importo minimo richiesto e pensare di «stare a posto»: se si paga solo l’interesse mensile, il capitale non scende mai.",
+            "each": true
           }
         ]
       },
@@ -14389,7 +15271,7 @@ export const LESSONS = {
           {
             "text": "Tiene i soldi sul conto al 2%, così ha sempre un fondo",
             "right": false,
-            "why": "Ridurre un debito al 18% è come ottenere un rendimento certo del 18%, molto più alto del 2% del conto; il fondo evita di tornare a indebitarsi al primo imprevisto."
+            "why": "Intanto il debito al 18% costa molto più di quanto il conto rende: tenere tutto fermo fa perdere soldi."
           },
           {
             "text": "Usa una parte per ridurre il debito caro e tiene un piccolo fondo",
@@ -14398,14 +15280,16 @@ export const LESSONS = {
           {
             "text": "Apre un secondo debito più lungo per pagare il primo",
             "right": false,
-            "why": "Ridurre un debito al 18% è come ottenere un rendimento certo del 18%, molto più alto del 2% del conto; il fondo evita di tornare a indebitarsi al primo imprevisto."
+            "why": "Un secondo debito aggiunge interessi nuovi senza togliere il primo: la situazione peggiora."
           },
           {
             "text": "Investe i 300 € in qualcosa di rischioso per coprire gli interessi",
             "right": false,
-            "why": "Ridurre un debito al 18% è come ottenere un rendimento certo del 18%, molto più alto del 2% del conto; il fondo evita di tornare a indebitarsi al primo imprevisto."
+            "why": "Rischiare per coprire il 18% può farti perdere soldi e lasciarti col debito: è una scommessa, non una soluzione."
           }
         ],
+        "code": "C08-L02-Q6",
+        "each": true,
         "explain": "Forme di debito molto care sono per esempio lo scoperto di conto e la rateizzazione di una carta ricaricabile a saldo (cifre e condizioni variano e vanno lette sul contratto)."
       },
       {
@@ -14419,12 +15303,12 @@ export const LESSONS = {
           {
             "text": "130,00 €",
             "right": false,
-            "why": "100 × 1,03¹⁰ = 134,39 €."
+            "why": "Hai sommato 3 € all’anno senza considerare che ogni anno l’aumento parte dal prezzo già salito."
           },
           {
             "text": "103,00 €",
             "right": false,
-            "why": "100 × 1,03¹⁰ = 134,39 €."
+            "why": "Quello è un solo anno di inflazione: qui ne passano dieci."
           },
           {
             "text": "134,39 €",
@@ -14433,9 +15317,11 @@ export const LESSONS = {
           {
             "text": "143,93 €",
             "right": false,
-            "why": "100 × 1,03¹⁰ = 134,39 €."
+            "why": "Troppo alto: il 3% annuo per dieci anni non arriva a quella cifra, ricontrolla il calcolo."
           }
         ],
+        "code": "C08-L02-Q7",
+        "each": true,
         "explain": "Con un TAN del 18% il tasso mensile è 1,5%; senza pagamenti, in 12 mesi il debito diventa capitale × (1,015)¹²."
       }
     ],
@@ -14480,19 +15366,21 @@ export const LESSONS = {
           {
             "text": "Solo a)",
             "right": false,
-            "why": "Pagare a rate fa sembrare un acquisto più leggero, ma il costo totale è la somma di tutte le rate: la differenza rispetto al prezzo è il costo del credito."
+            "why": "TAEG e spese contano, ma manca ancora un confronto: quanto costa pagare a rate rispetto a pagare tutto subito."
           },
           {
             "text": "Solo b)",
             "right": false,
-            "why": "Pagare a rate fa sembrare un acquisto più leggero, ma il costo totale è la somma di tutte le rate: la differenza rispetto al prezzo è il costo del credito."
+            "why": "Il colore del prodotto non cambia quanto paghi: non c’entra con i costi del finanziamento."
           },
           {
             "text": "b) e c)",
             "right": false,
-            "why": "Pagare a rate fa sembrare un acquisto più leggero, ma il costo totale è la somma di tutte le rate: la differenza rispetto al prezzo è il costo del credito."
+            "why": "Il colore non incide sui costi, mentre le altre voci sì: stai scartando quello che conta."
           }
         ],
+        "code": "C08-L03-Q1",
+        "each": true,
         "theory": "Pagare a rate fa sembrare un acquisto più leggero, ma il costo totale è la somma di tutte le rate: la differenza rispetto al prezzo è il costo del credito. Prima di accettare si confrontano prezzo, rata, numero di rate e costo totale.",
         "explain": "Con rate costanti mensili, la rata si calcola con la formula rata = capitale × i ÷ (1 − (1 + i)^−n), dove i è il tasso mensile (TAN ÷ 12) e n il numero di rate."
       },
@@ -14507,7 +15395,7 @@ export const LESSONS = {
           {
             "text": "600 €",
             "right": false,
-            "why": "600 ÷ 12 = 50 €."
+            "why": "Quello è il prezzo totale: la rata è una parte, perché il pagamento è spalmato su più mesi."
           },
           {
             "text": "50 €",
@@ -14516,14 +15404,16 @@ export const LESSONS = {
           {
             "text": "12 €",
             "right": false,
-            "why": "600 ÷ 12 = 50 €."
+            "why": "12 è il numero delle rate, non l’importo di ognuna: il prezzo va ripartito tra di loro."
           },
           {
             "text": "62 €",
             "right": false,
-            "why": "600 ÷ 12 = 50 €."
+            "why": "A tasso zero non c’è niente da sommare alla rata: il prezzo viene solo diviso per le rate."
           }
         ],
+        "code": "C08-L03-Q2",
+        "each": true,
         "explain": "Il costo del credito è rata × n − prezzo. Pagare a rate toglie flessibilità: le rate sono impegni fissi per mesi."
       },
       {
@@ -14537,7 +15427,7 @@ export const LESSONS = {
           {
             "text": "53,31 € al mese",
             "right": false,
-            "why": "53,31 − 50 = 3,31 €."
+            "why": "Quella è l’intera rata con il TAN 12%: la domanda chiede quanto in più rispetto alla rata senza interessi."
           },
           {
             "text": "3,31 € al mese",
@@ -14546,17 +15436,20 @@ export const LESSONS = {
           {
             "text": "6,6 € al mese",
             "right": false,
-            "why": "53,31 − 50 = 3,31 €."
+            "why": "La differenza è più piccola di così: sottrai la rata a tasso zero da quella con il TAN."
           },
           {
             "text": "0 €",
             "right": false,
-            "why": "53,31 − 50 = 3,31 €."
+            "why": "Con il TAN 12% la rata non è uguale a quella senza interessi: il credito costa qualcosa ogni mese."
           }
         ],
+        "code": "C08-L03-Q3",
+        "each": true,
         "explain": "Guardare solo la rata («poco al mese») e non il totale; oppure sommare tanti acquisti a rate fino a non avere più margine nel budget mensile.",
         "variants": [
           {
+            "code": "C08-L03-RA",
             "type": "scelta",
             "mentor": "360 € in 12 rate a tasso zero: rata?",
             "table": null,
@@ -14564,24 +15457,25 @@ export const LESSONS = {
               {
                 "text": "36 €",
                 "right": false,
-                "why": "360 ÷ 12 = 30 €."
+                "why": "Hai diviso per 10 invece che per 12: le rate sono dodici."
               },
               {
                 "text": "12 €",
                 "right": false,
-                "why": "360 ÷ 12 = 30 €."
+                "why": "12 è il numero delle rate, non l’importo: il prezzo va diviso per le rate."
               },
               {
                 "text": "360 €",
                 "right": false,
-                "why": "360 ÷ 12 = 30 €."
+                "why": "È il prezzo totale: la rata è una parte, perché si paga in 12 volte."
               },
               {
                 "text": "30 €",
                 "right": true
               }
             ],
-            "explain": "Guardare solo la rata («poco al mese») e non il totale; oppure sommare tanti acquisti a rate fino a non avere più margine nel budget mensile."
+            "explain": "Guardare solo la rata («poco al mese») e non il totale; oppure sommare tanti acquisti a rate fino a non avere più margine nel budget mensile.",
+            "each": true
           }
         ]
       },
@@ -14598,9 +15492,11 @@ export const LESSONS = {
           "Dividi il costo del credito per il prezzo"
         ],
         "why": "Prima il totale pagato (rata × numero di rate), poi il costo del credito (totale meno prezzo), infine la percentuale (costo del credito ÷ prezzo). Nella lezione: 639,71 − 600 = 39,71 €; 39,71 ÷ 600 = 6,6%.",
+        "code": "C08-L03-Q4",
         "explain": "Con rate costanti mensili, la rata si calcola con la formula rata = capitale × i ÷ (1 − (1 + i)^−n), dove i è il tasso mensile (TAN ÷ 12) e n il numero di rate.",
         "variants": [
           {
+            "code": "C08-L03-RB",
             "type": "scelta",
             "mentor": "Totale a rate 400 € su un prezzo di 360 €: costo del credito e percentuale?",
             "table": null,
@@ -14608,12 +15504,12 @@ export const LESSONS = {
               {
                 "text": "40 €, 1,1%",
                 "right": false,
-                "why": "40 ÷ 360 = 11,1%."
+                "why": "Con quel numero la percentuale non torna: dividi il costo del credito per il prezzo di 360 € e controlla la virgola."
               },
               {
                 "text": "400 €, 11,1%",
                 "right": false,
-                "why": "40 ÷ 360 = 11,1%."
+                "why": "400 € è il totale a rate, non il costo del credito: il costo è solo ciò che paghi in più."
               },
               {
                 "text": "40 €, 11,1%",
@@ -14622,10 +15518,11 @@ export const LESSONS = {
               {
                 "text": "4 €, 1,1%",
                 "right": false,
-                "why": "40 ÷ 360 = 11,1%."
+                "why": "Il costo del credito è più grande di così: guarda quanto paghi in più rispetto ai 360 €."
               }
             ],
-            "explain": "Il costo del credito è rata × n − prezzo. Pagare a rate toglie flessibilità: le rate sono impegni fissi per mesi."
+            "explain": "Il costo del credito è rata × n − prezzo. Pagare a rate toglie flessibilità: le rate sono impegni fissi per mesi.",
+            "each": true
           }
         ]
       },
@@ -14640,12 +15537,12 @@ export const LESSONS = {
           {
             "text": "Totale circa 1.396,42 €; costo circa 1.396,42 €",
             "right": false,
-            "why": "Circa 1.396,42 € in totale; costo circa 196,42 €, cioè il 16,4% del prezzo."
+            "why": "Il totale è una cosa, il costo un’altra: nel costo non vanno i 1.200 € del prezzo, solo gli interessi in più."
           },
           {
             "text": "Totale circa 1.258,18 €; costo circa 58,18 €, cioè 4,8%",
             "right": false,
-            "why": "Circa 1.396,42 € in totale; costo circa 196,42 €, cioè il 16,4% del prezzo."
+            "why": "58,18 € è una rata, non il costo del credito: le rate da pagare sono 24, non una."
           },
           {
             "text": "Totale circa 1.396,42 €; costo circa 196,42 €, cioè 16,4% del prezzo",
@@ -14654,12 +15551,15 @@ export const LESSONS = {
           {
             "text": "Totale 1.200 €; costo 0 €",
             "right": false,
-            "why": "Circa 1.396,42 € in totale; costo circa 196,42 €, cioè il 16,4% del prezzo."
+            "why": "Con il TAN 15% a rate non paghi solo 1.200 €: gli interessi si sommano e il costo non è zero."
           }
         ],
+        "code": "C08-L03-Q5",
+        "each": true,
         "explain": "Il costo del credito è rata × n − prezzo. Pagare a rate toglie flessibilità: le rate sono impegni fissi per mesi.",
         "variants": [
           {
+            "code": "C08-L03-RC",
             "type": "scelta",
             "mentor": "Perché confrontare prezzo a rate e a vista?",
             "table": null,
@@ -14667,12 +15567,12 @@ export const LESSONS = {
               {
                 "text": "Perché sono sempre uguali",
                 "right": false,
-                "why": "La differenza è il costo del credito."
+                "why": "Non sono per forza uguali: a rate si può pagare di più, ed è proprio quello che vuoi scoprire."
               },
               {
                 "text": "Perché la rata non conta",
                 "right": false,
-                "why": "La differenza è il costo del credito."
+                "why": "La rata conta eccome: sommate tutte danno il totale da confrontare con il prezzo a vista."
               },
               {
                 "text": "Per vedere quanto costa davvero il credito",
@@ -14681,10 +15581,11 @@ export const LESSONS = {
               {
                 "text": "Perché a rate costa meno",
                 "right": false,
-                "why": "La differenza è il costo del credito."
+                "why": "Non è detto che a rate costi meno: con interessi e spese spesso costa più di pagare subito."
               }
             ],
-            "explain": "Il costo del credito è rata × n − prezzo. Pagare a rate toglie flessibilità: le rate sono impegni fissi per mesi."
+            "explain": "Il costo del credito è rata × n − prezzo. Pagare a rate toglie flessibilità: le rate sono impegni fissi per mesi.",
+            "each": true
           }
         ]
       },
@@ -14703,19 +15604,21 @@ export const LESSONS = {
           {
             "text": "Lo compro subito a rate, se la rata mi sembra comoda",
             "right": false,
-            "why": "Risparmiare per 12 mesi evita gli interessi, se il telefono attuale funziona. Se serve subito, un piano con meno interessi e un fondo intatto è meglio della rata più comoda."
+            "why": "Una rata comoda non dice quanto costa il credito in più: sul totale a rate pesano gli interessi."
           },
           {
             "text": "Lo compro a rate e smetto di mettere da parte i 50 € al mese",
             "right": false,
-            "why": "Risparmiare per 12 mesi evita gli interessi, se il telefono attuale funziona. Se serve subito, un piano con meno interessi e un fondo intatto è meglio della rata più comoda."
+            "why": "Se smetti di mettere da parte i 50 € resti senza fondo: al primo imprevisto ti servirebbe un altro debito."
           },
           {
             "text": "Lo compro a rate e uso i 50 € al mese per altre spese",
             "right": false,
-            "why": "Risparmiare per 12 mesi evita gli interessi, se il telefono attuale funziona. Se serve subito, un piano con meno interessi e un fondo intatto è meglio della rata più comoda."
+            "why": "Se i 50 € vanno in altre spese, alla rata si aggiunge il costo del credito e non hai messo niente da parte."
           }
         ],
+        "code": "C08-L03-Q6",
+        "each": true,
         "explain": "Pagare a rate toglie flessibilità: le rate sono impegni fissi per mesi. Guardare solo la rata («poco al mese») e non il totale; oppure sommare tanti acquisti a rate fino a non avere più margine nel budget mensile."
       },
       {
@@ -14733,19 +15636,21 @@ export const LESSONS = {
           {
             "text": "180 €",
             "right": false,
-            "why": "1.000 × 1,5% = 15 €."
+            "why": "Sono gli interessi di un anno intero, non del primo mese."
           },
           {
             "text": "1,50 €",
             "right": false,
-            "why": "1.000 × 1,5% = 15 €."
+            "why": "1,5 è la percentuale al mese, non i soldi: va applicata al debito di 1.000 €."
           },
           {
             "text": "150 €",
             "right": false,
-            "why": "1.000 × 1,5% = 15 €."
+            "why": "La virgola è andata un posto più in là: il tasso di un mese è una frazione piccola del 18% annuo."
           }
         ],
+        "code": "C08-L03-Q7",
+        "each": true,
         "explain": "Pagare a rate toglie flessibilità: le rate sono impegni fissi per mesi. Guardare solo la rata («poco al mese») e non il totale; oppure sommare tanti acquisti a rate fino a non avere più margine nel budget mensile."
       }
     ],
@@ -14776,23 +15681,25 @@ export const LESSONS = {
           {
             "text": "Gli interessi costruiscono patrimonio; la quota capitale è costo vero",
             "right": false,
-            "why": "Gli interessi sono costo vero; la quota capitale riduce il debito e costruisce patrimonio."
+            "why": "Sono scambiati: ripensa a quale parte della rata va alla banca come costo e quale riduce il debito."
           },
           {
             "text": "Interessi e capitale sono entrambi costo vero",
             "right": false,
-            "why": "Gli interessi sono costo vero; la quota capitale riduce il debito e costruisce patrimonio."
+            "why": "Solo una parte della rata sparisce come costo: l’altra riduce il debito che hai con la banca."
           },
           {
             "text": "Interessi e capitale costruiscono entrambi patrimonio",
             "right": false,
-            "why": "Gli interessi sono costo vero; la quota capitale riduce il debito e costruisce patrimonio."
+            "why": "Non tutta la rata costruisce patrimonio: una parte paga il prestito e basta, senza far crescere quello che possiedi."
           },
           {
             "text": "Gli interessi sono costo vero; il capitale costruisce patrimonio",
             "right": true
           }
         ],
+        "code": "C08-L04-Q1",
+        "each": true,
         "theory": "Comprare casa non è sempre più conveniente che affittare, e affittare non è «buttare i soldi». Si confrontano i costi veri di ogni anno, comprese le spese che non si vedono nella rata.",
         "explain": "Chi compra paga la rata del mutuo, ma solo una parte della rata è costo vero: gli interessi; la parte restante è capitale che riduce il debito e diventa patrimonio."
       },
@@ -14811,19 +15718,21 @@ export const LESSONS = {
           {
             "text": "7.200 €",
             "right": false,
-            "why": "600 × 12 × 10 = 72.000 €."
+            "why": "Sono i soldi di un solo anno: qui ne passano dieci."
           },
           {
             "text": "60.000 €",
             "right": false,
-            "why": "600 × 12 × 10 = 72.000 €."
+            "why": "Hai moltiplicato 600 per 100: in dieci anni i mesi sono più di così."
           },
           {
             "text": "86.400 €",
             "right": false,
-            "why": "600 × 12 × 10 = 72.000 €."
+            "why": "Hai moltiplicato per 12 due volte: i mesi vanno contati una volta sola, poi si moltiplica per gli anni."
           }
         ],
+        "code": "C08-L04-Q2",
+        "each": true,
         "explain": "Confrontare solo la rata e l’affitto: la rata include capitale, che non è un costo perso, mentre si dimenticano manutenzione, imposte e anticipo."
       },
       {
@@ -14837,12 +15746,12 @@ export const LESSONS = {
           {
             "text": "9.011,28 € l’anno; supera l’affitto di 7.200 €",
             "right": false,
-            "why": "750,94 × 12 = 9.011,28; 9.011,28 − 7.200 = 1.811,28 €."
+            "why": "L’affitto annuo è la cifra da confrontare, non quella di cui la rata lo supera: va sottratto."
           },
           {
             "text": "750,94 € l’anno; supera l’affitto di 150,94 €",
             "right": false,
-            "why": "750,94 × 12 = 9.011,28; 9.011,28 − 7.200 = 1.811,28 €."
+            "why": "750,94 € è la rata di un mese, non di un anno: i mesi in un anno sono dodici."
           },
           {
             "text": "9.011,28 € l’anno; supera l’affitto di 1.811,28 €",
@@ -14851,12 +15760,15 @@ export const LESSONS = {
           {
             "text": "9.011,28 € l’anno; supera l’affitto di 2.011,28 €",
             "right": false,
-            "why": "750,94 × 12 = 9.011,28; 9.011,28 − 7.200 = 1.811,28 €."
+            "why": "La differenza con l’affitto non torna: rifai la sottrazione con cura, cifra per cifra."
           }
         ],
+        "code": "C08-L04-Q3",
+        "each": true,
         "explain": "La scelta dipende da quanto tempo si resta, dal prezzo della casa e dell’affitto, dai tassi e dalla stabilità del lavoro.",
         "variants": [
           {
+            "code": "C08-L04-RA",
             "type": "scelta",
             "mentor": "Affitto 500 € al mese: quanto in 5 anni?",
             "table": null,
@@ -14868,20 +15780,21 @@ export const LESSONS = {
               {
                 "text": "6.000 €",
                 "right": false,
-                "why": "500 × 12 × 5 = 30.000 €."
+                "why": "Sono i soldi di un solo anno: qui ne passano cinque."
               },
               {
                 "text": "25.000 €",
                 "right": false,
-                "why": "500 × 12 × 5 = 30.000 €."
+                "why": "Hai contato 50 mesi: in cinque anni sono di più."
               },
               {
                 "text": "3.000 €",
                 "right": false,
-                "why": "500 × 12 × 5 = 30.000 €."
+                "why": "Sono sei mesi di affitto: qui ne servono molti di più."
               }
             ],
-            "explain": "La scelta dipende da quanto tempo si resta, dal prezzo della casa e dell’affitto, dai tassi e dalla stabilità del lavoro."
+            "explain": "La scelta dipende da quanto tempo si resta, dal prezzo della casa e dell’affitto, dai tassi e dalla stabilità del lavoro.",
+            "each": true
           }
         ]
       },
@@ -14896,17 +15809,17 @@ export const LESSONS = {
           {
             "text": "7.189 €, molto meno dell’affitto; con il costo opportunità 6.189 €",
             "right": false,
-            "why": "5.189 + 2.000 = 7.189 €, quasi come l’affitto di 7.200 €; + 1.000 di costo opportunità = 8.189 €, più dell’affitto."
+            "why": "Il costo opportunità è un costo in più, non uno sconto: il totale non può calare quando lo conti."
           },
           {
             "text": "5.189 €, molto meno dell’affitto; con il costo opportunità 6.189 €",
             "right": false,
-            "why": "5.189 + 2.000 = 7.189 €, quasi come l’affitto di 7.200 €; + 1.000 di costo opportunità = 8.189 €, più dell’affitto."
+            "why": "Manca la manutenzione: è un costo vero del primo anno insieme agli interessi, e il costo opportunità si somma."
           },
           {
             "text": "9.189 €, più dell’affitto; con il costo opportunità 10.189 €",
             "right": false,
-            "why": "5.189 + 2.000 = 7.189 €, quasi come l’affitto di 7.200 €; + 1.000 di costo opportunità = 8.189 €, più dell’affitto."
+            "why": "Il totale è troppo alto: ricontrolla di aver sommato solo interessi e manutenzione, senza altre voci."
           },
           {
             "text": "7.189 €, quasi come l’affitto; con il costo opportunità 8.189 €",
@@ -14944,9 +15857,12 @@ export const LESSONS = {
           ],
           "ask": "Costo vero e confronto con l’affitto?"
         },
+        "code": "C08-L04-Q4",
+        "each": true,
         "explain": "Il costo vero di un anno di casa di proprietà è grosso modo interessi più spese (manutenzione, assicurazione, tasse) più il costo opportunità dell’anticipo, cioè quello che l’anticipo avrebbe potuto rendere altrove.",
         "variants": [
           {
+            "code": "C08-L04-RB",
             "type": "scelta",
             "mentor": "Rata 600 € al mese contro affitto annuo di 5.400 €: differenza annua?",
             "table": null,
@@ -14958,20 +15874,21 @@ export const LESSONS = {
               {
                 "text": "1.800 € in meno la rata",
                 "right": false,
-                "why": "7.200 − 5.400 = 1.800 €."
+                "why": "Il segno non torna: confronta l’importo annuo della rata con quello dell’affitto e guarda chi è più alto."
               },
               {
                 "text": "600 € in più",
                 "right": false,
-                "why": "7.200 − 5.400 = 1.800 €."
+                "why": "600 € è la rata di un mese: il confronto va fatto sull’intero anno, con la rata moltiplicata per 12."
               },
               {
                 "text": "Nessuna",
                 "right": false,
-                "why": "7.200 − 5.400 = 1.800 €."
+                "why": "Le due cifre annue non coincidono: rata e affitto non costano uguale, quindi una differenza c’è."
               }
             ],
-            "explain": "Confrontare solo la rata e l’affitto: la rata include capitale, che non è un costo perso, mentre si dimenticano manutenzione, imposte e anticipo."
+            "explain": "Confrontare solo la rata e l’affitto: la rata include capitale, che non è un costo perso, mentre si dimenticano manutenzione, imposte e anticipo.",
+            "each": true
           }
         ]
       },
@@ -15005,9 +15922,11 @@ export const LESSONS = {
           }
         ],
         "why": "Interessi, manutenzione e costo opportunità dell’anticipo sono costo vero. La quota capitale riduce il debito e costruisce patrimonio.",
+        "code": "C08-L04-Q5",
         "explain": "Chi affitta paga il canone: non costruisce un patrimonio ma ha flessibilità (si può cambiare città o casa) e pochi costi extra.",
         "variants": [
           {
+            "code": "C08-L04-RC",
             "type": "scelta",
             "mentor": "Perché affittare non è «buttare i soldi»?",
             "table": null,
@@ -15015,7 +15934,7 @@ export const LESSONS = {
               {
                 "text": "Perché l’affitto diventa proprietà",
                 "right": false,
-                "why": "Il costo dell’affitto compra l’uso e la flessibilità."
+                "why": "Pagando l’affitto non diventi proprietario di niente: quindi non è questo il motivo."
               },
               {
                 "text": "Si paga un servizio e si mantiene flessibilità",
@@ -15024,15 +15943,16 @@ export const LESSONS = {
               {
                 "text": "Perché non ha alcun costo",
                 "right": false,
-                "why": "Il costo dell’affitto compra l’uso e la flessibilità."
+                "why": "L’affitto un costo ce l’ha eccome: ogni mese esce dal conto."
               },
               {
                 "text": "Perché è sempre più conveniente",
                 "right": false,
-                "why": "Il costo dell’affitto compra l’uso e la flessibilità."
+                "why": "Non è sempre più conveniente: dipende da quanto resti, dall’anticipo e dal confronto con la rata."
               }
             ],
-            "explain": "Chi affitta paga il canone: non costruisce un patrimonio ma ha flessibilità (si può cambiare città o casa) e pochi costi extra."
+            "explain": "Chi affitta paga il canone: non costruisce un patrimonio ma ha flessibilità (si può cambiare città o casa) e pochi costi extra.",
+            "each": true
           }
         ]
       },
@@ -15051,19 +15971,21 @@ export const LESSONS = {
           {
             "text": "Compro subito, così smetto di pagare l’affitto",
             "right": false,
-            "why": "In genere conviene l’affitto. Comprare vincola e ha costi iniziali; senza stabilità e anticipo il rischio aumenta. Si rivaluta quando lavoro e anticipo sono più stabili."
+            "why": "Comprare subito ti lega a una città dove non sai se resti, con poco anticipo: smettere di pagare l’affitto non basta."
           },
           {
             "text": "Compro con un mutuo al 100%, così non serve anticipo",
             "right": false,
-            "why": "In genere conviene l’affitto. Comprare vincola e ha costi iniziali; senza stabilità e anticipo il rischio aumenta. Si rivaluta quando lavoro e anticipo sono più stabili."
+            "why": "Un mutuo al 100% porta una rata alta e molto rischio: se la tua vita cambia, resti con un debito pesante."
           },
           {
             "text": "Compro usando un anticipo preso a prestito",
             "right": false,
-            "why": "In genere conviene l’affitto. Comprare vincola e ha costi iniziali; senza stabilità e anticipo il rischio aumenta. Si rivaluta quando lavoro e anticipo sono più stabili."
+            "why": "Prendere a prestito l’anticipo mette un debito sopra l’altro: due rate e nessun margine se qualcosa va storto."
           }
         ],
+        "code": "C08-L04-Q6",
+        "each": true,
         "explain": "Ci sono anche costi iniziali (imposte, notaio, eventuale agenzia) e vincoli (comprare riduce la flessibilità)."
       },
       {
@@ -15077,12 +15999,12 @@ export const LESSONS = {
           {
             "text": "Circa 1.396,42 €",
             "right": false,
-            "why": "1.396,42 − 1.200 = 196,42 €."
+            "why": "Quello è il totale che si restituisce: il costo del credito è solo la parte che supera i 1.200 €."
           },
           {
             "text": "Circa 58,18 €",
             "right": false,
-            "why": "1.396,42 − 1.200 = 196,42 €."
+            "why": "58,18 € è la rata di un mese: il costo si vede sull’intero periodo, sommando tutte le rate."
           },
           {
             "text": "Circa 196,42 €",
@@ -15091,9 +16013,11 @@ export const LESSONS = {
           {
             "text": "Circa 15 €",
             "right": false,
-            "why": "1.396,42 − 1.200 = 196,42 €."
+            "why": "15 è il TAN in percentuale: il costo in euro si trova dalle rate pagate in più del prezzo."
           }
         ],
+        "code": "C08-L04-Q7",
+        "each": true,
         "explain": "Confrontare solo la rata e l’affitto: la rata include capitale, che non è un costo perso, mentre si dimenticano manutenzione, imposte e anticipo."
       }
     ],
@@ -15124,23 +16048,25 @@ export const LESSONS = {
           {
             "text": "Nel fisso la rata segue un indice; nel variabile non cambia",
             "right": false,
-            "why": "Nel fisso la rata non cambia; nel variabile segue un indice e può salire o scendere."
+            "why": "Hai scambiato i due: ripensa a quale dei due ha una rata che si muove con un indice di mercato."
           },
           {
             "text": "Il fisso dura meno anni; il variabile dura più a lungo",
             "right": false,
-            "why": "Nel fisso la rata non cambia; nel variabile segue un indice e può salire o scendere."
+            "why": "La durata si sceglie in ogni caso: la differenza sta in cosa succede alla rata col passare del tempo."
           },
           {
             "text": "Nessuna: cambia solo il nome del contratto",
             "right": false,
-            "why": "Nel fisso la rata non cambia; nel variabile segue un indice e può salire o scendere."
+            "why": "Il nome indica come si comporta la rata: non è solo etichetta, cambia quanto paghi nel tempo."
           },
           {
             "text": "Nel fisso la rata non cambia; nel variabile segue un indice",
             "right": true
           }
         ],
+        "code": "C08-L05-Q1",
+        "each": true,
         "theory": "Un mutuo è un prestito a lungo termine per comprare casa, restituito con rate costanti. All’inizio la rata è fatta soprattutto di interessi: il debito scende lentamente, e la durata e il tasso cambiano il costo totale di decine di migliaia di euro.",
         "explain": "Nell’ammortamento alla francese la rata è costante e ogni mese si divide in interessi (tasso mensile × debito residuo) e capitale (il resto)."
       },
@@ -15157,6 +16083,7 @@ export const LESSONS = {
           "Togli gli interessi dalla rata"
         ],
         "why": "Prima gli interessi del mese: 150.000 × 0,035 ÷ 12 = 437,50 €. Poi la quota capitale: 750,94 − 437,50 = 313,44 €.",
+        "code": "C08-L05-Q2",
         "explain": "Man mano che il debito scende, gli interessi calano e la quota capitale cresce. Il tasso può essere fisso (la rata non cambia per tutta la durata) o variabile (segue un indice di mercato e la rata può salire o scendere)."
       },
       {
@@ -15174,22 +16101,25 @@ export const LESSONS = {
           {
             "text": "Circa 225.280 € in totale; interessi circa 150.000 €",
             "right": false,
-            "why": "Circa 225.280 € in totale, interessi circa 75.280 €, cioè il 50% del capitale prestato."
+            "why": "150.000 € è il capitale prestato, non gli interessi: gli interessi sono quello che paghi in più."
           },
           {
             "text": "150.000 € in totale; interessi 0 €",
             "right": false,
-            "why": "Circa 225.280 € in totale, interessi circa 75.280 €, cioè il 50% del capitale prestato."
+            "why": "Se restituissi solo 150.000 € non pagheresti interessi: ma 300 rate da 750,94 € sommano di più."
           },
           {
             "text": "Circa 225.280 € in totale; interessi circa 7.528 €",
             "right": false,
-            "why": "Circa 225.280 € in totale, interessi circa 75.280 €, cioè il 50% del capitale prestato."
+            "why": "Hai spostato la virgola degli interessi: sono più grandi di così, ricalcola il totale meno il capitale."
           }
         ],
+        "code": "C08-L05-Q3",
+        "each": true,
         "explain": "Concentrarsi solo sulla rata e non sul costo totale; oppure pensare che dopo molti anni il debito sia quasi finito, quando i primi anni rimborsano poco capitale.",
         "variants": [
           {
+            "code": "C08-L05-RA",
             "type": "scelta",
             "mentor": "Mutuo 100.000 € al 3%: interessi del primo mese?",
             "table": null,
@@ -15197,24 +16127,25 @@ export const LESSONS = {
               {
                 "text": "3.000 €",
                 "right": false,
-                "why": "100.000 × 0,03 ÷ 12 = 250 €."
+                "why": "Sono gli interessi di un anno intero: il primo mese è un dodicesimo."
               },
               {
                 "text": "300 €",
                 "right": false,
-                "why": "100.000 × 0,03 ÷ 12 = 250 €."
+                "why": "Hai diviso per 10 invece che per 12: i mesi sono dodici."
               },
               {
                 "text": "25 €",
                 "right": false,
-                "why": "100.000 × 0,03 ÷ 12 = 250 €."
+                "why": "Hai preso lo 0,3% invece del 3% prima di dividere per 12."
               },
               {
                 "text": "250 €",
                 "right": true
               }
             ],
-            "explain": "Concentrarsi solo sulla rata e non sul costo totale; oppure pensare che dopo molti anni il debito sia quasi finito, quando i primi anni rimborsano poco capitale."
+            "explain": "Concentrarsi solo sulla rata e non sul costo totale; oppure pensare che dopo molti anni il debito sia quasi finito, quando i primi anni rimborsano poco capitale.",
+            "each": true
           }
         ]
       },
@@ -15229,12 +16160,12 @@ export const LESSONS = {
           {
             "text": "La rata scende di circa 119 €; gli interessi salgono di 16.495 €",
             "right": false,
-            "why": "869,94 − 750,94 = 119; 75.280,61 − 58.785,50 ≈ 16.495 €."
+            "why": "Controlla le due rate: quella a 20 anni è maggiore o minore? E poi guarda gli interessi totali."
           },
           {
             "text": "La rata cresce di 869,94 €; gli interessi scendono di 58.785 €",
             "right": false,
-            "why": "869,94 − 750,94 = 119; 75.280,61 − 58.785,50 ≈ 16.495 €."
+            "why": "869,94 € è la rata nuova, non l’aumento: l’aumento è la differenza fra le due rate."
           },
           {
             "text": "La rata cresce di circa 119 €; gli interessi scendono di circa 16.495 €",
@@ -15243,12 +16174,15 @@ export const LESSONS = {
           {
             "text": "La rata cresce di circa 119 €; gli interessi scendono di 75.280 €",
             "right": false,
-            "why": "869,94 − 750,94 = 119; 75.280,61 − 58.785,50 ≈ 16.495 €."
+            "why": "75.280 € sono gli interessi totali a 25 anni, non il risparmio: va tolto quello che paghi in 20 anni."
           }
         ],
+        "code": "C08-L05-Q4",
+        "each": true,
         "explain": "Un mutuo richiede un reddito stabile e un anticipo (di solito una quota del prezzo); i minorenni non possono stipularlo.",
         "variants": [
           {
+            "code": "C08-L05-RB",
             "type": "scelta",
             "mentor": "Rata 500 € per 240 mesi: totale restituito?",
             "table": null,
@@ -15260,20 +16194,21 @@ export const LESSONS = {
               {
                 "text": "100.000 €",
                 "right": false,
-                "why": "500 × 240 = 120.000 €."
+                "why": "Quella cifra non viene da 500 per 240: ricontrolla la moltiplicazione."
               },
               {
                 "text": "12.000 €",
                 "right": false,
-                "why": "500 × 240 = 120.000 €."
+                "why": "12.000 sono 500 € per 24 mesi: ne servono 240."
               },
               {
                 "text": "60.000 €",
                 "right": false,
-                "why": "500 × 240 = 120.000 €."
+                "why": "Sono 500 € per 120 mesi, cioè dieci anni: qui i mesi sono 240."
               }
             ],
-            "explain": "Concentrarsi solo sulla rata e non sul costo totale; oppure pensare che dopo molti anni il debito sia quasi finito, quando i primi anni rimborsano poco capitale."
+            "explain": "Concentrarsi solo sulla rata e non sul costo totale; oppure pensare che dopo molti anni il debito sia quasi finito, quando i primi anni rimborsano poco capitale.",
+            "each": true
           }
         ]
       },
@@ -15288,7 +16223,7 @@ export const LESSONS = {
           {
             "text": "30%",
             "right": false,
-            "why": "105.043 ÷ 150.000 = 70%."
+            "why": "Controlla quale parte stai calcolando: quella già pagata o quella che resta ancora da restituire."
           },
           {
             "text": "70%",
@@ -15297,17 +16232,20 @@ export const LESSONS = {
           {
             "text": "50%",
             "right": false,
-            "why": "105.043 ÷ 150.000 = 70%."
+            "why": "Il 50% sarebbe la metà del prestito: il debito residuo si confronta con 150.000 €, ricalcola la divisione."
           },
           {
             "text": "105%",
             "right": false,
-            "why": "105.043 ÷ 150.000 = 70%."
+            "why": "Hai diviso per 100.000 invece che per 150.000: il prestito iniziale è un’altra cifra."
           }
         ],
+        "code": "C08-L05-Q5",
+        "each": true,
         "explain": "Concentrarsi solo sulla rata e non sul costo totale; oppure pensare che dopo molti anni il debito sia quasi finito, quando i primi anni rimborsano poco capitale.",
         "variants": [
           {
+            "code": "C08-L05-RC",
             "type": "scelta",
             "mentor": "Perché all’inizio la rata è soprattutto interessi?",
             "table": null,
@@ -15315,7 +16253,7 @@ export const LESSONS = {
               {
                 "text": "Perché il capitale si paga per primo",
                 "right": false,
-                "why": "Gli interessi si calcolano sul debito residuo."
+                "why": "Il capitale non viene pagato per primo: la rata è divisa in modo diverso."
               },
               {
                 "text": "Perché il debito residuo è ancora alto",
@@ -15324,15 +16262,16 @@ export const LESSONS = {
               {
                 "text": "Perché la banca cambia il tasso",
                 "right": false,
-                "why": "Gli interessi si calcolano sul debito residuo."
+                "why": "La banca non cambia il tasso per questo: succede anche a tasso fisso, per come si calcolano gli interessi."
               },
               {
                 "text": "Perché gli interessi sono fissi",
                 "right": false,
-                "why": "Gli interessi si calcolano sul debito residuo."
+                "why": "Gli interessi non restano uguali per tutta la durata: cambiano al cambiare del debito."
               }
             ],
-            "explain": "Concentrarsi solo sulla rata e non sul costo totale; oppure pensare che dopo molti anni il debito sia quasi finito, quando i primi anni rimborsano poco capitale."
+            "explain": "Concentrarsi solo sulla rata e non sul costo totale; oppure pensare che dopo molti anni il debito sia quasi finito, quando i primi anni rimborsano poco capitale.",
+            "each": true
           }
         ]
       },
@@ -15347,7 +16286,7 @@ export const LESSONS = {
           {
             "text": "20 anni, anche oltre il budget",
             "right": false,
-            "why": "La rata va tenuta nel budget; i vantaggi della durata breve non valgono la perdita del fondo. Se il reddito cresce, si può valutare l’estinzione anticipata."
+            "why": "La rata più alta ti fa uscire dal budget: gli interessi risparmiati non compensano una rata che non reggi."
           },
           {
             "text": "25 anni, restando nel budget di 800 €",
@@ -15356,14 +16295,16 @@ export const LESSONS = {
           {
             "text": "20 anni, togliendo il fondo di emergenza",
             "right": false,
-            "why": "La rata va tenuta nel budget; i vantaggi della durata breve non valgono la perdita del fondo. Se il reddito cresce, si può valutare l’estinzione anticipata."
+            "why": "Il fondo di emergenza serve per gli imprevisti: toglierlo per pagare una rata più alta ti lascia senza rete."
           },
           {
             "text": "40 anni, con la rata più bassa possibile",
             "right": false,
-            "why": "La rata va tenuta nel budget; i vantaggi della durata breve non valgono la perdita del fondo. Se il reddito cresce, si può valutare l’estinzione anticipata."
+            "why": "Allungare a 40 anni abbassa la rata ma fa pagare molti più interessi, e il budget non lo chiedeva."
           }
         ],
+        "code": "C08-L05-Q6",
+        "each": true,
         "explain": "Il tasso può essere fisso (la rata non cambia per tutta la durata) o variabile (segue un indice di mercato e la rata può salire o scendere)."
       },
       {
@@ -15377,23 +16318,25 @@ export const LESSONS = {
           {
             "text": "750,94 €",
             "right": false,
-            "why": "750,94 × 12 = 9.011,28 €."
+            "why": "È la rata di un solo mese: l’anno ha dodici rate."
           },
           {
             "text": "7.200 €",
             "right": false,
-            "why": "750,94 × 12 = 9.011,28 €."
+            "why": "7.200 € è l’affitto annuo della lezione, non la rata: va calcolata con 750,94 × mesi."
           },
           {
             "text": "8.000 €",
             "right": false,
-            "why": "750,94 × 12 = 9.011,28 €."
+            "why": "8.000 non esce da 750,94 × 12: rifai la moltiplicazione con calma."
           },
           {
             "text": "9.011,28 €",
             "right": true
           }
         ],
+        "code": "C08-L05-Q7",
+        "each": true,
         "explain": "Concentrarsi solo sulla rata e non sul costo totale; oppure pensare che dopo molti anni il debito sia quasi finito, quando i primi anni rimborsano poco capitale."
       }
     ],
@@ -15427,12 +16370,12 @@ export const LESSONS = {
           {
             "text": "Quanta parte del valore della casa è coperta da ipoteca",
             "right": false,
-            "why": "Quanta parte del reddito netto mensile è assorbita dalla rata del mutuo."
+            "why": "Quel rapporto riguarda il valore della casa e l’ipoteca: qui si parla del reddito."
           },
           {
             "text": "Il tasso di interesse applicato al mutuo ogni mese",
             "right": false,
-            "why": "Quanta parte del reddito netto mensile è assorbita dalla rata del mutuo."
+            "why": "Il tasso è un’altra voce del mutuo: questo rapporto mette in relazione la rata con quanto guadagni."
           },
           {
             "text": "Quanta parte del reddito netto mensile va nella rata",
@@ -15441,9 +16384,11 @@ export const LESSONS = {
           {
             "text": "Quanti anni servono per ripagare tutto il mutuo",
             "right": false,
-            "why": "Quanta parte del reddito netto mensile è assorbita dalla rata del mutuo."
+            "why": "Gli anni sono la durata: il rapporto confronta due cifre mensili, non un numero di anni."
           }
         ],
+        "code": "C08-L06-Q1",
+        "each": true,
         "theory": "Un mutuo è sostenibile se la rata resta pagabile anche quando le cose vanno peggio: tassi che salgono, reddito che cala, spese impreviste. Si misura il peso della rata sul reddito e si prova uno scenario sfavorevole prima di firmare.",
         "explain": "Più alto è il rapporto, più un imprevisto fa male. Un anticipo più alto riduce il debito e quindi la rata."
       },
@@ -15458,17 +16403,17 @@ export const LESSONS = {
           {
             "text": "3,0%",
             "right": false,
-            "why": "750,94 ÷ 2.500 = 30,0%."
+            "why": "Hai spostato la virgola: la rata pesa molto più del 3% su quel reddito."
           },
           {
             "text": "33,3%",
             "right": false,
-            "why": "750,94 ÷ 2.500 = 30,0%."
+            "why": "Hai arrotondato troppo: dividi proprio 750,94 per 2.500 e guarda la prima cifra decimale."
           },
           {
             "text": "300%",
             "right": false,
-            "why": "750,94 ÷ 2.500 = 30,0%."
+            "why": "300% vorrebbe dire una rata tripla del reddito: la rata è una piccola parte dello stipendio."
           },
           {
             "text": "30,0%",
@@ -15493,6 +16438,8 @@ export const LESSONS = {
           ],
           "ask": "Che percentuale?"
         },
+        "code": "C08-L06-Q2",
+        "each": true,
         "explain": "Con un tasso variabile la rata può salire: si simula uno scenario con tasso più alto e si verifica se il budget regge ancora."
       },
       {
@@ -15510,22 +16457,25 @@ export const LESSONS = {
           {
             "text": "30,0%",
             "right": false,
-            "why": "876,89 ÷ 2.500 = 35,1%."
+            "why": "Quella è la percentuale con la rata di prima: la rata è salita, quindi anche il peso sul reddito."
           },
           {
             "text": "50,1%",
             "right": false,
-            "why": "876,89 ÷ 2.500 = 35,1%."
+            "why": "La rata è molto meno della metà del reddito: ricontrolla la divisione."
           },
           {
             "text": "3,5%",
             "right": false,
-            "why": "876,89 ÷ 2.500 = 35,1%."
+            "why": "Hai spostato la virgola: la rata pesa più del 3,5% su 2.500 €."
           }
         ],
+        "code": "C08-L06-Q3",
+        "each": true,
         "explain": "Calcolare la rata solo con il tasso di oggi e al massimo del budget, senza margine; oppure usare il fondo di emergenza per aumentare l’anticipo.",
         "variants": [
           {
+            "code": "C08-L06-RA",
             "type": "scelta",
             "mentor": "Rata 600 € e reddito netto 2.000 €: quale percentuale?",
             "table": {
@@ -15550,12 +16500,12 @@ export const LESSONS = {
               {
                 "text": "3%",
                 "right": false,
-                "why": "600 ÷ 2.000 = 30%."
+                "why": "Hai spostato la virgola: 600 su 2.000 pesa molto di più del 3%."
               },
               {
                 "text": "33%",
                 "right": false,
-                "why": "600 ÷ 2.000 = 30%."
+                "why": "Sembra una divisione con il reddito sbagliato: usa 2.000 e non 1.800."
               },
               {
                 "text": "30%",
@@ -15564,10 +16514,11 @@ export const LESSONS = {
               {
                 "text": "12%",
                 "right": false,
-                "why": "600 ÷ 2.000 = 30%."
+                "why": "12% non esce dal rapporto tra 600 e 2.000: ricontrolla la divisione e dove metti la virgola."
               }
             ],
-            "explain": "Calcolare la rata solo con il tasso di oggi e al massimo del budget, senza margine; oppure usare il fondo di emergenza per aumentare l’anticipo."
+            "explain": "Calcolare la rata solo con il tasso di oggi e al massimo del budget, senza margine; oppure usare il fondo di emergenza per aumentare l’anticipo.",
+            "each": true
           }
         ]
       },
@@ -15586,22 +16537,25 @@ export const LESSONS = {
           {
             "text": "+203,96 €, cioè +3%",
             "right": false,
-            "why": "876,89 − 672,93 = 203,96; 203,96 ÷ 672,93 = 30,3%."
+            "why": "La percentuale è troppo piccola: si divide l’aumento per la rata di partenza e si sposta la virgola con cura."
           },
           {
             "text": "+30,3 €, cioè +203,96%",
             "right": false,
-            "why": "876,89 − 672,93 = 203,96; 203,96 ÷ 672,93 = 30,3%."
+            "why": "Euro e percentuale sono scambiati: gli euro sono la differenza tra le rate, la percentuale è un rapporto."
           },
           {
             "text": "+876,89 €, cioè +30%",
             "right": false,
-            "why": "876,89 − 672,93 = 203,96; 203,96 ÷ 672,93 = 30,3%."
+            "why": "876,89 € è la rata nuova, non l’aumento: l’aumento è la differenza con la rata di partenza."
           }
         ],
+        "code": "C08-L06-Q4",
+        "each": true,
         "explain": "Con un tasso variabile la rata può salire: si simula uno scenario con tasso più alto e si verifica se il budget regge ancora.",
         "variants": [
           {
+            "code": "C08-L06-RB",
             "type": "scelta",
             "mentor": "La rata sale da 600 € a 720 €: aumento in euro e percentuale?",
             "table": null,
@@ -15609,7 +16563,7 @@ export const LESSONS = {
               {
                 "text": "+120 €, +12%",
                 "right": false,
-                "why": "120 ÷ 600 = 20%."
+                "why": "Hai diviso per 1.000: la percentuale si calcola sulla rata di partenza, cioè 600 €."
               },
               {
                 "text": "+120 €, +20%",
@@ -15618,15 +16572,16 @@ export const LESSONS = {
               {
                 "text": "+20 €, +120%",
                 "right": false,
-                "why": "120 ÷ 600 = 20%."
+                "why": "Euro e percentuale sono scambiati: l’aumento in euro è la differenza fra le due rate."
               },
               {
                 "text": "+720 €, +20%",
                 "right": false,
-                "why": "120 ÷ 600 = 20%."
+                "why": "720 € è la rata nuova, non l’aumento: l’aumento è la differenza con la rata di prima."
               }
             ],
-            "explain": "Un anticipo più alto riduce il debito e quindi la rata. Con un tasso variabile la rata può salire: si simula uno scenario con tasso più alto e si verifica se il budget regge ancora."
+            "explain": "Un anticipo più alto riduce il debito e quindi la rata. Con un tasso variabile la rata può salire: si simula uno scenario con tasso più alto e si verifica se il budget regge ancora.",
+            "each": true
           }
         ]
       },
@@ -15654,9 +16609,11 @@ export const LESSONS = {
             "why": "Rata ÷ reddito netto: 750,94 ÷ 2.500 = 30,0%; 876,89 ÷ 2.500 = 35,1%; 951,18 ÷ 2.500 = 38,0%."
           }
         ],
+        "code": "C08-L06-Q5",
         "explain": "Un anticipo più alto riduce il debito e quindi la rata. Con un tasso variabile la rata può salire: si simula uno scenario con tasso più alto e si verifica se il budget regge ancora.",
         "variants": [
           {
+            "code": "C08-L06-RC",
             "type": "scelta",
             "mentor": "Perché valutare lo scenario peggiore?",
             "table": null,
@@ -15668,20 +16625,21 @@ export const LESSONS = {
               {
                 "text": "Perché accadrà di sicuro",
                 "right": false,
-                "why": "Un mutuo sostenibile regge anche agli imprevisti."
+                "why": "Non è una previsione: lo scenario peggiore serve a farsi trovare pronti, anche se magari non si avvera."
               },
               {
                 "text": "Perché lo chiede il notaio",
                 "right": false,
-                "why": "Un mutuo sostenibile regge anche agli imprevisti."
+                "why": "Il notaio non c’entra: è un controllo che fai tu, per capire se la rata regge anche nei mesi difficili."
               },
               {
                 "text": "Perché fa scendere i tassi",
                 "right": false,
-                "why": "Un mutuo sostenibile regge anche agli imprevisti."
+                "why": "Pensare al peggio non cambia i tassi: serve a te, per sapere se reggi."
               }
             ],
-            "explain": "Con un tasso variabile la rata può salire: si simula uno scenario con tasso più alto e si verifica se il budget regge ancora."
+            "explain": "Con un tasso variabile la rata può salire: si simula uno scenario con tasso più alto e si verifica se il budget regge ancora.",
+            "each": true
           }
         ]
       },
@@ -15696,12 +16654,12 @@ export const LESSONS = {
           {
             "text": "Scelgo il variabile, perché oggi la rata è più bassa",
             "right": false,
-            "why": "La rata iniziale non basta: conta cosa succede se i tassi salgono. Conta anche la stabilità del reddito: meglio il fisso se un rialzo metterebbe in difficoltà."
+            "why": "La rata più bassa di oggi può salire: se i tassi si muovono, potresti non reggerla più."
           },
           {
             "text": "Scelgo a caso, tanto la differenza è di pochi euro",
             "right": false,
-            "why": "La rata iniziale non basta: conta cosa succede se i tassi salgono. Conta anche la stabilità del reddito: meglio il fisso se un rialzo metterebbe in difficoltà."
+            "why": "La differenza è di pochi euro solo oggi: nel variabile la rata può salire parecchio rispetto a quella di partenza."
           },
           {
             "text": "Scelgo guardando se reggo la rata nello scenario peggiore",
@@ -15710,9 +16668,11 @@ export const LESSONS = {
           {
             "text": "Scelgo il fisso a prescindere, perché è sempre la scelta migliore",
             "right": false,
-            "why": "La rata iniziale non basta: conta cosa succede se i tassi salgono. Conta anche la stabilità del reddito: meglio il fisso se un rialzo metterebbe in difficoltà."
+            "why": "Il fisso non è sempre la scelta migliore: dipende da cosa succederebbe al tuo budget con la rata più alta."
           }
         ],
+        "code": "C08-L06-Q6",
+        "each": true,
         "explain": "Con un tasso variabile la rata può salire: si simula uno scenario con tasso più alto e si verifica se il budget regge ancora."
       },
       {
@@ -15726,12 +16686,12 @@ export const LESSONS = {
           {
             "text": "Circa 437,50 €",
             "right": false,
-            "why": "750,94 − 437,50 = 313,44 €."
+            "why": "Quella è la quota di interessi del primo mese: la quota capitale è ciò che resta della rata."
           },
           {
             "text": "Circa 750,94 €",
             "right": false,
-            "why": "750,94 − 437,50 = 313,44 €."
+            "why": "È l’intera rata: dentro ci sono interessi e capitale, e qui serve solo uno dei due."
           },
           {
             "text": "Circa 313,44 €",
@@ -15740,9 +16700,11 @@ export const LESSONS = {
           {
             "text": "Circa 3.761 €",
             "right": false,
-            "why": "750,94 − 437,50 = 313,44 €."
+            "why": "Una quota di un solo mese non può superare l’intera rata: ricontrolla le cifre che usi."
           }
         ],
+        "code": "C08-L06-Q7",
+        "each": true,
         "explain": "Un anticipo più alto riduce il debito e quindi la rata. Con un tasso variabile la rata può salire: si simula uno scenario con tasso più alto e si verifica se il budget regge ancora."
       }
     ],
@@ -15777,19 +16739,21 @@ export const LESSONS = {
           {
             "text": "Il nominale è l’interesse periodico; la cedola è la cifra restituita alla scadenza",
             "right": false,
-            "why": "Il nominale è la cifra che l’emittente restituisce alla scadenza; la cedola è l’interesse periodico, calcolato in percentuale sul nominale."
+            "why": "Qui i ruoli sono scambiati: l’interesse periodico è quello che arriva a scadenze fisse, non la cifra scritta sul titolo."
           },
           {
             "text": "Sono la stessa cosa: due nomi per l’interesse che si riceve",
             "right": false,
-            "why": "Il nominale è la cifra che l’emittente restituisce alla scadenza; la cedola è l’interesse periodico, calcolato in percentuale sul nominale."
+            "why": "Due parole diverse per due cose diverse: una è il capitale, l’altra l’interesse che ti viene pagato nel tempo."
           },
           {
             "text": "Il nominale è il prezzo di mercato; la cedola è la commissione pagata",
             "right": false,
-            "why": "Il nominale è la cifra che l’emittente restituisce alla scadenza; la cedola è l’interesse periodico, calcolato in percentuale sul nominale."
+            "why": "Il prezzo di mercato cambia ogni giorno, mentre il nominale è scritto sul titolo; e la cedola è un interesse, non una commissione."
           }
         ],
+        "code": "C09-L01-Q1",
+        "each": true,
         "theory": "Un’obbligazione è un prestito con regole scritte: tu presti soldi a uno Stato o a un’azienda, loro ti pagano un interesse a date fisse e ti restituiscono il capitale alla scadenza.",
         "explain": "Un’obbligazione fissa tutto prima: il valore nominale (la cifra che ti sarà restituita, qui 1.000 €), la cedola (l’interesse, espresso in % del nominale e pagato ogni anno o ogni sei mesi) e la scadenza (la data in cui il nominale viene rimborsato)."
       },
@@ -15808,19 +16772,21 @@ export const LESSONS = {
           {
             "text": "300 €",
             "right": false,
-            "why": "1.000 × 0,03 = 30 €."
+            "why": "La virgola è andata un posto più in là: il 3% di 1.000 € è una cifra piccola."
           },
           {
             "text": "3 €",
             "right": false,
-            "why": "1.000 × 0,03 = 30 €."
+            "why": "Con il 3% di 1.000 € non arrivi a una cifra così bassa: la percentuale va applicata a tutto il nominale."
           },
           {
             "text": "1.030 €",
             "right": false,
-            "why": "1.000 × 0,03 = 30 €."
+            "why": "Hai sommato nominale e interesse, ma la domanda chiede solo quanto ti paga ogni anno la cedola."
           }
         ],
+        "code": "C09-L01-Q2",
+        "each": true,
         "explain": "L’obbligazione di esempio ha nominale 1.000 €, cedola annua 3% e scadenza a 5 anni: ogni anno paga 1.000 × 0,03 = 30 €."
       },
       {
@@ -15852,9 +16818,11 @@ export const LESSONS = {
             "why": "1.000 × 3% = 30 € l’anno; 30 × 5 = 150 €; 150 + 1.000 = 1.150 €. Se la cedola arriva ogni sei mesi: 30 ÷ 2 = 15 € ogni volta."
           }
         ],
+        "code": "C09-L01-Q3",
         "explain": "Chi emette l’obbligazione si chiama emittente: può essere uno Stato o un’azienda. Chi la compra è un creditore, non un socio: non possiede una parte dell’azienda, ha solo diritto a cedole e rimborso.",
         "variants": [
           {
+            "code": "C09-L01-RA",
             "type": "scelta",
             "mentor": "Obbligazione con nominale 500 € e cedola annua 4%: quanto paga ogni anno?",
             "table": null,
@@ -15862,7 +16830,7 @@ export const LESSONS = {
               {
                 "text": "200 €",
                 "right": false,
-                "why": "500 × 0,04 = 20 €."
+                "why": "Hai preso il 40% di 500 € invece del 4%: la virgola è finita nel posto sbagliato."
               },
               {
                 "text": "20 €",
@@ -15871,15 +16839,16 @@ export const LESSONS = {
               {
                 "text": "2 €",
                 "right": false,
-                "why": "500 × 0,04 = 20 €."
+                "why": "Qui la percentuale è stata applicata male: il 4% di 500 € è molto più di una manciata di euro."
               },
               {
                 "text": "504 €",
                 "right": false,
-                "why": "500 × 0,04 = 20 €."
+                "why": "Hai aggiunto la cedola al nominale: ma la domanda chiede solo l’interesse di un anno."
               }
             ],
-            "explain": "Chi emette l’obbligazione si chiama emittente: può essere uno Stato o un’azienda. Chi la compra è un creditore, non un socio: non possiede una parte dell’azienda, ha solo diritto a cedole e rimborso."
+            "explain": "Chi emette l’obbligazione si chiama emittente: può essere uno Stato o un’azienda. Chi la compra è un creditore, non un socio: non possiede una parte dell’azienda, ha solo diritto a cedole e rimborso.",
+            "each": true
           }
         ]
       },
@@ -15898,19 +16867,21 @@ export const LESSONS = {
           {
             "text": "1.030 €",
             "right": false,
-            "why": "150 + 1.000 = 1.150 €."
+            "why": "Qui ti sei fermato alla cedola di un anno aggiunta al nominale, ma la durata è di cinque anni."
           },
           {
             "text": "150 €",
             "right": false,
-            "why": "150 + 1.000 = 1.150 €."
+            "why": "Hai contato solo le cedole e dimenticato che alla scadenza ti restituiscono anche il nominale."
           },
           {
             "text": "1.000 €",
             "right": false,
-            "why": "150 + 1.000 = 1.150 €."
+            "why": "Hai contato solo il rimborso: in cinque anni incassi anche le cedole."
           }
         ],
+        "code": "C09-L01-Q4",
+        "each": true,
         "explain": "Pensare che un’obbligazione sia come un conto: sul conto i soldi restano tuoi e disponibili, con l’obbligazione li hai prestati fino alla scadenza."
       },
       {
@@ -15928,22 +16899,25 @@ export const LESSONS = {
           {
             "text": "30 € ogni sei mesi, cioè 60 € all’anno",
             "right": false,
-            "why": "30 ÷ 2 = 15 € ogni sei mesi, sempre 30 € all’anno."
+            "why": "Se paghi 30 € ogni sei mesi, in un anno ne incassi due volte: arriveresti al doppio del 3% promesso."
           },
           {
             "text": "15 € ogni sei mesi, cioè 15 € all’anno",
             "right": false,
-            "why": "30 ÷ 2 = 15 € ogni sei mesi, sempre 30 € all’anno."
+            "why": "Con una cedola del 3% su 1.000 € sono 30 € l’anno in tutto: se arrivano a rate, ogni rata è una parte."
           },
           {
             "text": "60 € ogni sei mesi",
             "right": false,
-            "why": "30 ÷ 2 = 15 € ogni sei mesi, sempre 30 € all’anno."
+            "why": "Il 3% annuo resta 30 € l’anno: pagarli in due rate non raddoppia l’importo."
           }
         ],
+        "code": "C09-L01-Q5",
+        "each": true,
         "explain": "L’altro errore è credere che «obbligazione» significhi «sicuro al 100%»: significa che c’è un impegno scritto, che però può non essere rispettato.",
         "variants": [
           {
+            "code": "C09-L01-RC",
             "type": "scelta",
             "mentor": "Cosa restituisce l’emittente alla scadenza?",
             "table": null,
@@ -15955,20 +16929,21 @@ export const LESSONS = {
               {
                 "text": "Solo le cedole",
                 "right": false,
-                "why": "Alla scadenza si rimborsa il nominale."
+                "why": "Le cedole le hai già incassate nel tempo: alla scadenza ti spetta il capitale prestato, che è un’altra cosa."
               },
               {
                 "text": "Il prezzo che hai pagato",
                 "right": false,
-                "why": "Alla scadenza si rimborsa il nominale."
+                "why": "Il prezzo che hai pagato può essere diverso dal nominale: a scadenza vale la cifra scritta sul titolo."
               },
               {
                 "text": "Nulla",
                 "right": false,
-                "why": "Alla scadenza si rimborsa il nominale."
+                "why": "Un’obbligazione è un prestito: alla fine chi ha preso i soldi deve restituire qualcosa."
               }
             ],
-            "explain": "Un’obbligazione fissa tutto prima: il valore nominale (la cifra che ti sarà restituita, qui 1.000 €), la cedola (l’interesse, espresso in % del nominale e pagato ogni anno o ogni sei mesi) e la scadenza (la data in cui il nominale viene rimborsato)."
+            "explain": "Un’obbligazione fissa tutto prima: il valore nominale (la cifra che ti sarà restituita, qui 1.000 €), la cedola (l’interesse, espresso in % del nominale e pagato ogni anno o ogni sei mesi) e la scadenza (la data in cui il nominale viene rimborsato).",
+            "each": true
           }
         ]
       },
@@ -15983,23 +16958,25 @@ export const LESSONS = {
           {
             "text": "Li presti subito senza dire altro, tanto è un amico",
             "right": false,
-            "why": "Un prestito chiaro ha le stesse parti di un’obbligazione (capitale, scadenza, interesse) e evita malintesi; senza regole non sai quando e se rivedrai i soldi."
+            "why": "Dare i soldi senza dire altro vuol dire non sapere quando tornano, e con i soldi di mezzo i malintesi sono dietro l’angolo."
           },
           {
             "text": "Rifiuti sempre qualsiasi prestito, anche a un amico",
             "right": false,
-            "why": "Un prestito chiaro ha le stesse parti di un’obbligazione (capitale, scadenza, interesse) e evita malintesi; senza regole non sai quando e se rivedrai i soldi."
+            "why": "Dire no a tutti è sicuro ma chiude la porta anche quando il prestito, con regole chiare, potrebbe andare benissimo."
           },
           {
             "text": "Ti fai promettere a voce che li restituirà, senza fissare date",
             "right": false,
-            "why": "Un prestito chiaro ha le stesse parti di un’obbligazione (capitale, scadenza, interesse) e evita malintesi; senza regole non sai quando e se rivedrai i soldi."
+            "why": "Una promessa a voce senza data lascia aperto proprio il punto più delicato: quando arrivano indietro i soldi."
           },
           {
             "text": "Concordi importo e data di restituzione, anche per messaggio",
             "right": true
           }
         ],
+        "code": "C09-L01-Q6",
+        "each": true,
         "explain": "Quando presti 100 € a un amico, di solito non scrivi niente: non sai quando te li dà e se aggiunge qualcosa."
       },
       {
@@ -16017,19 +16994,21 @@ export const LESSONS = {
           {
             "text": "130,00 €",
             "right": false,
-            "why": "100 × 1,03¹⁰ = 134,39 €."
+            "why": "Con il 3% all’anno per dieci anni non basta sommare tre punti per dieci: l’aumento si calcola su quello già aumentato."
           },
           {
             "text": "103,00 €",
             "right": false,
-            "why": "100 × 1,03¹⁰ = 134,39 €."
+            "why": "Hai considerato un solo anno di inflazione, ma la domanda ne conta dieci."
           },
           {
             "text": "143,93 €",
             "right": false,
-            "why": "100 × 1,03¹⁰ = 134,39 €."
+            "why": "L’aumento di ogni anno si applica al prezzo già aumentato, ma non cresce così tanto."
           }
         ],
+        "code": "C09-L01-Q7",
+        "each": true,
         "explain": "L’obbligazione di esempio ha nominale 1.000 €, cedola annua 3% e scadenza a 5 anni: ogni anno paga 1.000 × 0,03 = 30 €."
       }
     ],
@@ -16072,12 +17051,12 @@ export const LESSONS = {
           {
             "text": "Che il suo prezzo di mercato è superiore al valore nominale",
             "right": false,
-            "why": "Che il suo prezzo di mercato è inferiore al valore nominale (ad esempio 950 € su 1.000 €)."
+            "why": "Se il prezzo fosse più alto del nominale saresti sopra la pari: «sotto» indica l’opposto."
           },
           {
             "text": "Che non paga cedole fino alla scadenza",
             "right": false,
-            "why": "Che il suo prezzo di mercato è inferiore al valore nominale (ad esempio 950 € su 1.000 €)."
+            "why": "«Sotto la pari» parla del prezzo, non delle cedole: le cedole possono arrivare regolarmente."
           },
           {
             "text": "Che il suo prezzo di mercato è inferiore al valore nominale",
@@ -16086,9 +17065,11 @@ export const LESSONS = {
           {
             "text": "Che l’emittente è fallito e non rimborsa",
             "right": false,
-            "why": "Che il suo prezzo di mercato è inferiore al valore nominale (ad esempio 950 € su 1.000 €)."
+            "why": "Un prezzo più basso del nominale non vuol dire per forza che l’emittente è in crisi: si parla solo di quanto costa il titolo."
           }
         ],
+        "code": "C09-L02-Q1",
+        "each": true,
         "theory": "La cedola dice quanto paga l’obbligazione sul nominale, ma quello che guadagni dipende da quanto l’hai pagata: lo stesso titolo può rendere di più o di meno a seconda del prezzo di acquisto.",
         "explain": "Il prezzo di un titolo si indica spesso come percentuale del nominale (98,5 significa 985 € su 1.000). Guardare solo la cedola: una cedola alta su un titolo pagato molto sopra la pari può rendere meno di una cedola bassa su un titolo pagato sotto la pari."
       },
@@ -16103,7 +17084,7 @@ export const LESSONS = {
           {
             "text": "2,88%",
             "right": false,
-            "why": "30 ÷ 960 = 3,12%."
+            "why": "Qui hai diviso per un prezzo più alto del vero: il prezzo pagato è 960 €, non una cifra maggiore."
           },
           {
             "text": "3,12%",
@@ -16112,14 +17093,16 @@ export const LESSONS = {
           {
             "text": "3,00%",
             "right": false,
-            "why": "30 ÷ 960 = 3,12%."
+            "why": "Hai preso la cedola sul nominale di 1.000 €, ma il rendimento corrente si calcola sul prezzo che hai pagato."
           },
           {
             "text": "4,00%",
             "right": false,
-            "why": "30 ÷ 960 = 3,12%."
+            "why": "Il 4% è troppo alto per 30 € su quasi 1.000 €: rifai la divisione, cedola diviso prezzo pagato."
           }
         ],
+        "code": "C09-L02-Q2",
+        "each": true,
         "explain": "Il rendimento corrente è la cedola annua divisa per il prezzo pagato: 30 ÷ 960 = 3,12%. Il guadagno complessivo, se tieni il titolo fino alla scadenza, è invece cedole più nominale meno il prezzo pagato."
       },
       {
@@ -16133,12 +17116,12 @@ export const LESSONS = {
           {
             "text": "3,12%",
             "right": false,
-            "why": "30 ÷ 1.040 = 2,88%."
+            "why": "Questo è il rendimento che usciva con un prezzo più basso: qui hai pagato 1.040 €, non meno di 1.000 €."
           },
           {
             "text": "3,00%",
             "right": false,
-            "why": "30 ÷ 1.040 = 2,88%."
+            "why": "Hai diviso per il nominale, ma il rendimento corrente si calcola sul prezzo che hai pagato davvero."
           },
           {
             "text": "2,88%",
@@ -16147,12 +17130,15 @@ export const LESSONS = {
           {
             "text": "2,60%",
             "right": false,
-            "why": "30 ÷ 1.040 = 2,88%."
+            "why": "Con 1.040 € il rendimento scende, ma non così tanto: ricontrolla la divisione tra cedola e prezzo."
           }
         ],
+        "code": "C09-L02-Q3",
+        "each": true,
         "explain": "La cedola resta quella (30 € l’anno), ma cambia il rendimento.",
         "variants": [
           {
+            "code": "C09-L02-RA",
             "type": "scelta",
             "mentor": "Cedola 20 € l’anno, prezzo pagato 980 €: rendimento corrente?",
             "table": null,
@@ -16160,7 +17146,7 @@ export const LESSONS = {
               {
                 "text": "2,00%",
                 "right": false,
-                "why": "20 ÷ 980 = 2,04%."
+                "why": "Hai preso il rapporto con il nominale, ma si divide per il prezzo che hai pagato, che qui è più basso."
               },
               {
                 "text": "2,04%",
@@ -16169,15 +17155,16 @@ export const LESSONS = {
               {
                 "text": "1,96%",
                 "right": false,
-                "why": "20 ÷ 980 = 2,04%."
+                "why": "Hai diviso per un prezzo più alto di quello pagato: la divisione va fatta per 980 €."
               },
               {
                 "text": "4,00%",
                 "right": false,
-                "why": "20 ÷ 980 = 2,04%."
+                "why": "Il 4% è il doppio di quanto viene: con 20 € di cedola su 980 € non arrivi a una cifra così alta."
               }
             ],
-            "explain": "La cedola resta quella (30 € l’anno), ma cambia il rendimento."
+            "explain": "La cedola resta quella (30 € l’anno), ma cambia il rendimento.",
+            "each": true
           }
         ]
       },
@@ -16192,12 +17179,12 @@ export const LESSONS = {
           {
             "text": "90 €",
             "right": false,
-            "why": "90 + 1.000 = 1.090; 1.090 − 950 = 140 €."
+            "why": "Hai contato solo le cedole dei tre anni, ma alla fine ti restituiscono anche il nominale."
           },
           {
             "text": "50 €",
             "right": false,
-            "why": "90 + 1.000 = 1.090; 1.090 − 950 = 140 €."
+            "why": "Qui hai guardato solo la differenza tra nominale e prezzo, dimenticando le cedole incassate negli anni."
           },
           {
             "text": "140 €",
@@ -16206,12 +17193,15 @@ export const LESSONS = {
           {
             "text": "190 €",
             "right": false,
-            "why": "90 + 1.000 = 1.090; 1.090 − 950 = 140 €."
+            "why": "Hai contato due volte una parte del guadagno: il conto torna se ricostruisci cosa incassi e cosa hai speso."
           }
         ],
+        "code": "C09-L02-Q4",
+        "each": true,
         "explain": "Per confrontare titoli con prezzi e scadenze diverse si usa il rendimento a scadenza, un calcolo che mette insieme cedole, prezzo e tempo: per l’esempio qui sotto vale circa 4,83% l’anno, ricavato con uno script.",
         "variants": [
           {
+            "code": "C09-L02-RB",
             "type": "scelta",
             "mentor": "Compri a 920 € un titolo da 1.000 € con cedola 3% e 2 anni residui. Guadagno a scadenza?",
             "table": null,
@@ -16223,20 +17213,21 @@ export const LESSONS = {
               {
                 "text": "60 €",
                 "right": false,
-                "why": "60 + 1.000 − 920 = 140 €."
+                "why": "Quelle sono solo le cedole dei due anni: manca il rimborso del nominale e va tolto il prezzo pagato."
               },
               {
                 "text": "80 €",
                 "right": false,
-                "why": "60 + 1.000 − 920 = 140 €."
+                "why": "Qui hai considerato solo la differenza tra nominale e prezzo, senza le cedole dei due anni."
               },
               {
                 "text": "1.060 €",
                 "right": false,
-                "why": "60 + 1.000 − 920 = 140 €."
+                "why": "Quella cifra è tutto quello che incassi, ma per il guadagno devi togliere quanto hai pagato per comprare il titolo."
               }
             ],
-            "explain": "Per confrontare titoli con prezzi e scadenze diverse si usa il rendimento a scadenza, un calcolo che mette insieme cedole, prezzo e tempo: per l’esempio qui sotto vale circa 4,83% l’anno, ricavato con uno script."
+            "explain": "Per confrontare titoli con prezzi e scadenze diverse si usa il rendimento a scadenza, un calcolo che mette insieme cedole, prezzo e tempo: per l’esempio qui sotto vale circa 4,83% l’anno, ricavato con uno script.",
+            "each": true
           }
         ]
       },
@@ -16264,9 +17255,11 @@ export const LESSONS = {
             "why": "In tutto incassi 3 cedole da 30 € più 1.000 € di rimborso, cioè 1.090 €. Il guadagno è 1.090 € meno il prezzo pagato: 140 €, 90 € e 40 €."
           }
         ],
+        "code": "C09-L02-Q5",
         "explain": "Le obbligazioni si possono comprare e vendere prima della scadenza, e il loro prezzo può essere diverso dal nominale.",
         "variants": [
           {
+            "code": "C09-L02-RC",
             "type": "scelta",
             "mentor": "Cosa significa che un titolo è «sopra la pari»?",
             "table": null,
@@ -16274,7 +17267,7 @@ export const LESSONS = {
               {
                 "text": "Il prezzo è inferiore al nominale",
                 "right": false,
-                "why": "Sopra la pari: prezzo oltre il nominale."
+                "why": "Un prezzo inferiore al nominale vuol dire sotto la pari, quindi qui la direzione è invertita."
               },
               {
                 "text": "Il prezzo è superiore al nominale",
@@ -16283,15 +17276,16 @@ export const LESSONS = {
               {
                 "text": "Non paga cedola",
                 "right": false,
-                "why": "Sopra la pari: prezzo oltre il nominale."
+                "why": "La pari riguarda il prezzo rispetto al nominale, mentre la cedola può esserci anche sopra la pari."
               },
               {
                 "text": "Scade tra un anno",
                 "right": false,
-                "why": "Sopra la pari: prezzo oltre il nominale."
+                "why": "La scadenza non c’entra con questo modo di dire: conta solo il confronto tra il prezzo e il nominale."
               }
             ],
-            "explain": "Le obbligazioni si possono comprare e vendere prima della scadenza, e il loro prezzo può essere diverso dal nominale."
+            "explain": "Le obbligazioni si possono comprare e vendere prima della scadenza, e il loro prezzo può essere diverso dal nominale.",
+            "each": true
           }
         ]
       },
@@ -16306,7 +17300,7 @@ export const LESSONS = {
           {
             "text": "A: guadagno 100 €, contro 60 € di B",
             "right": false,
-            "why": "A dà 50 × 2 + 1.000 = 1.100 € e costa 1.100 €: guadagno 0 €. B dà 30 × 2 + 1.000 = 1.060 € e costa 1.000 €: guadagno 60 €. La cedola da sola non basta."
+            "why": "Il primo titolo costa quanto incassi in tutto: tra cedole e rimborso, il guadagno vero va misurato sul prezzo pagato."
           },
           {
             "text": "B: guadagno 60 €, contro 0 € di A",
@@ -16315,12 +17309,12 @@ export const LESSONS = {
           {
             "text": "Sono uguali: rimborsano 1.000 € tutti e due",
             "right": false,
-            "why": "A dà 50 × 2 + 1.000 = 1.100 € e costa 1.100 €: guadagno 0 €. B dà 30 × 2 + 1.000 = 1.060 € e costa 1.000 €: guadagno 60 €. La cedola da sola non basta."
+            "why": "Il rimborso uguale non basta a pareggiare i conti: costano prezzi diversi e hanno cedole diverse."
           },
           {
             "text": "Non si può dire: dipende dai tassi",
             "right": false,
-            "why": "A dà 50 × 2 + 1.000 = 1.100 € e costa 1.100 €: guadagno 0 €. B dà 30 × 2 + 1.000 = 1.060 € e costa 1.000 €: guadagno 60 €. La cedola da sola non basta."
+            "why": "Qui il confronto si può fare con i numeri che ci sono: cedole, rimborso e prezzo pagato bastano a calcolare il guadagno."
           }
         ],
         "table": {
@@ -16360,6 +17354,8 @@ export const LESSONS = {
           ],
           "ask": "Quale rende di più se li tieni fino alla fine?"
         },
+        "code": "C09-L02-Q6",
+        "each": true,
         "explain": "Se costa meno di 1.000 € si dice che è sotto la pari, se costa di più che è sopra la pari."
       },
       {
@@ -16373,7 +17369,7 @@ export const LESSONS = {
           {
             "text": "Circa 600,00 €",
             "right": false,
-            "why": "53,31 × 12 = 639,72 €, cioè circa 39,72 € in più dei 600 €."
+            "why": "Hai preso il prezzo dell’acquisto, ma con la rata mensile paghi qualcosa in più per dodici mesi."
           },
           {
             "text": "Circa 639,72 €",
@@ -16382,14 +17378,16 @@ export const LESSONS = {
           {
             "text": "Circa 53,31 €",
             "right": false,
-            "why": "53,31 × 12 = 639,72 €, cioè circa 39,72 € in più dei 600 €."
+            "why": "Hai guardato una sola rata, ma la domanda chiede quante ne paghi in tutto."
           },
           {
             "text": "Circa 6.397,20 €",
             "right": false,
-            "why": "53,31 × 12 = 639,72 €, cioè circa 39,72 € in più dei 600 €."
+            "why": "Qui hai moltiplicato per più mesi del dovuto: le rate sono dodici, non dieci volte di più."
           }
         ],
+        "code": "C09-L02-Q7",
+        "each": true,
         "explain": "Per confrontare titoli con prezzi e scadenze diverse si usa il rendimento a scadenza, un calcolo che mette insieme cedole, prezzo e tempo: per l’esempio qui sotto vale circa 4,83% l’anno, ricavato con uno script."
       }
     ],
@@ -16421,12 +17419,12 @@ export const LESSONS = {
           {
             "text": "Perché chi ha emesso il vecchio titolo ora è considerato meno affidabile",
             "right": false,
-            "why": "Perché i nuovi titoli pagano di più, e il vecchio titolo con cedola più bassa, per essere comprato, deve costare meno."
+            "why": "L’affidabilità dell’emittente non cambia perché cambiano i tassi: qui il motivo è un altro, legato a cosa offre il mercato adesso."
           },
           {
             "text": "Perché la cedola del vecchio titolo si abbassa insieme al prezzo",
             "right": false,
-            "why": "Perché i nuovi titoli pagano di più, e il vecchio titolo con cedola più bassa, per essere comprato, deve costare meno."
+            "why": "La cedola scritta sul titolo resta quella: a muoversi è il prezzo, non l’interesse promesso."
           },
           {
             "text": "Perché i nuovi titoli pagano di più e il vecchio deve costare meno",
@@ -16435,9 +17433,11 @@ export const LESSONS = {
           {
             "text": "Perché il nominale si riduce e alla scadenza si riceve meno",
             "right": false,
-            "why": "Perché i nuovi titoli pagano di più, e il vecchio titolo con cedola più bassa, per essere comprato, deve costare meno."
+            "why": "Il nominale non si riduce: alla scadenza ti spetta sempre la stessa cifra, e il prezzo cambia per un’altra ragione."
           }
         ],
+        "code": "C09-L03-Q1",
+        "each": true,
         "theory": "Quando i tassi salgono, il prezzo delle obbligazioni già emesse scende; quando i tassi scendono, sale. Se tieni il titolo fino alla scadenza il rimborso non cambia, ma se devi venderlo prima puoi perdere.",
         "explain": "Dopo un anno escono nuove obbligazioni che pagano il 5%: nessuno vuole più pagare 1.000 € un titolo da 3% quando ne trova uno da 5%, quindi il prezzo del vecchio titolo deve scendere finché il suo rendimento diventa competitivo."
       },
@@ -16452,23 +17452,25 @@ export const LESSONS = {
           {
             "text": "70,92 €, cioè −0,7%",
             "right": false,
-            "why": "1.000 − 929,08 = 70,92 €."
+            "why": "La cifra in euro è giusta ma la percentuale no: dividi per 1.000 € e viene dieci volte più alta."
           },
           {
             "text": "929,08 €, cioè −7,09%",
             "right": false,
-            "why": "1.000 − 929,08 = 70,92 €."
+            "why": "Hai scritto il prezzo come se fosse il calo: il calo è la differenza rispetto ai 1.000 €."
           },
           {
             "text": "120 €, cioè −12%",
             "right": false,
-            "why": "1.000 − 929,08 = 70,92 €."
+            "why": "Hai calcolato una differenza con un altro valore: si confronta il prezzo attuale con i 1.000 € iniziali."
           },
           {
             "text": "70,92 €, cioè −7,09%",
             "right": true
           }
         ],
+        "code": "C09-L03-Q2",
+        "each": true,
         "explain": "Con 4 anni residui e tassi al 5% la nostra obbligazione vale circa 929,08 €; con tassi all'1% vale circa 1.078,04 €."
       },
       {
@@ -16482,7 +17484,7 @@ export const LESSONS = {
           {
             "text": "78,04 €, cioè +0,78%",
             "right": false,
-            "why": "1.078,04 − 1.000 = 78,04 €."
+            "why": "La cifra in euro è giusta ma la percentuale no: si divide per 1.000 €, quindi viene dieci volte più alta."
           },
           {
             "text": "78,04 €, cioè +7,80%",
@@ -16491,17 +17493,20 @@ export const LESSONS = {
           {
             "text": "1.078,04 €, cioè +7,8%",
             "right": false,
-            "why": "1.078,04 − 1.000 = 78,04 €."
+            "why": "Hai scritto il nuovo prezzo come se fosse l’aumento: l’aumento è la differenza con i 1.000 €."
           },
           {
             "text": "20 €, cioè +2%",
             "right": false,
-            "why": "1.078,04 − 1.000 = 78,04 €."
+            "why": "Qui hai preso un’altra differenza: si confronta il nuovo prezzo con il nominale di 1.000 €."
           }
         ],
+        "code": "C09-L03-Q3",
+        "each": true,
         "explain": "Il prezzo è il valore di oggi di cedole e rimborso futuri, scontati al tasso di mercato.",
         "variants": [
           {
+            "code": "C09-L03-RA",
             "type": "scelta",
             "mentor": "I tassi di mercato scendono: cosa succede al prezzo di un’obbligazione già emessa?",
             "table": null,
@@ -16509,24 +17514,25 @@ export const LESSONS = {
               {
                 "text": "Scende",
                 "right": false,
-                "why": "Con tassi più bassi i vecchi titoli valgono di più."
+                "why": "Con tassi più bassi i nuovi titoli pagano meno, quindi i vecchi, che pagano di più, fanno gola e non perdono valore."
               },
               {
                 "text": "Resta uguale",
                 "right": false,
-                "why": "Con tassi più bassi i vecchi titoli valgono di più."
+                "why": "Il prezzo si muove quando i tassi cambiano, perché ogni vecchio titolo si confronta con quelli nuovi."
               },
               {
                 "text": "Dipende dalla cedola scritta",
                 "right": false,
-                "why": "Con tassi più bassi i vecchi titoli valgono di più."
+                "why": "La cedola scritta resta uguale, ma è proprio il confronto con i nuovi titoli a far muovere il prezzo."
               },
               {
                 "text": "Sale",
                 "right": true
               }
             ],
-            "explain": "Il prezzo è il valore di oggi di cedole e rimborso futuri, scontati al tasso di mercato."
+            "explain": "Il prezzo è il valore di oggi di cedole e rimborso futuri, scontati al tasso di mercato.",
+            "each": true
           }
         ]
       },
@@ -16554,9 +17560,11 @@ export const LESSONS = {
             "why": "Con tassi di mercato al 5%, più alti della cedola, il prezzo scende sotto 1.000 €; all'1% sale sopra. Più lunga è la scadenza, più il prezzo si muove: a 10 anni scende a 845,57 €, a 4 anni a 929,08 €."
           }
         ],
+        "code": "C09-L03-Q4",
         "explain": "L’effetto è più forte quanto più lunga è la scadenza: a parità di rialzo un titolo a 10 anni scende molto più di uno a 4.",
         "variants": [
           {
+            "code": "C09-L03-RB",
             "type": "scelta",
             "mentor": "A parità di altro, quale titolo è più sensibile ai tassi?",
             "table": null,
@@ -16564,24 +17572,25 @@ export const LESSONS = {
               {
                 "text": "Quello con scadenza più breve",
                 "right": false,
-                "why": "Più lunga è la scadenza, più il prezzo si muove."
+                "why": "Una scadenza breve vuol dire riavere i soldi presto, quindi il prezzo ha meno tempo per muoversi."
               },
               {
                 "text": "Sono uguali",
                 "right": false,
-                "why": "Più lunga è la scadenza, più il prezzo si muove."
+                "why": "Non sono uguali: il tempo che resta fino al rimborso conta molto per quanto si muove il prezzo."
               },
               {
                 "text": "Quello con cedola più alta",
                 "right": false,
-                "why": "Più lunga è la scadenza, più il prezzo si muove."
+                "why": "Una cedola alta non fa muovere di più il prezzo: la sensibilità dipende da altro."
               },
               {
                 "text": "Quello con scadenza più lunga",
                 "right": true
               }
             ],
-            "explain": "L’effetto è più forte quanto più lunga è la scadenza: a parità di rialzo un titolo a 10 anni scende molto più di uno a 4."
+            "explain": "L’effetto è più forte quanto più lunga è la scadenza: a parità di rialzo un titolo a 10 anni scende molto più di uno a 4.",
+            "each": true
           }
         ]
       },
@@ -16600,22 +17609,25 @@ export const LESSONS = {
           {
             "text": "1.000 €: i tassi alti cancellano le cedole",
             "right": false,
-            "why": "Cedole 30 × 4 = 120 € più 1.000 € di rimborso = 1.120 €, se l’emittente paga. Se non vendi, la perdita sul prezzo resta sulla carta; incassi cedole e nominale solo se l’emittente è in grado di rimborsare."
+            "why": "Hai tolto le cedole per colpa dei tassi, ma se tieni il titolo fino alla fine l’interesse promesso arriva comunque."
           },
           {
             "text": "929,08 €: il prezzo di mercato",
             "right": false,
-            "why": "Cedole 30 × 4 = 120 € più 1.000 € di rimborso = 1.120 €, se l’emittente paga. Se non vendi, la perdita sul prezzo resta sulla carta; incassi cedole e nominale solo se l’emittente è in grado di rimborsare."
+            "why": "Il prezzo di mercato conta solo se vendi: se tieni il titolo, conta quello che ti è promesso alla scadenza."
           },
           {
             "text": "1.030 €, se l’emittente paga",
             "right": false,
-            "why": "Cedole 30 × 4 = 120 € più 1.000 € di rimborso = 1.120 €, se l’emittente paga. Se non vendi, la perdita sul prezzo resta sulla carta; incassi cedole e nominale solo se l’emittente è in grado di rimborsare."
+            "why": "Hai contato una sola cedola, ma in quattro anni ne incassi quattro, oltre al rimborso."
           }
         ],
+        "code": "C09-L03-Q5",
+        "each": true,
         "explain": "Chi tiene il titolo fino alla scadenza riceve comunque cedole e nominale (se l’emittente paga), ma sa che quei soldi sono impegnati.",
         "variants": [
           {
+            "code": "C09-L03-RC",
             "type": "scelta",
             "mentor": "Compri a 970 € un titolo senza cedole che rimborsa 1.000 €. Guadagno se lo tieni fino alla scadenza?",
             "table": null,
@@ -16623,12 +17635,12 @@ export const LESSONS = {
               {
                 "text": "970 €",
                 "right": false,
-                "why": "1.000 − 970 = 30 €."
+                "why": "Quello è quanto hai pagato, non quanto guadagni: il guadagno è la differenza con quanto ti restituiscono."
               },
               {
                 "text": "1.000 €",
                 "right": false,
-                "why": "1.000 − 970 = 30 €."
+                "why": "Il rimborso è la cifra che incassi, ma per il guadagno devi togliere quanto hai speso per comprare il titolo."
               },
               {
                 "text": "30 €",
@@ -16637,10 +17649,11 @@ export const LESSONS = {
               {
                 "text": "0 €",
                 "right": false,
-                "why": "1.000 − 970 = 30 €."
+                "why": "Senza cedole non vuol dire senza guadagno: il guadagno sta tutto nella differenza tra prezzo e rimborso."
               }
             ],
-            "explain": "Chi tiene il titolo fino alla scadenza riceve comunque cedole e nominale (se l’emittente paga), ma sa che quei soldi sono impegnati."
+            "explain": "Chi tiene il titolo fino alla scadenza riceve comunque cedole e nominale (se l’emittente paga), ma sa che quei soldi sono impegnati.",
+            "each": true
           }
         ]
       },
@@ -16655,12 +17668,12 @@ export const LESSONS = {
           {
             "text": "Titolo a 10 anni da rivendere tra 4",
             "right": false,
-            "why": "Quando i tassi salgono, il prezzo delle obbligazioni già emesse scende; quando i tassi scendono, sale."
+            "why": "Con una scadenza più lunga di quando ti servono i soldi dovresti rivendere, e il prezzo di allora dipende dai tassi di quel momento."
           },
           {
             "text": "Contanti",
             "right": false,
-            "why": "Quando i tassi salgono, il prezzo delle obbligazioni già emesse scende; quando i tassi scendono, sale."
+            "why": "I contanti non hanno il rischio di tasso, ma restano fermi e non ti danno interesse: non è quello che si chiede qui."
           },
           {
             "text": "Titolo a 4 anni, da tenere fino alla fine",
@@ -16669,9 +17682,11 @@ export const LESSONS = {
           {
             "text": "Titolo a 2 anni da rinnovare due volte",
             "right": false,
-            "why": "Quando i tassi salgono, il prezzo delle obbligazioni già emesse scende; quando i tassi scendono, sale."
+            "why": "Rinnovare il titolo due volte vuol dire comprare di nuovo a tassi che oggi non conosci."
           }
         ],
+        "code": "C09-L03-Q6",
+        "each": true,
         "explain": "Se la vendi prima della scadenza a tassi più alti, il prezzo può essere sotto quello pagato. L’altro errore è pensare che il prezzo sia deciso dalla cedola: a muoverlo sono i tassi di mercato e il tempo che manca."
       },
       {
@@ -16685,23 +17700,25 @@ export const LESSONS = {
           {
             "text": "Circa 1.195,62 €",
             "right": false,
-            "why": "1.195,62 − 1.000 = 195,62 €."
+            "why": "Questo è quanto hai in tutto dopo un anno, non quanto hai pagato di interessi sopra il debito."
           },
           {
             "text": "Circa 180 €",
             "right": false,
-            "why": "1.195,62 − 1.000 = 195,62 €."
+            "why": "Hai preso il 18% di 1.000 €, ma gli interessi in un anno senza pagare nulla crescono più di così."
           },
           {
             "text": "Circa 18 €",
             "right": false,
-            "why": "1.195,62 − 1.000 = 195,62 €."
+            "why": "Qui hai spostato la virgola: il 18% di 1.000 € è molto più di 18 €."
           },
           {
             "text": "Circa 195,62 €",
             "right": true
           }
         ],
+        "code": "C09-L03-Q7",
+        "each": true,
         "explain": "Con 4 anni residui e tassi al 5% la nostra obbligazione vale circa 929,08 €; con tassi all'1% vale circa 1.078,04 €."
       }
     ],
@@ -16732,23 +17749,25 @@ export const LESSONS = {
           {
             "text": "Perché un emittente sicuro può permettersi di pagare di più",
             "right": false,
-            "why": "Perché chi è meno affidabile deve offrire di più per convincere qualcuno a prestargli denaro; l’interesse in più paga il rischio di non essere rimborsati."
+            "why": "Un emittente sicuro non ha bisogno di offrire tanto, quindi una cedola alta lo smentisce più che confermarlo."
           },
           {
             "text": "Perché le cedole più alte sono sempre garantite",
             "right": false,
-            "why": "Perché chi è meno affidabile deve offrire di più per convincere qualcuno a prestargli denaro; l’interesse in più paga il rischio di non essere rimborsati."
+            "why": "Nessuna cedola è garantita solo perché è alta: è proprio il contrario, può essere più alta perché più incerta."
           },
           {
             "text": "Perché sulle cedole alte si pagano meno tasse",
             "right": false,
-            "why": "Perché chi è meno affidabile deve offrire di più per convincere qualcuno a prestargli denaro; l’interesse in più paga il rischio di non essere rimborsati."
+            "why": "Le tasse sulle cedole non dipendono da quanto sono alte, quindi non c’entrano con il rischio."
           },
           {
             "text": "Perché chi è meno affidabile deve offrire di più",
             "right": true
           }
         ],
+        "code": "C09-L04-Q1",
+        "each": true,
         "theory": "Chi presta rischia di non essere ripagato. Una cedola più alta è il prezzo di questo rischio: più è alta, più è probabile che dietro ci sia un emittente meno affidabile.",
         "explain": "Scegliere solo la cedola più alta, senza chiedersi chi paga e perché offre tanto. L’altro errore è pensare che un nome noto garantisca il rimborso: anche emittenti grandi possono avere difficoltà."
       },
@@ -16763,7 +17782,7 @@ export const LESSONS = {
           {
             "text": "Perdi 400 €",
             "right": false,
-            "why": "Recuperi 400 €, il 40% di 1.000 €: perdi 1.000 − 400 = 600 €."
+            "why": "Hai contato quello che recuperi, ma la domanda chiede quanto perdi."
           },
           {
             "text": "Perdi 600 €",
@@ -16772,14 +17791,16 @@ export const LESSONS = {
           {
             "text": "Perdi 1.000 €",
             "right": false,
-            "why": "Recuperi 400 €, il 40% di 1.000 €: perdi 1.000 − 400 = 600 €."
+            "why": "Hai perso tutto, ma nel caso dato ti viene restituita una parte."
           },
           {
             "text": "Perdi 40 €",
             "right": false,
-            "why": "Recuperi 400 €, il 40% di 1.000 €: perdi 1.000 − 400 = 600 €."
+            "why": "Hai preso il 40% come se fosse in euro, mentre è una percentuale di 1.000 €."
           }
         ],
+        "code": "C09-L04-Q2",
+        "each": true,
         "explain": "Se l’emittente fallisce, in genere si recupera solo una parte del capitale: qui supponiamo il 40%. Per questo gli emittenti più rischiosi offrono cedole più alte: la differenza con un emittente solido si chiama premio per il rischio (o spread)."
       },
       {
@@ -16797,22 +17818,25 @@ export const LESSONS = {
           {
             "text": "4 € in più all’anno",
             "right": false,
-            "why": "4% di 1.000 = 40 €."
+            "why": "Hai spostato la virgola: quattro punti percentuali su 1.000 € sono più di così."
           },
           {
             "text": "400 € in più all’anno",
             "right": false,
-            "why": "4% di 1.000 = 40 €."
+            "why": "Troppo: fra 7% e 3% ci sono pochi punti, e su 1.000 € ogni punto vale poco."
           },
           {
             "text": "70 € in più all’anno",
             "right": false,
-            "why": "4% di 1.000 = 40 €."
+            "why": "Hai calcolato la cedola del 7% e non la differenza: la domanda chiede quanto in più rispetto al 3%."
           }
         ],
+        "code": "C09-L04-Q3",
+        "each": true,
         "explain": "Il rischio di emittente (o rischio di credito) è la possibilità che chi ha emesso l’obbligazione non paghi le cedole o non rimborsi il nominale.",
         "variants": [
           {
+            "code": "C09-L04-RA",
             "type": "scelta",
             "mentor": "Presti 2.000 € a un emittente che fallisce e rimborsa il 50%: quanto perdi?",
             "table": null,
@@ -16820,24 +17844,25 @@ export const LESSONS = {
               {
                 "text": "500 €",
                 "right": false,
-                "why": "2.000 × 0,50 = 1.000 €."
+                "why": "Hai preso il 25% invece del 50%: con un rimborso del 50% la parte perduta è più grande."
               },
               {
                 "text": "2.000 €",
                 "right": false,
-                "why": "2.000 × 0,50 = 1.000 €."
+                "why": "Hai perso tutto, ma qui ti viene rimborsata metà della cifra."
               },
               {
                 "text": "200 €",
                 "right": false,
-                "why": "2.000 × 0,50 = 1.000 €."
+                "why": "Hai spostato la virgola: il 50% di 2.000 € è molto più di 200 €."
               },
               {
                 "text": "1.000 €",
                 "right": true
               }
             ],
-            "explain": "Il rischio di emittente (o rischio di credito) è la possibilità che chi ha emesso l’obbligazione non paghi le cedole o non rimborsi il nominale."
+            "explain": "Il rischio di emittente (o rischio di credito) è la possibilità che chi ha emesso l’obbligazione non paghi le cedole o non rimborsi il nominale.",
+            "each": true
           }
         ]
       },
@@ -16852,7 +17877,7 @@ export const LESSONS = {
           {
             "text": "6 anni",
             "right": false,
-            "why": "600 ÷ 40 = 15 anni."
+            "why": "Hai diviso per un numero sbagliato: il premio è di 40 € l’anno, va confrontato con la perdita di 600 €."
           },
           {
             "text": "15 anni",
@@ -16861,17 +17886,20 @@ export const LESSONS = {
           {
             "text": "60 anni",
             "right": false,
-            "why": "600 ÷ 40 = 15 anni."
+            "why": "Hai moltiplicato invece di dividere: quanti anni servono si ottiene dividendo la perdita per il premio annuo."
           },
           {
             "text": "1,5 anni",
             "right": false,
-            "why": "600 ÷ 40 = 15 anni."
+            "why": "Con 40 € l’anno e una perdita da 600 € il conto non arriva a una cifra così grande: ricontrolla la divisione."
           }
         ],
+        "code": "C09-L04-Q4",
+        "each": true,
         "explain": "Il modo più semplice per ridurre il rischio è non mettere tutto su un solo emittente (diversificazione). Una promessa di rendimento molto alto senza documenti verificabili è un segnale d’allarme, non un’opportunità.",
         "variants": [
           {
+            "code": "C09-L04-RB",
             "type": "scelta",
             "mentor": "Dividi 2.000 € in 5 emittenti da 400 €; uno fallisce e rimborsa il 50%: quanto perdi?",
             "table": null,
@@ -16879,7 +17907,7 @@ export const LESSONS = {
               {
                 "text": "1.000 €",
                 "right": false,
-                "why": "400 × 0,50 = 200 €."
+                "why": "Hai contato il 50% dell’intero importo, ma l’emittente fallito è uno solo dei cinque."
               },
               {
                 "text": "200 €",
@@ -16888,15 +17916,16 @@ export const LESSONS = {
               {
                 "text": "400 €",
                 "right": false,
-                "why": "400 × 0,50 = 200 €."
+                "why": "Hai considerato persa tutta la quota dell’emittente fallito, ma ne recuperi la metà."
               },
               {
                 "text": "100 €",
                 "right": false,
-                "why": "400 × 0,50 = 200 €."
+                "why": "Hai preso un quarto della quota: il 50% di 400 € è di più."
               }
             ],
-            "explain": "Se l’emittente fallisce, in genere si recupera solo una parte del capitale: qui supponiamo il 40%. Per questo gli emittenti più rischiosi offrono cedole più alte: la differenza con un emittente solido si chiama premio per il rischio (o spread)."
+            "explain": "Se l’emittente fallisce, in genere si recupera solo una parte del capitale: qui supponiamo il 40%. Per questo gli emittenti più rischiosi offrono cedole più alte: la differenza con un emittente solido si chiama premio per il rischio (o spread).",
+            "each": true
           }
         ]
       },
@@ -16924,9 +17953,11 @@ export const LESSONS = {
             "why": "Perdi la parte non rimborsata: 1.000 − 400 = 600 €; su 200 € perdi il 60%, cioè 120 €; senza rimborso perdi tutti i 1.000 €. Dividere su più emittenti riduce la perdita."
           }
         ],
+        "code": "C09-L04-Q5",
         "explain": "Esistono giudizi sull’affidabilità di Stati e aziende, i rating, espressi con lettere da parte di agenzie specializzate: sono un’indicazione, non una garanzia.",
         "variants": [
           {
+            "code": "C09-L04-RC",
             "type": "scelta",
             "mentor": "Perché verificare chi è l’emittente?",
             "table": null,
@@ -16938,20 +17969,21 @@ export const LESSONS = {
               {
                 "text": "Perché non conta",
                 "right": false,
-                "why": "Il rischio dipende da chi ti deve ripagare."
+                "why": "Il rischio non è lo stesso per tutti: dipende da chi deve ripagarti, quindi conta eccome."
               },
               {
                 "text": "Perché le cedole sono sempre garantite",
                 "right": false,
-                "why": "Il rischio dipende da chi ti deve ripagare."
+                "why": "Le cedole non sono mai garantite per tutti: dipende da chi emette il titolo."
               },
               {
                 "text": "Perché lo impone la banca",
                 "right": false,
-                "why": "Il rischio dipende da chi ti deve ripagare."
+                "why": "La banca non c’entra con questa scelta: è la tua valutazione di chi ti deve restituire i soldi."
               }
             ],
-            "explain": "Il modo più semplice per ridurre il rischio è non mettere tutto su un solo emittente (diversificazione). Una promessa di rendimento molto alto senza documenti verificabili è un segnale d’allarme, non un’opportunità."
+            "explain": "Il modo più semplice per ridurre il rischio è non mettere tutto su un solo emittente (diversificazione). Una promessa di rendimento molto alto senza documenti verificabili è un segnale d’allarme, non un’opportunità.",
+            "each": true
           }
         ]
       },
@@ -16966,12 +17998,12 @@ export const LESSONS = {
           {
             "text": "Accetti subito, visto che il rendimento è garantito",
             "right": false,
-            "why": "Nessun rendimento è garantito oltre quello che l’emittente è in grado di pagare; senza documento e senza emittente verificabile non puoi valutare il rischio, e se non trovi nulla di verificabile non investi. Investire solo metà lascia comunque a rischio una parte dei soldi."
+            "why": "Un rendimento garantito senza nessun documento dovrebbe farti fermare, non accelerare."
           },
           {
             "text": "Investi solo metà della cifra, per rischiare meno",
             "right": false,
-            "why": "Nessun rendimento è garantito oltre quello che l’emittente è in grado di pagare; senza documento e senza emittente verificabile non puoi valutare il rischio, e se non trovi nulla di verificabile non investi. Investire solo metà lascia comunque a rischio una parte dei soldi."
+            "why": "Mettere meno soldi riduce la perdita, ma resta il problema di non sapere con chi hai a che fare."
           },
           {
             "text": "Chiedi il documento e verifichi chi è l’emittente",
@@ -16980,9 +18012,11 @@ export const LESSONS = {
           {
             "text": "Chiedi a un amico se si fida dell’offerta",
             "right": false,
-            "why": "Nessun rendimento è garantito oltre quello che l’emittente è in grado di pagare; senza documento e senza emittente verificabile non puoi valutare il rischio, e se non trovi nulla di verificabile non investi. Investire solo metà lascia comunque a rischio una parte dei soldi."
+            "why": "Un parere di un amico non sostituisce un documento: l’amico può essere stato convinto dalla stessa offerta."
           }
         ],
+        "code": "C09-L04-Q6",
+        "each": true,
         "explain": "Una promessa di rendimento molto alto senza documenti verificabili è un segnale d’allarme, non un’opportunità."
       },
       {
@@ -16996,12 +18030,12 @@ export const LESSONS = {
           {
             "text": "Circa 386,66 €",
             "right": false,
-            "why": "386,66 × 60 = 23.199,6 €."
+            "why": "Quella è una sola rata, ma le rate sono sessanta."
           },
           {
             "text": "Circa 3.866 €",
             "right": false,
-            "why": "386,66 × 60 = 23.199,6 €."
+            "why": "Qui hai moltiplicato per una cifra troppo bassa: le rate non sono dieci."
           },
           {
             "text": "Circa 23.200 €",
@@ -17010,9 +18044,11 @@ export const LESSONS = {
           {
             "text": "Circa 232.000 €",
             "right": false,
-            "why": "386,66 × 60 = 23.199,6 €."
+            "why": "Hai aggiunto uno zero: sessanta rate di quella cifra non arrivano a quel livello."
           }
         ],
+        "code": "C09-L04-Q7",
+        "each": true,
         "explain": "Il rischio di emittente (o rischio di credito) è la possibilità che chi ha emesso l’obbligazione non paghi le cedole o non rimborsi il nominale."
       }
     ],
@@ -17042,23 +18078,25 @@ export const LESSONS = {
           {
             "text": "La lorda è quanto ricevi dopo le tasse; la netta è quella scritta sul titolo",
             "right": false,
-            "why": "La lorda è quella scritta sul titolo; la netta è quanto ricevi dopo aver pagato le tasse."
+            "why": "Qui i ruoli sono scambiati: la cifra scritta sul titolo è quella prima delle tasse."
           },
           {
             "text": "Sono uguali",
             "right": false,
-            "why": "La lorda è quella scritta sul titolo; la netta è quanto ricevi dopo aver pagato le tasse."
+            "why": "Non sono uguali: tra quella scritta e quella che ti arriva ci sono di mezzo le tasse."
           },
           {
             "text": "La lorda include i costi di custodia",
             "right": false,
-            "why": "La lorda è quella scritta sul titolo; la netta è quanto ricevi dopo aver pagato le tasse."
+            "why": "I costi di custodia non c’entrano con questa distinzione: qui la differenza riguarda le tasse."
           },
           {
             "text": "La lorda è quella scritta sul titolo; la netta è quanto ricevi dopo le tasse",
             "right": true
           }
         ],
+        "code": "C09-L05-Q1",
+        "each": true,
         "theory": "La cedola scritta sul titolo è lorda. Il guadagno vero è quello che resta dopo tasse e costi, e va confrontato con l’aumento dei prezzi.",
         "explain": "Sulle cedole si pagano tasse: l’importo che ricevi è la cedola netta. Si aggiungono eventuali costi, come le commissioni di acquisto (negli esempi 1% = 10 € su 1.000 €)."
       },
@@ -17073,17 +18111,17 @@ export const LESSONS = {
           {
             "text": "3,75 €",
             "right": false,
-            "why": "30 × 0,875 = 26,25 €."
+            "why": "Hai tenuto solo la parte tolta con le tasse, ma la domanda chiede quanto ti resta."
           },
           {
             "text": "30,00 €",
             "right": false,
-            "why": "30 × 0,875 = 26,25 €."
+            "why": "Hai ignorato le tasse e tenuto tutta la cedola: l’aliquota la riduce prima che arrivi a te."
           },
           {
             "text": "22,20 €",
             "right": false,
-            "why": "30 × 0,875 = 26,25 €."
+            "why": "Hai usato un’aliquota più alta di quella data: qui è del 12,5%."
           },
           {
             "text": "26,25 €",
@@ -17108,6 +18146,8 @@ export const LESSONS = {
           ],
           "ask": "Quanto ricevi?"
         },
+        "code": "C09-L05-Q2",
+        "each": true,
         "explain": "Con cedola 3% lorda, aliquota 12,5% e inflazione 3%, la cedola netta è 2,625% e il rendimento reale è negativo."
       },
       {
@@ -17121,7 +18161,7 @@ export const LESSONS = {
           {
             "text": "7,80 €",
             "right": false,
-            "why": "30 × 0,74 = 22,20 €."
+            "why": "Hai tenuto solo la parte pagata in tasse: la domanda chiede quanto ti resta."
           },
           {
             "text": "22,20 €",
@@ -17130,17 +18170,20 @@ export const LESSONS = {
           {
             "text": "30,00 €",
             "right": false,
-            "why": "30 × 0,74 = 22,20 €."
+            "why": "Hai ignorato le tasse e preso tutta la cedola, mentre l’aliquota la riduce."
           },
           {
             "text": "26,25 €",
             "right": false,
-            "why": "30 × 0,74 = 22,20 €."
+            "why": "Hai usato un’aliquota più bassa di quella data: qui è del 26%."
           }
         ],
+        "code": "C09-L05-Q3",
+        "each": true,
         "explain": "Confrontare titoli guardando la cedola lorda quando le tasse sono diverse. L’altro errore è ignorare le commissioni perché «sono piccole»: su un guadagno di 150 €, 10 € sono circa il 7%.",
         "variants": [
           {
+            "code": "C09-L05-RA",
             "type": "scelta",
             "mentor": "Cedola lorda 50 €, aliquota 12,5%: quanto ricevi?",
             "table": {
@@ -17165,12 +18208,12 @@ export const LESSONS = {
               {
                 "text": "6,25 €",
                 "right": false,
-                "why": "50 × 0,875 = 43,75 €."
+                "why": "Hai preso solo la parte tolta con le tasse, mentre si chiede quanto ti arriva."
               },
               {
                 "text": "50,00 €",
                 "right": false,
-                "why": "50 × 0,875 = 43,75 €."
+                "why": "Hai ignorato le tasse e tenuto tutta la cedola."
               },
               {
                 "text": "43,75 €",
@@ -17179,10 +18222,11 @@ export const LESSONS = {
               {
                 "text": "37,50 €",
                 "right": false,
-                "why": "50 × 0,875 = 43,75 €."
+                "why": "Hai tolto più tasse del dovuto: l’aliquota è del 12,5%, non del 25%."
               }
             ],
-            "explain": "Confrontare titoli guardando la cedola lorda quando le tasse sono diverse. L’altro errore è ignorare le commissioni perché «sono piccole»: su un guadagno di 150 €, 10 € sono circa il 7%."
+            "explain": "Confrontare titoli guardando la cedola lorda quando le tasse sono diverse. L’altro errore è ignorare le commissioni perché «sono piccole»: su un guadagno di 150 €, 10 € sono circa il 7%.",
+            "each": true
           }
         ]
       },
@@ -17197,7 +18241,7 @@ export const LESSONS = {
           {
             "text": "26,25 €",
             "right": false,
-            "why": "26,25 × 5 = 131,25 €."
+            "why": "Quella è una sola cedola netta, ma in cinque anni ne ricevi cinque."
           },
           {
             "text": "131,25 €",
@@ -17206,17 +18250,20 @@ export const LESSONS = {
           {
             "text": "150,00 €",
             "right": false,
-            "why": "26,25 × 5 = 131,25 €."
+            "why": "Hai moltiplicato la cedola lorda per cinque senza togliere le tasse."
           },
           {
             "text": "112,50 €",
             "right": false,
-            "why": "26,25 × 5 = 131,25 €."
+            "why": "Hai tolto più tasse di quanto dice l’aliquota: qui è del 12,5%."
           }
         ],
+        "code": "C09-L05-Q4",
+        "each": true,
         "explain": "Con cedola 3% lorda, aliquota 12,5% e inflazione 3%, la cedola netta è 2,625% e il rendimento reale è negativo.",
         "variants": [
           {
+            "code": "C09-L05-RB",
             "type": "scelta",
             "mentor": "Cedola lorda 50 €, aliquota 26%: quanto ricevi?",
             "table": {
@@ -17245,20 +18292,21 @@ export const LESSONS = {
               {
                 "text": "13,00 €",
                 "right": false,
-                "why": "50 × 0,74 = 37,00 €."
+                "why": "Hai preso solo la parte che va in tasse, mentre la domanda chiede quanto ti arriva."
               },
               {
                 "text": "50,00 €",
                 "right": false,
-                "why": "50 × 0,74 = 37,00 €."
+                "why": "Hai ignorato le tasse e tenuto tutta la cedola, senza applicare l’aliquota."
               },
               {
                 "text": "43,75 €",
                 "right": false,
-                "why": "50 × 0,74 = 37,00 €."
+                "why": "Quell’importo vale per un’aliquota più bassa: qui è del 26%, quindi ti resta meno."
               }
             ],
-            "explain": "Con cedola 3% lorda, aliquota 12,5% e inflazione 3%, la cedola netta è 2,625% e il rendimento reale è negativo."
+            "explain": "Con cedola 3% lorda, aliquota 12,5% e inflazione 3%, la cedola netta è 2,625% e il rendimento reale è negativo.",
+            "each": true
           }
         ]
       },
@@ -17275,9 +18323,11 @@ export const LESSONS = {
           "Togli la commissione di 10 €"
         ],
         "why": "Prima la cedola netta: 30 × 0,875 = 26,25 €. Poi i 5 anni: 26,25 × 5 = 131,25 €. Infine la commissione, che si paga una volta: 131,25 − 10 = 121,25 €.",
+        "code": "C09-L05-Q5",
         "explain": "Poi c’è l’inflazione: il rendimento reale è quanto cresce il potere d’acquisto dopo tasse e costi.",
         "variants": [
           {
+            "code": "C09-L05-RC",
             "type": "scelta",
             "mentor": "Cedola 3% lorda e inflazione 2%: rendimento reale prima delle tasse?",
             "table": null,
@@ -17289,20 +18339,21 @@ export const LESSONS = {
               {
                 "text": "Circa −0,98%",
                 "right": false,
-                "why": "1,03 ÷ 1,02 − 1 ≈ 0,98%."
+                "why": "Qui hai preso la differenza con il segno sbagliato: la cedola è più alta dell’inflazione, non più bassa."
               },
               {
                 "text": "5%",
                 "right": false,
-                "why": "1,03 ÷ 1,02 − 1 ≈ 0,98%."
+                "why": "Hai sommato cedola e inflazione, ma l’inflazione va a togliere potere d’acquisto, non ad aggiungerlo."
               },
               {
                 "text": "1,5%",
                 "right": false,
-                "why": "1,03 ÷ 1,02 − 1 ≈ 0,98%."
+                "why": "Hai fatto la media tra le due: il rendimento reale si calcola con un confronto, non con una media."
               }
             ],
-            "explain": "Poi c’è l’inflazione: il rendimento reale è quanto cresce il potere d’acquisto dopo tasse e costi."
+            "explain": "Poi c’è l’inflazione: il rendimento reale è quanto cresce il potere d’acquisto dopo tasse e costi.",
+            "each": true
           }
         ]
       },
@@ -17317,12 +18368,12 @@ export const LESSONS = {
           {
             "text": "È un buon affare: il 3% resta comunque un guadagno",
             "right": false,
-            "why": "Lo scopo del titolo conta: per sicurezza o per un obiettivo a data fissa può andare bene, per far crescere il potere d’acquisto no."
+            "why": "Un guadagno sulla carta non basta: se i prezzi salgono di più, i soldi comprano meno di prima."
           },
           {
             "text": "Lo vendi subito: con l’inflazione perde sempre valore",
             "right": false,
-            "why": "Lo scopo del titolo conta: per sicurezza o per un obiettivo a data fissa può andare bene, per far crescere il potere d’acquisto no."
+            "why": "Vendere subito è esagerato: il titolo può avere un senso se ti serve per un obiettivo a data fissa."
           },
           {
             "text": "Il rendimento reale è negativo: non fa crescere i soldi",
@@ -17331,9 +18382,11 @@ export const LESSONS = {
           {
             "text": "Lo compri anche a debito, tanto il 3% è comunque positivo",
             "right": false,
-            "why": "Lo scopo del titolo conta: per sicurezza o per un obiettivo a data fissa può andare bene, per far crescere il potere d’acquisto no."
+            "why": "Comprare a debito con un rendimento così basso non ha senso: il debito costa e il titolo rende poco."
           }
         ],
+        "code": "C09-L05-Q6",
+        "each": true,
         "explain": "Non è un motivo per non comprare obbligazioni (possono servire per sicurezza e per avere i soldi a una data precisa), ma è un conto da sapere."
       },
       {
@@ -17347,12 +18400,12 @@ export const LESSONS = {
           {
             "text": "Circa 1.104,08 €",
             "right": false,
-            "why": "1.104,08 ÷ 1,03⁵ = 952,39 €."
+            "why": "Hai tenuto la cifra così com’è, ma con i prezzi che salgono tra cinque anni quei soldi comprano meno."
           },
           {
             "text": "Circa 1.020 €",
             "right": false,
-            "why": "1.104,08 ÷ 1,03⁵ = 952,39 €."
+            "why": "Hai tolto una percentuale fissa e non l’aumento dei prezzi che si somma anno dopo anno."
           },
           {
             "text": "Circa 952,39 €",
@@ -17361,9 +18414,11 @@ export const LESSONS = {
           {
             "text": "Circa 1.000 €",
             "right": false,
-            "why": "1.104,08 ÷ 1,03⁵ = 952,39 €."
+            "why": "Hai trattato quella cifra come se avesse lo stesso potere d’acquisto di oggi, ma con l’inflazione vale meno."
           }
         ],
+        "code": "C09-L05-Q7",
+        "each": true,
         "explain": "Poi c’è l’inflazione: il rendimento reale è quanto cresce il potere d’acquisto dopo tasse e costi. Con cedola 3% lorda, aliquota 12,5% e inflazione 3%, la cedola netta è 2,625% e il rendimento reale è negativo."
       }
     ],
@@ -17394,23 +18449,25 @@ export const LESSONS = {
           {
             "text": "Perché garantisce sempre il tasso più alto del mercato",
             "right": false,
-            "why": "Perché una parte dei soldi torna disponibile ogni anno e viene reinvestita ai tassi del momento, senza scommettere su un solo momento."
+            "why": "Nessuna scala garantisce il tasso più alto: serve a non dipendere da un solo momento."
           },
           {
             "text": "Perché elimina ogni rischio, compreso quello dell’emittente",
             "right": false,
-            "why": "Perché una parte dei soldi torna disponibile ogni anno e viene reinvestita ai tassi del momento, senza scommettere su un solo momento."
+            "why": "Il rischio dell’emittente resta anche con una scala, che non lo elimina."
           },
           {
             "text": "Perché si compra un solo titolo, quello con la scadenza più lunga",
             "right": false,
-            "why": "Perché una parte dei soldi torna disponibile ogni anno e viene reinvestita ai tassi del momento, senza scommettere su un solo momento."
+            "why": "Con una scala i titoli sono più di uno, con scadenze diverse, non uno solo."
           },
           {
             "text": "Perché ogni anno una parte si reinveste ai tassi del momento",
             "right": true
           }
         ],
+        "code": "C09-L06-Q1",
+        "each": true,
         "theory": "Invece di mettere tutto su una sola scadenza, si possono distribuire i soldi su scadenze diverse: ogni anno una parte torna disponibile e il rischio di tasso si spalma nel tempo.",
         "explain": "Così non devi indovinare quale sarà il tasso migliore e non sei costretto a vendere tutto in un momento sfavorevole."
       },
@@ -17429,19 +18486,21 @@ export const LESSONS = {
           {
             "text": "1.030 €",
             "right": false,
-            "why": "30 + 35 + 40 + 1.000 = 1.105 €."
+            "why": "Hai contato un solo titolo, ma nel primo anno incassi anche le cedole degli altri due."
           },
           {
             "text": "1.000 €",
             "right": false,
-            "why": "30 + 35 + 40 + 1.000 = 1.105 €."
+            "why": "Hai contato solo il capitale che scade, ma incassi anche le cedole di tutti e tre i titoli."
           },
           {
             "text": "105 €",
             "right": false,
-            "why": "30 + 35 + 40 + 1.000 = 1.105 €."
+            "why": "Hai contato solo le cedole, ma alla fine del primo anno scade anche un titolo e rientra il suo capitale."
           }
         ],
+        "code": "C09-L06-Q2",
+        "each": true,
         "explain": "Un titolo si può tenere fino alla scadenza o vendere prima: se non hai bisogno di vendere, il prezzo intermedio conta meno, a patto che l’emittente sia solido."
       },
       {
@@ -17455,12 +18514,12 @@ export const LESSONS = {
           {
             "text": "75 €",
             "right": false,
-            "why": "35 + 40 + 1.000 = 1.075 €."
+            "why": "Hai contato solo le cedole dei due titoli rimasti, ma alla fine del secondo anno scade anche un titolo."
           },
           {
             "text": "1.040 €",
             "right": false,
-            "why": "35 + 40 + 1.000 = 1.075 €."
+            "why": "Hai dimenticato la cedola di uno dei due titoli ancora in vita: la scala ne ha ancora due."
           },
           {
             "text": "1.075 €",
@@ -17469,12 +18528,15 @@ export const LESSONS = {
           {
             "text": "1.105 €",
             "right": false,
-            "why": "35 + 40 + 1.000 = 1.075 €."
+            "why": "Quello è il totale del primo anno: al secondo il primo titolo è già scaduto e non paga più."
           }
         ],
+        "code": "C09-L06-Q3",
+        "each": true,
         "explain": "Una scala di scadenze (in inglese ladder) divide la cifra in più obbligazioni che scadono a date diverse: ad esempio una a 1 anno, una a 2 e una a 3.",
         "variants": [
           {
+            "code": "C09-L06-RA",
             "type": "scelta",
             "mentor": "Scala di tre titoli da 500 € con scadenze a 1, 2 e 3 anni: quanto nominale rientra ogni anno?",
             "table": null,
@@ -17482,7 +18544,7 @@ export const LESSONS = {
               {
                 "text": "1.500 €",
                 "right": false,
-                "why": "Ogni anno scade un titolo da 500 €."
+                "why": "Quella è la somma di tutti e tre i titoli, ma ogni anno ne scade solo uno."
               },
               {
                 "text": "500 €",
@@ -17491,15 +18553,16 @@ export const LESSONS = {
               {
                 "text": "166,67 €",
                 "right": false,
-                "why": "Ogni anno scade un titolo da 500 €."
+                "why": "Hai diviso in modo diverso da come scadono i titoli: non si ripartisce il nominale in parti uguali."
               },
               {
                 "text": "0 €",
                 "right": false,
-                "why": "Ogni anno scade un titolo da 500 €."
+                "why": "Ogni anno scade qualcosa: non è vero che non rientri nulla."
               }
             ],
-            "explain": "Una scala di scadenze (in inglese ladder) divide la cifra in più obbligazioni che scadono a date diverse: ad esempio una a 1 anno, una a 2 e una a 3."
+            "explain": "Una scala di scadenze (in inglese ladder) divide la cifra in più obbligazioni che scadono a date diverse: ad esempio una a 1 anno, una a 2 e una a 3.",
+            "each": true
           }
         ]
       },
@@ -17527,9 +18590,11 @@ export const LESSONS = {
             "why": "Ogni anno incassi le cedole dei titoli ancora aperti più il titolo che scade: 30 + 35 + 40 + 1.000 = 1.105 €; 35 + 40 + 1.000 = 1.075 €; 40 + 1.000 = 1.040 €."
           }
         ],
+        "code": "C09-L06-Q4",
         "explain": "Ogni volta che una scade, ricevi nominale e cedole e puoi decidere cosa farne: spenderli, se ti servono, o reinvestirli ai tassi di quel momento.",
         "variants": [
           {
+            "code": "C09-L06-RB",
             "type": "scelta",
             "mentor": "Perché la scala dà liquidità periodica?",
             "table": null,
@@ -17541,20 +18606,21 @@ export const LESSONS = {
               {
                 "text": "Perché rende di più",
                 "right": false,
-                "why": "Le scadenze sono scaglionate."
+                "why": "Una scala non cambia il rendimento: serve a distribuire le scadenze."
               },
               {
                 "text": "Perché elimina il rischio emittente",
                 "right": false,
-                "why": "Le scadenze sono scaglionate."
+                "why": "Il rischio di chi ha emesso il titolo resta comunque con una scala."
               },
               {
                 "text": "Perché evita le tasse",
                 "right": false,
-                "why": "Le scadenze sono scaglionate."
+                "why": "Le tasse sulle cedole restano uguali anche con una scala."
               }
             ],
-            "explain": "Una scala di scadenze (in inglese ladder) divide la cifra in più obbligazioni che scadono a date diverse: ad esempio una a 1 anno, una a 2 e una a 3."
+            "explain": "Una scala di scadenze (in inglese ladder) divide la cifra in più obbligazioni che scadono a date diverse: ad esempio una a 1 anno, una a 2 e una a 3.",
+            "each": true
           }
         ]
       },
@@ -17569,7 +18635,7 @@ export const LESSONS = {
           {
             "text": "220 € di cedole; 3.000 € in tutto",
             "right": false,
-            "why": "105 + 75 + 40 = 220; 1.105 + 1.075 + 1.040 = 3.220 €."
+            "why": "Hai contato solo il capitale: i tre titoli valgono 3.000 €, ma incassi anche le cedole."
           },
           {
             "text": "220 € di cedole; 3.220 € in tutto",
@@ -17578,17 +18644,20 @@ export const LESSONS = {
           {
             "text": "105 € di cedole; 3.105 € in tutto",
             "right": false,
-            "why": "105 + 75 + 40 = 220; 1.105 + 1.075 + 1.040 = 3.220 €."
+            "why": "Hai contato solo le cedole del primo anno, ma la scala dura tre anni."
           },
           {
             "text": "3.220 € di cedole; 220 € in tutto",
             "right": false,
-            "why": "105 + 75 + 40 = 220; 1.105 + 1.075 + 1.040 = 3.220 €."
+            "why": "Hai scambiato cedole e totale: le cedole sono la parte piccola, il totale è molto più grande."
           }
         ],
+        "code": "C09-L06-Q5",
+        "each": true,
         "explain": "Resta il rischio di emittente: la scala non lo elimina, a meno che i titoli siano di emittenti diversi.",
         "variants": [
           {
+            "code": "C09-L06-RC",
             "type": "scelta",
             "mentor": "Con cedole 3%, 3,5% e 4% su tre titoli da 1.000 €, quante cedole incassi il primo anno?",
             "table": null,
@@ -17596,12 +18665,12 @@ export const LESSONS = {
               {
                 "text": "30 €",
                 "right": false,
-                "why": "30 + 35 + 40 = 105 €."
+                "why": "Hai contato una sola cedola, ma i titoli sono tre."
               },
               {
                 "text": "1.105 €",
                 "right": false,
-                "why": "30 + 35 + 40 = 105 €."
+                "why": "Hai sommato anche il rimborso di un titolo, ma qui si contano solo le cedole."
               },
               {
                 "text": "105 €",
@@ -17610,10 +18679,11 @@ export const LESSONS = {
               {
                 "text": "75 €",
                 "right": false,
-                "why": "30 + 35 + 40 = 105 €."
+                "why": "Hai contato le cedole di due titoli, ma ce ne sono tre."
               }
             ],
-            "explain": "Resta il rischio di emittente: la scala non lo elimina, a meno che i titoli siano di emittenti diversi."
+            "explain": "Resta il rischio di emittente: la scala non lo elimina, a meno che i titoli siano di emittenti diversi.",
+            "each": true
           }
         ]
       },
@@ -17628,23 +18698,25 @@ export const LESSONS = {
           {
             "text": "Vendi per non perdere ancora",
             "right": false,
-            "why": "Invece di mettere tutto su una sola scadenza, si possono distribuire i soldi su scadenze diverse: ogni anno una parte torna disponibile e il rischio di tasso si spalma nel tempo."
+            "why": "Vendere adesso trasforma il calo di prezzo in una perdita vera, anche se non ti servono i soldi."
           },
           {
             "text": "Compri altri titoli con tutti i soldi che hai",
             "right": false,
-            "why": "Invece di mettere tutto su una sola scadenza, si possono distribuire i soldi su scadenze diverse: ogni anno una parte torna disponibile e il rischio di tasso si spalma nel tempo."
+            "why": "Comprare altri titoli con tutti i soldi ti espone ancora di più, senza risolvere il calo di prezzo."
           },
           {
             "text": "Lo vendi e compri un titolo a 10 anni",
             "right": false,
-            "why": "Invece di mettere tutto su una sola scadenza, si possono distribuire i soldi su scadenze diverse: ogni anno una parte torna disponibile e il rischio di tasso si spalma nel tempo."
+            "why": "Passare a una scadenza molto più lunga ti rende più sensibile ai tassi, proprio quando sono in movimento."
           },
           {
             "text": "Lo tieni fino alla scadenza, se l’emittente resta solido",
             "right": true
           }
         ],
+        "code": "C09-L06-Q6",
+        "each": true,
         "explain": "L’altro errore è vendere per paura quando il prezzo scende, trasformando una perdita sulla carta in una perdita vera."
       },
       {
@@ -17658,23 +18730,25 @@ export const LESSONS = {
           {
             "text": "Circa 105.043 €",
             "right": false,
-            "why": "150.000 − 105.043 = 44.957 €."
+            "why": "Quello è il debito che resta ancora da restituire, non quanto hai già restituito."
           },
           {
             "text": "Circa 150.000 €",
             "right": false,
-            "why": "150.000 − 105.043 = 44.957 €."
+            "why": "Quello è il debito di partenza: dopo dieci anni di rate ne hai già restituita una parte."
           },
           {
             "text": "Circa 4.496 €",
             "right": false,
-            "why": "150.000 − 105.043 = 44.957 €."
+            "why": "Hai preso una cifra molto più piccola: dopo dieci anni di rate la parte restituita è molto più grande."
           },
           {
             "text": "Circa 44.957 €",
             "right": true
           }
         ],
+        "code": "C09-L06-Q7",
+        "each": true,
         "explain": "Una scala di scadenze (in inglese ladder) divide la cifra in più obbligazioni che scadono a date diverse: ad esempio una a 1 anno, una a 2 e una a 3."
       }
     ],
@@ -17705,12 +18779,12 @@ export const LESSONS = {
           {
             "text": "Con l’azione presti soldi e hai un rimborso garantito a scadenza; con l’obbligazione diventi socio e partecipi ai risultati della società",
             "right": false,
-            "why": "Con l’azione sei socio e partecipi ai risultati senza rimborso promesso; con l’obbligazione presti soldi e hai diritto a cedole e rimborso a scadenza (se l’emittente paga)."
+            "why": "Hai invertito i ruoli: prestare soldi con rimborso a scadenza non è ciò che fa chi compra una quota."
           },
           {
             "text": "Sono due nomi per la stessa cosa: in entrambi i casi diventi socio della società e ricevi una parte degli utili ogni anno",
             "right": false,
-            "why": "Con l’azione sei socio e partecipi ai risultati senza rimborso promesso; con l’obbligazione presti soldi e hai diritto a cedole e rimborso a scadenza (se l’emittente paga)."
+            "why": "Hanno nomi diversi perché sono strumenti diversi: uno dei due non ti fa entrare nella società."
           },
           {
             "text": "Con l’azione sei socio e partecipi ai risultati, senza rimborso promesso; con l’obbligazione presti soldi per cedole e rimborso",
@@ -17719,9 +18793,11 @@ export const LESSONS = {
           {
             "text": "L’azione ha sempre una scadenza e un rimborso alla fine; l’obbligazione no, resta tua finché non decidi di venderla",
             "right": false,
-            "why": "Con l’azione sei socio e partecipi ai risultati senza rimborso promesso; con l’obbligazione presti soldi e hai diritto a cedole e rimborso a scadenza (se l’emittente paga)."
+            "why": "Una scadenza con rimborso finale è tipica di chi presta soldi: all’azione hai attribuito una promessa che non ha."
           }
         ],
+        "code": "C10-L01-Q1",
+        "each": true,
         "theory": "Un’azione è una piccola quota di una società: chi la compra diventa socio e partecipa ai risultati, buoni o cattivi. Non ha una scadenza né un rimborso promesso.",
         "explain": "Se i conti vanno male, il prezzo può scendere e non c’è nessun obbligo di restituire i soldi: è la differenza fondamentale con l’obbligazione, dove sei un creditore."
       },
@@ -17740,19 +18816,21 @@ export const LESSONS = {
           {
             "text": "10 €",
             "right": false,
-            "why": "100.000 ÷ 1.000 = 100 €."
+            "why": "Con 10 € per azione le 1.000 azioni varrebbero 10.000 €, non i 100.000 € della società: il conto non quadra."
           },
           {
             "text": "1.000 €",
             "right": false,
-            "why": "100.000 ÷ 1.000 = 100 €."
+            "why": "Hai preso il numero delle azioni: il valore della società va diviso tra loro, non coincide con il loro numero."
           },
           {
             "text": "1 €",
             "right": false,
-            "why": "100.000 ÷ 1.000 = 100 €."
+            "why": "Con 1 € per azione, 1.000 azioni varrebbero solo 1.000 €: troppo poco rispetto ai 100.000 € della società."
           }
         ],
+        "code": "C10-L01-Q2",
+        "each": true,
         "explain": "Credere che un’azione «economica» (poche decine di euro) sia un affare e una «costosa» sia un rischio: il prezzo per azione dice poco, conta quanto vale la società nel suo insieme e quanto guadagna."
       },
       {
@@ -17766,12 +18844,12 @@ export const LESSONS = {
           {
             "text": "Spendi 1.000 €; possiedi il 10%",
             "right": false,
-            "why": "10 ÷ 1.000 = 1%."
+            "why": "La quota si calcola sul totale delle azioni della società, e 10 azioni sono molto meno di un decimo."
           },
           {
             "text": "Spendi 100 €; possiedi l'1%",
             "right": false,
-            "why": "10 ÷ 1.000 = 1%."
+            "why": "Hai contato il prezzo di una sola azione, ma ne compri 10: la spesa si moltiplica."
           },
           {
             "text": "Spendi 1.000 €; possiedi l'1%",
@@ -17780,12 +18858,15 @@ export const LESSONS = {
           {
             "text": "Spendi 10 €; possiedi lo 0,1%",
             "right": false,
-            "why": "10 ÷ 1.000 = 1%."
+            "why": "Hai diviso invece di moltiplicare: 10 azioni da 100 € non costano 10 €."
           }
         ],
+        "code": "C10-L01-Q3",
+        "each": true,
         "explain": "La quota che possiedi è il numero delle tue azioni diviso per il totale.",
         "variants": [
           {
+            "code": "C10-L01-RA",
             "type": "scelta",
             "mentor": "Una società vale 200.000 € e ha 2.000 azioni. Quanto vale un’azione?",
             "table": null,
@@ -17793,12 +18874,12 @@ export const LESSONS = {
               {
                 "text": "10 €",
                 "right": false,
-                "why": "200.000 ÷ 2.000 = 100 €."
+                "why": "Con 10 € per azione, 2.000 azioni varrebbero solo 20.000 €, non 200.000 €."
               },
               {
                 "text": "1.000 €",
                 "right": false,
-                "why": "200.000 ÷ 2.000 = 100 €."
+                "why": "Con 1.000 € per azione le 2.000 azioni varrebbero 2 milioni, ben più dei 200.000 € della società."
               },
               {
                 "text": "100 €",
@@ -17807,10 +18888,11 @@ export const LESSONS = {
               {
                 "text": "200 €",
                 "right": false,
-                "why": "200.000 ÷ 2.000 = 100 €."
+                "why": "Con 200 € per azione le 2.000 azioni varrebbero 400.000 €, il doppio del valore della società."
               }
             ],
-            "explain": "La quota che possiedi è il numero delle tue azioni diviso per il totale."
+            "explain": "La quota che possiedi è il numero delle tue azioni diviso per il totale.",
+            "each": true
           }
         ]
       },
@@ -17827,9 +18909,11 @@ export const LESSONS = {
           "Confronti il risultato con i 1.000 € che hai pagato"
         ],
         "why": "Prima il nuovo prezzo di un’azione: 120.000 ÷ 1.000 = 120 €. Poi il valore delle tue azioni: 120 × 10 = 1.200 €. Infine il confronto: +200 € sui 1.000 € pagati, cioè +20%.",
+        "code": "C10-L01-Q4",
         "explain": "Il prezzo per azione è il valore della società diviso per il numero di azioni; il valore totale di mercato si chiama capitalizzazione.",
         "variants": [
           {
+            "code": "C10-L01-RB",
             "type": "scelta",
             "mentor": "Compri 20 azioni a 100 € (su 2.000): quanto spendi e che quota possiedi?",
             "table": null,
@@ -17837,24 +18921,25 @@ export const LESSONS = {
               {
                 "text": "2.000 €; 10%",
                 "right": false,
-                "why": "20 ÷ 2.000 = 1%."
+                "why": "La quota non torna: il 10% sarebbe una fetta enorme di 2.000 azioni, molte più di 20."
               },
               {
                 "text": "200 €; 1%",
                 "right": false,
-                "why": "20 ÷ 2.000 = 1%."
+                "why": "Hai contato una sola azione e non le 20 che compri: la spesa è più alta."
               },
               {
                 "text": "100 €; 0,1%",
                 "right": false,
-                "why": "20 ÷ 2.000 = 1%."
+                "why": "Hai preso 100 € come spesa totale, ma il prezzo è per ogni azione e ne compri 20."
               },
               {
                 "text": "2.000 €; 1%",
                 "right": true
               }
             ],
-            "explain": "La quota che possiedi è il numero delle tue azioni diviso per il totale."
+            "explain": "La quota che possiedi è il numero delle tue azioni diviso per il totale.",
+            "each": true
           }
         ]
       },
@@ -17869,7 +18954,7 @@ export const LESSONS = {
           {
             "text": "700 €: −30 €, cioè −3%",
             "right": false,
-            "why": "70 × 10 = 700 €."
+            "why": "−30 € è il calo di una sola azione, e −3% non corrisponde a un calo da 100 € a 70 €. Le tue azioni sono 10."
           },
           {
             "text": "700 €: −300 €, cioè −30%",
@@ -17878,17 +18963,20 @@ export const LESSONS = {
           {
             "text": "70 €: −30%",
             "right": false,
-            "why": "70 × 10 = 700 €."
+            "why": "70 € è il valore di una sola azione, ma ne hai 10: moltiplica."
           },
           {
             "text": "300 €: −70%",
             "right": false,
-            "why": "70 × 10 = 700 €."
+            "why": "Un −70% vorrebbe dire che la società ha perso gran parte del valore, mentre qui scende da 100.000 € a 70.000 €."
           }
         ],
+        "code": "C10-L01-Q5",
+        "each": true,
         "explain": "Un negozio di quartiere può diventare una società divisa in azioni.",
         "variants": [
           {
+            "code": "C10-L01-RC",
             "type": "scelta",
             "mentor": "Cosa ottiene un azionista?",
             "table": null,
@@ -17900,20 +18988,21 @@ export const LESSONS = {
               {
                 "text": "Un rimborso garantito",
                 "right": false,
-                "why": "L’azione è una quota, non un prestito."
+                "why": "Un rimborso garantito è la promessa di chi ti presta soldi, non di chi compra una quota."
               },
               {
                 "text": "Cedole fisse",
                 "right": false,
-                "why": "L’azione è una quota, non un prestito."
+                "why": "Le cedole fisse appartengono alle obbligazioni: l’azione è una quota, non un prestito."
               },
               {
                 "text": "Nulla",
                 "right": false,
-                "why": "L’azione è una quota, non un prestito."
+                "why": "Da socio qualcosa ottieni: sei dentro la società, non fuori."
               }
             ],
-            "explain": "La quota che possiedi è il numero delle tue azioni diviso per il totale."
+            "explain": "La quota che possiedi è il numero delle tue azioni diviso per il totale.",
+            "each": true
           }
         ]
       },
@@ -17928,12 +19017,12 @@ export const LESSONS = {
           {
             "text": "Accetti subito: lo conosci da tempo e, se dice che raddoppieranno, avrà fatto bene i suoi conti",
             "right": false,
-            "why": "Un’azione non ha rendimento garantito e anche una promessa scritta non è una garanzia di risultato; senza numeri verificabili non puoi valutare, e i soldi devono essere quelli che puoi permetterti di perdere."
+            "why": "Conoscerlo da tempo non sostituisce i conti: «raddoppieranno» è una promessa, non un numero verificabile."
           },
           {
             "text": "Accetti solo se ti promette per iscritto il raddoppio, così hai la garanzia del risultato",
             "right": false,
-            "why": "Un’azione non ha rendimento garantito e anche una promessa scritta non è una garanzia di risultato; senza numeri verificabili non puoi valutare, e i soldi devono essere quelli che puoi permetterti di perdere."
+            "why": "Una promessa scritta ti dà un foglio, non i soldi: se il negozio va male, il raddoppio non arriva comunque."
           },
           {
             "text": "Chiedi i conti del negozio e investi solo una cifra che puoi permetterti di perdere",
@@ -17942,9 +19031,11 @@ export const LESSONS = {
           {
             "text": "Investi la metà dei 500 € senza chiedere nulla, così se va male perdi solo una parte",
             "right": false,
-            "why": "Un’azione non ha rendimento garantito e anche una promessa scritta non è una garanzia di risultato; senza numeri verificabili non puoi valutare, e i soldi devono essere quelli che puoi permetterti di perdere."
+            "why": "Dimezzare la cifra riduce il danno, ma senza guardare i conti scommetti comunque al buio su qualcosa che non conosci."
           }
         ],
+        "code": "C10-L01-Q6",
+        "each": true,
         "explain": "Chi ne compra una è un azionista, cioè un socio: possiede una parte della società e, se i conti vanno bene, può incassare una parte degli utili (il dividendo) o vedere salire il prezzo dell’azione."
       },
       {
@@ -17958,7 +19049,7 @@ export const LESSONS = {
           {
             "text": "300 €",
             "right": false,
-            "why": "1.000 × 0,03 = 30 €."
+            "why": "La virgola è andata un posto più in là: il 3% di 1.000 € è una cifra piccola."
           },
           {
             "text": "30 €",
@@ -17967,14 +19058,16 @@ export const LESSONS = {
           {
             "text": "3 €",
             "right": false,
-            "why": "1.000 × 0,03 = 30 €."
+            "why": "3 € sarebbe il 3% di 100 €, ma qui il valore è 1.000 €."
           },
           {
             "text": "1.030 €",
             "right": false,
-            "why": "1.000 × 0,03 = 30 €."
+            "why": "Hai sommato il capitale alla cedola: la domanda chiede solo quanto paga la cedola ogni anno."
           }
         ],
+        "code": "C10-L01-Q7",
+        "each": true,
         "explain": "Se i conti vanno male, il prezzo può scendere e non c’è nessun obbligo di restituire i soldi: è la differenza fondamentale con l’obbligazione, dove sei un creditore."
       }
     ],
@@ -18026,7 +19119,7 @@ export const LESSONS = {
           {
             "text": "I ricavi sono ciò che resta dopo i costi; l’utile è ciò che si incassa",
             "right": false,
-            "why": "I ricavi sono i soldi incassati dalle vendite; l’utile è quello che resta dopo aver sottratto i costi."
+            "why": "Qui i due termini sono scambiati: guarda quale dei due viene prima dei costi e quale dopo."
           },
           {
             "text": "I ricavi sono i soldi incassati dalle vendite; l’utile è quello che resta dopo i costi",
@@ -18035,14 +19128,16 @@ export const LESSONS = {
           {
             "text": "Sono la stessa cosa",
             "right": false,
-            "why": "I ricavi sono i soldi incassati dalle vendite; l’utile è quello che resta dopo aver sottratto i costi."
+            "why": "Se fossero la stessa cosa i costi non conterebbero mai, e invece fanno la differenza."
           },
           {
             "text": "L’utile include le tasse dei soci",
             "right": false,
-            "why": "I ricavi sono i soldi incassati dalle vendite; l’utile è quello che resta dopo aver sottratto i costi."
+            "why": "Le tasse dei soci riguardano chi riceve i soldi, non come si calcola l’utile della società."
           }
         ],
+        "code": "C10-L02-Q1",
+        "each": true,
         "theory": "I ricavi dicono quanto incassa una società, l’utile quanto le resta dopo i costi. Una società può vendere di più e guadagnare di meno.",
         "explain": "Se i costi superano i ricavi c’è una perdita. Un bilancio vero ha molte voci (ammortamenti, interessi, imposte) che qui semplifichiamo in un unico numero di costi."
       },
@@ -18057,12 +19152,12 @@ export const LESSONS = {
           {
             "text": "950.000 €",
             "right": false,
-            "why": "500.000 − 450.000 = 50.000 €."
+            "why": "Hai sommato ricavi e costi: per sapere cosa resta, i costi vanno tolti, non aggiunti."
           },
           {
             "text": "5.000 €",
             "right": false,
-            "why": "500.000 − 450.000 = 50.000 €."
+            "why": "Hai tolto qualche zero: la differenza fra 500.000 e 450.000 è molto più grande di 5.000."
           },
           {
             "text": "50.000 €",
@@ -18071,7 +19166,7 @@ export const LESSONS = {
           {
             "text": "500.000 €",
             "right": false,
-            "why": "500.000 − 450.000 = 50.000 €."
+            "why": "Hai preso i ricavi senza togliere niente: i costi li hai dimenticati."
           }
         ],
         "table": {
@@ -18092,6 +19187,8 @@ export const LESSONS = {
           ],
           "ask": "Utile?"
         },
+        "code": "C10-L02-Q2",
+        "each": true,
         "explain": "L’utile è la differenza: ricavi meno costi. Il margine è l’utile diviso per i ricavi, in percentuale: dice quanti centesimi restano ogni euro incassato."
       },
       {
@@ -18105,12 +19202,12 @@ export const LESSONS = {
           {
             "text": "90%",
             "right": false,
-            "why": "50.000 ÷ 500.000 = 10%."
+            "why": "90% è il peso dei costi sui ricavi, non l’utile: il margine guarda a ciò che resta."
           },
           {
             "text": "1%",
             "right": false,
-            "why": "50.000 ÷ 500.000 = 10%."
+            "why": "Con un margine dell'1% l’utile sarebbe solo 5.000 €, ma qui è 50.000 €."
           },
           {
             "text": "10%",
@@ -18119,7 +19216,7 @@ export const LESSONS = {
           {
             "text": "50%",
             "right": false,
-            "why": "50.000 ÷ 500.000 = 10%."
+            "why": "50% vorrebbe dire che metà dei ricavi diventa utile, mentre qui ne resta una parte molto più piccola."
           }
         ],
         "table": {
@@ -18141,9 +19238,12 @@ export const LESSONS = {
           ],
           "ask": "Qual è il margine?"
         },
+        "code": "C10-L02-Q3",
+        "each": true,
         "explain": "Guardare solo i ricavi: «vende sempre di più» non vuol dire che guadagna. L’altro errore è confondere utile e cassa: una società può avere utile sulla carta e pochi soldi disponibili, per esempio se i clienti pagano in ritardo.",
         "variants": [
           {
+            "code": "C10-L02-RA",
             "type": "scelta",
             "mentor": "Ricavi 400.000 €, costi 360.000 €: utile?",
             "table": {
@@ -18168,12 +19268,12 @@ export const LESSONS = {
               {
                 "text": "760.000 €",
                 "right": false,
-                "why": "400.000 − 360.000 = 40.000 €."
+                "why": "Hai sommato ricavi e costi: i costi vanno sottratti."
               },
               {
                 "text": "4.000 €",
                 "right": false,
-                "why": "400.000 − 360.000 = 40.000 €."
+                "why": "Hai perso uno zero: la differenza tra i due numeri è più grande di 4.000 €."
               },
               {
                 "text": "40.000 €",
@@ -18182,10 +19282,11 @@ export const LESSONS = {
               {
                 "text": "400.000 €",
                 "right": false,
-                "why": "400.000 − 360.000 = 40.000 €."
+                "why": "Hai lasciato i ricavi senza togliere i costi."
               }
             ],
-            "explain": "Guardare solo i ricavi: «vende sempre di più» non vuol dire che guadagna. L’altro errore è confondere utile e cassa: una società può avere utile sulla carta e pochi soldi disponibili, per esempio se i clienti pagano in ritardo."
+            "explain": "Guardare solo i ricavi: «vende sempre di più» non vuol dire che guadagna. L’altro errore è confondere utile e cassa: una società può avere utile sulla carta e pochi soldi disponibili, per esempio se i clienti pagano in ritardo.",
+            "each": true
           }
         ]
       },
@@ -18219,6 +19320,7 @@ export const LESSONS = {
           }
         ],
         "why": "L’utile passa da 50.000 a 30.000 € e il margine dal 10% al 5%: scendono. I ricavi crescono del 20%, ma i costi crescono di più, e alla società resta meno.",
+        "code": "C10-L02-Q4",
         "explain": "I ricavi sono i soldi che la società incassa vendendo i suoi prodotti o servizi. I costi sono tutto ciò che spende per produrre e funzionare: materie prime, stipendi, affitto, tasse."
       },
       {
@@ -18232,7 +19334,7 @@ export const LESSONS = {
           {
             "text": "Utile 70.000 €; margine 86%",
             "right": false,
-            "why": "500.000 − 430.000 = 70.000; 70.000 ÷ 500.000 = 14%."
+            "why": "86% è la fetta di ricavi mangiata dai costi (430.000 su 500.000), non quella che resta come utile."
           },
           {
             "text": "Utile 70.000 €; margine 14%",
@@ -18241,12 +19343,12 @@ export const LESSONS = {
           {
             "text": "Utile 930.000 €; margine 186%",
             "right": false,
-            "why": "500.000 − 430.000 = 70.000; 70.000 ÷ 500.000 = 14%."
+            "why": "Hai sommato ricavi e costi: i costi vanno tolti, e un margine oltre il 100% non è possibile."
           },
           {
             "text": "Utile 7.000 €; margine 1,4%",
             "right": false,
-            "why": "500.000 − 430.000 = 70.000; 70.000 ÷ 500.000 = 14%."
+            "why": "Hai perso uno zero nell’utile e nel margine: la differenza fra ricavi e costi è più grande di 7.000 €."
           }
         ],
         "table": {
@@ -18267,9 +19369,12 @@ export const LESSONS = {
           ],
           "ask": "Utile e margine?"
         },
+        "code": "C10-L02-Q5",
+        "each": true,
         "explain": "L’utile è la differenza: ricavi meno costi. Il margine è l’utile diviso per i ricavi, in percentuale: dice quanti centesimi restano ogni euro incassato.",
         "variants": [
           {
+            "code": "C10-L02-RC",
             "type": "scelta",
             "mentor": "Perché i ricavi in crescita non bastano?",
             "table": null,
@@ -18277,7 +19382,7 @@ export const LESSONS = {
               {
                 "text": "Perché i ricavi non contano",
                 "right": false,
-                "why": "Conta quello che resta dopo i costi."
+                "why": "I ricavi contano eccome, ma da soli non dicono quanto resta alla società."
               },
               {
                 "text": "I costi possono crescere di più e far calare l’utile",
@@ -18286,15 +19391,16 @@ export const LESSONS = {
               {
                 "text": "Perché l’utile è sempre garantito",
                 "right": false,
-                "why": "Conta quello che resta dopo i costi."
+                "why": "L’utile non è mai garantito: dipende da quanto crescono i costi rispetto ai ricavi."
               },
               {
                 "text": "Perché il margine è sempre fisso",
                 "right": false,
-                "why": "Conta quello che resta dopo i costi."
+                "why": "Il margine cambia al variare di ricavi e costi: non è un numero fisso."
               }
             ],
-            "explain": "L’utile è la differenza: ricavi meno costi. Il margine è l’utile diviso per i ricavi, in percentuale: dice quanti centesimi restano ogni euro incassato."
+            "explain": "L’utile è la differenza: ricavi meno costi. Il margine è l’utile diviso per i ricavi, in percentuale: dice quanti centesimi restano ogni euro incassato.",
+            "each": true
           }
         ]
       },
@@ -18313,19 +19419,21 @@ export const LESSONS = {
           {
             "text": "È un buon segno: se vende di più, guadagna anche di più",
             "right": false,
-            "why": "Servono costi, utile e margine per capire se cresce anche quello che resta alla società: il caso del Forno mostra ricavi in crescita con utile in calo."
+            "why": "Vendere di più non basta: se i costi crescono più dei ricavi, l’utile può calare lo stesso."
           },
           {
             "text": "Guardi solo il prezzo dell’azione, che riassume già tutto",
             "right": false,
-            "why": "Servono costi, utile e margine per capire se cresce anche quello che resta alla società: il caso del Forno mostra ricavi in crescita con utile in calo."
+            "why": "Il prezzo dell’azione non spiega da solo come vanno costi, utile e margine dell’azienda."
           },
           {
             "text": "Controlli se la società è famosa e se ne parlano i giornali",
             "right": false,
-            "why": "Servono costi, utile e margine per capire se cresce anche quello che resta alla società: il caso del Forno mostra ricavi in crescita con utile in calo."
+            "why": "Essere famosa o finire sui giornali non dice niente sui conti della società."
           }
         ],
+        "code": "C10-L02-Q6",
+        "each": true,
         "explain": "Se i costi superano i ricavi c’è una perdita. Un bilancio vero ha molte voci (ammortamenti, interessi, imposte) che qui semplifichiamo in un unico numero di costi."
       },
       {
@@ -18343,17 +19451,17 @@ export const LESSONS = {
           {
             "text": "3,75 €",
             "right": false,
-            "why": "30 × 0,875 = 26,25 €."
+            "why": "3,75 € è quanto si porta via l’aliquota (12,5% di 30 €), mentre la domanda chiede cosa ti rimane."
           },
           {
             "text": "30,00 €",
             "right": false,
-            "why": "30 × 0,875 = 26,25 €."
+            "why": "30 € è la cedola prima delle tasse: l’aliquota va applicata, non ignorata."
           },
           {
             "text": "22,20 €",
             "right": false,
-            "why": "30 × 0,875 = 26,25 €."
+            "why": "22,20 € vale per un’aliquota del 26%, ma qui l’aliquota è il 12,5%."
           }
         ],
         "table": {
@@ -18374,6 +19482,8 @@ export const LESSONS = {
           ],
           "ask": "Cedola netta?"
         },
+        "code": "C10-L02-Q7",
+        "each": true,
         "explain": null
       }
     ],
@@ -18425,12 +19535,12 @@ export const LESSONS = {
           {
             "text": "Quanti euro di dividendo ricevi ogni anno per ogni azione che hai",
             "right": false,
-            "why": "Quanti euro paghi per ogni euro di utile annuo della società; è il prezzo diviso per l’utile per azione."
+            "why": "Il dividendo è la parte di utile data ai soci; il P/E mette in relazione prezzo e utile, non guarda i dividendi."
           },
           {
             "text": "Quanto utile produce in un anno ogni azione della società",
             "right": false,
-            "why": "Quanti euro paghi per ogni euro di utile annuo della società; è il prezzo diviso per l’utile per azione."
+            "why": "Quello è l’utile per azione, che entra nel P/E ma non è il P/E: manca il prezzo."
           },
           {
             "text": "Quanti euro paghi per ogni euro di utile annuo della società",
@@ -18439,9 +19549,11 @@ export const LESSONS = {
           {
             "text": "Di quanto è salito il prezzo dell’azione nell’ultimo anno",
             "right": false,
-            "why": "Quanti euro paghi per ogni euro di utile annuo della società; è il prezzo diviso per l’utile per azione."
+            "why": "Il P/E non misura di quanto è salito il prezzo: confronta il prezzo con l’utile."
           }
         ],
+        "code": "C10-L03-Q1",
+        "each": true,
         "theory": "Per sapere se un’azione costa tanto o poco non basta il prezzo: serve confrontarlo con l’utile che ogni azione produce. È il rapporto prezzo/utili, in inglese P/E.",
         "explain": "L’utile per azione (in inglese EPS) è l’utile della società diviso per il numero di azioni: dice quanto utile «è di» ogni azione."
       },
@@ -18456,23 +19568,25 @@ export const LESSONS = {
           {
             "text": "0,20 €",
             "right": false,
-            "why": "50.000 ÷ 10.000 = 5 €."
+            "why": "0,20 € è il rovescio: hai diviso il numero di azioni per l’utile invece dell’utile per le azioni."
           },
           {
             "text": "50 €",
             "right": false,
-            "why": "50.000 ÷ 10.000 = 5 €."
+            "why": "Hai diviso per 1.000 invece che per tutte le 10.000 azioni."
           },
           {
             "text": "500 €",
             "right": false,
-            "why": "50.000 ÷ 10.000 = 5 €."
+            "why": "500 € vorrebbe dire dividere per 100 invece che per 10.000 azioni."
           },
           {
             "text": "5 €",
             "right": true
           }
         ],
+        "code": "C10-L03-Q2",
+        "each": true,
         "explain": "Scegliere sempre l’azione con il P/E più basso, come se fosse in saldo: può essere bassa perché l’utile sta per calare."
       },
       {
@@ -18486,17 +19600,17 @@ export const LESSONS = {
           {
             "text": "0,05",
             "right": false,
-            "why": "100 ÷ 5 = 20."
+            "why": "0,05 è il rovescio: hai diviso l’utile per il prezzo, mentre il P/E parte dal prezzo."
           },
           {
             "text": "5",
             "right": false,
-            "why": "100 ÷ 5 = 20."
+            "why": "5 è l’utile per azione, un dato che hai già: il P/E chiede di metterlo in relazione col prezzo."
           },
           {
             "text": "105",
             "right": false,
-            "why": "100 ÷ 5 = 20."
+            "why": "Hai sommato prezzo e utile per azione: il P/E è un rapporto, non una somma."
           },
           {
             "text": "20",
@@ -18521,9 +19635,12 @@ export const LESSONS = {
           ],
           "ask": "P/E?"
         },
+        "code": "C10-L03-Q3",
+        "each": true,
         "explain": "Il rapporto prezzo/utili (P/E) è il prezzo dell’azione diviso per l’utile per azione: dice quanti euro paghi per ogni euro di utile annuo.",
         "variants": [
           {
+            "code": "C10-L03-RA",
             "type": "scelta",
             "mentor": "Utile 80.000 € e 20.000 azioni: utile per azione?",
             "table": null,
@@ -18531,24 +19648,25 @@ export const LESSONS = {
               {
                 "text": "0,25 €",
                 "right": false,
-                "why": "80.000 ÷ 20.000 = 4 €."
+                "why": "Hai diviso al contrario: 20.000 diviso 80.000 dà un numero minore di 1."
               },
               {
                 "text": "40 €",
                 "right": false,
-                "why": "80.000 ÷ 20.000 = 4 €."
+                "why": "40 € vorrebbe dire dividere per 2.000 anziché per 20.000 azioni."
               },
               {
                 "text": "400 €",
                 "right": false,
-                "why": "80.000 ÷ 20.000 = 4 €."
+                "why": "400 € vorrebbe dire dividere per 200: le azioni sono molte di più."
               },
               {
                 "text": "4 €",
                 "right": true
               }
             ],
-            "explain": "Il rapporto prezzo/utili (P/E) è il prezzo dell’azione diviso per l’utile per azione: dice quanti euro paghi per ogni euro di utile annuo."
+            "explain": "Il rapporto prezzo/utili (P/E) è il prezzo dell’azione diviso per l’utile per azione: dice quanti euro paghi per ogni euro di utile annuo.",
+            "each": true
           }
         ]
       },
@@ -18563,12 +19681,12 @@ export const LESSONS = {
           {
             "text": "Utile per azione 10 €; P/E 20",
             "right": false,
-            "why": "100.000 ÷ 10.000 = 10; 100 ÷ 10 = 10."
+            "why": "Se il prezzo resta uguale e l’utile per azione sale, il P/E non può restare a 20: ricalcolalo."
           },
           {
             "text": "Utile per azione 5 €; P/E 20",
             "right": false,
-            "why": "100.000 ÷ 10.000 = 10; 100 ÷ 10 = 10."
+            "why": "L’utile è raddoppiato, quindi l’utile per azione non può essere ancora 5 €: aggiornalo prima di calcolare il P/E."
           },
           {
             "text": "Utile per azione 10 €; P/E 10",
@@ -18577,12 +19695,15 @@ export const LESSONS = {
           {
             "text": "Utile per azione 20 €; P/E 5",
             "right": false,
-            "why": "100.000 ÷ 10.000 = 10; 100 ÷ 10 = 10."
+            "why": "20 € per azione vorrebbe dire dividere 100.000 € per 5.000 azioni, ma le azioni sono 10.000."
           }
         ],
+        "code": "C10-L03-Q4",
+        "each": true,
         "explain": "L’utile può essere una stima o un dato passato: non è una promessa.",
         "variants": [
           {
+            "code": "C10-L03-RB",
             "type": "scelta",
             "mentor": "Prezzo 60 € e utile per azione 4 €: P/E?",
             "table": {
@@ -18607,12 +19728,12 @@ export const LESSONS = {
               {
                 "text": "0,07",
                 "right": false,
-                "why": "60 ÷ 4 = 15."
+                "why": "0,07 è il rovescio: hai diviso l’utile per il prezzo, mentre il P/E parte dal prezzo."
               },
               {
                 "text": "240",
                 "right": false,
-                "why": "60 ÷ 4 = 15."
+                "why": "Hai moltiplicato prezzo e utile per azione: il P/E è una divisione."
               },
               {
                 "text": "15",
@@ -18621,10 +19742,11 @@ export const LESSONS = {
               {
                 "text": "56",
                 "right": false,
-                "why": "60 ÷ 4 = 15."
+                "why": "Hai sottratto 4 da 60: il P/E è un rapporto, non una differenza."
               }
             ],
-            "explain": "L’utile può essere una stima o un dato passato: non è una promessa."
+            "explain": "L’utile può essere una stima o un dato passato: non è una promessa.",
+            "each": true
           }
         ]
       },
@@ -18652,9 +19774,11 @@ export const LESSONS = {
             "why": "Il P/E è il prezzo diviso l’utile per azione: 100 ÷ 5 = 20; 100 ÷ 10 = 10; 150 ÷ 5 = 30. Se sale l’utile il P/E scende, se sale il prezzo il P/E sale."
           }
         ],
+        "code": "C10-L03-Q5",
         "explain": "Un P/E alto può voler dire che il mercato si aspetta crescita (o che l’azione è cara); uno basso che la società è considerata poco promettente o rischiosa (o che è conveniente).",
         "variants": [
           {
+            "code": "C10-L03-RC",
             "type": "scelta",
             "mentor": "Perché un P/E basso non basta a dire che l’azione è conveniente?",
             "table": null,
@@ -18662,24 +19786,25 @@ export const LESSONS = {
               {
                 "text": "Perché il P/E basso è sempre un errore",
                 "right": false,
-                "why": "Va capito perché il P/E è basso."
+                "why": "Un P/E basso non è un errore: è un dato, che però va capito."
               },
               {
                 "text": "Perché il prezzo non conta",
                 "right": false,
-                "why": "Va capito perché il P/E è basso."
+                "why": "Il prezzo conta eccome: è una delle due metà del P/E."
               },
               {
                 "text": "Perché il P/E non esiste",
                 "right": false,
-                "why": "Va capito perché il P/E è basso."
+                "why": "Il P/E esiste e si calcola, ma da solo non basta a giudicare."
               },
               {
                 "text": "Potrebbe costare poco perché l’utile sta calando",
                 "right": true
               }
             ],
-            "explain": "Un P/E alto può voler dire che il mercato si aspetta crescita (o che l’azione è cara); uno basso che la società è considerata poco promettente o rischiosa (o che è conveniente)."
+            "explain": "Un P/E alto può voler dire che il mercato si aspetta crescita (o che l’azione è cara); uno basso che la società è considerata poco promettente o rischiosa (o che è conveniente).",
+            "each": true
           }
         ]
       },
@@ -18694,7 +19819,7 @@ export const LESSONS = {
           {
             "text": "Ti basta il P/E: A costa meno per ogni euro di utile, quindi è la più conveniente delle due",
             "right": false,
-            "why": "Il P/E non basta: A potrebbe costare poco perché l’utile sta calando."
+            "why": "Il P/E di A è basso, ma l’utile cala da tre anni: un numero solo non ti dice se è un affare."
           },
           {
             "text": "Consideri il P/E solo come punto di partenza e cerchi di capire perché è basso o alto",
@@ -18703,14 +19828,16 @@ export const LESSONS = {
           {
             "text": "Ti basta il P/E: se B ce l’ha più alto, vuol dire che il mercato la considera la migliore",
             "right": false,
-            "why": "Il P/E non basta: A potrebbe costare poco perché l’utile sta calando."
+            "why": "Un P/E più alto dice solo che paghi di più per ogni euro di utile, non che B sia migliore in sé."
           },
           {
             "text": "Scegli quella con il nome più conosciuto, perché i numeri cambiano comunque ogni anno",
             "right": false,
-            "why": "Il P/E non basta: A potrebbe costare poco perché l’utile sta calando."
+            "why": "Il nome conosciuto non è un criterio: i numeri cambiano, ma proprio per questo vanno guardati."
           }
         ],
+        "code": "C10-L03-Q6",
+        "each": true,
         "explain": "Un P/E di 20 significa che paghi 20 € per ogni euro che la società guadagna in un anno."
       },
       {
@@ -18728,17 +19855,17 @@ export const LESSONS = {
           {
             "text": "2,88%",
             "right": false,
-            "why": "30 ÷ 960 = 3,12%."
+            "why": "Con 960 € pagati il rendimento è più alto di così: hai diviso per un numero troppo grande."
           },
           {
             "text": "3,00%",
             "right": false,
-            "why": "30 ÷ 960 = 3,12%."
+            "why": "3,00% è la cedola sul valore di 1.000 €, ma tu hai pagato 960 €, quindi il conto cambia."
           },
           {
             "text": "30%",
             "right": false,
-            "why": "30 ÷ 960 = 3,12%."
+            "why": "30% vorrebbe dire 30 € su 100 €, ma qui la base è 960 €."
           }
         ],
         "table": {
@@ -18759,6 +19886,8 @@ export const LESSONS = {
           ],
           "ask": "Rendimento corrente?"
         },
+        "code": "C10-L03-Q7",
+        "each": true,
         "explain": "Il rapporto prezzo/utili (P/E) è il prezzo dell’azione diviso per l’utile per azione: dice quanti euro paghi per ogni euro di utile annuo."
       }
     ],
@@ -18803,19 +19932,21 @@ export const LESSONS = {
           {
             "text": "Il dividendo è quanto guadagna la società; l’utile è la parte che decide di distribuire ai soci ogni anno",
             "right": false,
-            "why": "L’utile è quanto guadagna la società; il dividendo è la parte che decide di distribuire ai soci, e non è garantita."
+            "why": "Hai invertito i due: ciò che guadagna la società non può essere ciò che decide di distribuire."
           },
           {
             "text": "Il dividendo è uguale all’utile; la società lo distribuisce tutto ai soci, quindi è garantito",
             "right": false,
-            "why": "L’utile è quanto guadagna la società; il dividendo è la parte che decide di distribuire ai soci, e non è garantita."
+            "why": "Il dividendo non è garantito e la società non distribuisce per forza tutto l’utile."
           },
           {
             "text": "Sono la stessa cosa; si chiama utile per la società e dividendo per i soci che lo ricevono",
             "right": false,
-            "why": "L’utile è quanto guadagna la società; il dividendo è la parte che decide di distribuire ai soci, e non è garantita."
+            "why": "Hanno due nomi perché indicano due cose diverse: non tutto l’utile arriva ai soci."
           }
         ],
+        "code": "C10-L04-Q1",
+        "each": true,
         "theory": "Il dividendo è la parte dell’utile che la società distribuisce ai soci. Non è garantito: la società può ridurlo o toglierlo, e un dividendo troppo alto rispetto all’utile non regge.",
         "explain": "Una società può reinvestire l’utile oppure distribuirne una parte come dividendo, di solito per azione. Il rendimento da dividendo è il dividendo per azione diviso per il prezzo."
       },
@@ -18830,17 +19961,17 @@ export const LESSONS = {
           {
             "text": "98%",
             "right": false,
-            "why": "2 ÷ 100 = 2%."
+            "why": "98% è il prezzo meno il dividendo: il rendimento mette il dividendo in rapporto al prezzo."
           },
           {
             "text": "0,02%",
             "right": false,
-            "why": "2 ÷ 100 = 2%."
+            "why": "Hai dimenticato di trasformare il rapporto in percentuale: il risultato della divisione va moltiplicato per 100."
           },
           {
             "text": "20%",
             "right": false,
-            "why": "2 ÷ 100 = 2%."
+            "why": "20% vorrebbe dire 20 € di dividendo su 100 €, ma il dividendo è molto più piccolo."
           },
           {
             "text": "2%",
@@ -18865,6 +19996,8 @@ export const LESSONS = {
           ],
           "ask": "Rendimento da dividendo?"
         },
+        "code": "C10-L04-Q2",
+        "each": true,
         "explain": "Scegliere il dividendo più alto senza guardare l’utile che lo sostiene. L’altro errore è considerare il dividendo un interesse sicuro come la cedola di un’obbligazione: non c’è nessun obbligo di pagarlo."
       },
       {
@@ -18891,9 +20024,11 @@ export const LESSONS = {
             "why": "Il rendimento da dividendo confronta il dividendo con il prezzo (2 ÷ 100 = 2%), il payout lo confronta con l’utile per azione (2 ÷ 5 = 40%). Il dividendo è la parte dell’utile che la società distribuisce ai soci."
           }
         ],
+        "code": "C10-L04-Q3",
         "explain": "La quota di utile distribuita si chiama payout: dividendo per azione diviso utile per azione. Un payout sopra il 100% vuol dire distribuire più di quanto si guadagna: si può fare per poco usando riserve o debito, ma non a lungo.",
         "variants": [
           {
+            "code": "C10-L04-RA",
             "type": "scelta",
             "mentor": "Prezzo 50 €, dividendo 1,5 €: rendimento da dividendo?",
             "table": {
@@ -18918,24 +20053,25 @@ export const LESSONS = {
               {
                 "text": "30%",
                 "right": false,
-                "why": "1,5 ÷ 50 = 3%."
+                "why": "30% vorrebbe dire 15 € di dividendo su 50 €, mentre qui sono 1,5 €."
               },
               {
                 "text": "0,3%",
                 "right": false,
-                "why": "1,5 ÷ 50 = 3%."
+                "why": "0,3% vorrebbe dire solo 0,15 € di dividendo su 50 €, ma ne incassi di più."
               },
               {
                 "text": "75%",
                 "right": false,
-                "why": "1,5 ÷ 50 = 3%."
+                "why": "75% vorrebbe dire quasi 38 € di dividendo su 50 €, troppo rispetto a 1,5 €."
               },
               {
                 "text": "3%",
                 "right": true
               }
             ],
-            "explain": "La quota di utile distribuita si chiama payout: dividendo per azione diviso utile per azione. Un payout sopra il 100% vuol dire distribuire più di quanto si guadagna: si può fare per poco usando riserve o debito, ma non a lungo."
+            "explain": "La quota di utile distribuita si chiama payout: dividendo per azione diviso utile per azione. Un payout sopra il 100% vuol dire distribuire più di quanto si guadagna: si può fare per poco usando riserve o debito, ma non a lungo.",
+            "each": true
           }
         ]
       },
@@ -18950,7 +20086,7 @@ export const LESSONS = {
           {
             "text": "Lordo 100 €; netto 26 €",
             "right": false,
-            "why": "50 × 2 = 100; 100 × 0,74 = 74 €."
+            "why": "26 € sarebbe la parte che va in tasse, non quella che ti resta in tasca."
           },
           {
             "text": "Lordo 100 €; netto 74 €",
@@ -18959,17 +20095,20 @@ export const LESSONS = {
           {
             "text": "Lordo 100 €; netto 100 €",
             "right": false,
-            "why": "50 × 2 = 100; 100 × 0,74 = 74 €."
+            "why": "Netto uguale al lordo vorrebbe dire niente tasse sul dividendo: invece l’aliquota del 26% c’è."
           },
           {
             "text": "Lordo 2 €; netto 1,48 €",
             "right": false,
-            "why": "50 × 2 = 100; 100 × 0,74 = 74 €."
+            "why": "Hai considerato un solo dividendo e non i 50 delle tue azioni: moltiplica per le azioni prima di tassare."
           }
         ],
+        "code": "C10-L04-Q4",
+        "each": true,
         "explain": "Una società che non paga dividendi può comunque creare valore se reinveste bene.",
         "variants": [
           {
+            "code": "C10-L04-RB",
             "type": "scelta",
             "mentor": "Utile per azione 3 € e dividendo 1,2 €: payout?",
             "table": {
@@ -18998,20 +20137,21 @@ export const LESSONS = {
               {
                 "text": "250%",
                 "right": false,
-                "why": "1,2 ÷ 3 = 40%."
+                "why": "250% è il rovescio: hai diviso l’utile per il dividendo, mentre il payout parte dal dividendo."
               },
               {
                 "text": "36%",
                 "right": false,
-                "why": "1,2 ÷ 3 = 40%."
+                "why": "36% non esce dal rapporto tra 1,2 € e 3 €: rifai la divisione."
               },
               {
                 "text": "1,8%",
                 "right": false,
-                "why": "1,2 ÷ 3 = 40%."
+                "why": "Hai fatto 3 − 1,2 e aggiunto il segno %: il payout è un rapporto, non una differenza."
               }
             ],
-            "explain": "Una società che non paga dividendi può comunque creare valore se reinveste bene."
+            "explain": "Una società che non paga dividendi può comunque creare valore se reinveste bene.",
+            "each": true
           }
         ]
       },
@@ -19026,7 +20166,7 @@ export const LESSONS = {
           {
             "text": "83%",
             "right": false,
-            "why": "6 ÷ 5 = 120%."
+            "why": "83% è il rovescio: 5 diviso 6. Il payout parte dal dividendo."
           },
           {
             "text": "120%",
@@ -19035,12 +20175,12 @@ export const LESSONS = {
           {
             "text": "20%",
             "right": false,
-            "why": "6 ÷ 5 = 120%."
+            "why": "20% vorrebbe dire un dividendo di 1 € su 5 €, ma qui il dividendo è più grande dell’utile."
           },
           {
             "text": "1,2%",
             "right": false,
-            "why": "6 ÷ 5 = 120%."
+            "why": "Hai dimenticato di trasformare il rapporto in percentuale: va moltiplicato per 100."
           }
         ],
         "table": {
@@ -19061,9 +20201,12 @@ export const LESSONS = {
           ],
           "ask": "Payout?"
         },
+        "code": "C10-L04-Q5",
+        "each": true,
         "explain": "La quota di utile distribuita si chiama payout: dividendo per azione diviso utile per azione. Un payout sopra il 100% vuol dire distribuire più di quanto si guadagna: si può fare per poco usando riserve o debito, ma non a lungo.",
         "variants": [
           {
+            "code": "C10-L04-RC",
             "type": "scelta",
             "mentor": "Hai 200 azioni e il dividendo è 0,5 €: incasso lordo e netto (aliquota 26%)?",
             "table": null,
@@ -19071,7 +20214,7 @@ export const LESSONS = {
               {
                 "text": "Lordo 100 €; netto 26 €",
                 "right": false,
-                "why": "200 × 0,5 = 100; × 0,74 = 74 €."
+                "why": "26 € è il 26% di 100 €, cioè quanto prende lo Stato: l’incasso netto è quello che ti resta."
               },
               {
                 "text": "Lordo 100 €; netto 74 €",
@@ -19080,15 +20223,16 @@ export const LESSONS = {
               {
                 "text": "Lordo 0,5 €; netto 0,37 €",
                 "right": false,
-                "why": "200 × 0,5 = 100; × 0,74 = 74 €."
+                "why": "Hai considerato una sola azione: il dividendo va moltiplicato per le 200 che hai."
               },
               {
                 "text": "Lordo 200 €; netto 148 €",
                 "right": false,
-                "why": "200 × 0,5 = 100; × 0,74 = 74 €."
+                "why": "Hai preso il numero delle azioni come se fosse l’incasso: il lordo viene dalle azioni moltiplicate per il dividendo."
               }
             ],
-            "explain": "La quota di utile distribuita si chiama payout: dividendo per azione diviso utile per azione. Un payout sopra il 100% vuol dire distribuire più di quanto si guadagna: si può fare per poco usando riserve o debito, ma non a lungo."
+            "explain": "La quota di utile distribuita si chiama payout: dividendo per azione diviso utile per azione. Un payout sopra il 100% vuol dire distribuire più di quanto si guadagna: si può fare per poco usando riserve o debito, ma non a lungo.",
+            "each": true
           }
         ]
       },
@@ -19103,23 +20247,25 @@ export const LESSONS = {
           {
             "text": "Scegli A: conta il rendimento, e l'8% è quattro volte il 2% di B",
             "right": false,
-            "why": "Il dividendo di A è sopra l’utile e potrebbe essere tagliato; il rendimento alto qui è un segnale di cautela."
+            "why": "L'8% è alto per un motivo: con payout 120% e utile in calo, il dividendo potrebbe non reggere."
           },
           {
             "text": "Guardi il prezzo: quella che costa meno ti dà più azioni con gli stessi soldi",
             "right": false,
-            "why": "Il dividendo di A è sopra l’utile e potrebbe essere tagliato; il rendimento alto qui è un segnale di cautela."
+            "why": "Il prezzo più basso ti dà più azioni, ma non dice se quelle azioni pagheranno davvero dividendi."
           },
           {
             "text": "Scegli A perché il dividendo dell'8% è garantito anche se l’utile cala",
             "right": false,
-            "why": "Il dividendo di A è sopra l’utile e potrebbe essere tagliato; il rendimento alto qui è un segnale di cautela."
+            "why": "Un dividendo non è mai garantito: con l’utile in calo, A potrebbe tagliarlo."
           },
           {
             "text": "Consideri B più sostenibile e ti chiedi se A potrà mantenere il dividendo",
             "right": true
           }
         ],
+        "code": "C10-L04-Q6",
+        "each": true,
         "explain": "Scegliere il dividendo più alto senza guardare l’utile che lo sostiene. L’altro errore è considerare il dividendo un interesse sicuro come la cedola di un’obbligazione: non c’è nessun obbligo di pagarlo."
       },
       {
@@ -19137,17 +20283,17 @@ export const LESSONS = {
           {
             "text": "7,80 €",
             "right": false,
-            "why": "30 × 0,74 = 22,20 €."
+            "why": "7,80 € è la parte che se ne va in tasse (26% di 30 €), non quella che ti resta."
           },
           {
             "text": "30,00 €",
             "right": false,
-            "why": "30 × 0,74 = 22,20 €."
+            "why": "30,00 € è la cedola lorda: con un’aliquota del 26% il netto non può essere uguale."
           },
           {
             "text": "26,00 €",
             "right": false,
-            "why": "30 × 0,74 = 22,20 €."
+            "why": "26,00 è l’aliquota scritta come se fosse in euro: va applicata ai 30 €."
           }
         ],
         "table": {
@@ -19168,6 +20314,8 @@ export const LESSONS = {
           ],
           "ask": "Cedola netta?"
         },
+        "code": "C10-L04-Q7",
+        "each": true,
         "explain": "L’altro errore è considerare il dividendo un interesse sicuro come la cedola di un’obbligazione: non c’è nessun obbligo di pagarlo."
       }
     ],
@@ -19199,23 +20347,25 @@ export const LESSONS = {
           {
             "text": "Il rischio specifico riguarda tutte le società e si elimina diversificando; quello di mercato riguarda una sola società",
             "right": false,
-            "why": "Il rischio specifico riguarda una sola società e si riduce diversificando; il rischio di mercato riguarda tutte le società insieme e non si elimina."
+            "why": "Hai scambiato i due rischi: uno riguarda una società sola, l’altro tutte insieme, e l’ordine è inverso."
           },
           {
             "text": "Lo specifico riguarda una sola società; quello di mercato si elimina del tutto comprando almeno 5 titoli diversi",
             "right": false,
-            "why": "Il rischio specifico riguarda una sola società e si riduce diversificando; il rischio di mercato riguarda tutte le società insieme e non si elimina."
+            "why": "Cinque titoli riducono il rischio ma non lo eliminano del tutto, e quello di mercato resta anche con cento."
           },
           {
             "text": "Nessuna differenza; sono due nomi per il rischio che il prezzo scenda, e diversificando sparisce",
             "right": false,
-            "why": "Il rischio specifico riguarda una sola società e si riduce diversificando; il rischio di mercato riguarda tutte le società insieme e non si elimina."
+            "why": "I due rischi si comportano in modo diverso quando diversifichi: non sono la stessa cosa."
           },
           {
             "text": "Lo specifico riguarda una società e si riduce diversificando; quello di mercato riguarda tutte e non si elimina",
             "right": true
           }
         ],
+        "code": "C10-L05-Q1",
+        "each": true,
         "theory": "Le azioni possono perdere valore anche a lungo, e per recuperare un calo serve un rialzo più grande del calo. Diversificare riduce il rischio di una singola società, non quello dell’intero mercato.",
         "explain": "Il rischio specifico riguarda una sola società (un’azienda sbaglia prodotto, fallisce): si riduce diversificando, cioè dividendo i soldi su molte società diverse."
       },
@@ -19234,19 +20384,21 @@ export const LESSONS = {
           {
             "text": "Restano 700 €; serve un rialzo del 30%",
             "right": false,
-            "why": "300 ÷ 700 = 42,86%."
+            "why": "Per tornare a 1.000 € parti da una base più piccola di prima: un +30% su quella base non basta."
           },
           {
             "text": "Restano 300 €; serve un rialzo del 42,86%",
             "right": false,
-            "why": "300 ÷ 700 = 42,86%."
+            "why": "300 € è quanto hai perso, non quanto ti resta."
           },
           {
             "text": "Restano 700 €; serve un rialzo del 70%",
             "right": false,
-            "why": "300 ÷ 700 = 42,86%."
+            "why": "70% è la quota che ti rimane, non il rialzo che serve."
           }
         ],
+        "code": "C10-L05-Q2",
+        "each": true,
         "explain": "Se perdi il 30% sei a 70 ogni 100 e, per tornare a 100, serve un guadagno di 30 ÷ 70 = 42,86%: i cali pesano più dei rialzi."
       },
       {
@@ -19260,26 +20412,29 @@ export const LESSONS = {
           {
             "text": "Restano 500 €; serve +50%",
             "right": false,
-            "why": "Le azioni possono perdere valore anche a lungo, e per recuperare un calo serve un rialzo più grande del calo."
+            "why": "Un +50% parte da 500 € e arriva a 750 €: non basta per tornare a 1.000 €."
           },
           {
             "text": "Restano 50 €; serve +100%",
             "right": false,
-            "why": "Le azioni possono perdere valore anche a lungo, e per recuperare un calo serve un rialzo più grande del calo."
+            "why": "Con 50 € rimasti avresti perso il 95%, non il 50%."
           },
           {
             "text": "Restano 1.500 €; serve +50%",
             "right": false,
-            "why": "Le azioni possono perdere valore anche a lungo, e per recuperare un calo serve un rialzo più grande del calo."
+            "why": "Hai aggiunto il 50% invece di toglierlo: una perdita fa scendere il capitale."
           },
           {
             "text": "Restano 500 €; serve +100%",
             "right": true
           }
         ],
+        "code": "C10-L05-Q3",
+        "each": true,
         "explain": "Se perdi il 30% sei a 70 ogni 100 e, per tornare a 100, serve un guadagno di 30 ÷ 70 = 42,86%: i cali pesano più dei rialzi.",
         "variants": [
           {
+            "code": "C10-L05-RA",
             "type": "scelta",
             "mentor": "Hai 1.000 € e perdi il 20%: quanto resta e quale rialzo serve per tornare a 1.000 €?",
             "table": null,
@@ -19287,7 +20442,7 @@ export const LESSONS = {
               {
                 "text": "800 €; +20%",
                 "right": false,
-                "why": "200 ÷ 800 = 25%."
+                "why": "Un +20% su 800 € porta a 960 €: manca ancora un po’ per tornare a 1.000 €."
               },
               {
                 "text": "800 €; +25%",
@@ -19296,15 +20451,16 @@ export const LESSONS = {
               {
                 "text": "200 €; +25%",
                 "right": false,
-                "why": "200 ÷ 800 = 25%."
+                "why": "200 € è quello che hai perso, non quello che ti resta."
               },
               {
                 "text": "800 €; +80%",
                 "right": false,
-                "why": "200 ÷ 800 = 25%."
+                "why": "Un +80% su 800 € ti porterebbe a 1.440 €, ben oltre i 1.000 €."
               }
             ],
-            "explain": "Se perdi il 30% sei a 70 ogni 100 e, per tornare a 100, serve un guadagno di 30 ÷ 70 = 42,86%: i cali pesano più dei rialzi."
+            "explain": "Se perdi il 30% sei a 70 ogni 100 e, per tornare a 100, serve un guadagno di 30 ÷ 70 = 42,86%: i cali pesano più dei rialzi.",
+            "each": true
           }
         ]
       },
@@ -19319,7 +20475,7 @@ export const LESSONS = {
           {
             "text": "Perdi 100 €, cioè il 50%",
             "right": false,
-            "why": "200 × 0,50 = 100 €; 100 ÷ 1.000 = 10%."
+            "why": "Il 50% è la perdita su quella società, ma la percentuale va calcolata sui 1.000 € totali."
           },
           {
             "text": "Perdi 100 €, cioè il 10%",
@@ -19328,17 +20484,20 @@ export const LESSONS = {
           {
             "text": "Perdi 500 €, cioè il 50%",
             "right": false,
-            "why": "200 × 0,50 = 100 €; 100 ÷ 1.000 = 10%."
+            "why": "500 € sarebbe il 50% di tutto il capitale, ma il calo riguarda una sola società da 200 €."
           },
           {
             "text": "Perdi 200 €, cioè il 20%",
             "right": false,
-            "why": "200 × 0,50 = 100 €; 100 ÷ 1.000 = 10%."
+            "why": "200 € è quanto hai messo in quella società, non quanto perdi: perde solo una parte."
           }
         ],
+        "code": "C10-L05-Q4",
+        "each": true,
         "explain": "Credere che 5 società siano «diversificate» se sono tutte dello stesso settore o legate tra loro. L’altro errore è vendere in preda al panico dopo un calo, trasformando una perdita sulla carta in una vera.",
         "variants": [
           {
+            "code": "C10-L05-RB",
             "type": "scelta",
             "mentor": "Perdi il 40% di 1.000 €: quanto resta e quale rialzo serve?",
             "table": null,
@@ -19346,7 +20505,7 @@ export const LESSONS = {
               {
                 "text": "600 €; +40%",
                 "right": false,
-                "why": "400 ÷ 600 = 66,67%."
+                "why": "Un +40% su 600 € porta a 840 €, non a 1.000 €."
               },
               {
                 "text": "600 €; +66,67%",
@@ -19355,15 +20514,16 @@ export const LESSONS = {
               {
                 "text": "400 €; +66,67%",
                 "right": false,
-                "why": "400 ÷ 600 = 66,67%."
+                "why": "400 € è quanto hai perso, non quanto ti resta."
               },
               {
                 "text": "600 €; +60%",
                 "right": false,
-                "why": "400 ÷ 600 = 66,67%."
+                "why": "Un +60% su 600 € porta a 960 €: manca ancora un po'."
               }
             ],
-            "explain": "Se perdi il 30% sei a 70 ogni 100 e, per tornare a 100, serve un guadagno di 30 ÷ 70 = 42,86%: i cali pesano più dei rialzi."
+            "explain": "Se perdi il 30% sei a 70 ogni 100 e, per tornare a 100, serve un guadagno di 30 ÷ 70 = 42,86%: i cali pesano più dei rialzi.",
+            "each": true
           }
         ]
       },
@@ -19391,9 +20551,11 @@ export const LESSONS = {
             "why": "Tutto in una società: 1.000 × 0,50 = 500 €. Con 5 società, se ne cala una perdi 200 × 0,50 = 100 €: diversificare riduce il rischio della singola società. Se calano tutte, perdi 1.000 × 0,20 = 200 €: il rischio di mercato resta."
           }
         ],
+        "code": "C10-L05-Q5",
         "explain": "Il rischio di mercato riguarda tutte insieme (una crisi economica): la diversificazione non lo elimina. Per questo i soldi che ti servono entro pochi anni non vanno messi in azioni: il prezzo potrebbe essere basso proprio quando ti servono.",
         "variants": [
           {
+            "code": "C10-L05-RC",
             "type": "scelta",
             "mentor": "Perché diversificare non elimina il rischio di mercato?",
             "table": null,
@@ -19401,24 +20563,25 @@ export const LESSONS = {
               {
                 "text": "Perché diversificare non serve",
                 "right": false,
-                "why": "Il rischio di mercato riguarda tutte."
+                "why": "Diversificare serve eccome, ma riduce solo il rischio di una società."
               },
               {
                 "text": "Perché il rischio di mercato non esiste",
                 "right": false,
-                "why": "Il rischio di mercato riguarda tutte."
+                "why": "Il rischio di mercato esiste eccome: dipende dal mercato nel suo insieme."
               },
               {
                 "text": "Perché le società sono tutte uguali",
                 "right": false,
-                "why": "Il rischio di mercato riguarda tutte."
+                "why": "Le società non sono tutte uguali: il motivo è un altro."
               },
               {
                 "text": "Perché in una crisi calano tutte le società insieme",
                 "right": true
               }
             ],
-            "explain": "Il rischio di mercato riguarda tutte insieme (una crisi economica): la diversificazione non lo elimina. Per questo i soldi che ti servono entro pochi anni non vanno messi in azioni: il prezzo potrebbe essere basso proprio quando ti servono."
+            "explain": "Il rischio di mercato riguarda tutte insieme (una crisi economica): la diversificazione non lo elimina. Per questo i soldi che ti servono entro pochi anni non vanno messi in azioni: il prezzo potrebbe essere basso proprio quando ti servono.",
+            "each": true
           }
         ]
       },
@@ -19433,12 +20596,12 @@ export const LESSONS = {
           {
             "text": "Li metti tutti in azioni, potrebbero salire",
             "right": false,
-            "why": "I soldi con una data vicina non vanno esposti a un calo che potrebbe capitare proprio prima della scadenza."
+            "why": "Le azioni possono salire, ma anche scendere proprio prima della gita, e tra un anno quei soldi servono."
           },
           {
             "text": "Metti metà in azioni e metà al sicuro",
             "right": false,
-            "why": "I soldi con una data vicina non vanno esposti a un calo che potrebbe capitare proprio prima della scadenza."
+            "why": "Metà in azioni significa rischiare 300 € che ti servono con una data precisa."
           },
           {
             "text": "Li tieni in uno strumento sicuro e disponibile",
@@ -19447,9 +20610,11 @@ export const LESSONS = {
           {
             "text": "Li presti a un amico",
             "right": false,
-            "why": "I soldi con una data vicina non vanno esposti a un calo che potrebbe capitare proprio prima della scadenza."
+            "why": "Un amico può non restituirli in tempo: così i soldi per la gita non dipendono più da te."
           }
         ],
+        "code": "C10-L05-Q6",
+        "each": true,
         "explain": "Il prezzo di un’azione cambia ogni giorno e, a differenza dell’obbligazione, non c’è una data in cui ti viene restituito un importo prefissato."
       },
       {
@@ -19467,19 +20632,21 @@ export const LESSONS = {
           {
             "text": "4 €",
             "right": false,
-            "why": "4% di 1.000 = 40 €."
+            "why": "4 € sarebbe lo 0,4% di 1.000 €: la differenza tra 7% e 3% è molto più grande."
           },
           {
             "text": "400 €",
             "right": false,
-            "why": "4% di 1.000 = 40 €."
+            "why": "Troppo: fra 7% e 3% ci sono pochi punti, e su 1.000 € ogni punto vale poco."
           },
           {
             "text": "70 €",
             "right": false,
-            "why": "4% di 1.000 = 40 €."
+            "why": "70 € è la cedola del 7%, non la differenza con quella del 3%."
           }
         ],
+        "code": "C10-L05-Q7",
+        "each": true,
         "explain": "Per questo i soldi che ti servono entro pochi anni non vanno messi in azioni: il prezzo potrebbe essere basso proprio quando ti servono."
       }
     ],
@@ -19510,12 +20677,12 @@ export const LESSONS = {
           {
             "text": "Perché si paga una sola volta, ma è calcolato sul valore che il capitale avrà dopo tutti i 10 anni",
             "right": false,
-            "why": "Perché viene tolto ogni anno e riduce il capitale su cui si calcola il risultato degli anni successivi."
+            "why": "Il costo non si paga una volta sola: torna ogni anno, ed è questo che lo fa pesare."
           },
           {
             "text": "Perché ogni anno fa salire il prezzo del fondo, e così compri le quote sempre più care di prima",
             "right": false,
-            "why": "Perché viene tolto ogni anno e riduce il capitale su cui si calcola il risultato degli anni successivi."
+            "why": "Il costo non fa salire il prezzo del fondo: sottrae soldi al tuo capitale."
           },
           {
             "text": "Perché viene tolto ogni anno e riduce il capitale su cui si calcolano i risultati degli anni dopo",
@@ -19524,9 +20691,11 @@ export const LESSONS = {
           {
             "text": "Perché ogni anno sale: l'1% diventa 2% il secondo anno, 3% il terzo e così via",
             "right": false,
-            "why": "Perché viene tolto ogni anno e riduce il capitale su cui si calcola il risultato degli anni successivi."
+            "why": "L'1% resta l'1% ogni anno e non cresce: a pesare è che si ripete nel tempo."
           }
         ],
+        "code": "C10-L06-Q1",
+        "each": true,
         "theory": "Nel lungo periodo contano tre cose: il tempo, i costi che paghi ogni anno e come ti comporti quando il prezzo scende. Nessun rendimento è garantito.",
         "explain": "Lo stesso vale per i costi: una commissione annua dell'1% sembra piccola, ma ogni anno riduce il capitale e quindi anche il risultato degli anni dopo."
       },
@@ -19541,12 +20710,12 @@ export const LESSONS = {
           {
             "text": "600 €",
             "right": false,
-            "why": "50 × 12 × 10 = 6.000 €."
+            "why": "600 € sono solo i 12 mesi di un anno, ma i versamenti durano 10 anni."
           },
           {
             "text": "60.000 €",
             "right": false,
-            "why": "50 × 12 × 10 = 6.000 €."
+            "why": "Hai contato il tempo due volte: mesi e anni insieme, mentre i 10 anni sono già nei mesi."
           },
           {
             "text": "6.000 €",
@@ -19555,9 +20724,11 @@ export const LESSONS = {
           {
             "text": "500 €",
             "right": false,
-            "why": "50 × 12 × 10 = 6.000 €."
+            "why": "Hai moltiplicato 50 € per 10 anni dimenticando che versi ogni mese."
           }
         ],
+        "code": "C10-L06-Q2",
+        "each": true,
         "explain": "Con l’interesse composto un risultato ipotetico ogni anno si aggiunge al capitale e produce a sua volta risultato: più tempo passa, più pesa."
       },
       {
@@ -19575,22 +20746,25 @@ export const LESSONS = {
           {
             "text": "7.362,49 € di guadagno",
             "right": false,
-            "why": "7.362,49 − 6.000 = 1.362,49 €."
+            "why": "7.362,49 € è quanto vale il piano alla fine, non il guadagno: va tolto quello che hai versato."
           },
           {
             "text": "136,25 €",
             "right": false,
-            "why": "7.362,49 − 6.000 = 1.362,49 €."
+            "why": "Hai spostato la virgola: la differenza tra il valore del piano e il versato è molto più grande."
           },
           {
             "text": "0 €: i versamenti non rendono",
             "right": false,
-            "why": "7.362,49 − 6.000 = 1.362,49 €."
+            "why": "Se i versamenti non rendessero niente il piano varrebbe 6.000 €, ma qui il valore è più alto."
           }
         ],
+        "code": "C10-L06-Q3",
+        "each": true,
         "explain": "Un piano periodico (versare una cifra fissa ogni mese) evita di dover scegliere il momento giusto: compri di più quando i prezzi sono bassi e di meno quando sono alti.",
         "variants": [
           {
+            "code": "C10-L06-RA",
             "type": "scelta",
             "mentor": "Versi 100 € al mese per 5 anni: quanto versi in tutto?",
             "table": null,
@@ -19602,20 +20776,21 @@ export const LESSONS = {
               {
                 "text": "500 €",
                 "right": false,
-                "why": "100 × 12 × 5 = 6.000 €."
+                "why": "500 € sono 5 mesi da 100 €: i versamenti sono mensili e durano 5 anni."
               },
               {
                 "text": "60.000 €",
                 "right": false,
-                "why": "100 × 12 × 5 = 6.000 €."
+                "why": "60.000 € è molto più di quello che versi: hai messo uno zero in più."
               },
               {
                 "text": "1.200 €",
                 "right": false,
-                "why": "100 × 12 × 5 = 6.000 €."
+                "why": "1.200 € sono 12 mesi da 100 €, cioè un solo anno: i versamenti durano 5 anni."
               }
             ],
-            "explain": "Un piano periodico (versare una cifra fissa ogni mese) evita di dover scegliere il momento giusto: compri di più quando i prezzi sono bassi e di meno quando sono alti."
+            "explain": "Un piano periodico (versare una cifra fissa ogni mese) evita di dover scegliere il momento giusto: compri di più quando i prezzi sono bassi e di meno quando sono alti.",
+            "each": true
           }
         ]
       },
@@ -19643,9 +20818,11 @@ export const LESSONS = {
             "why": "Senza rendimento hai solo i versamenti: 50 × 12 × 10 = 6.000 €. Al 4% ipotetico il piano vale circa 7.362,49 €; con il costo dell'1% il rendimento scende al 3% e il piano vale circa 6.987,07 €, cioè 375,42 € in meno."
           }
         ],
+        "code": "C10-L06-Q4",
         "explain": "Pensare che un costo dell'1% sia «poco» e non confrontarlo con il guadagno. L’altro errore è smettere di versare, o vendere tutto, subito dopo un calo, o all’opposto buttare tutti i risparmi in una volta sola.",
         "variants": [
           {
+            "code": "C10-L06-RB",
             "type": "scelta",
             "mentor": "Perché un costo annuo dell'1% pesa nel tempo?",
             "table": null,
@@ -19657,20 +20834,21 @@ export const LESSONS = {
               {
                 "text": "Si paga una volta sola",
                 "right": false,
-                "why": "I costi si accumulano anno dopo anno."
+                "why": "Il costo non si paga una volta sola: si ripete ogni anno."
               },
               {
                 "text": "Fa salire i rendimenti",
                 "right": false,
-                "why": "I costi si accumulano anno dopo anno."
+                "why": "Il costo toglie soldi, non li aggiunge: non può far salire i rendimenti."
               },
               {
                 "text": "Non pesa mai",
                 "right": false,
-                "why": "I costi si accumulano anno dopo anno."
+                "why": "Un costo dell'1% pesa, perché non si ferma al primo anno."
               }
             ],
-            "explain": "Lo stesso vale per i costi: una commissione annua dell'1% sembra piccola, ma ogni anno riduce il capitale e quindi anche il risultato degli anni dopo."
+            "explain": "Lo stesso vale per i costi: una commissione annua dell'1% sembra piccola, ma ogni anno riduce il capitale e quindi anche il risultato degli anni dopo.",
+            "each": true
           }
         ]
       },
@@ -19689,22 +20867,25 @@ export const LESSONS = {
           {
             "text": "16.288,95 €",
             "right": false,
-            "why": "16.288,95 − 14.802,44 = 1.486,51 €."
+            "why": "16.288,95 € è il valore al 5%, non la differenza con quello al 4%."
           },
           {
             "text": "14.802,44 €",
             "right": false,
-            "why": "16.288,95 − 14.802,44 = 1.486,51 €."
+            "why": "14.802,44 € è il valore al 4%, non la differenza con l’altro."
           },
           {
             "text": "148,65 €",
             "right": false,
-            "why": "16.288,95 − 14.802,44 = 1.486,51 €."
+            "why": "Hai spostato la virgola: la differenza è dieci volte più grande di 148,65 €."
           }
         ],
+        "code": "C10-L06-Q5",
+        "each": true,
         "explain": "Il comportamento fa la differenza: chi vende in preda al panico dopo un calo trasforma la perdita sulla carta in perdita vera.",
         "variants": [
           {
+            "code": "C10-L06-RC",
             "type": "scelta",
             "mentor": "Dopo un calo, i soldi non servono per 8 anni e hai il fondo di emergenza: cosa ha senso?",
             "table": null,
@@ -19712,24 +20893,25 @@ export const LESSONS = {
               {
                 "text": "Vendere tutto",
                 "right": false,
-                "why": "Vendere realizza la perdita."
+                "why": "Vendere dopo un calo trasforma una perdita sulla carta in una perdita vera, e hai ancora 8 anni davanti."
               },
               {
                 "text": "Versare tutti i risparmi in una volta",
                 "right": false,
-                "why": "Vendere realizza la perdita."
+                "why": "Versare tutto in una volta aumenta il rischio: il piano serve proprio a distribuire gli ingressi nel tempo."
               },
               {
                 "text": "Versare il doppio",
                 "right": false,
-                "why": "Vendere realizza la perdita."
+                "why": "Versare il doppio dopo un calo ti espone di più, senza che sia cambiato il tuo obiettivo."
               },
               {
                 "text": "Continuare il piano come previsto",
                 "right": true
               }
             ],
-            "explain": "Il comportamento fa la differenza: chi vende in preda al panico dopo un calo trasforma la perdita sulla carta in perdita vera."
+            "explain": "Il comportamento fa la differenza: chi vende in preda al panico dopo un calo trasforma la perdita sulla carta in perdita vera.",
+            "each": true
           }
         ]
       },
@@ -19744,7 +20926,7 @@ export const LESSONS = {
           {
             "text": "Smetti di versare e vendi",
             "right": false,
-            "why": "Vendere realizza la perdita, e versare tutto in una volta aumenta il rischio. Se invece i soldi servissero prima, il piano andrebbe ripensato fin dall’inizio."
+            "why": "Smettere e vendere fissa la perdita proprio quando hai 8 anni per aspettare e un fondo che ti copre."
           },
           {
             "text": "Continui il piano come previsto",
@@ -19753,14 +20935,16 @@ export const LESSONS = {
           {
             "text": "Versi tutti i risparmi in una volta",
             "right": false,
-            "why": "Vendere realizza la perdita, e versare tutto in una volta aumenta il rischio. Se invece i soldi servissero prima, il piano andrebbe ripensato fin dall’inizio."
+            "why": "Versare tutto in una volta mette l’intera cifra a rischio in un colpo solo, mentre il piano la distribuisce."
           },
           {
             "text": "Versi il doppio ogni mese",
             "right": false,
-            "why": "Vendere realizza la perdita, e versare tutto in una volta aumenta il rischio. Se invece i soldi servissero prima, il piano andrebbe ripensato fin dall’inizio."
+            "why": "Raddoppiare i versamenti ti espone di più proprio quando il mercato scende, e il tuo obiettivo è lo stesso."
           }
         ],
+        "code": "C10-L06-Q6",
+        "each": true,
         "explain": "L’altro errore è smettere di versare, o vendere tutto, subito dopo un calo, o all’opposto buttare tutti i risparmi in una volta sola."
       },
       {
@@ -19774,7 +20958,7 @@ export const LESSONS = {
           {
             "text": "105 €",
             "right": false,
-            "why": "105 + 1.000 = 1.105 €."
+            "why": "Hai contato solo le cedole: nel primo anno c’è anche qualcos’altro da incassare."
           },
           {
             "text": "1.105 €",
@@ -19783,14 +20967,16 @@ export const LESSONS = {
           {
             "text": "1.000 €",
             "right": false,
-            "why": "105 + 1.000 = 1.105 €."
+            "why": "Hai guardato una parte sola dell’incasso: nel primo anno c’è altro oltre a quello."
           },
           {
             "text": "3.105 €",
             "right": false,
-            "why": "105 + 1.000 = 1.105 €."
+            "why": "3.105 € sarebbe il caso in cui tutto il capitale torna già il primo anno, ma la scala ha scadenze diverse."
           }
         ],
+        "code": "C10-L06-Q7",
+        "each": true,
         "explain": "Con l’interesse composto un risultato ipotetico ogni anno si aggiunge al capitale e produce a sua volta risultato: più tempo passa, più pesa."
       }
     ],
@@ -19822,23 +21008,25 @@ export const LESSONS = {
           {
             "text": "La commissione pagata per entrare nel fondo",
             "right": false,
-            "why": "Una parte del patrimonio del fondo; il suo valore è il patrimonio diviso per il numero di quote."
+            "why": "Una commissione è un costo che paghi, non qualcosa che possiedi del fondo."
           },
           {
             "text": "Una singola azione scelta tra quelle del paniere del fondo",
             "right": false,
-            "why": "Una parte del patrimonio del fondo; il suo valore è il patrimonio diviso per il numero di quote."
+            "why": "Nel fondo ci sono tante società insieme: con una quota non possiedi una singola azione scelta."
           },
           {
             "text": "Un prestito fatto al fondo, con interessi fissi",
             "right": false,
-            "why": "Una parte del patrimonio del fondo; il suo valore è il patrimonio diviso per il numero di quote."
+            "why": "Non è un prestito: non c’è nessun interesse fisso da incassare, entri nel paniere insieme agli altri."
           },
           {
             "text": "Una parte del patrimonio messo in comune nel fondo",
             "right": true
           }
         ],
+        "code": "C11-L01-Q1",
+        "each": true,
         "theory": "Un fondo è un paniere in comune: tante persone mettono soldi insieme e il fondo li investe in molti titoli. Tu possiedi una quota del paniere, non le singole società.",
         "explain": "Il paniere ha dei pesi: la parte di patrimonio investita in ogni titolo. Un fondo non è per questo sicuro: il valore può scendere, e chi lo gestisce chiede dei costi."
       },
@@ -19853,7 +21041,7 @@ export const LESSONS = {
           {
             "text": "100 €",
             "right": false,
-            "why": "1.000.000 ÷ 100.000 = 10 €."
+            "why": "Con 100 € a quota servirebbero solo 10.000 quote per arrivare al patrimonio: ricontrolla la divisione."
           },
           {
             "text": "10 €",
@@ -19862,14 +21050,16 @@ export const LESSONS = {
           {
             "text": "1 €",
             "right": false,
-            "why": "1.000.000 ÷ 100.000 = 10 €."
+            "why": "Con 1 € a quota servirebbero un milione di quote, non 100.000."
           },
           {
             "text": "0,10 €",
             "right": false,
-            "why": "1.000.000 ÷ 100.000 = 10 €."
+            "why": "Con 0,10 € a quota, 100.000 quote varrebbero in tutto 10.000 €, molto meno del patrimonio."
           }
         ],
+        "code": "C11-L01-Q2",
+        "each": true,
         "explain": "Un fondo funziona così: il patrimonio totale è diviso in quote, e il valore di una quota è il patrimonio diviso per il numero di quote."
       },
       {
@@ -19887,22 +21077,25 @@ export const LESSONS = {
           {
             "text": "50 €",
             "right": false,
-            "why": "50 × 10 = 500 €."
+            "why": "50 è il numero di quote: manca il prezzo di ognuna."
           },
           {
             "text": "5.000 €",
             "right": false,
-            "why": "50 × 10 = 500 €."
+            "why": "Hai messo uno zero di troppo: 50 quote a 10 € non arrivano a quella cifra."
           },
           {
             "text": "1.000 €",
             "right": false,
-            "why": "50 × 10 = 500 €."
+            "why": "Con 1.000 € in tutto, ogni quota costerebbe 20 €, non 10 €: rifai la moltiplicazione."
           }
         ],
+        "code": "C11-L01-Q3",
+        "each": true,
         "explain": "Con una sola quota ottieni un po’ di tutto, senza dover scegliere e comprare ogni società.",
         "variants": [
           {
+            "code": "C11-L01-RA",
             "type": "scelta",
             "mentor": "Patrimonio 500.000 € e 50.000 quote: valore di una quota?",
             "table": null,
@@ -19914,20 +21107,21 @@ export const LESSONS = {
               {
                 "text": "100 €",
                 "right": false,
-                "why": "500.000 ÷ 50.000 = 10 €."
+                "why": "Con 100 € a quota ne basterebbero 5.000 per fare 500.000 €, ma qui sono 50.000."
               },
               {
                 "text": "1 €",
                 "right": false,
-                "why": "500.000 ÷ 50.000 = 10 €."
+                "why": "Con 1 € a quota servirebbero 500.000 quote, qui ce ne sono dieci volte meno."
               },
               {
                 "text": "25 €",
                 "right": false,
-                "why": "500.000 ÷ 50.000 = 10 €."
+                "why": "25 € per 50.000 quote fanno 1.250.000 €, più del patrimonio."
               }
             ],
-            "explain": "Con una sola quota ottieni un po’ di tutto, senza dover scegliere e comprare ogni società."
+            "explain": "Con una sola quota ottieni un po’ di tutto, senza dover scegliere e comprare ogni società.",
+            "each": true
           }
         ]
       },
@@ -19946,22 +21140,25 @@ export const LESSONS = {
           {
             "text": "Quota 10,05 €; le tue 50 quote valgono 502,50 €",
             "right": false,
-            "why": "Quota 10,50 €; 50 × 10,50 = 525 € (+25 €)."
+            "why": "Il 5% di 10 € è più di 5 centesimi: hai aggiunto troppo poco alla quota."
           },
           {
             "text": "Quota 10,50 €; le tue 50 quote valgono 52,50 €",
             "right": false,
-            "why": "Quota 10,50 €; 50 × 10,50 = 525 € (+25 €)."
+            "why": "Hai moltiplicato la quota per 5 invece che per le tue 50 quote."
           },
           {
             "text": "Quota 10,00 €; le tue 50 quote valgono 500 €",
             "right": false,
-            "why": "Quota 10,50 €; 50 × 10,50 = 525 € (+25 €)."
+            "why": "Se il patrimonio sale, sale anche il valore della quota: non può restare a 10 €."
           }
         ],
+        "code": "C11-L01-Q4",
+        "each": true,
         "explain": "Se i titoli nel paniere salgono, sale il valore della quota; se scendono, scende.",
         "variants": [
           {
+            "code": "C11-L01-RB",
             "type": "scelta",
             "mentor": "Hai 20 quote a 10 € e il valore della quota sale del 10%: quanto valgono?",
             "table": null,
@@ -19973,20 +21170,21 @@ export const LESSONS = {
               {
                 "text": "200 €",
                 "right": false,
-                "why": "11 × 20 = 220 €."
+                "why": "Così il rialzo del 10% non si vede: la quota deve valere di più di 10 €."
               },
               {
                 "text": "22 €",
                 "right": false,
-                "why": "11 × 20 = 220 €."
+                "why": "Hai applicato il 10% al numero di quote invece che al loro valore in euro."
               },
               {
                 "text": "210 €",
                 "right": false,
-                "why": "11 × 20 = 220 €."
+                "why": "Hai aggiunto solo 10 € in tutto, ma il 10% va calcolato su tutto il valore delle quote."
               }
             ],
-            "explain": "Se i titoli nel paniere salgono, sale il valore della quota; se scendono, scende."
+            "explain": "Se i titoli nel paniere salgono, sale il valore della quota; se scendono, scende.",
+            "each": true
           }
         ]
       },
@@ -20019,9 +21217,11 @@ export const LESSONS = {
             "why": "Ogni titolo conta per il suo peso: 400 € × (−10%) = −40 €; 300 € × 0% = 0 €; 200 € × 5% = +10 €; 100 € × 20% = +20 €. In tutto il paniere cambia di −10 €, cioè −1%."
           }
         ],
+        "code": "C11-L01-Q5",
         "explain": "Credere che un fondo sia un prodotto garantito perché «contiene tanti titoli». L’altro errore è pensare di possedere direttamente le società del paniere: possiedi quote del fondo.",
         "variants": [
           {
+            "code": "C11-L01-RC",
             "type": "scelta",
             "mentor": "Il paniere riduce quale rischio?",
             "table": null,
@@ -20029,24 +21229,25 @@ export const LESSONS = {
               {
                 "text": "Il rischio di mercato",
                 "right": false,
-                "why": "Non elimina il rischio che il mercato scenda."
+                "why": "Il paniere non ti protegge se scende tutto il mercato: in quel caso scendono quasi tutte le società."
               },
               {
                 "text": "Ogni rischio",
                 "right": false,
-                "why": "Non elimina il rischio che il mercato scenda."
+                "why": "Nessun paniere cancella ogni rischio: il mercato può scendere lo stesso."
               },
               {
                 "text": "Nessun rischio",
                 "right": false,
-                "why": "Non elimina il rischio che il mercato scenda."
+                "why": "Un effetto c’è: avere più società nel paniere cambia il rischio, anche se non lo azzera."
               },
               {
                 "text": "Quello di aver scelto la società sbagliata",
                 "right": true
               }
             ],
-            "explain": "Se i titoli nel paniere salgono, sale il valore della quota; se scendono, scende. Con una sola quota ottieni un po’ di tutto, senza dover scegliere e comprare ogni società."
+            "explain": "Se i titoli nel paniere salgono, sale il valore della quota; se scendono, scende. Con una sola quota ottieni un po’ di tutto, senza dover scegliere e comprare ogni società.",
+            "each": true
           }
         ]
       },
@@ -20061,7 +21262,7 @@ export const LESSONS = {
           {
             "text": "Scegli la società più famosa: se ne parlano in molti, vuol dire che è solida",
             "right": false,
-            "why": "Il paniere riduce il rischio di aver scelto la società sbagliata, ma non elimina il rischio che il mercato scenda."
+            "why": "Una società molto nominata non è per forza solida: si parla anche di quelle che vanno male."
           },
           {
             "text": "Scegli un paniere con molte società per non dipendere da una sola scelta",
@@ -20070,14 +21271,16 @@ export const LESSONS = {
           {
             "text": "Rimandi finché non conosci a fondo tutte le società quotate, una per una",
             "right": false,
-            "why": "Il paniere riduce il rischio di aver scelto la società sbagliata, ma non elimina il rischio che il mercato scenda."
+            "why": "Aspettare di conoscerle tutte vuol dire non iniziare mai: è rimandare, non valutare."
           },
           {
             "text": "Scegli le società con il prezzo più basso, così con pochi soldi ne prendi tante",
             "right": false,
-            "why": "Il paniere riduce il rischio di aver scelto la società sbagliata, ma non elimina il rischio che il mercato scenda."
+            "why": "Il prezzo di un’azione non dice se la società è buona: una azione economica può costare poco per un motivo."
           }
         ],
+        "code": "C11-L01-Q6",
+        "each": true,
         "explain": "Con una sola quota ottieni un po’ di tutto, senza dover scegliere e comprare ogni società. Il paniere ha dei pesi: la parte di patrimonio investita in ogni titolo."
       },
       {
@@ -20095,17 +21298,17 @@ export const LESSONS = {
           {
             "text": "0,05",
             "right": false,
-            "why": "100 ÷ 5 = 20."
+            "why": "Hai messo l’utile sopra e il prezzo sotto: la divisione va fatta al contrario."
           },
           {
             "text": "105",
             "right": false,
-            "why": "100 ÷ 5 = 20."
+            "why": "Hai sommato prezzo e utile, ma il P/E è un rapporto tra i due."
           },
           {
             "text": "5",
             "right": false,
-            "why": "100 ÷ 5 = 20."
+            "why": "5 € è l’utile per azione: il P/E mette il prezzo in relazione con quell’utile."
           }
         ],
         "table": {
@@ -20126,6 +21329,8 @@ export const LESSONS = {
           ],
           "ask": "P/E?"
         },
+        "code": "C11-L01-Q7",
+        "each": true,
         "explain": null
       }
     ],
@@ -20156,7 +21361,7 @@ export const LESSONS = {
           {
             "text": "Garantisce di fare un po’ meglio dell’indice che copia",
             "right": false,
-            "why": "Cerca di seguirne l’andamento: nell’esempio compra le stesse società con gli stessi pesi, ma altri ETF usano un campione di titoli o derivati, e il metodo si legge nel documento informativo."
+            "why": "Replicare vuol dire copiare, e nessun ETF che copia può promettere di fare meglio dell’indice."
           },
           {
             "text": "Cerca di seguirne l’andamento, senza provare a fare meglio",
@@ -20165,14 +21370,16 @@ export const LESSONS = {
           {
             "text": "È emesso dall’indice stesso, che decide quali società comprare",
             "right": false,
-            "why": "Cerca di seguirne l’andamento: nell’esempio compra le stesse società con gli stessi pesi, ma altri ETF usano un campione di titoli o derivati, e il metodo si legge nel documento informativo."
+            "why": "L’indice è solo una lista di società con i loro pesi: non emette ETF e non compra niente."
           },
           {
             "text": "Sceglie ogni giorno le società migliori dell’indice per batterlo",
             "right": false,
-            "why": "Cerca di seguirne l’andamento: nell’esempio compra le stesse società con gli stessi pesi, ma altri ETF usano un campione di titoli o derivati, e il metodo si legge nel documento informativo."
+            "why": "Scegliere ogni giorno i titoli migliori è un’altra strategia, che con il replicare non c’entra."
           }
         ],
+        "code": "C11-L02-Q1",
+        "each": true,
         "theory": "Un indice è una lista di società con i loro pesi; un ETF è un fondo che copia quella lista e si compra in borsa come un’azione. Non cerca di fare meglio dell’indice: lo segue.",
         "explain": "Nel nostro esempio lo fa comprando le stesse società con gli stessi pesi (replica fisica completa), ma non tutti gli ETF funzionano così: alcuni comprano solo un campione di titoli, altri usano contratti derivati (replica sintetica)."
       },
@@ -20187,23 +21394,25 @@ export const LESSONS = {
           {
             "text": "+80%",
             "right": false,
-            "why": "80 ÷ 1.000 = +8%."
+            "why": "80 sono i punti guadagnati, non la percentuale: vanno rapportati ai 1.000 di partenza."
           },
           {
             "text": "+0,8%",
             "right": false,
-            "why": "80 ÷ 1.000 = +8%."
+            "why": "Hai spostato la virgola: 80 su 1.000 è più grande di così."
           },
           {
             "text": "+1,08%",
             "right": false,
-            "why": "80 ÷ 1.000 = +8%."
+            "why": "1,08 è il coefficiente per moltiplicare, non la percentuale di crescita."
           },
           {
             "text": "+8%",
             "right": true
           }
         ],
+        "code": "C11-L02-Q2",
+        "each": true,
         "explain": "Un ETF non garantisce nulla: sale e scende con l’indice, meno i costi. Credere che «ETF» significhi «sicuro» o «diversificato» per definizione: dipende dall’indice che replica."
       },
       {
@@ -20221,22 +21430,25 @@ export const LESSONS = {
           {
             "text": "180 €",
             "right": false,
-            "why": "100 × 1,08 = 108 €."
+            "why": "Hai aggiunto 80 € invece dell’8% di 100 €."
           },
           {
             "text": "100 €",
             "right": false,
-            "why": "100 × 1,08 = 108 €."
+            "why": "Se l’indice sale e l’ETF lo replica senza costi, non può restare fermo."
           },
           {
             "text": "80 €",
             "right": false,
-            "why": "100 × 1,08 = 108 €."
+            "why": "80 € è meno di quanto hai messo, ma l’indice è salito."
           }
         ],
+        "code": "C11-L02-Q3",
+        "each": true,
         "explain": "Un ETF (exchange traded fund) è un fondo quotato in borsa che cerca di seguire un indice: si dice che lo replica.",
         "variants": [
           {
+            "code": "C11-L02-RA",
             "type": "scelta",
             "mentor": "Un indice sale da 2.000 a 2.100 punti: variazione percentuale?",
             "table": null,
@@ -20248,20 +21460,21 @@ export const LESSONS = {
               {
                 "text": "+100%",
                 "right": false,
-                "why": "100 ÷ 2.000 = 5%."
+                "why": "100 sono i punti di rialzo: vanno divisi per i 2.000 di partenza."
               },
               {
                 "text": "+0,5%",
                 "right": false,
-                "why": "100 ÷ 2.000 = 5%."
+                "why": "Hai spostato la virgola: 100 su 2.000 è dieci volte più grande di così."
               },
               {
                 "text": "+2,1%",
                 "right": false,
-                "why": "100 ÷ 2.000 = 5%."
+                "why": "2,1 viene da 2.100 diviso 1.000, ma il punto di partenza è 2.000."
               }
             ],
-            "explain": "Un ETF non garantisce nulla: sale e scende con l’indice, meno i costi. Credere che «ETF» significhi «sicuro» o «diversificato» per definizione: dipende dall’indice che replica."
+            "explain": "Un ETF non garantisce nulla: sale e scende con l’indice, meno i costi. Credere che «ETF» significhi «sicuro» o «diversificato» per definizione: dipende dall’indice che replica.",
+            "each": true
           }
         ]
       },
@@ -20276,12 +21489,12 @@ export const LESSONS = {
           {
             "text": "18.000 €",
             "right": false,
-            "why": "10.000 × 1,08 = 10.800 €."
+            "why": "Hai aggiunto 8.000 € invece dell’8% dei tuoi 10.000 €."
           },
           {
             "text": "10.080 €",
             "right": false,
-            "why": "10.000 × 1,08 = 10.800 €."
+            "why": "Hai applicato lo 0,8% invece dell’8%."
           },
           {
             "text": "10.800 €",
@@ -20290,12 +21503,15 @@ export const LESSONS = {
           {
             "text": "8.000 €",
             "right": false,
-            "why": "10.000 × 1,08 = 10.800 €."
+            "why": "8.000 € è meno di quanto hai messo, ma l’indice è salito."
           }
         ],
+        "code": "C11-L02-Q4",
+        "each": true,
         "explain": "Un fondo attivo (gestito) invece prova a battere l’indice scegliendo i titoli: costa di più e non è detto che ci riesca.",
         "variants": [
           {
+            "code": "C11-L02-RB",
             "type": "scelta",
             "mentor": "5.000 € in un ETF con indice +5%, senza costi: quanto valgono?",
             "table": null,
@@ -20307,20 +21523,21 @@ export const LESSONS = {
               {
                 "text": "5.050 €",
                 "right": false,
-                "why": "5.000 × 1,05 = 5.250 €."
+                "why": "Hai applicato l’1% invece del 5%."
               },
               {
                 "text": "5.500 €",
                 "right": false,
-                "why": "5.000 × 1,05 = 5.250 €."
+                "why": "Hai aggiunto il 10%: il rialzo è la metà di così."
               },
               {
                 "text": "250 €",
                 "right": false,
-                "why": "5.000 × 1,05 = 5.250 €."
+                "why": "250 € è solo il guadagno, mentre la domanda chiede quanto valgono in tutto."
               }
             ],
-            "explain": "Un fondo attivo (gestito) invece prova a battere l’indice scegliendo i titoli: costa di più e non è detto che ci riesca."
+            "explain": "Un fondo attivo (gestito) invece prova a battere l’indice scegliendo i titoli: costa di più e non è detto che ci riesca.",
+            "each": true
           }
         ]
       },
@@ -20338,9 +21555,11 @@ export const LESSONS = {
           "Fai la differenza e trovi circa 25 €"
         ],
         "why": "L’indice passa da 1.000 a 1.080 punti, cioè +8%. Senza costi 10.000 € diventano 10.800 €; con il costo dello 0,25% circa 10.775 €. La differenza, circa 25 €, è quanto pesa il costo.",
+        "code": "C11-L02-Q5",
         "explain": "Un indice misura l’andamento di un gruppo di titoli: elenca le società e il peso di ciascuna, e si calcola con una regola fissa (per esempio le 4 più grandi di un settore).",
         "variants": [
           {
+            "code": "C11-L02-RC",
             "type": "scelta",
             "mentor": "Che cosa fa un ETF indicizzato?",
             "table": null,
@@ -20348,24 +21567,25 @@ export const LESSONS = {
               {
                 "text": "Garantisce di batterlo",
                 "right": false,
-                "why": "È un fondo che copia una lista."
+                "why": "Nessun ETF può garantire risultati sopra l’indice: una promessa così non esiste."
               },
               {
                 "text": "Non ha costi",
                 "right": false,
-                "why": "È un fondo che copia una lista."
+                "why": "Un costo c’è sempre, anche se spesso è basso: si chiama TER."
               },
               {
                 "text": "Compra una sola società",
                 "right": false,
-                "why": "È un fondo che copia una lista."
+                "why": "Un ETF contiene tante società insieme, non una sola."
               },
               {
                 "text": "Segue l’indice, senza cercare di batterlo",
                 "right": true
               }
             ],
-            "explain": "Un ETF (exchange traded fund) è un fondo quotato in borsa che cerca di seguire un indice: si dice che lo replica."
+            "explain": "Un ETF (exchange traded fund) è un fondo quotato in borsa che cerca di seguire un indice: si dice che lo replica.",
+            "each": true
           }
         ]
       },
@@ -20380,7 +21600,7 @@ export const LESSONS = {
           {
             "text": "Scegli il gestito: se costa di più, vuol dire che rende di più",
             "right": false,
-            "why": "Il fondo gestito parte con un costo più alto da recuperare e non ha garanzia di battere l’indice."
+            "why": "Costare di più non vuol dire rendere di più: il costo lo paghi comunque, il rendimento no."
           },
           {
             "text": "Confronti i costi e ricordi che nessuna promessa è una garanzia",
@@ -20389,14 +21609,16 @@ export const LESSONS = {
           {
             "text": "Escludi l’ETF: con un costo così basso non può essere un buon prodotto",
             "right": false,
-            "why": "Il fondo gestito parte con un costo più alto da recuperare e non ha garanzia di battere l’indice."
+            "why": "Un costo basso non è un difetto: di solito è un vantaggio, perché ti lascia più soldi."
           },
           {
             "text": "Chiedi a un amico che investe già e scegli quello che usa lui",
             "right": false,
-            "why": "Il fondo gestito parte con un costo più alto da recuperare e non ha garanzia di battere l’indice."
+            "why": "Quello che usa un amico non dice se costi e rischi vanno bene per te."
           }
         ],
+        "code": "C11-L02-Q6",
+        "each": true,
         "explain": "L’altro errore è pensare che un fondo gestito dia sempre un risultato migliore perché è gestito da esperti."
       },
       {
@@ -20410,7 +21632,7 @@ export const LESSONS = {
           {
             "text": "2,5%",
             "right": false,
-            "why": "2 ÷ 5 = 40%."
+            "why": "Hai messo l’utile sopra e il dividendo sotto: i ruoli sono scambiati."
           },
           {
             "text": "40%",
@@ -20419,12 +21641,12 @@ export const LESSONS = {
           {
             "text": "60%",
             "right": false,
-            "why": "2 ÷ 5 = 40%."
+            "why": "60% è la parte di utile che resta in azienda, non quella pagata come dividendo."
           },
           {
             "text": "250%",
             "right": false,
-            "why": "2 ÷ 5 = 40%."
+            "why": "Così il dividendo risulterebbe più grande dell’utile: ricontrolla quale cifra va sopra."
           }
         ],
         "table": {
@@ -20445,6 +21667,8 @@ export const LESSONS = {
           ],
           "ask": "Payout?"
         },
+        "code": "C11-L02-Q7",
+        "each": true,
         "explain": "Si compra e si vende durante il giorno come un’azione, a un prezzo che di solito segue il valore del paniere."
       }
     ],
@@ -20460,7 +21684,7 @@ export const LESSONS = {
       "sub": "A parità di paniere, il costo è una delle poche cose che puoi controllare.",
       "lines": [
         "Il costo annuo di un fondo o di un ETF si indica con un numero, spesso chiamato TER (total expense ratio): la percentuale del capitale che si paga ogni anno per gestione e spese.",
-        "Si aggiungono eventuali costi una tantum, come una commissione di ingresso quando compri, e i costi di negoziazione del tuo intermediario."
+        "Si aggiungono eventuali costi da pagare una volta sola, come una commissione di ingresso quando compri, e i costi di negoziazione del tuo intermediario."
       ]
     },
     "exercises": [
@@ -20475,23 +21699,25 @@ export const LESSONS = {
           {
             "text": "Una commissione in percentuale che paghi una sola volta, quando compri il fondo o l’ETF",
             "right": false,
-            "why": "La percentuale del capitale che si paga ogni anno per la gestione e le spese del fondo o dell’ETF."
+            "why": "Una commissione che paghi una volta sola all’acquisto è un costo di ingresso, un’altra cosa."
           },
           {
             "text": "Il rendimento che il fondo o l’ETF ti promette ogni anno, al netto delle spese di gestione",
             "right": false,
-            "why": "La percentuale del capitale che si paga ogni anno per la gestione e le spese del fondo o dell’ETF."
+            "why": "Il TER non promette rendimenti: è un costo, non un guadagno."
           },
           {
             "text": "L’imposta che paghi sul guadagno del fondo o dell’ETF nel momento in cui vendi le tue quote",
             "right": false,
-            "why": "La percentuale del capitale che si paga ogni anno per la gestione e le spese del fondo o dell’ETF."
+            "why": "L’imposta sul guadagno è un’altra voce: il TER è un costo del fondo, non una tassa."
           },
           {
             "text": "La percentuale del capitale che paghi ogni anno per gestione e spese del fondo o dell’ETF",
             "right": true
           }
         ],
+        "code": "C11-L03-Q1",
+        "each": true,
         "theory": "Un fondo ti costa ogni anno una percentuale del capitale, anche se il mercato scende. A parità di paniere, il costo è una delle poche cose che puoi controllare.",
         "explain": "Il costo annuo di un fondo o di un ETF si indica con un numero, spesso chiamato TER (total expense ratio): la percentuale del capitale che si paga ogni anno per gestione e spese."
       },
@@ -20510,17 +21736,17 @@ export const LESSONS = {
           {
             "text": "200 €",
             "right": false,
-            "why": "10.000 × 0,002 = 20 €."
+            "why": "200 € è il 2% del capitale: lo 0,20% è dieci volte meno."
           },
           {
             "text": "2 €",
             "right": false,
-            "why": "10.000 × 0,002 = 20 €."
+            "why": "2 € è lo 0,02%: la percentuale è dieci volte più grande."
           },
           {
             "text": "0,20 €",
             "right": false,
-            "why": "10.000 × 0,002 = 20 €."
+            "why": "0,20 è la percentuale scritta come se fosse euro: va applicata ai 10.000 €."
           }
         ],
         "table": {
@@ -20541,6 +21767,8 @@ export const LESSONS = {
           ],
           "ask": "Costo annuo?"
         },
+        "code": "C11-L03-Q2",
+        "each": true,
         "explain": "Il modo più chiaro di capirlo è trasformarlo in euro: costo annuo = capitale × TER. Pensare che 1,5% e 0,2% siano «poco», senza trasformarli in euro e in anni."
       },
       {
@@ -20567,9 +21795,11 @@ export const LESSONS = {
             "why": "10.000 × 0,002 = 20 €; 10.000 × 0,015 = 150 €; 10.000 × 0,02 = 200 €. Il TER si paga ogni anno, la commissione di ingresso quando entri nel fondo."
           }
         ],
-        "explain": "Si aggiungono eventuali costi una tantum, come una commissione di ingresso quando compri, e i costi di negoziazione del tuo intermediario.",
+        "code": "C11-L03-Q3",
+        "explain": "Si aggiungono eventuali costi da pagare una volta sola, come una commissione di ingresso quando compri, e i costi di negoziazione del tuo intermediario.",
         "variants": [
           {
+            "code": "C11-L03-RA",
             "type": "scelta",
             "mentor": "Capitale 8.000 € e TER 0,25%: costo annuo?",
             "table": {
@@ -20594,24 +21824,25 @@ export const LESSONS = {
               {
                 "text": "200 €",
                 "right": false,
-                "why": "8.000 × 0,0025 = 20 €."
+                "why": "200 € è il 2,5% di 8.000 €, non lo 0,25%."
               },
               {
                 "text": "2 €",
                 "right": false,
-                "why": "8.000 × 0,0025 = 20 €."
+                "why": "2 € è dieci volte meno dello 0,25% di 8.000 €."
               },
               {
                 "text": "25 €",
                 "right": false,
-                "why": "8.000 × 0,0025 = 20 €."
+                "why": "25 non tiene conto degli 8.000 €: la percentuale va applicata al capitale."
               },
               {
                 "text": "20 €",
                 "right": true
               }
             ],
-            "explain": "Si aggiungono eventuali costi una tantum, come una commissione di ingresso quando compri, e i costi di negoziazione del tuo intermediario."
+            "explain": "Si aggiungono eventuali costi da pagare una volta sola, come una commissione di ingresso quando compri, e i costi di negoziazione del tuo intermediario.",
+            "each": true
           }
         ]
       },
@@ -20630,22 +21861,25 @@ export const LESSONS = {
           {
             "text": "170 €",
             "right": false,
-            "why": "150 − 20 = 130 €."
+            "why": "Hai sommato i due costi invece di sottrarli."
           },
           {
             "text": "1.300 €",
             "right": false,
-            "why": "150 − 20 = 130 €."
+            "why": "Hai messo uno zero di troppo: tra 150 € e 20 € la differenza non arriva a tanto."
           },
           {
             "text": "13 €",
             "right": false,
-            "why": "150 − 20 = 130 €."
+            "why": "Hai tolto uno zero: la differenza è dieci volte più grande."
           }
         ],
+        "code": "C11-L03-Q4",
+        "each": true,
         "explain": "Un costo in percentuale sembra piccolo, ma si calcola sul capitale, quindi più capitale hai più paghi, e si ripete ogni anno riducendo il risultato.",
         "variants": [
           {
+            "code": "C11-L03-RB",
             "type": "scelta",
             "mentor": "Capitale 8.000 € e TER 1,2%: costo annuo?",
             "table": {
@@ -20670,24 +21904,25 @@ export const LESSONS = {
               {
                 "text": "960 €",
                 "right": false,
-                "why": "8.000 × 0,012 = 96 €."
+                "why": "960 € è il 12% di 8.000 €: l’1,2% è dieci volte meno."
               },
               {
                 "text": "9,6 €",
                 "right": false,
-                "why": "8.000 × 0,012 = 96 €."
+                "why": "9,6 € è dieci volte meno dell’1,2% di 8.000 €."
               },
               {
                 "text": "120 €",
                 "right": false,
-                "why": "8.000 × 0,012 = 96 €."
+                "why": "120 € è l’1,5% di 8.000 €, non l’1,2%."
               },
               {
                 "text": "96 €",
                 "right": true
               }
             ],
-            "explain": "Un costo in percentuale sembra piccolo, ma si calcola sul capitale, quindi più capitale hai più paghi, e si ripete ogni anno riducendo il risultato."
+            "explain": "Un costo in percentuale sembra piccolo, ma si calcola sul capitale, quindi più capitale hai più paghi, e si ripete ogni anno riducendo il risultato.",
+            "each": true
           }
         ]
       },
@@ -20702,12 +21937,12 @@ export const LESSONS = {
           {
             "text": "15.981,33 €",
             "right": false,
-            "why": "15.981,33 − 14.105,99 = 1.875,34 €."
+            "why": "15.981,33 € è il valore con il TER basso, non la differenza tra i due."
           },
           {
             "text": "14.105,99 €",
             "right": false,
-            "why": "15.981,33 − 14.105,99 = 1.875,34 €."
+            "why": "14.105,99 € è il valore con il TER alto: la domanda chiede di confrontarli."
           },
           {
             "text": "1.875,34 €",
@@ -20716,12 +21951,15 @@ export const LESSONS = {
           {
             "text": "187,53 €",
             "right": false,
-            "why": "15.981,33 − 14.105,99 = 1.875,34 €."
+            "why": "Hai diviso per dieci: la differenza è dieci volte più grande."
           }
         ],
+        "code": "C11-L03-Q5",
+        "each": true,
         "explain": "L’altro errore è guardare il rendimento passato senza sottrarre i costi.",
         "variants": [
           {
+            "code": "C11-L03-RC",
             "type": "scelta",
             "mentor": "Perché il costo conta anche quando il mercato scende?",
             "table": null,
@@ -20729,12 +21967,12 @@ export const LESSONS = {
               {
                 "text": "Perché si paga solo quando sale",
                 "right": false,
-                "why": "Il TER si paga sempre."
+                "why": "Il costo non dipende da come va il mercato: non aspetta che il valore salga."
               },
               {
                 "text": "Perché non si paga mai",
                 "right": false,
-                "why": "Il TER si paga sempre."
+                "why": "Un costo c’è: il TER viene tolto dal fondo anche se non te ne accorgi."
               },
               {
                 "text": "Si paga ogni anno a prescindere",
@@ -20743,10 +21981,11 @@ export const LESSONS = {
               {
                 "text": "Perché è fisso e piccolo",
                 "right": false,
-                "why": "Il TER si paga sempre."
+                "why": "Non è un importo fisso: è una percentuale del capitale, e piccola non vuol dire trascurabile."
               }
             ],
-            "explain": "Il costo annuo di un fondo o di un ETF si indica con un numero, spesso chiamato TER (total expense ratio): la percentuale del capitale che si paga ogni anno per gestione e spese."
+            "explain": "Il costo annuo di un fondo o di un ETF si indica con un numero, spesso chiamato TER (total expense ratio): la percentuale del capitale che si paga ogni anno per gestione e spese.",
+            "each": true
           }
         ]
       },
@@ -20761,12 +22000,12 @@ export const LESSONS = {
           {
             "text": "Scegli il fondo della banca: se te lo consiglia lei, i costi saranno giustificati",
             "right": false,
-            "why": "Il consiglio non è un motivo se non conosci i costi: in euro il confronto è immediato. Fondo: 200 € di ingresso più 150 € di TER, cioè 350 €; ETF: 20 €."
+            "why": "Un consiglio non spiega i costi: se non guardi i numeri, non sai se sono giustificati."
           },
           {
             "text": "Guardi solo le percentuali: 2% e 1,5% sono numeri piccoli, quindi la differenza non conta",
             "right": false,
-            "why": "Il consiglio non è un motivo se non conosci i costi: in euro il confronto è immediato. Fondo: 200 € di ingresso più 150 € di TER, cioè 350 €; ETF: 20 €."
+            "why": "Piccole come numeri non vuol dire piccole come costo: applicate al capitale pesano parecchio."
           },
           {
             "text": "Calcoli in euro il costo del primo anno su 10.000 € e confronti: 350 € contro 20 €",
@@ -20775,10 +22014,12 @@ export const LESSONS = {
           {
             "text": "Scegli quello con il TER più alto: se costa di più, la gestione sarà migliore",
             "right": false,
-            "why": "Il consiglio non è un motivo se non conosci i costi: in euro il confronto è immediato. Fondo: 200 € di ingresso più 150 € di TER, cioè 350 €; ETF: 20 €."
+            "why": "Più alto il TER non vuol dire gestione migliore: è solo un costo in più."
           }
         ],
-        "explain": "Si aggiungono eventuali costi una tantum, come una commissione di ingresso quando compri, e i costi di negoziazione del tuo intermediario."
+        "code": "C11-L03-Q6",
+        "each": true,
+        "explain": "Pensare che 1,5% e 0,2% siano «poco», senza trasformarli in euro e in anni. L’altro errore è guardare il rendimento passato senza sottrarre i costi."
       },
       {
         "n": 7,
@@ -20791,12 +22032,12 @@ export const LESSONS = {
           {
             "text": "16.288,95 €",
             "right": false,
-            "why": "16.288,95 − 14.802,44 = 1.486,51 €."
+            "why": "16.288,95 € è il valore finale al 5%, non quanto pesa il costo."
           },
           {
             "text": "148,65 €",
             "right": false,
-            "why": "16.288,95 − 14.802,44 = 1.486,51 €."
+            "why": "Hai diviso per dieci: la differenza è dieci volte più grande."
           },
           {
             "text": "1.486,51 €",
@@ -20805,9 +22046,11 @@ export const LESSONS = {
           {
             "text": "1.000 €",
             "right": false,
-            "why": "16.288,95 − 14.802,44 = 1.486,51 €."
+            "why": "1.000 € conta l’1% una volta sola, ma il costo si porta dietro anche gli anni successivi."
           }
         ],
+        "code": "C11-L03-Q7",
+        "each": true,
         "explain": "Un costo in percentuale sembra piccolo, ma si calcola sul capitale, quindi più capitale hai più paghi, e si ripete ogni anno riducendo il risultato."
       }
     ],
@@ -20839,7 +22082,7 @@ export const LESSONS = {
           {
             "text": "Il numero di fondi che possiedi insieme, anche se di tipo diverso",
             "right": false,
-            "why": "La parte del patrimonio dei due fondi che è investita nelle stesse società; più è alta, meno diversifichi aggiungendo il secondo fondo."
+            "why": "Contare i fondi non dice cosa contengono: la sovrapposizione è un’altra misura."
           },
           {
             "text": "La parte del patrimonio dei due fondi investita nelle stesse società",
@@ -20848,14 +22091,16 @@ export const LESSONS = {
           {
             "text": "La differenza tra il costo annuo del primo fondo e quello del secondo",
             "right": false,
-            "why": "La parte del patrimonio dei due fondi che è investita nelle stesse società; più è alta, meno diversifichi aggiungendo il secondo fondo."
+            "why": "Il costo è un’altra voce: la sovrapposizione non ha a che fare con i costi dei fondi."
           },
           {
             "text": "La parte del patrimonio dei due fondi che resta ferma, non investita",
             "right": false,
-            "why": "La parte del patrimonio dei due fondi che è investita nelle stesse società; più è alta, meno diversifichi aggiungendo il secondo fondo."
+            "why": "Soldi fermi e non investiti sono liquidità: la sovrapposizione riguarda dove sono investiti."
           }
         ],
+        "code": "C11-L04-Q1",
+        "each": true,
         "theory": "Avere tanti fondi non vuol dire essere diversificati: conta che cosa contengono. Due ETF che contengono le stesse società ti espongono due volte allo stesso rischio.",
         "explain": "Due fondi possono avere in comune molte società: la sovrapposizione è la parte del patrimonio che è nelle stesse società."
       },
@@ -20870,7 +22115,7 @@ export const LESSONS = {
           {
             "text": "70 €",
             "right": false,
-            "why": "10.000 × 0,70 = 7.000 €."
+            "why": "70 è il numero della percentuale: va applicato ai 10.000 €."
           },
           {
             "text": "7.000 €",
@@ -20879,14 +22124,16 @@ export const LESSONS = {
           {
             "text": "3.000 €",
             "right": false,
-            "why": "10.000 × 0,70 = 7.000 €."
+            "why": "3.000 € è la parte non sovrapposta, il 30% che resta fuori."
           },
           {
             "text": "700 €",
             "right": false,
-            "why": "10.000 × 0,70 = 7.000 €."
+            "why": "700 € è il 7%, non il 70%: hai perso uno zero."
           }
         ],
+        "code": "C11-L04-Q2",
+        "each": true,
         "explain": "L’altro errore è credere che un ETF su un solo settore sia diversificato perché ha molte società: se il settore va male, vanno male tutte."
       },
       {
@@ -20904,22 +22151,25 @@ export const LESSONS = {
           {
             "text": "30%",
             "right": false,
-            "why": "30 + 20 + 10 = 60%."
+            "why": "30% è solo la prima società: le tre vanno sommate."
           },
           {
             "text": "10%",
             "right": false,
-            "why": "30 + 20 + 10 = 60%."
+            "why": "10% è solo la terza società: mancano le altre due."
           },
           {
             "text": "90%",
             "right": false,
-            "why": "30 + 20 + 10 = 60%."
+            "why": "90% è più di quello che danno 30, 20 e 10 insieme."
           }
         ],
+        "code": "C11-L04-Q3",
+        "each": true,
         "explain": "La diversificazione funziona se i titoli non si muovono tutti insieme. Un fondo può contenere centinaia di società ma avere la maggior parte del peso in poche: la concentrazione dei pesi conta più del numero di titoli.",
         "variants": [
           {
+            "code": "C11-L04-RA",
             "type": "scelta",
             "mentor": "Hai 20.000 € in due ETF con sovrapposizione 50%: quanto è nelle stesse società?",
             "table": null,
@@ -20927,7 +22177,7 @@ export const LESSONS = {
               {
                 "text": "50 €",
                 "right": false,
-                "why": "20.000 × 0,5 = 10.000 €."
+                "why": "50 è il numero della percentuale: va applicato ai 20.000 €."
               },
               {
                 "text": "10.000 €",
@@ -20936,15 +22186,16 @@ export const LESSONS = {
               {
                 "text": "1.000 €",
                 "right": false,
-                "why": "20.000 × 0,5 = 10.000 €."
+                "why": "1.000 € è il 5% di 20.000 €, non il 50%."
               },
               {
                 "text": "40.000 €",
                 "right": false,
-                "why": "20.000 × 0,5 = 10.000 €."
+                "why": "40.000 € è il doppio di quanto hai in tutto: una parte non può superare il totale."
               }
             ],
-            "explain": "La diversificazione funziona se i titoli non si muovono tutti insieme. Un fondo può contenere centinaia di società ma avere la maggior parte del peso in poche: la concentrazione dei pesi conta più del numero di titoli."
+            "explain": "La diversificazione funziona se i titoli non si muovono tutti insieme. Un fondo può contenere centinaia di società ma avere la maggior parte del peso in poche: la concentrazione dei pesi conta più del numero di titoli.",
+            "each": true
           }
         ]
       },
@@ -20961,9 +22212,11 @@ export const LESSONS = {
           "Applichi la variazione ai 10.000 €"
         ],
         "why": "Prima il peso: 30% + 20% + 10% = 60%. Poi la variazione dell’ETF: 60% × 20% = 12%. Infine in euro: 12% di 10.000 € = 1.200 €.",
+        "code": "C11-L04-Q4",
         "explain": "Non esiste una diversificazione che elimini il rischio di mercato, ma una buona riduce quello di singole società e di singoli settori.",
         "variants": [
           {
+            "code": "C11-L04-RB",
             "type": "scelta",
             "mentor": "Due società pesano 25% e 15%: quanto insieme?",
             "table": null,
@@ -20971,24 +22224,25 @@ export const LESSONS = {
               {
                 "text": "10%",
                 "right": false,
-                "why": "25 + 15 = 40%."
+                "why": "Hai sottratto 25 − 15 invece di sommare."
               },
               {
                 "text": "375%",
                 "right": false,
-                "why": "25 + 15 = 40%."
+                "why": "Hai moltiplicato 25 per 15: i pesi si sommano."
               },
               {
                 "text": "20%",
                 "right": false,
-                "why": "25 + 15 = 40%."
+                "why": "Hai fatto la media dei due pesi, ma il peso insieme è la somma."
               },
               {
                 "text": "40%",
                 "right": true
               }
             ],
-            "explain": "Non esiste una diversificazione che elimini il rischio di mercato, ma una buona riduce quello di singole società e di singoli settori."
+            "explain": "Non esiste una diversificazione che elimini il rischio di mercato, ma una buona riduce quello di singole società e di singoli settori.",
+            "each": true
           }
         ]
       },
@@ -21003,26 +22257,29 @@ export const LESSONS = {
           {
             "text": "30%",
             "right": false,
-            "why": "0,20 × 30% = 6%."
+            "why": "30% è il calo del solo settore, che pesa un quinto del paniere."
           },
           {
             "text": "20%",
             "right": false,
-            "why": "0,20 × 30% = 6%."
+            "why": "20% è il peso del settore, non la variazione del paniere."
           },
           {
             "text": "1,5%",
             "right": false,
-            "why": "0,20 × 30% = 6%."
+            "why": "Hai usato 5 come peso: il peso di ogni settore è 20%, non 5."
           },
           {
             "text": "6%",
             "right": true
           }
         ],
+        "code": "C11-L04-Q5",
+        "each": true,
         "explain": "Un paniere di un solo settore (per esempio la tecnologia) è meno diversificato di uno che copre settori e paesi diversi.",
         "variants": [
           {
+            "code": "C11-L04-RC",
             "type": "scelta",
             "mentor": "Perché tre ETF non bastano a dire che sei diversificato?",
             "table": null,
@@ -21030,7 +22287,7 @@ export const LESSONS = {
               {
                 "text": "Perché tre sono pochi",
                 "right": false,
-                "why": "Avere tanti fondi non vuol dire essere diversificati: conta che cosa contengono."
+                "why": "Il numero non è il problema: con dieci fondi uguali non cambierebbe niente."
               },
               {
                 "text": "Possono contenere le stesse società",
@@ -21039,15 +22296,16 @@ export const LESSONS = {
               {
                 "text": "Perché i fondi non diversificano",
                 "right": false,
-                "why": "Avere tanti fondi non vuol dire essere diversificati: conta che cosa contengono."
+                "why": "Un fondo di per sé raccoglie più società: il problema nasce da come si incastrano tre fondi insieme."
               },
               {
                 "text": "Perché costano troppo",
                 "right": false,
-                "why": "Avere tanti fondi non vuol dire essere diversificati: conta che cosa contengono."
+                "why": "Il costo è un altro discorso: non dice se i tre fondi sono diversi tra loro."
               }
             ],
-            "explain": "Due fondi possono avere in comune molte società: la sovrapposizione è la parte del patrimonio che è nelle stesse società."
+            "explain": "Due fondi possono avere in comune molte società: la sovrapposizione è la parte del patrimonio che è nelle stesse società.",
+            "each": true
           }
         ]
       },
@@ -21062,7 +22320,7 @@ export const LESSONS = {
           {
             "text": "Va bene così: tre prodotti diversi sono già tanti",
             "right": false,
-            "why": "Conta il contenuto, non il numero di prodotti: se i tre ETF si sovrappongono molto, non stai diversificando di più."
+            "why": "Prodotti diversi sulla carta possono contenere le stesse società, e allora il rischio resta concentrato."
           },
           {
             "text": "Controlli che cosa contengono, uno per uno, i tre ETF",
@@ -21071,14 +22329,16 @@ export const LESSONS = {
           {
             "text": "Ne aggiungi un quarto, così il rischio si divide di più",
             "right": false,
-            "why": "Conta il contenuto, non il numero di prodotti: se i tre ETF si sovrappongono molto, non stai diversificando di più."
+            "why": "Un quarto ETF aggiunge un prodotto, non diversificazione: potrebbe contenere ancora le stesse società."
           },
           {
             "text": "Ne vendi due a caso per semplificare",
             "right": false,
-            "why": "Conta il contenuto, non il numero di prodotti: se i tre ETF si sovrappongono molto, non stai diversificando di più."
+            "why": "Vendere a caso non risolve niente: potresti tenere proprio i due più sovrapposti."
           }
         ],
+        "code": "C11-L04-Q6",
+        "each": true,
         "explain": "Contare i fondi invece di guardare cosa contengono."
       },
       {
@@ -21092,7 +22352,7 @@ export const LESSONS = {
           {
             "text": "30%",
             "right": false,
-            "why": "300 ÷ 700 = 42,86%."
+            "why": "Dopo un calo il capitale è più piccolo: con la stessa percentuale non torni dove eri."
           },
           {
             "text": "42,86%",
@@ -21101,14 +22361,16 @@ export const LESSONS = {
           {
             "text": "70%",
             "right": false,
-            "why": "300 ÷ 700 = 42,86%."
+            "why": "70% è quanto resta dopo il calo, non quanto serve per risalire."
           },
           {
             "text": "130%",
             "right": false,
-            "why": "300 ÷ 700 = 42,86%."
+            "why": "130% sarebbe più che raddoppiare: ne basta molto meno."
           }
         ],
+        "code": "C11-L04-Q7",
+        "each": true,
         "explain": null
       }
     ],
@@ -21139,7 +22401,7 @@ export const LESSONS = {
           {
             "text": "Perché non è diversificato: un ETF contiene sempre poche società",
             "right": false,
-            "why": "Perché segue l’indice: se tutto il mercato scende, scende anche l’ETF; la diversificazione non elimina il rischio di mercato."
+            "why": "Un ETF su indice ampio ha molte società: la diversificazione c’è, ma non protegge dal mercato."
           },
           {
             "text": "Perché segue l’indice: se tutto il mercato scende, scende anche l’ETF",
@@ -21148,14 +22410,16 @@ export const LESSONS = {
           {
             "text": "Non può far perdere: è garantito, e al massimo rende meno del previsto",
             "right": false,
-            "why": "Perché segue l’indice: se tutto il mercato scende, scende anche l’ETF; la diversificazione non elimina il rischio di mercato."
+            "why": "Nessun ETF è garantito: il valore può scendere, non solo rendere meno."
           },
           {
             "text": "Perché ha una scadenza, e a scadenza ti rimborsa meno di quanto hai pagato",
             "right": false,
-            "why": "Perché segue l’indice: se tutto il mercato scende, scende anche l’ETF; la diversificazione non elimina il rischio di mercato."
+            "why": "Non è la scadenza il punto: la perdita viene da come va il mercato."
           }
         ],
+        "code": "C11-L05-Q1",
+        "each": true,
         "theory": "Un ETF ampio riduce il rischio di una singola società, ma non protegge da un calo del mercato, dalle oscillazioni del cambio o dai piccoli scostamenti dall’indice. Non è un prodotto sicuro.",
         "explain": "Il rischio di mercato resta: se l’indice scende del 30%, l’ETF scende circa del 30%. La differenza dall’indice (in inglese tracking difference) è lo scostamento tra il risultato dell’ETF e quello dell’indice, dovuto ai costi e a come è costruito."
       },
@@ -21170,12 +22434,12 @@ export const LESSONS = {
           {
             "text": "3.000 €",
             "right": false,
-            "why": "10.000 × 0,70 = 7.000 €."
+            "why": "3.000 € è il 30% del capitale: è la parte persa, non quella che resta."
           },
           {
             "text": "10.000 €",
             "right": false,
-            "why": "10.000 × 0,70 = 7.000 €."
+            "why": "Se l’indice perde, un ETF che lo segue non può valere ancora quanto prima."
           },
           {
             "text": "7.000 €",
@@ -21184,9 +22448,11 @@ export const LESSONS = {
           {
             "text": "6.000 €",
             "right": false,
-            "why": "10.000 × 0,70 = 7.000 €."
+            "why": "Hai tolto il 40%: il calo è del 30%."
           }
         ],
+        "code": "C11-L05-Q2",
+        "each": true,
         "explain": "Il rischio di cambio c’è quando l’indice è in un’altra valuta: se la valuta perde valore rispetto all’euro, il risultato in euro cala anche se l’indice sale."
       },
       {
@@ -21218,9 +22484,11 @@ export const LESSONS = {
             "why": "Se tutto il mercato scende, l’ETF scende con lui. Se rende un po’ meno dell’indice, è uno scostamento. Se la valuta perde sull’euro, il cambio può trasformare un guadagno in una perdita. Comprare e rivendere subito costa lo scarto tra i due prezzi."
           }
         ],
+        "code": "C11-L05-Q3",
         "explain": "Quando compri o vendi un ETF in borsa c’è anche uno scarto tra prezzo di acquisto e di vendita (lo spread): un costo che si paga ogni volta che si entra e si esce.",
         "variants": [
           {
+            "code": "C11-L05-RA",
             "type": "scelta",
             "mentor": "5.000 € in un ETF e l’indice perde il 20%: quanto valgono?",
             "table": null,
@@ -21228,12 +22496,12 @@ export const LESSONS = {
               {
                 "text": "1.000 €",
                 "right": false,
-                "why": "5.000 × 0,80 = 4.000 €."
+                "why": "1.000 € è il 20% di 5.000 €: è la perdita, non il valore rimasto."
               },
               {
                 "text": "4.800 €",
                 "right": false,
-                "why": "5.000 × 0,80 = 4.000 €."
+                "why": "Hai tolto il 4%: il calo è del 20%."
               },
               {
                 "text": "4.000 €",
@@ -21242,10 +22510,11 @@ export const LESSONS = {
               {
                 "text": "5.000 €",
                 "right": false,
-                "why": "5.000 × 0,80 = 4.000 €."
+                "why": "Con l’indice in calo, l’ETF non resta fermo al valore di prima."
               }
             ],
-            "explain": "Il rischio di cambio c’è quando l’indice è in un’altra valuta: se la valuta perde valore rispetto all’euro, il risultato in euro cala anche se l’indice sale."
+            "explain": "Il rischio di cambio c’è quando l’indice è in un’altra valuta: se la valuta perde valore rispetto all’euro, il risultato in euro cala anche se l’indice sale.",
+            "each": true
           }
         ]
       },
@@ -21260,26 +22529,29 @@ export const LESSONS = {
           {
             "text": "10.800 €: +8%",
             "right": false,
-            "why": "10.000 × 1,08 × 0,90 = 9.720 €."
+            "why": "Hai contato solo l’indice: anche la valuta che scende pesa."
           },
           {
             "text": "9.000 €: −10%",
             "right": false,
-            "why": "10.000 × 1,08 × 0,90 = 9.720 €."
+            "why": "Hai contato solo la valuta: anche l’indice ha avuto il suo effetto."
           },
           {
             "text": "10.280 €: +2,8%",
             "right": false,
-            "why": "10.000 × 1,08 × 0,90 = 9.720 €."
+            "why": "Le due variazioni non si sommano semplicemente: la seconda lavora sul valore già cambiato dalla prima."
           },
           {
             "text": "9.720 €: −2,8%",
             "right": true
           }
         ],
+        "code": "C11-L05-Q4",
+        "each": true,
         "explain": "Infine, l’ETF replica l’indice che segue: se l’indice è concentrato o rischioso, lo è anche l’ETF. Credere che «ETF ampio» significhi «non perde».",
         "variants": [
           {
+            "code": "C11-L05-RB",
             "type": "scelta",
             "mentor": "Indice +5% in valuta estera e valuta −5% sull’euro: valore di 10.000 €?",
             "table": null,
@@ -21287,24 +22559,25 @@ export const LESSONS = {
               {
                 "text": "10.000 €",
                 "right": false,
-                "why": "10.000 × 1,05 × 0,95 = 9.975 €."
+                "why": "+5% e −5% non si annullano: la seconda percentuale parte da un valore diverso."
               },
               {
                 "text": "10.500 €",
                 "right": false,
-                "why": "10.000 × 1,05 × 0,95 = 9.975 €."
+                "why": "Hai contato solo l’indice, ma anche la valuta in calo pesa."
               },
               {
                 "text": "9.500 €",
                 "right": false,
-                "why": "10.000 × 1,05 × 0,95 = 9.975 €."
+                "why": "Hai contato solo la valuta, ma anche l’indice in rialzo conta."
               },
               {
                 "text": "9.975 €",
                 "right": true
               }
             ],
-            "explain": "Il rischio di cambio c’è quando l’indice è in un’altra valuta: se la valuta perde valore rispetto all’euro, il risultato in euro cala anche se l’indice sale."
+            "explain": "Il rischio di cambio c’è quando l’indice è in un’altra valuta: se la valuta perde valore rispetto all’euro, il risultato in euro cala anche se l’indice sale.",
+            "each": true
           }
         ]
       },
@@ -21323,22 +22596,25 @@ export const LESSONS = {
           {
             "text": "200 €",
             "right": false,
-            "why": "100 × 0,20 = 20 €."
+            "why": "Lo scarto è 0,20 € a quota: su 100 quote non arriva a 200 €."
           },
           {
             "text": "0,20 €",
             "right": false,
-            "why": "100 × 0,20 = 20 €."
+            "why": "0,20 € è lo scarto di una sola quota, e tu ne hai 100."
           },
           {
             "text": "10 €",
             "right": false,
-            "why": "100 × 0,20 = 20 €."
+            "why": "Con 10 € lo scarto sarebbe 0,10 € a quota: qui è più grande."
           }
         ],
+        "code": "C11-L05-Q5",
+        "each": true,
         "explain": "L’altro errore è ignorare la valuta e gli scarti perché «sono piccoli»: sommati ai costi pesano.",
         "variants": [
           {
+            "code": "C11-L05-RC",
             "type": "scelta",
             "mentor": "Perché un ETF non è adatto a soldi che ti servono tra pochi mesi?",
             "table": null,
@@ -21346,12 +22622,12 @@ export const LESSONS = {
               {
                 "text": "Perché non si può vendere",
                 "right": false,
-                "why": "Il rischio di mercato resta."
+                "why": "Un ETF si può vendere: il punto è a che prezzo, in quel momento."
               },
               {
                 "text": "Perché è garantito",
                 "right": false,
-                "why": "Il rischio di mercato resta."
+                "why": "Un ETF non è garantito: il suo valore segue il mercato, su e giù."
               },
               {
                 "text": "Il mercato può essere basso proprio allora",
@@ -21360,10 +22636,11 @@ export const LESSONS = {
               {
                 "text": "Perché costa troppo",
                 "right": false,
-                "why": "Il rischio di mercato resta."
+                "why": "Il costo di un ETF di solito è basso: non è questo che pesa se i soldi servono presto."
               }
             ],
-            "explain": "Il rischio di mercato resta: se l’indice scende del 30%, l’ETF scende circa del 30%. La differenza dall’indice (in inglese tracking difference) è lo scostamento tra il risultato dell’ETF e quello dell’indice, dovuto ai costi e a come è costruito."
+            "explain": "Il rischio di mercato resta: se l’indice scende del 30%, l’ETF scende circa del 30%. La differenza dall’indice (in inglese tracking difference) è lo scostamento tra il risultato dell’ETF e quello dell’indice, dovuto ai costi e a come è costruito.",
+            "each": true
           }
         ]
       },
@@ -21378,12 +22655,12 @@ export const LESSONS = {
           {
             "text": "Usi un ETF mondiale: è così diversificato che in un anno non può scendere in modo importante",
             "right": false,
-            "why": "La diversificazione non elimina il rischio di mercato e l’orizzonte è breve."
+            "why": "Un ETF mondiale diversifica, ma se tutto il mercato scende in un anno, scende anche lui."
           },
           {
             "text": "Usi un ETF di un solo settore: così sai bene in cosa stai investendo",
             "right": false,
-            "why": "La diversificazione non elimina il rischio di mercato e l’orizzonte è breve."
+            "why": "Un solo settore concentra il rischio: sapere cosa c’è dentro non lo riduce."
           },
           {
             "text": "Un ETF non è adatto: il rischio di mercato può farti trovare un valore basso quando ti servono",
@@ -21392,9 +22669,11 @@ export const LESSONS = {
           {
             "text": "Prendi un prestito per comprare l’ETF: lo restituisci tra un anno con quello che hai guadagnato",
             "right": false,
-            "why": "La diversificazione non elimina il rischio di mercato e l’orizzonte è breve."
+            "why": "Un prestito aggiunge un debito da restituire a data fissa, anche se l’ETF nel frattempo è sceso."
           }
         ],
+        "code": "C11-L05-Q6",
+        "each": true,
         "explain": "Il rischio di mercato resta: se l’indice scende del 30%, l’ETF scende circa del 30%. La differenza dall’indice (in inglese tracking difference) è lo scostamento tra il risultato dell’ETF e quello dell’indice, dovuto ai costi e a come è costruito."
       },
       {
@@ -21408,7 +22687,7 @@ export const LESSONS = {
           {
             "text": "0,03",
             "right": false,
-            "why": "150 ÷ 5 = 30."
+            "why": "Hai messo l’utile sopra e il prezzo sotto: va fatto il contrario."
           },
           {
             "text": "30",
@@ -21417,12 +22696,12 @@ export const LESSONS = {
           {
             "text": "15",
             "right": false,
-            "why": "150 ÷ 5 = 30."
+            "why": "Il prezzo va diviso per l’utile per azione, che qui è 5 €: ricontrolla la divisione."
           },
           {
             "text": "150",
             "right": false,
-            "why": "150 ÷ 5 = 30."
+            "why": "150 € è il prezzo: il P/E lo mette in rapporto con l’utile."
           }
         ],
         "table": {
@@ -21443,6 +22722,8 @@ export const LESSONS = {
           ],
           "ask": "P/E?"
         },
+        "code": "C11-L05-Q7",
+        "each": true,
         "explain": "Quando compri o vendi un ETF in borsa c’è anche uno scarto tra prezzo di acquisto e di vendita (lo spread): un costo che si paga ogni volta che si entra e si esce."
       }
     ],
@@ -21457,7 +22738,7 @@ export const LESSONS = {
       "say": "Prima di comprare un fondo o un ETF c’è un documento che dice cos’è, quanto costa, quanto è rischioso e per quanto tempo conviene tenerlo",
       "sub": "Leggerlo è il modo più economico per evitare errori.",
       "lines": [
-        "Una scheda ben fatta contiene l’obiettivo del prodotto, un indicatore di rischio su una scala da 1 a 7 (più è alto, più il valore può oscillare), i costi (annuo e una tantum), il periodo di detenzione raccomandato e degli scenari con esiti stimati, anche sfavorevoli.",
+        "Una scheda ben fatta contiene l’obiettivo del prodotto, un indicatore di rischio su una scala da 1 a 7 (più è alto, più il valore può oscillare), i costi (ogni anno e una volta sola), il periodo di detenzione raccomandato e degli scenari con esiti stimati, anche sfavorevoli.",
         "Gli scenari non sono previsioni: sono esempi di cosa potrebbe succedere."
       ]
     },
@@ -21473,12 +22754,12 @@ export const LESSONS = {
           {
             "text": "Il rendimento che il prodotto garantisce, da 1 a 7 per cento",
             "right": false,
-            "why": "Quanto il valore del prodotto può oscillare: più è vicino a 7, più è alta la probabilità di forti variazioni, anche in calo."
+            "why": "Nessun rendimento è garantito dall’indicatore: un numero da 1 a 7 non è una percentuale."
           },
           {
             "text": "Quanto può costare ogni anno il prodotto, dal meno al più caro",
             "right": false,
-            "why": "Quanto il valore del prodotto può oscillare: più è vicino a 7, più è alta la probabilità di forti variazioni, anche in calo."
+            "why": "L’indicatore non parla di costi: sono un’altra voce nel documento."
           },
           {
             "text": "Quanto il valore del prodotto può oscillare, anche in calo",
@@ -21487,11 +22768,13 @@ export const LESSONS = {
           {
             "text": "Per quanti anni conviene tenere il prodotto, da 1 a 7",
             "right": false,
-            "why": "Quanto il valore del prodotto può oscillare: più è vicino a 7, più è alta la probabilità di forti variazioni, anche in calo."
+            "why": "Gli anni consigliati sono un’altra informazione: il numero da 1 a 7 non li indica."
           }
         ],
+        "code": "C11-L06-Q1",
+        "each": true,
         "theory": "Prima di comprare un fondo o un ETF c’è un documento che dice cos’è, quanto costa, quanto è rischioso e per quanto tempo conviene tenerlo. Leggerlo è il modo più economico per evitare errori.",
-        "explain": "Una scheda ben fatta contiene l’obiettivo del prodotto, un indicatore di rischio su una scala da 1 a 7 (più è alto, più il valore può oscillare), i costi (annuo e una tantum), il periodo di detenzione raccomandato e degli scenari con esiti stimati, anche sfavorevoli."
+        "explain": "Una scheda ben fatta contiene l’obiettivo del prodotto, un indicatore di rischio su una scala da 1 a 7 (più è alto, più il valore può oscillare), i costi (ogni anno e una volta sola), il periodo di detenzione raccomandato e degli scenari con esiti stimati, anche sfavorevoli."
       },
       {
         "n": 2,
@@ -21504,24 +22787,26 @@ export const LESSONS = {
           {
             "text": "100 €",
             "right": false,
-            "why": "5.000 × 0,002 = 10 €."
+            "why": "100 € è il 2% di 5.000 €, non lo 0,20%."
           },
           {
             "text": "1 €",
             "right": false,
-            "why": "5.000 × 0,002 = 10 €."
+            "why": "1 € è lo 0,02%: la percentuale è dieci volte più grande."
           },
           {
             "text": "0,10 €",
             "right": false,
-            "why": "5.000 × 0,002 = 10 €."
+            "why": "0,10 non è un importo in euro: va calcolata la parte di 5.000 € che vale lo 0,20%."
           },
           {
             "text": "10 €",
             "right": true
           }
         ],
-        "explain": "Una scheda ben fatta contiene l’obiettivo del prodotto, un indicatore di rischio su una scala da 1 a 7 (più è alto, più il valore può oscillare), i costi (annuo e una tantum), il periodo di detenzione raccomandato e degli scenari con esiti stimati, anche sfavorevoli."
+        "code": "C11-L06-Q2",
+        "each": true,
+        "explain": "Una scheda ben fatta contiene l’obiettivo del prodotto, un indicatore di rischio su una scala da 1 a 7 (più è alto, più il valore può oscillare), i costi (ogni anno e una volta sola), il periodo di detenzione raccomandato e degli scenari con esiti stimati, anche sfavorevoli."
       },
       {
         "n": 3,
@@ -21552,9 +22837,11 @@ export const LESSONS = {
             "why": "Il costo annuo dice quanto paghi ogni anno; il periodo raccomandato per quanto tempo conviene tenere il prodotto; lo scenario sfavorevole quanto potresti perdere se va male; l’indicatore di rischio quanto il valore può oscillare."
           }
         ],
+        "code": "C11-L06-Q3",
         "explain": "Leggere solo il rendimento e non l’indicatore di rischio e lo scenario sfavorevole. L’altro errore è prendere gli scenari come previsioni.",
         "variants": [
           {
+            "code": "C11-L06-RA",
             "type": "scelta",
             "mentor": "Costo annuo 0,5% su 4.000 €: quanto?",
             "table": null,
@@ -21562,12 +22849,12 @@ export const LESSONS = {
               {
                 "text": "200 €",
                 "right": false,
-                "why": "4.000 × 0,005 = 20 €."
+                "why": "200 € è il 5% di 4.000 €, non lo 0,5%."
               },
               {
                 "text": "2 €",
                 "right": false,
-                "why": "4.000 × 0,005 = 20 €."
+                "why": "2 € è lo 0,05%: dieci volte meno di quello che chiede il conto."
               },
               {
                 "text": "20 €",
@@ -21576,10 +22863,11 @@ export const LESSONS = {
               {
                 "text": "0,5 €",
                 "right": false,
-                "why": "4.000 × 0,005 = 20 €."
+                "why": "0,5 è la percentuale, non l’importo: va applicata ai 4.000 €."
               }
             ],
-            "explain": "Una scheda ben fatta contiene l’obiettivo del prodotto, un indicatore di rischio su una scala da 1 a 7 (più è alto, più il valore può oscillare), i costi (annuo e una tantum), il periodo di detenzione raccomandato e degli scenari con esiti stimati, anche sfavorevoli."
+            "explain": "Una scheda ben fatta contiene l’obiettivo del prodotto, un indicatore di rischio su una scala da 1 a 7 (più è alto, più il valore può oscillare), i costi (ogni anno e una volta sola), il periodo di detenzione raccomandato e degli scenari con esiti stimati, anche sfavorevoli.",
+            "each": true
           }
         ]
       },
@@ -21598,22 +22886,25 @@ export const LESSONS = {
           {
             "text": "6.500 €, cioè −65%",
             "right": false,
-            "why": "10.000 − 6.500 = 3.500 €."
+            "why": "6.500 € è quanto è rimasto: la perdita è la differenza con i 10.000 € iniziali."
           },
           {
             "text": "3.500 €, cioè −3,5%",
             "right": false,
-            "why": "10.000 − 6.500 = 3.500 €."
+            "why": "La percentuale non torna con la cifra: dividi la perdita per 10.000 € e occhio alla virgola."
           },
           {
             "text": "350 €, cioè −35%",
             "right": false,
-            "why": "10.000 − 6.500 = 3.500 €."
+            "why": "350 € e −35% non vanno d’accordo: il 35% di 10.000 € è molto più di 350 €."
           }
         ],
+        "code": "C11-L06-Q4",
+        "each": true,
         "explain": "Leggere solo il rendimento e non l’indicatore di rischio e lo scenario sfavorevole. L’altro errore è prendere gli scenari come previsioni.",
         "variants": [
           {
+            "code": "C11-L06-RB",
             "type": "scelta",
             "mentor": "Un prodotto ha indicatore 2 su 7 e un altro 6 su 7: quale oscilla di più?",
             "table": null,
@@ -21625,20 +22916,21 @@ export const LESSONS = {
               {
                 "text": "Quello con 2",
                 "right": false,
-                "why": "Più è alto, più oscilla."
+                "why": "Hai letto la scala al contrario: 1 è il minimo e 7 il massimo."
               },
               {
                 "text": "Oscillano uguale",
                 "right": false,
-                "why": "Più è alto, più oscilla."
+                "why": "I due numeri sono diversi, quindi le oscillazioni non sono le stesse."
               },
               {
                 "text": "Nessuno oscilla",
                 "right": false,
-                "why": "Più è alto, più oscilla."
+                "why": "Nessun prodotto ha oscillazione zero: anche un 2 su 7 si può muovere."
               }
             ],
-            "explain": "Leggere solo il rendimento e non l’indicatore di rischio e lo scenario sfavorevole. L’altro errore è prendere gli scenari come previsioni."
+            "explain": "Leggere solo il rendimento e non l’indicatore di rischio e lo scenario sfavorevole. L’altro errore è prendere gli scenari come previsioni.",
+            "each": true
           }
         ]
       },
@@ -21653,26 +22945,29 @@ export const LESSONS = {
           {
             "text": "20 €",
             "right": false,
-            "why": "10.000 × 0,002 = 20 € all’anno; 20 × 5 = 100 €. È una stima semplificata, fatta sul capitale iniziale."
+            "why": "20 € è il costo di un solo anno, ma il periodo è di 5 anni."
           },
           {
             "text": "1.000 €",
             "right": false,
-            "why": "10.000 × 0,002 = 20 € all’anno; 20 × 5 = 100 €. È una stima semplificata, fatta sul capitale iniziale."
+            "why": "1.000 € è dieci volte più del costo vero: controlla la percentuale."
           },
           {
             "text": "200 €",
             "right": false,
-            "why": "10.000 × 0,002 = 20 € all’anno; 20 × 5 = 100 €. È una stima semplificata, fatta sul capitale iniziale."
+            "why": "Hai contato dieci anni invece di cinque."
           },
           {
             "text": "100 €",
             "right": true
           }
         ],
+        "code": "C11-L06-Q5",
+        "each": true,
         "explain": "Dal documento si capisce se il prodotto è adatto: l’indicatore di rischio e il periodo raccomandato vanno confrontati con il tuo orizzonte e con quanto puoi permetterti di perdere.",
         "variants": [
           {
+            "code": "C11-L06-RC",
             "type": "scelta",
             "mentor": "Scenario sfavorevole: 8.000 € diventano 6.000 €. Perdita in euro e percentuale?",
             "table": null,
@@ -21680,24 +22975,25 @@ export const LESSONS = {
               {
                 "text": "6.000 €, −75%",
                 "right": false,
-                "why": "2.000 ÷ 8.000 = 25%."
+                "why": "6.000 € e 75% descrivono quello che resta, non quello che si perde."
               },
               {
                 "text": "2.000 €, −2,5%",
                 "right": false,
-                "why": "2.000 ÷ 8.000 = 25%."
+                "why": "−2,5% non torna: 2.000 € su 8.000 € è molto di più."
               },
               {
                 "text": "200 €, −25%",
                 "right": false,
-                "why": "2.000 ÷ 8.000 = 25%."
+                "why": "200 € non basta: la differenza tra 8.000 € e 6.000 € è un’altra."
               },
               {
                 "text": "2.000 €, −25%",
                 "right": true
               }
             ],
-            "explain": "Leggere solo il rendimento e non l’indicatore di rischio e lo scenario sfavorevole. L’altro errore è prendere gli scenari come previsioni."
+            "explain": "Leggere solo il rendimento e non l’indicatore di rischio e lo scenario sfavorevole. L’altro errore è prendere gli scenari come previsioni.",
+            "each": true
           }
         ]
       },
@@ -21712,12 +23008,12 @@ export const LESSONS = {
           {
             "text": "Va bene lo stesso: il rendimento sembra buono e compensa il rischio alto",
             "right": false,
-            "why": "Il documento serve proprio a confrontare il prodotto con il tuo orizzonte e con quanto puoi permetterti di perdere."
+            "why": "Un rendimento che sembra buono non cancella il rischio alto, soprattutto se i soldi servono prima."
           },
           {
             "text": "Va bene se lo controlli ogni giorno: così vendi appena inizia a scendere",
             "right": false,
-            "why": "Il documento serve proprio a confrontare il prodotto con il tuo orizzonte e con quanto puoi permetterti di perdere."
+            "why": "Controllare ogni giorno non ferma i cali: il valore può scendere in fretta prima che tu venda."
           },
           {
             "text": "Non è adatto: rischio alto e orizzonte più breve di quello consigliato",
@@ -21726,9 +23022,11 @@ export const LESSONS = {
           {
             "text": "Va bene: il periodo raccomandato è solo un consiglio e puoi vendere quando vuoi",
             "right": false,
-            "why": "Il documento serve proprio a confrontare il prodotto con il tuo orizzonte e con quanto puoi permetterti di perdere."
+            "why": "Il periodo raccomandato serve a reggere le oscillazioni: vendere prima può voler dire vendere in perdita."
           }
         ],
+        "code": "C11-L06-Q6",
+        "each": true,
         "explain": "Dal documento si capisce se il prodotto è adatto: l’indicatore di rischio e il periodo raccomandato vanno confrontati con il tuo orizzonte e con quanto puoi permetterti di perdere."
       },
       {
@@ -21742,12 +23040,12 @@ export const LESSONS = {
           {
             "text": "1.500 €",
             "right": false,
-            "why": "5.000 × 0,70 = 3.500 €."
+            "why": "1.500 € è la perdita del 30% di 5.000 €, non quello che resta."
           },
           {
             "text": "4.000 €",
             "right": false,
-            "why": "5.000 × 0,70 = 3.500 €."
+            "why": "Hai tolto il 20%: il calo è del 30%."
           },
           {
             "text": "3.500 €",
@@ -21756,9 +23054,11 @@ export const LESSONS = {
           {
             "text": "3.000 €",
             "right": false,
-            "why": "5.000 × 0,70 = 3.500 €."
+            "why": "3.000 € vorrebbe dire un calo del 40%: il calo è del 30%."
           }
         ],
+        "code": "C11-L06-Q7",
+        "each": true,
         "explain": null
       }
     ],
@@ -21789,12 +23089,12 @@ export const LESSONS = {
           {
             "text": "Che con un dollaro si ottengono 1,10 euro",
             "right": false,
-            "why": "Che con un euro si ottengono 1,10 dollari; è il prezzo di una valuta espresso in un’altra."
+            "why": "Qui hai messo le valute al contrario: guarda quale delle due ha il numero 1 davanti."
           },
           {
             "text": "Che cambiare un euro costa 1,10 € di commissione",
             "right": false,
-            "why": "Che con un euro si ottengono 1,10 dollari; è il prezzo di una valuta espresso in un’altra."
+            "why": "Il cambio dice quanto vale una valuta nell’altra, non quanto costa cambiarla: la commissione è un’altra voce."
           },
           {
             "text": "Che con un euro si ottengono 1,10 dollari",
@@ -21803,9 +23103,11 @@ export const LESSONS = {
           {
             "text": "Che il dollaro vale sempre 1,10 volte l’euro",
             "right": false,
-            "why": "Che con un euro si ottengono 1,10 dollari; è il prezzo di una valuta espresso in un’altra."
+            "why": "Quel «sempre» non regge: il cambio si muove ogni giorno, e qui il dollaro risulterebbe più pregiato dell’euro."
           }
         ],
+        "code": "C12-L01-Q1",
+        "each": true,
         "theory": "Ogni Paese ha una sua valuta e il cambio dice quante unità di una valuta servono per averne una di un’altra. Per sapere quanto costa davvero una cosa in euro, devi convertirla.",
         "explain": "Il cambio è il prezzo di una valuta in un’altra. Se 1 € = 1,10 $ (cambio fittizio) significa che con un euro ottieni 1,10 dollari; per convertire dollari in euro si divide per 1,10, per convertire euro in dollari si moltiplica."
       },
@@ -21824,19 +23126,21 @@ export const LESSONS = {
           {
             "text": "60,50 €",
             "right": false,
-            "why": "55 ÷ 1,10 = 50 €."
+            "why": "Qui hai moltiplicato invece di dividere: un euro compra più di un dollaro, quindi il prezzo in euro scende rispetto a 55."
           },
           {
             "text": "55 €",
             "right": false,
-            "why": "55 ÷ 1,10 = 50 €."
+            "why": "Hai lasciato il numero com’era: i dollari vanno convertiti, e 1 € e 1 $ non valgono uguale."
           },
           {
             "text": "1,10 €",
             "right": false,
-            "why": "55 ÷ 1,10 = 50 €."
+            "why": "Quello è il cambio, non il prezzo: il conto parte dai 55 $ dell’oggetto."
           }
         ],
+        "code": "C12-L01-Q2",
+        "each": true,
         "explain": "L’altro errore è confrontare un prezzo in dollari con uno in euro senza convertirli."
       },
       {
@@ -21854,22 +23158,25 @@ export const LESSONS = {
           {
             "text": "181,82 $",
             "right": false,
-            "why": "200 × 1,10 = 220 $."
+            "why": "Qui hai diviso, ma partendo dagli euro per arrivare ai dollari il verso del conto è l’altro."
           },
           {
             "text": "200 $",
             "right": false,
-            "why": "200 × 1,10 = 220 $."
+            "why": "Hai scambiato 1 a 1: ma ogni euro porta più di un dollaro, quindi il numero non può restare lo stesso."
           },
           {
             "text": "210 $",
             "right": false,
-            "why": "200 × 1,10 = 220 $."
+            "why": "Sembra che tu abbia usato 1,05: il cambio della domanda è un altro, rifai il prodotto con quello."
           }
         ],
+        "code": "C12-L01-Q3",
+        "each": true,
         "explain": "Il cambio cambia ogni giorno: se per 1 € ottieni più dollari (per esempio 1,20), l’euro si dice più forte e le cose in dollari costano meno in euro; se ne ottieni meno (1,00) l’euro è più debole e le cose in dollari costano di più.",
         "variants": [
           {
+            "code": "C12-L01-RA",
             "type": "scelta",
             "mentor": "Con 1 € = 1,10 $, un oggetto costa 77 $: prezzo in euro?",
             "table": null,
@@ -21877,12 +23184,12 @@ export const LESSONS = {
               {
                 "text": "84,70 €",
                 "right": false,
-                "why": "77 ÷ 1,10 = 70 €."
+                "why": "Hai moltiplicato 77 per 1,10: per passare dai dollari agli euro il verso è l’opposto."
               },
               {
                 "text": "77 €",
                 "right": false,
-                "why": "77 ÷ 1,10 = 70 €."
+                "why": "Così non hai convertito niente: un euro e un dollaro hanno valori diversi."
               },
               {
                 "text": "70 €",
@@ -21891,10 +23198,11 @@ export const LESSONS = {
               {
                 "text": "7 €",
                 "right": false,
-                "why": "77 ÷ 1,10 = 70 €."
+                "why": "Hai diviso per un numero troppo grande: il cambio è 1,10, non 10 o 11."
               }
             ],
-            "explain": "Il cambio cambia ogni giorno: se per 1 € ottieni più dollari (per esempio 1,20), l’euro si dice più forte e le cose in dollari costano meno in euro; se ne ottieni meno (1,00) l’euro è più debole e le cose in dollari costano di più."
+            "explain": "Il cambio cambia ogni giorno: se per 1 € ottieni più dollari (per esempio 1,20), l’euro si dice più forte e le cose in dollari costano meno in euro; se ne ottieni meno (1,00) l’euro è più debole e le cose in dollari costano di più.",
+            "each": true
           }
         ]
       },
@@ -21913,22 +23221,25 @@ export const LESSONS = {
           {
             "text": "66,00 €",
             "right": false,
-            "why": "55 ÷ 1,20 = 45,83 €."
+            "why": "Qui hai moltiplicato: un euro più forte compra più dollari, quindi il prezzo in euro scende, non sale."
           },
           {
             "text": "55,00 €",
             "right": false,
-            "why": "55 ÷ 1,20 = 45,83 €."
+            "why": "Hai lasciato 55: ma il cambio è cambiato e il prezzo in euro si muove con lui."
           },
           {
             "text": "50,00 €",
             "right": false,
-            "why": "55 ÷ 1,20 = 45,83 €."
+            "why": "Sembra il conto col cambio di prima, 1,10: qui il cambio è salito, rifai con il numero nuovo."
           }
         ],
+        "code": "C12-L01-Q4",
+        "each": true,
         "explain": "Se 1 € = 1,10 $ (cambio fittizio) significa che con un euro ottieni 1,10 dollari; per convertire dollari in euro si divide per 1,10, per convertire euro in dollari si moltiplica.",
         "variants": [
           {
+            "code": "C12-L01-RB",
             "type": "scelta",
             "mentor": "Con 1 € = 1,10 $, quanti dollari ottieni con 300 €?",
             "table": null,
@@ -21936,24 +23247,25 @@ export const LESSONS = {
               {
                 "text": "272,73 $",
                 "right": false,
-                "why": "300 × 1,10 = 330 $."
+                "why": "Dividere qui porta fuori strada: dagli euro ai dollari ogni euro ne vale più di uno, quindi il totale cresce."
               },
               {
                 "text": "300 $",
                 "right": false,
-                "why": "300 × 1,10 = 330 $."
+                "why": "Così hai cambiato i soldi senza applicare il cambio: ogni euro porta 1,10 dollari, non uno."
               },
               {
                 "text": "310 $",
                 "right": false,
-                "why": "300 × 1,10 = 330 $."
+                "why": "Hai aggiunto 10 una volta sola: il cambio va applicato a ognuno dei 300 euro."
               },
               {
                 "text": "330 $",
                 "right": true
               }
             ],
-            "explain": "Se 1 € = 1,10 $ (cambio fittizio) significa che con un euro ottieni 1,10 dollari; per convertire dollari in euro si divide per 1,10, per convertire euro in dollari si moltiplica."
+            "explain": "Se 1 € = 1,10 $ (cambio fittizio) significa che con un euro ottieni 1,10 dollari; per convertire dollari in euro si divide per 1,10, per convertire euro in dollari si moltiplica.",
+            "each": true
           }
         ]
       },
@@ -21981,9 +23293,11 @@ export const LESSONS = {
             "why": "Il prezzo in euro è il prezzo in dollari diviso il cambio: 55 ÷ 1,10 = 50 €; 55 ÷ 1,20 = 45,83 €; 55 ÷ 1,00 = 55 €. Più dollari dà un euro, meno euro ti servono."
           }
         ],
+        "code": "C12-L01-Q5",
         "explain": "Per questo un prezzo in valuta estera non è «basso» o «alto» finché non lo converti. Moltiplicare invece di dividere (o il contrario) e ritrovarsi con un prezzo sbagliato.",
         "variants": [
           {
+            "code": "C12-L01-RC",
             "type": "scelta",
             "mentor": "L’euro si rafforza sul dollaro: cosa succede al prezzo in euro di un oggetto quotato in dollari?",
             "table": null,
@@ -21991,12 +23305,12 @@ export const LESSONS = {
               {
                 "text": "Sale",
                 "right": false,
-                "why": "Servono meno euro per la stessa cifra in dollari."
+                "why": "Ragiona su cosa paghi: se l’euro è più forte, lo stesso numero di dollari pesa in modo diverso sul tuo portafoglio."
               },
               {
                 "text": "Resta uguale",
                 "right": false,
-                "why": "Servono meno euro per la stessa cifra in dollari."
+                "why": "Il prezzo in dollari è fermo, ma quello in euro dipende dal cambio, e il cambio qui è appena cambiato."
               },
               {
                 "text": "Scende",
@@ -22005,10 +23319,11 @@ export const LESSONS = {
               {
                 "text": "Dipende dal colore",
                 "right": false,
-                "why": "Servono meno euro per la stessa cifra in dollari."
+                "why": "Il colore non c’entra: qui conta solo il rapporto tra le due valute."
               }
             ],
-            "explain": "L’altro errore è confrontare un prezzo in dollari con uno in euro senza convertirli."
+            "explain": "L’altro errore è confrontare un prezzo in dollari con uno in euro senza convertirli.",
+            "each": true
           }
         ]
       },
@@ -22023,23 +23338,25 @@ export const LESSONS = {
           {
             "text": "Confronti i numeri così come sono: 52 è meno di 55, quindi in euro spendi 3 € in meno, spedizione a parte",
             "right": false,
-            "why": "Va sempre convertito: 55 ÷ 1,10 = 50 €, cioè 2 € meno di 52 €. Poi vanno aggiunti spedizione e costi di cambio."
+            "why": "Confrontare 52 e 55 senza convertire mette a paragone due valute diverse: i numeri non dicono quale prezzo è più basso."
           },
           {
             "text": "Converti: 55 $ sono 60,50 € al cambio di 1,10, quindi in euro spendi 8,50 € in meno, prima di spedizione e costi di cambio",
             "right": false,
-            "why": "Va sempre convertito: 55 ÷ 1,10 = 50 €, cioè 2 € meno di 52 €. Poi vanno aggiunti spedizione e costi di cambio."
+            "why": "Hai convertito moltiplicando: con 1,10 dollari per euro, 55 $ valgono meno di 55 €, non di più, e il confronto salta."
           },
           {
             "text": "Scegli il sito in euro: un prezzo in dollari cambia ogni giorno, quindi non si può confrontare con uno in euro",
             "right": false,
-            "why": "Va sempre convertito: 55 ÷ 1,10 = 50 €, cioè 2 € meno di 52 €. Poi vanno aggiunti spedizione e costi di cambio."
+            "why": "Il cambio si muove, ma oggi lo conosci: convertendo puoi confrontare, rinunciare a farlo ti fa scegliere a occhio."
           },
           {
             "text": "Converti: 55 $ sono 50 € al cambio di 1,10, quindi in dollari spendi 2 € in meno, prima di spedizione e costi di cambio",
             "right": true
           }
         ],
+        "code": "C12-L01-Q6",
+        "each": true,
         "explain": "Se 1 € = 1,10 $ (cambio fittizio) significa che con un euro ottieni 1,10 dollari; per convertire dollari in euro si divide per 1,10, per convertire euro in dollari si moltiplica."
       },
       {
@@ -22057,19 +23374,21 @@ export const LESSONS = {
           {
             "text": "100 €",
             "right": false,
-            "why": "5.000 × 0,002 = 10 €."
+            "why": "Hai spostato la virgola un posto troppo indietro: lo 0,20% è molto più piccolo del 2%."
           },
           {
             "text": "1 €",
             "right": false,
-            "why": "5.000 × 0,002 = 10 €."
+            "why": "Hai spostato la virgola un posto troppo avanti: lo 0,20% è più grande di quanto hai calcolato."
           },
           {
             "text": "0,10 €",
             "right": false,
-            "why": "5.000 × 0,002 = 10 €."
+            "why": "Qui sei lontano: 0,20% di 5.000 € non è così piccolo, controlla dove metti la virgola."
           }
         ],
+        "code": "C12-L01-Q7",
+        "each": true,
         "explain": null
       }
     ],
@@ -22101,12 +23420,12 @@ export const LESSONS = {
           {
             "text": "La commissione fissa in euro che paghi ogni volta che cambi dei soldi allo sportello",
             "right": false,
-            "why": "La differenza tra il cambio di riferimento e quello che ti viene applicato; è il guadagno di chi cambia."
+            "why": "Quella è la commissione: lo spread è un’altra voce, nascosta nel cambio, e c’è anche quando non paghi commissioni."
           },
           {
             "text": "Il cambio di riferimento della banca centrale, uguale per tutti",
             "right": false,
-            "why": "La differenza tra il cambio di riferimento e quello che ti viene applicato; è il guadagno di chi cambia."
+            "why": "Se fosse uguale per tutti non sarebbe un costo: lo spread cambia a seconda di chi ti cambia i soldi."
           },
           {
             "text": "La differenza tra il cambio di riferimento e quello che ti viene applicato",
@@ -22115,9 +23434,11 @@ export const LESSONS = {
           {
             "text": "La tassa che lo Stato chiede su ogni operazione di cambio di valuta",
             "right": false,
-            "why": "La differenza tra il cambio di riferimento e quello che ti viene applicato; è il guadagno di chi cambia."
+            "why": "Lo spread non va allo Stato: è un guadagno di chi fa il cambio, non una tassa."
           }
         ],
+        "code": "C12-L02-Q1",
+        "each": true,
         "theory": "Cambiare valuta costa: chi cambia non usa il cambio di riferimento ma uno peggiore, e a volte aggiunge una commissione. Il costo vero si calcola in euro.",
         "explain": "Chi ti cambia i soldi (un’agenzia, un negozio, una carta di pagamento) applica un cambio un po’ peggiore: la differenza si chiama spread ed è il suo guadagno."
       },
@@ -22132,7 +23453,7 @@ export const LESSONS = {
           {
             "text": "190,48 $",
             "right": false,
-            "why": "200 × 1,05 = 210 $."
+            "why": "Hai diviso per 1,05, ma dagli euro ai dollari il conto va nell’altro verso."
           },
           {
             "text": "210 $",
@@ -22141,14 +23462,16 @@ export const LESSONS = {
           {
             "text": "200 $",
             "right": false,
-            "why": "200 × 1,05 = 210 $."
+            "why": "Hai lasciato il numero com’era: con un cambio diverso da 1 il totale in dollari non resta uguale."
           },
           {
             "text": "1.050 $",
             "right": false,
-            "why": "200 × 1,05 = 210 $."
+            "why": "Hai moltiplicato per 1.050 invece che per 1,05: la virgola è nel posto sbagliato."
           }
         ],
+        "code": "C12-L02-Q2",
+        "each": true,
         "explain": "Per confrontare servizi diversi non basta guardare una cifra: bisogna calcolare quanti dollari ricevi (o quanti euro spendi) alla fine."
       },
       {
@@ -22162,26 +23485,29 @@ export const LESSONS = {
           {
             "text": "20 $",
             "right": false,
-            "why": "220 − 210 = 10 $."
+            "why": "Controlla la sottrazione: la differenza tra i due importi in dollari è più piccola di così."
           },
           {
             "text": "220 $",
             "right": false,
-            "why": "220 − 210 = 10 $."
+            "why": "220 $ è quanto avresti ricevuto col cambio di riferimento: la domanda chiede la differenza rispetto a quel che hai ricevuto."
           },
           {
             "text": "1 $",
             "right": false,
-            "why": "220 − 210 = 10 $."
+            "why": "Qui scendi troppo: conti un solo dollaro, ma la differenza si accumula su tutta la cifra cambiata."
           },
           {
             "text": "10 $",
             "right": true
           }
         ],
+        "code": "C12-L02-Q3",
+        "each": true,
         "explain": "Il cambio che vedi in televisione o su un sito è un cambio di riferimento.",
         "variants": [
           {
+            "code": "C12-L02-RA",
             "type": "scelta",
             "mentor": "Cambio applicato 1 € = 1,04 $: quanti dollari ricevi per 250 €?",
             "table": null,
@@ -22189,7 +23515,7 @@ export const LESSONS = {
               {
                 "text": "240,38 $",
                 "right": false,
-                "why": "250 × 1,04 = 260 $."
+                "why": "Dividere dà meno dollari di quanti euro hai dato, ma ogni euro ne vale più di uno."
               },
               {
                 "text": "260 $",
@@ -22198,15 +23524,16 @@ export const LESSONS = {
               {
                 "text": "250 $",
                 "right": false,
-                "why": "250 × 1,04 = 260 $."
+                "why": "Hai lasciato 250 com’era: un cambio diverso da 1 cambia sempre il totale."
               },
               {
                 "text": "1.040 $",
                 "right": false,
-                "why": "250 × 1,04 = 260 $."
+                "why": "Hai moltiplicato per 1.040: il cambio è 1,04, la virgola cambia tutto."
               }
             ],
-            "explain": "Il cambio che vedi in televisione o su un sito è un cambio di riferimento."
+            "explain": "Il cambio che vedi in televisione o su un sito è un cambio di riferimento.",
+            "each": true
           }
         ]
       },
@@ -22224,9 +23551,11 @@ export const LESSONS = {
           "Aggiungi l’eventuale commissione"
         ],
         "why": "Ricevi 200 × 1,05 = 210 $. Al cambio di riferimento di 1,10 sarebbero 220 $, cioè 10 $ in meno. In euro sono 10 ÷ 1,10 = 9,09 €. Se c’è una commissione, si somma: il costo vero è il totale in euro.",
+        "code": "C12-L02-Q4",
         "explain": "Pensare che «0 commissioni» significhi «gratis»: il costo può essere nascosto nel cambio. L’altro errore è confrontare solo le commissioni, senza guardare il tasso applicato.",
         "variants": [
           {
+            "code": "C12-L02-RB",
             "type": "scelta",
             "mentor": "Con il cambio di riferimento (1,10) avresti ricevuto 275 $. Quanti dollari in meno hai ricevuto (260 $)?",
             "table": null,
@@ -22234,24 +23563,25 @@ export const LESSONS = {
               {
                 "text": "10 $",
                 "right": false,
-                "why": "275 − 260 = 15 $."
+                "why": "Rifai la sottrazione: tra 275 e 260 c’è un po’ più di così."
               },
               {
                 "text": "25 $",
                 "right": false,
-                "why": "275 − 260 = 15 $."
+                "why": "Lo scarto tra 275 e 260 è più piccolo di questo: sembra che tu abbia sottratto da un altro numero."
               },
               {
                 "text": "1,5 $",
                 "right": false,
-                "why": "275 − 260 = 15 $."
+                "why": "Hai spostato la virgola: la differenza in dollari è molto più grande di così."
               },
               {
                 "text": "15 $",
                 "right": true
               }
             ],
-            "explain": "Il cambio che vedi in televisione o su un sito è un cambio di riferimento. Chi ti cambia i soldi (un’agenzia, un negozio, una carta di pagamento) applica un cambio un po’ peggiore: la differenza si chiama spread ed è il suo guadagno."
+            "explain": "Il cambio che vedi in televisione o su un sito è un cambio di riferimento. Chi ti cambia i soldi (un’agenzia, un negozio, una carta di pagamento) applica un cambio un po’ peggiore: la differenza si chiama spread ed è il suo guadagno.",
+            "each": true
           }
         ]
       },
@@ -22266,26 +23596,29 @@ export const LESSONS = {
           {
             "text": "Commissione 5 €; costo totale 9,09 €, cioè il 4,5%",
             "right": false,
-            "why": "3 + 2 = 5 € di commissione; 9,09 + 5 = 14,09 € in totale, cioè il 7,05% di 200 €."
+            "why": "Il costo totale non può essere solo lo spread: la commissione è un costo in più e va sommata."
           },
           {
             "text": "Commissione 3 €; costo totale 12,09 €, cioè il 6%",
             "right": false,
-            "why": "3 + 2 = 5 € di commissione; 9,09 + 5 = 14,09 € in totale, cioè il 7,05% di 200 €."
+            "why": "La commissione non è solo 3 €: c’è anche l’1% di 200 €, da aggiungere ai 3 prima di sommare lo spread."
           },
           {
             "text": "Commissione 5 €; costo totale 14,09 €, cioè il 70,5%",
             "right": false,
-            "why": "3 + 2 = 5 € di commissione; 9,09 + 5 = 14,09 € in totale, cioè il 7,05% di 200 €."
+            "why": "La percentuale è fuori scala: il costo va confrontato con i 200 € cambiati, e una perdita di quasi tre quarti non è plausibile."
           },
           {
             "text": "Commissione 5 €; costo totale 14,09 €, cioè il 7,05% di 200 €",
             "right": true
           }
         ],
+        "code": "C12-L02-Q5",
+        "each": true,
         "explain": "A volte c’è anche una commissione, fissa o in percentuale.",
         "variants": [
           {
+            "code": "C12-L02-RC",
             "type": "scelta",
             "mentor": "«Senza commissioni» vuol dire senza costi?",
             "table": null,
@@ -22293,7 +23626,7 @@ export const LESSONS = {
               {
                 "text": "Sì, sempre",
                 "right": false,
-                "why": "Lo spread è un costo anche senza commissione."
+                "why": "Fidarti dell’etichetta è comodo, ma conviene chiederti dove altro potrebbe guadagnare chi cambia i soldi."
               },
               {
                 "text": "No: il costo può essere nello spread",
@@ -22302,15 +23635,16 @@ export const LESSONS = {
               {
                 "text": "Sì, se il cambio è alto",
                 "right": false,
-                "why": "Lo spread è un costo anche senza commissione."
+                "why": "Un cambio alto o basso dice quanto vale una valuta, non se chi cambia ci sta guadagnando sopra."
               },
               {
                 "text": "No, ma solo per i dollari",
                 "right": false,
-                "why": "Lo spread è un costo anche senza commissione."
+                "why": "Il meccanismo non dipende dalla valuta: vale per i dollari come per qualunque altra, quindi quel «solo» non regge."
               }
             ],
-            "explain": "Pensare che «0 commissioni» significhi «gratis»: il costo può essere nascosto nel cambio. L’altro errore è confrontare solo le commissioni, senza guardare il tasso applicato."
+            "explain": "Pensare che «0 commissioni» significhi «gratis»: il costo può essere nascosto nel cambio. L’altro errore è confrontare solo le commissioni, senza guardare il tasso applicato.",
+            "each": true
           }
         ]
       },
@@ -22325,7 +23659,7 @@ export const LESSONS = {
           {
             "text": "Scegli B: senza commissioni è sempre il servizio che costa meno",
             "right": false,
-            "why": "«Senza commissioni» non vuol dire senza costi. Con A: (200 − 5) × 1,10 = 214,50 $. Con B: 200 × 1,05 = 210 $. Qui A conviene."
+            "why": "Senza commissione non vuol dire senza costo: ti fidi di un’etichetta senza fare il conto in dollari."
           },
           {
             "text": "Calcoli quanti dollari ricevi: A dà 214,50 $, B dà 210 $",
@@ -22334,14 +23668,16 @@ export const LESSONS = {
           {
             "text": "Calcoli quanti dollari ricevi: A dà 220 $, B dà 210 $",
             "right": false,
-            "why": "«Senza commissioni» non vuol dire senza costi. Con A: (200 − 5) × 1,10 = 214,50 $. Con B: 200 × 1,05 = 210 $. Qui A conviene."
+            "why": "Qui il conto per A dimentica la commissione: i 5 € vanno tolti dai 200 prima di cambiare."
           },
           {
             "text": "Scegli a caso: la differenza tra 1,10 e 1,05 è troppo piccola per contare",
             "right": false,
-            "why": "«Senza commissioni» non vuol dire senza costi. Con A: (200 − 5) × 1,10 = 214,50 $. Con B: 200 × 1,05 = 210 $. Qui A conviene."
+            "why": "Tra 1,10 e 1,05 sembra poco, ma su 200 € sono dollari veri: scegliere a caso vuol dire non guardare cosa perdi."
           }
         ],
+        "code": "C12-L02-Q6",
+        "each": true,
         "explain": "I valori reali di spread e commissioni cambiano da servizio a servizio e vanno verificati."
       },
       {
@@ -22355,12 +23691,12 @@ export const LESSONS = {
           {
             "text": "450 €",
             "right": false,
-            "why": "5.000 × 0,009 = 45 €."
+            "why": "Hai letto 0,90% come 9%: il numero è dieci volte troppo grande."
           },
           {
             "text": "4,50 €",
             "right": false,
-            "why": "5.000 × 0,009 = 45 €."
+            "why": "Hai spostato la virgola un posto troppo avanti: lo 0,90% è dieci volte più di quello che hai calcolato."
           },
           {
             "text": "45 €",
@@ -22369,9 +23705,11 @@ export const LESSONS = {
           {
             "text": "9 €",
             "right": false,
-            "why": "5.000 × 0,009 = 45 €."
+            "why": "Hai ottenuto un numero troppo piccolo: controlla di aver usato lo 0,90% e non una percentuale molto più bassa."
           }
         ],
+        "code": "C12-L02-Q7",
+        "each": true,
         "explain": "Il costo si può esprimere in valuta estera, ma conviene convertirlo in euro e in percentuale della somma cambiata."
       }
     ],
@@ -22403,7 +23741,7 @@ export const LESSONS = {
           {
             "text": "Perché lo decide la banca centrale, che lo alza o lo abbassa ogni mese",
             "right": false,
-            "why": "Perché dipende da domanda e offerta: raccolti, scorte, consumo e altri fattori, e se è in dollari anche dal cambio."
+            "why": "Il prezzo delle materie prime non lo fissa nessuna banca centrale: si muove sul mercato, tutti i giorni."
           },
           {
             "text": "Perché dipende da domanda e offerta e, se è in dollari, anche dal cambio",
@@ -22412,14 +23750,16 @@ export const LESSONS = {
           {
             "text": "Perché dipende dalle tasse che ogni Paese mette su chi la compra",
             "right": false,
-            "why": "Perché dipende da domanda e offerta: raccolti, scorte, consumo e altri fattori, e se è in dollari anche dal cambio."
+            "why": "Le tasse possono cambiare il costo finale, ma non sono la ragione dei continui sali e scendi del prezzo."
           },
           {
             "text": "Perché paga una cedola che cambia ogni anno, come succede con un’obbligazione",
             "right": false,
-            "why": "Perché dipende da domanda e offerta: raccolti, scorte, consumo e altri fattori, e se è in dollari anche dal cambio."
+            "why": "La cedola è roba da obbligazioni: una materia prima non la paga, quindi non può spiegare il prezzo."
           }
         ],
+        "code": "C12-L03-Q1",
+        "each": true,
         "theory": "Le materie prime sono beni di base come petrolio, oro o caffè. Il loro prezzo sale e scende con la domanda e l’offerta e non producono interessi: guadagni solo se il prezzo sale, e puoi perdere se scende.",
         "explain": "Il prezzo dipende da domanda (quanta ne vuole il mondo) e offerta (quanta se ne produce): se un raccolto va male o una fonte si esaurisce, il prezzo può salire; se la domanda cala, scende."
       },
@@ -22434,7 +23774,7 @@ export const LESSONS = {
           {
             "text": "88,00 €",
             "right": false,
-            "why": "80 ÷ 1,10 = 72,73 €."
+            "why": "Hai moltiplicato: per passare dai dollari agli euro il conto va nell’altro verso."
           },
           {
             "text": "72,73 €",
@@ -22443,14 +23783,16 @@ export const LESSONS = {
           {
             "text": "80,00 €",
             "right": false,
-            "why": "80 ÷ 1,10 = 72,73 €."
+            "why": "Hai trattato i dollari come euro: non valgono uguale, quindi il prezzo cambia."
           },
           {
             "text": "7,27 €",
             "right": false,
-            "why": "80 ÷ 1,10 = 72,73 €."
+            "why": "Hai diviso per 11 invece che per 1,10: la virgola cambia il conto."
           }
         ],
+        "code": "C12-L03-Q2",
+        "each": true,
         "explain": "A differenza di un’obbligazione o di un’azione con dividendo, un barile di petrolio o un lingotto non pagano interessi né dividendi: tenerli ha un costo (custodia, assicurazione) e il guadagno dipende solo dal prezzo di rivendita."
       },
       {
@@ -22464,7 +23806,7 @@ export const LESSONS = {
           {
             "text": "66,00 €",
             "right": false,
-            "why": "60 ÷ 1,10 = 54,55 €."
+            "why": "Hai moltiplicato 60 per 1,10: dai dollari agli euro si fa il passaggio opposto."
           },
           {
             "text": "54,55 €",
@@ -22473,17 +23815,20 @@ export const LESSONS = {
           {
             "text": "60,00 €",
             "right": false,
-            "why": "60 ÷ 1,10 = 54,55 €."
+            "why": "Il calo del 25% è già nei 60 $, ma resta da convertire: 60 $ e 60 € non valgono uguale."
           },
           {
             "text": "45,00 €",
             "right": false,
-            "why": "60 ÷ 1,10 = 54,55 €."
+            "why": "Hai applicato il 25% di calo una seconda volta: i 60 $ sono già il prezzo dopo il ribasso, devi solo convertirli."
           }
         ],
+        "code": "C12-L03-Q3",
+        "each": true,
         "explain": "Molte si pagano in dollari, quindi il prezzo in euro dipende anche dal cambio.",
         "variants": [
           {
+            "code": "C12-L03-RA",
             "type": "scelta",
             "mentor": "Un barile costa 90 $ e 1 € = 1,20 $: prezzo in euro?",
             "table": null,
@@ -22495,20 +23840,21 @@ export const LESSONS = {
               {
                 "text": "108 €",
                 "right": false,
-                "why": "90 ÷ 1,20 = 75 €."
+                "why": "Hai moltiplicato: per tornare agli euro dai dollari il conto va nell’altro verso."
               },
               {
                 "text": "90 €",
                 "right": false,
-                "why": "90 ÷ 1,20 = 75 €."
+                "why": "Hai trattato i dollari come euro: con questo cambio non valgono uguale."
               },
               {
                 "text": "7,50 €",
                 "right": false,
-                "why": "90 ÷ 1,20 = 75 €."
+                "why": "Hai diviso per 12 invece che per 1,20: attenzione alla virgola."
               }
             ],
-            "explain": "Molte si pagano in dollari, quindi il prezzo in euro dipende anche dal cambio."
+            "explain": "Molte si pagano in dollari, quindi il prezzo in euro dipende anche dal cambio.",
+            "each": true
           }
         ]
       },
@@ -22523,26 +23869,29 @@ export const LESSONS = {
           {
             "text": "10,30 €",
             "right": false,
-            "why": "10 × 1,30 = 13 €."
+            "why": "Hai trattato il 30% come 0,30: il 30% è una frazione del prezzo, non un numero da aggiungere."
           },
           {
             "text": "30 €",
             "right": false,
-            "why": "10 × 1,30 = 13 €."
+            "why": "Hai preso 30 come prezzo nuovo: il 30% è una parte dei 10 €, che si somma ai 10 €."
           },
           {
             "text": "3 €",
             "right": false,
-            "why": "10 × 1,30 = 13 €."
+            "why": "Quel numero è solo la parte che si aggiunge: il prezzo nuovo comprende anche quello di partenza."
           },
           {
             "text": "13 €",
             "right": true
           }
         ],
+        "code": "C12-L03-Q4",
+        "each": true,
         "explain": "Non esiste un prezzo «giusto» prevedibile. Pensare che un bene «fisico» sia più sicuro di uno finanziario: il prezzo oscilla comunque.",
         "variants": [
           {
+            "code": "C12-L03-RB",
             "type": "scelta",
             "mentor": "Un sacco di caffè da 20 € scende del 10%: nuovo prezzo?",
             "table": null,
@@ -22554,20 +23903,21 @@ export const LESSONS = {
               {
                 "text": "22 €",
                 "right": false,
-                "why": "20 × 0,90 = 18 €."
+                "why": "Con un ribasso il prezzo scende: qui hai fatto un rialzo del 10%."
               },
               {
                 "text": "10 €",
                 "right": false,
-                "why": "20 × 0,90 = 18 €."
+                "why": "Hai tolto metà prezzo: il 10% è molto meno della metà."
               },
               {
                 "text": "19 €",
                 "right": false,
-                "why": "20 × 0,90 = 18 €."
+                "why": "Hai tolto 1 €: il 10% di 20 € è più di così, controlla la percentuale."
               }
             ],
-            "explain": "Il prezzo dipende da domanda (quanta ne vuole il mondo) e offerta (quanta se ne produce): se un raccolto va male o una fonte si esaurisce, il prezzo può salire; se la domanda cala, scende."
+            "explain": "Il prezzo dipende da domanda (quanta ne vuole il mondo) e offerta (quanta se ne produce): se un raccolto va male o una fonte si esaurisce, il prezzo può salire; se la domanda cala, scende.",
+            "each": true
           }
         ]
       },
@@ -22605,9 +23955,11 @@ export const LESSONS = {
           }
         ],
         "why": "Oro, petrolio e caffè sono materie prime: non producono interessi e guadagni solo se il prezzo sale. Il titolo al 3% annuo e l’obbligazione con cedola invece pagano un interesse ogni anno.",
+        "code": "C12-L03-Q5",
         "explain": "L’altro errore è credere di poter prevedere il prezzo dalle notizie.",
         "variants": [
           {
+            "code": "C12-L03-RC",
             "type": "scelta",
             "mentor": "Perché le materie prime non producono interessi?",
             "table": null,
@@ -22615,12 +23967,12 @@ export const LESSONS = {
               {
                 "text": "Perché pagano cedole alte",
                 "right": false,
-                "why": "Non hanno cedola né dividendo."
+                "why": "Le cedole sono delle obbligazioni, e qui parliamo di tutt’altro: controlla cosa paga davvero una materia prima."
               },
               {
                 "text": "Perché sono garantite",
                 "right": false,
-                "why": "Non hanno cedola né dividendo."
+                "why": "Nessuno garantisce il prezzo di una materia prima, e una garanzia non spiegherebbe comunque la mancanza di interessi."
               },
               {
                 "text": "Si guadagna solo se il prezzo sale",
@@ -22629,10 +23981,11 @@ export const LESSONS = {
               {
                 "text": "Perché hanno sempre dividendo",
                 "right": false,
-                "why": "Non hanno cedola né dividendo."
+                "why": "Se avesse sempre un dividendo avrebbe un reddito, e la domanda dice il contrario: il dividendo è roba da azioni."
               }
             ],
-            "explain": "A differenza di un’obbligazione o di un’azione con dividendo, un barile di petrolio o un lingotto non pagano interessi né dividendi: tenerli ha un costo (custodia, assicurazione) e il guadagno dipende solo dal prezzo di rivendita."
+            "explain": "A differenza di un’obbligazione o di un’azione con dividendo, un barile di petrolio o un lingotto non pagano interessi né dividendi: tenerli ha un costo (custodia, assicurazione) e il guadagno dipende solo dal prezzo di rivendita.",
+            "each": true
           }
         ]
       },
@@ -22647,7 +24000,7 @@ export const LESSONS = {
           {
             "text": "Ci metti tutto: se lo dice chi lo segue da anni, il prezzo continuerà a salire",
             "right": false,
-            "why": "Il prezzo oscilla con domanda, offerta e cambio: nessun prezzo è prevedibile e non c’è un interesse a compensare il rischio."
+            "why": "Mettere tutto su una cosa sola, sulla parola di uno, lascia scoperto il caso in cui il prezzo scende."
           },
           {
             "text": "Ricordi che il prezzo oscilla senza garanzie e non ci metti soldi che ti servono",
@@ -22656,14 +24009,16 @@ export const LESSONS = {
           {
             "text": "Aspetti che lo confermino i giornali: se ne parlano, vuol dire che salirà davvero",
             "right": false,
-            "why": "Il prezzo oscilla con domanda, offerta e cambio: nessun prezzo è prevedibile e non c’è un interesse a compensare il rischio."
+            "why": "I giornali raccontano cosa è successo, non cosa succederà: quella conferma non toglie il rischio di un calo."
           },
           {
             "text": "Ci metti metà dei risparmi: il petrolio serve a tutti, quindi il rischio è basso",
             "right": false,
-            "why": "Il prezzo oscilla con domanda, offerta e cambio: nessun prezzo è prevedibile e non c’è un interesse a compensare il rischio."
+            "why": "Che serva a tutti non lo rende sicuro: il prezzo oscilla, e metà dei risparmi è ancora tanto da rischiare."
           }
         ],
+        "code": "C12-L03-Q6",
+        "each": true,
         "explain": "Non esiste un prezzo «giusto» prevedibile. Pensare che un bene «fisico» sia più sicuro di uno finanziario: il prezzo oscilla comunque."
       },
       {
@@ -22681,19 +24036,21 @@ export const LESSONS = {
           {
             "text": "15 €",
             "right": false,
-            "why": "10.000 × 0,015 = 150 €."
+            "why": "Hai spostato la virgola di troppo: così è come se fosse lo 0,15%."
           },
           {
             "text": "1.500 €",
             "right": false,
-            "why": "10.000 × 0,015 = 150 €."
+            "why": "Così è come se fosse il 15%: l’1,50% è molto meno."
           },
           {
             "text": "1,50 €",
             "right": false,
-            "why": "10.000 × 0,015 = 150 €."
+            "why": "Questo è lo 0,015%: l’1,50% su 10.000 € pesa molto di più."
           }
         ],
+        "code": "C12-L03-Q7",
+        "each": true,
         "explain": "A differenza di un’obbligazione o di un’azione con dividendo, un barile di petrolio o un lingotto non pagano interessi né dividendi: tenerli ha un costo (custodia, assicurazione) e il guadagno dipende solo dal prezzo di rivendita."
       }
     ],
@@ -22724,12 +24081,12 @@ export const LESSONS = {
           {
             "text": "Sono la stessa cosa; cambia solo che la cripto-attività è tutta digitale, mentre l’euro esiste anche in monete e banconote",
             "right": false,
-            "why": "L’euro è la moneta di uno Stato, emessa da una banca centrale; una cripto-attività non lo è e nessuno ne garantisce il valore, che dipende solo da domanda e offerta."
+            "why": "Non sono la stessa cosa: il formato digitale è un dettaglio, la differenza vera sta in chi c’è dietro e in chi ne risponde."
           },
           {
             "text": "L’euro è emesso da una banca centrale; una cripto-attività invece è garantita dallo Stato in cui viene creata",
             "right": false,
-            "why": "L’euro è la moneta di uno Stato, emessa da una banca centrale; una cripto-attività non lo è e nessuno ne garantisce il valore, che dipende solo da domanda e offerta."
+            "why": "Una banca centrale emette l’euro, ma la seconda parte non torna: chiediti chi risponde davvero del valore di una cripto-attività."
           },
           {
             "text": "L’euro è moneta di Stato, emessa da una banca centrale; una cripto-attività no, e nessuno ne garantisce il valore",
@@ -22738,9 +24095,11 @@ export const LESSONS = {
           {
             "text": "L’euro non ha valore legale; una cripto-attività sì, perché è registrata su un registro condiviso",
             "right": false,
-            "why": "L’euro è la moneta di uno Stato, emessa da una banca centrale; una cripto-attività non lo è e nessuno ne garantisce il valore, che dipende solo da domanda e offerta."
+            "why": "Controlla chi dei due ha alle spalle uno Stato: un registro condiviso da solo non basta a dare valore legale."
           }
         ],
+        "code": "C12-L04-Q1",
+        "each": true,
         "theory": "Una cripto-attività è un oggetto digitale registrato su un registro condiviso. Non è una moneta di Stato e non ha nessuno che ne garantisca il valore: il suo prezzo lo decidono solo compratori e venditori.",
         "explain": "Non sono euro: non sono emesse da una banca centrale e, di regola, nessuno è obbligato a ricomprarle a un prezzo fisso."
       },
@@ -22755,7 +24114,7 @@ export const LESSONS = {
           {
             "text": "100 €",
             "right": false,
-            "why": "100 × 2 = 200 €."
+            "why": "Hai contato solo i gettoni: va anche tenuto conto di quanto vale ciascuno."
           },
           {
             "text": "200 €",
@@ -22764,14 +24123,16 @@ export const LESSONS = {
           {
             "text": "2 €",
             "right": false,
-            "why": "100 × 2 = 200 €."
+            "why": "Quello è il prezzo di un solo gettone: qui ne hai cento."
           },
           {
             "text": "50 €",
             "right": false,
-            "why": "100 × 2 = 200 €."
+            "why": "Hai diviso, ma qui hai cento gettoni da 2 € ciascuno: serve l’operazione opposta."
           }
         ],
+        "code": "C12-L04-Q2",
+        "each": true,
         "explain": "Esistono tipi molto diversi: questo capitolo non ne raccomanda nessuno, e per gli esempi usa un «gettone Z» fittizio."
       },
       {
@@ -22789,22 +24150,25 @@ export const LESSONS = {
           {
             "text": "300 €; +100%",
             "right": false,
-            "why": "100 × 3 = 300; (300 − 200) ÷ 200 = +50%."
+            "why": "La variazione percentuale si misura sul valore di partenza: l’aumento va confrontato con i 200 € iniziali, non con se stesso."
           },
           {
             "text": "300 €; +5%",
             "right": false,
-            "why": "100 × 3 = 300; (300 − 200) ÷ 200 = +50%."
+            "why": "La percentuale è troppo bassa: l’aumento è una parte consistente dei 200 € di partenza, non un’inezia."
           },
           {
             "text": "150 €; +50%",
             "right": false,
-            "why": "100 × 3 = 300; (300 − 200) ÷ 200 = +50%."
+            "why": "Il nuovo valore non torna: 100 gettoni a 3 € danno più di 150 €, ricontrolla il prodotto."
           }
         ],
+        "code": "C12-L04-Q3",
+        "each": true,
         "explain": "Il loro prezzo cambia in base a quanti le vogliono comprare e vendere, spesso molto in fretta. Non pagano interessi o dividendi e non hanno un’azienda dietro che produce utili, quindi il guadagno dipende solo dal prezzo a cui rivendi.",
         "variants": [
           {
+            "code": "C12-L04-RA",
             "type": "scelta",
             "mentor": "50 gettoni a 4 €: valore?",
             "table": null,
@@ -22816,20 +24180,21 @@ export const LESSONS = {
               {
                 "text": "54 €",
                 "right": false,
-                "why": "50 × 4 = 200 €."
+                "why": "Hai sommato 50 e 4: quantità e prezzo si moltiplicano, non si sommano."
               },
               {
                 "text": "20 €",
                 "right": false,
-                "why": "50 × 4 = 200 €."
+                "why": "Il numero è troppo piccolo: ogni gettone vale 4 €, quindi 50 gettoni valgono ben più di venti euro."
               },
               {
                 "text": "12,50 €",
                 "right": false,
-                "why": "50 × 4 = 200 €."
+                "why": "Hai diviso 50 per 4: il valore totale si ottiene con l’operazione opposta."
               }
             ],
-            "explain": "Esistono tipi molto diversi: questo capitolo non ne raccomanda nessuno, e per gli esempi usa un «gettone Z» fittizio."
+            "explain": "Esistono tipi molto diversi: questo capitolo non ne raccomanda nessuno, e per gli esempi usa un «gettone Z» fittizio.",
+            "each": true
           }
         ]
       },
@@ -22848,19 +24213,21 @@ export const LESSONS = {
           {
             "text": "300 €",
             "right": false,
-            "why": "100 × 1,50 = 150 €."
+            "why": "Hai usato il prezzo di prima, 3 €: il valore nuovo si calcola con il prezzo dopo il calo."
           },
           {
             "text": "200 €",
             "right": false,
-            "why": "100 × 1,50 = 150 €."
+            "why": "Sembra il valore con il prezzo di 2 €: qui il prezzo nuovo è 1,50 €."
           },
           {
             "text": "50 €",
             "right": false,
-            "why": "100 × 1,50 = 150 €."
+            "why": "Hai trattato 1,50 come 0,50: il prezzo per gettone è più alto, rifai il prodotto."
           }
         ],
+        "code": "C12-L04-Q4",
+        "each": true,
         "explain": "Esistono tipi molto diversi: questo capitolo non ne raccomanda nessuno, e per gli esempi usa un «gettone Z» fittizio."
       },
       {
@@ -22887,9 +24254,11 @@ export const LESSONS = {
             "why": "La variazione si calcola sul valore di partenza: (300 − 200) ÷ 200 = +50%; (150 − 300) ÷ 300 = −50%; (150 − 200) ÷ 200 = −25%. Dopo +50% e −50% sei sotto il punto di partenza."
           }
         ],
+        "code": "C12-L04-Q5",
         "explain": "Esistono tipi molto diversi: questo capitolo non ne raccomanda nessuno, e per gli esempi usa un «gettone Z» fittizio.",
         "variants": [
           {
+            "code": "C12-L04-RC",
             "type": "scelta",
             "mentor": "Perché «lo comprano tutti» non è un buon motivo?",
             "table": null,
@@ -22897,24 +24266,25 @@ export const LESSONS = {
               {
                 "text": "Perché è sempre una truffa",
                 "right": false,
-                "why": "La popolarità non è una garanzia."
+                "why": "Dire che è sempre una truffa è troppo: il punto è che la folla non dimostra niente, non che sia per forza un inganno."
               },
               {
                 "text": "Perché i prezzi salgono sempre",
                 "right": false,
-                "why": "La popolarità non è una garanzia."
+                "why": "I prezzi non salgono sempre: se la folla compra il prezzo può salire, ma può anche crollare."
               },
               {
                 "text": "Perché non si può vendere",
                 "right": false,
-                "why": "La popolarità non è una garanzia."
+                "why": "Venderli si può, spesso: il problema non è la vendita, è che «lo fanno tutti» non dice niente sul valore."
               },
               {
                 "text": "È effetto gregge e nessuna autorità garantisce il prezzo",
                 "right": true
               }
             ],
-            "explain": "Non sono euro: non sono emesse da una banca centrale e, di regola, nessuno è obbligato a ricomprarle a un prezzo fisso."
+            "explain": "Non sono euro: non sono emesse da una banca centrale e, di regola, nessuno è obbligato a ricomprarle a un prezzo fisso.",
+            "each": true
           }
         ]
       },
@@ -22929,7 +24299,7 @@ export const LESSONS = {
           {
             "text": "Ti fidi del gruppo: se lo comprano in tanti, qualcuno avrà già controllato che è affidabile",
             "right": false,
-            "why": "L’effetto gregge non è un motivo, e nessuna autorità garantisce il prezzo."
+            "why": "Fidarti perché sono in tanti non basta: nessuno ti assicura che qualcuno abbia davvero controllato."
           },
           {
             "text": "Ti chiedi cos’è, chi lo emette, quali costi e rischi ha, e non compri solo perché lo fanno gli altri",
@@ -22938,14 +24308,16 @@ export const LESSONS = {
           {
             "text": "Guardi solo il grafico degli ultimi giorni: se il prezzo sta salendo, è il momento giusto per entrare",
             "right": false,
-            "why": "L’effetto gregge non è un motivo, e nessuna autorità garantisce il prezzo."
+            "why": "Un grafico di pochi giorni dice cosa è successo, non cosa succederà: entrare solo perché il prezzo sale è rischioso."
           },
           {
             "text": "Ti affretti a entrare anche tu, perché queste occasioni durano poco e dopo il prezzo sarà più alto",
             "right": false,
-            "why": "L’effetto gregge non è un motivo, e nessuna autorità garantisce il prezzo."
+            "why": "La fretta spinge proprio a non controllare: se un’occasione sembra sparire in fretta, conviene diffidare."
           }
         ],
+        "code": "C12-L04-Q6",
+        "each": true,
         "explain": "L’altro errore è comprare perché «è salita» o «tutti la comprano»."
       },
       {
@@ -22959,23 +24331,25 @@ export const LESSONS = {
           {
             "text": "3.000 €",
             "right": false,
-            "why": "10.000 × 0,70 = 7.000 €."
+            "why": "Hai calcolato la parte che sparisce, ma resta da vedere quanto è rimasto."
           },
           {
             "text": "10.000 €",
             "right": false,
-            "why": "10.000 × 0,70 = 7.000 €."
+            "why": "Hai lasciato il capitale com’era: un calo del 30% lo riduce sempre."
           },
           {
             "text": "700 €",
             "right": false,
-            "why": "10.000 × 0,70 = 7.000 €."
+            "why": "Hai spostato la virgola di un posto: il valore rimasto è molto più alto di così."
           },
           {
             "text": "7.000 €",
             "right": true
           }
         ],
+        "code": "C12-L04-Q7",
+        "each": true,
         "explain": null
       }
     ],
@@ -23007,23 +24381,25 @@ export const LESSONS = {
           {
             "text": "Documenti completi, emittente verificabile, rendimento basso, tempi lunghi, costi scritti, rischi spiegati",
             "right": false,
-            "why": "Rendimento garantito, guadagni alti e rapidi, urgenza, segretezza, pagamenti non rintracciabili, premi per chi porta altri partecipanti."
+            "why": "Questi sono segni di una proposta seria, non segnali d’allarme: la domanda chiede cosa deve metterti in guardia."
           },
           {
             "text": "Costi chiari, rischio indicato, nessuna fretta, tempo per pensarci, contratto scritto, nessun premio a chi porta altri amici",
             "right": false,
-            "why": "Rendimento garantito, guadagni alti e rapidi, urgenza, segretezza, pagamenti non rintracciabili, premi per chi porta altri partecipanti."
+            "why": "Qui ci sono le cose che ti aspetti da un’offerta onesta: tranquillizzano, non allarmano."
           },
           {
             "text": "Un nome conosciuto, un sito ben fatto, recensioni positive, un’app semplice, un logo curato, un’assistenza gentile",
             "right": false,
-            "why": "Rendimento garantito, guadagni alti e rapidi, urgenza, segretezza, pagamenti non rintracciabili, premi per chi porta altri partecipanti."
+            "why": "Sito curato e recensioni si fanno in cinque minuti, anche per una truffa: non sono ciò che ti mette in allarme."
           },
           {
             "text": "Rendimento garantito, guadagni alti e rapidi, urgenza, segretezza, pagamenti non rintracciabili, premi per chi porta altri",
             "right": true
           }
         ],
+        "code": "C12-L05-Q1",
+        "each": true,
         "theory": "I prezzi delle cripto-attività possono crollare, e i cali pesano più dei rialzi. Una promessa di guadagni alti, garantiti e rapidi è il segnale più chiaro di una truffa.",
         "explain": "Le truffe di investimento hanno segnali ricorrenti: rendimento garantito (nessun investimento serio lo garantisce), guadagni alti e rapidi, urgenza («devi decidere oggi»), segretezza, pagamenti in forme difficili da rintracciare, sistemi che premiano chi porta altri partecipanti."
       },
@@ -23038,7 +24414,7 @@ export const LESSONS = {
           {
             "text": "1.000 € (pari)",
             "right": false,
-            "why": "1.000 → 500 → 750 €."
+            "why": "Il +50% si applica ai soldi rimasti, non a quelli di partenza: la base è cambiata."
           },
           {
             "text": "750 € (−250 €)",
@@ -23047,14 +24423,16 @@ export const LESSONS = {
           {
             "text": "500 €",
             "right": false,
-            "why": "1.000 → 500 → 750 €."
+            "why": "Il calo l’hai fatto, ma poi c’è il rialzo del 50%: va calcolato su quello che è rimasto."
           },
           {
             "text": "1.500 €",
             "right": false,
-            "why": "1.000 → 500 → 750 €."
+            "why": "Hai applicato solo il rialzo ai 1.000 € di partenza: prima c’è il calo del 50%, che cambia la base."
           }
         ],
+        "code": "C12-L05-Q2",
+        "each": true,
         "explain": null
       },
       {
@@ -23068,26 +24446,29 @@ export const LESSONS = {
           {
             "text": "800 €",
             "right": false,
-            "why": "1.000 × 0,20 = 200 €."
+            "why": "Hai calcolato l’80% di 1.000 €: ma quella è la parte persa, non quella che resta."
           },
           {
             "text": "100 €",
             "right": false,
-            "why": "1.000 × 0,20 = 200 €."
+            "why": "Hai perso più dell’80%: attento a dove metti la virgola."
           },
           {
             "text": "0 €",
             "right": false,
-            "why": "1.000 × 0,20 = 200 €."
+            "why": "Perdere l’80% non vuol dire azzerare tutto: una parte dei soldi resta."
           },
           {
             "text": "200 €",
             "right": true
           }
         ],
+        "code": "C12-L05-Q3",
+        "each": true,
         "explain": null,
         "variants": [
           {
+            "code": "C12-L05-RA",
             "type": "scelta",
             "mentor": "2.000 € perdono il 50%: quanto resta e quale rialzo serve per tornare a 2.000 €?",
             "table": null,
@@ -23095,24 +24476,25 @@ export const LESSONS = {
               {
                 "text": "1.000 €; +50%",
                 "right": false,
-                "why": "1.000 ÷ 1.000 = +100%."
+                "why": "Il rialzo si calcola sulla cifra rimasta dopo il calo, non su quella di partenza: sulla base più piccola serve una percentuale più alta."
               },
               {
                 "text": "500 €; +100%",
                 "right": false,
-                "why": "1.000 ÷ 1.000 = +100%."
+                "why": "Hai tolto troppo: il 50% di 2.000 € non lascia così poco."
               },
               {
                 "text": "1.500 €; +50%",
                 "right": false,
-                "why": "1.000 ÷ 1.000 = +100%."
+                "why": "Hai tolto solo un quarto: il 50% di 2.000 € è più di così."
               },
               {
                 "text": "1.000 €; +100%",
                 "right": true
               }
             ],
-            "explain": "Un calo del 50% seguito da un rialzo del 50% non ti riporta pari: lasci per strada il 25%. Oltre al prezzo ci sono rischi pratici: chiavi perse o rubate, piattaforme che chiudono senza restituire i soldi, truffe."
+            "explain": "Un calo del 50% seguito da un rialzo del 50% non ti riporta pari: lasci per strada il 25%. Oltre al prezzo ci sono rischi pratici: chiavi perse o rubate, piattaforme che chiudono senza restituire i soldi, truffe.",
+            "each": true
           }
         ]
       },
@@ -23140,9 +24522,11 @@ export const LESSONS = {
             "why": "Il rialzo si calcola su quello che resta, che è più piccolo. Su 1.000 €: da 700 € servono 300 €, cioè +42,86%; da 500 € servono 500 €, cioè +100%; da 200 € servono 800 €, cioè +400%."
           }
         ],
+        "code": "C12-L05-Q4",
         "explain": "Il rischio di prezzo è molto alto: un calo dell'80% lascia il 20% del valore, e per tornare al punto di partenza serve +400%.",
         "variants": [
           {
+            "code": "C12-L05-RB",
             "type": "scelta",
             "mentor": "500 € al 10% al mese per 6 mesi (composto): valore finale?",
             "table": null,
@@ -23154,20 +24538,21 @@ export const LESSONS = {
               {
                 "text": "800,00 €",
                 "right": false,
-                "why": "500 × 1,1⁶ = 885,78 €."
+                "why": "Hai aggiunto ogni mese il 10% di 500 €: nel composto la base cresce e l’interesse si calcola sul totale."
               },
               {
                 "text": "560,00 €",
                 "right": false,
-                "why": "500 × 1,1⁶ = 885,78 €."
+                "why": "Hai aggiunto 10 € al mese: il 10% è una percentuale del totale, non una cifra fissa."
               },
               {
                 "text": "1.000,00 €",
                 "right": false,
-                "why": "500 × 1,1⁶ = 885,78 €."
+                "why": "Hai raddoppiato: ma in sei mesi, con il 10% mensile, il capitale non arriva a raddoppiare."
               }
             ],
-            "explain": "Il rischio di prezzo è molto alto: un calo dell'80% lascia il 20% del valore, e per tornare al punto di partenza serve +400%."
+            "explain": "Il rischio di prezzo è molto alto: un calo dell'80% lascia il 20% del valore, e per tornare al punto di partenza serve +400%.",
+            "each": true
           }
         ]
       },
@@ -23182,12 +24567,12 @@ export const LESSONS = {
           {
             "text": "3.400,00 €",
             "right": false,
-            "why": "1.000 × 1,2¹² = 8.916,10 €."
+            "why": "Hai aggiunto ogni mese 200 € fissi: nel composto il 20% si calcola sul totale, che cresce a ogni mese."
           },
           {
             "text": "1.200,00 €",
             "right": false,
-            "why": "1.000 × 1,2¹² = 8.916,10 €."
+            "why": "Hai applicato il 20% una sola volta: qui si ripete per 12 mesi, ogni volta sul nuovo totale."
           },
           {
             "text": "8.916,10 €",
@@ -23196,12 +24581,15 @@ export const LESSONS = {
           {
             "text": "2.400,00 €",
             "right": false,
-            "why": "1.000 × 1,2¹² = 8.916,10 €."
+            "why": "Hai sommato i dodici 20% come se fossero un solo 240%: nel composto ogni mese moltiplica il totale che c’è."
           }
         ],
+        "code": "C12-L05-Q5",
+        "each": true,
         "explain": "Un rendimento del 20% al mese, ripetuto per 12 mesi, farebbe diventare 1.000 € più di 8.900 €: nessuna attività reale può mantenerlo.",
         "variants": [
           {
+            "code": "C12-L05-RC",
             "type": "scelta",
             "mentor": "Perché «garantito e alto» è un segnale d’allarme?",
             "table": null,
@@ -23209,7 +24597,7 @@ export const LESSONS = {
               {
                 "text": "Perché è sempre legale",
                 "right": false,
-                "why": "Rischio e rendimento vanno insieme."
+                "why": "Che sia legale non c’entra con l’allarme: guarda se una promessa del genere è realistica."
               },
               {
                 "text": "Nessun rendimento alto è garantito",
@@ -23218,15 +24606,16 @@ export const LESSONS = {
               {
                 "text": "Perché è consigliato dalla Consob",
                 "right": false,
-                "why": "Rischio e rendimento vanno insieme."
+                "why": "Una promessa non diventa affidabile perché citi un ente: conta cosa promette, non chi dici che la sostenga."
               },
               {
                 "text": "Perché è poco rischioso",
                 "right": false,
-                "why": "Rischio e rendimento vanno insieme."
+                "why": "Un rendimento alto di solito si porta dietro del rischio: se la promessa dice il contrario, c’è qualcosa che non torna."
               }
             ],
-            "explain": "Le truffe di investimento hanno segnali ricorrenti: rendimento garantito (nessun investimento serio lo garantisce), guadagni alti e rapidi, urgenza («devi decidere oggi»), segretezza, pagamenti in forme difficili da rintracciare, sistemi che premiano chi porta altri partecipanti."
+            "explain": "Le truffe di investimento hanno segnali ricorrenti: rendimento garantito (nessun investimento serio lo garantisce), guadagni alti e rapidi, urgenza («devi decidere oggi»), segretezza, pagamenti in forme difficili da rintracciare, sistemi che premiano chi porta altri partecipanti.",
+            "each": true
           }
         ]
       },
@@ -23241,23 +24630,25 @@ export const LESSONS = {
           {
             "text": "Provi con una cifra piccola: se dopo il primo mese paga davvero, poi aumenti",
             "right": false,
-            "why": "Rendimento garantito, guadagni altissimi e bonus per chi porta altri sono segnali tipici di truffa."
+            "why": "Anche con una cifra piccola entri in un meccanismo pieno di segnali di truffa: un primo pagamento non dimostra che sia vero."
           },
           {
             "text": "Coinvolgi due o tre amici, così con il premio recuperi subito quello che hai messo",
             "right": false,
-            "why": "Rendimento garantito, guadagni altissimi e bonus per chi porta altri sono segnali tipici di truffa."
+            "why": "Portare amici è proprio uno dei segnali di truffa, e coinvolgi altri in un rischio che non hai verificato."
           },
           {
             "text": "Chiedi al mittente di mandarti i documenti e, se sembrano in regola, ti fidi",
             "right": false,
-            "why": "Rendimento garantito, guadagni altissimi e bonus per chi porta altri sono segnali tipici di truffa."
+            "why": "I documenti li manda chi fa l’offerta: se sembrano in regola non basta, perché i segnali restano quelli."
           },
           {
             "text": "Non investi, non dai dati, verifichi l’offerta su fonti ufficiali e la segnali",
             "right": true
           }
         ],
+        "code": "C12-L05-Q6",
+        "each": true,
         "explain": "I segnali vanno verificati su fonti ufficiali (Consob, Banca d’Italia). Pensare che chi propone un guadagno alto sia «un esperto che vuole aiutarti»."
       },
       {
@@ -23271,12 +24662,12 @@ export const LESSONS = {
           {
             "text": "3.000 €",
             "right": false,
-            "why": "10.000 × 0,70 = 7.000 €."
+            "why": "Hai calcolato il 30%: la sovrapposizione è il 70%, non quello che resta fuori."
           },
           {
             "text": "10.000 €",
             "right": false,
-            "why": "10.000 × 0,70 = 7.000 €."
+            "why": "Così diresti che tutto sta nelle stesse società: ma la sovrapposizione è solo una parte."
           },
           {
             "text": "7.000 €",
@@ -23285,9 +24676,11 @@ export const LESSONS = {
           {
             "text": "700 €",
             "right": false,
-            "why": "10.000 × 0,70 = 7.000 €."
+            "why": "Hai preso il 7% invece del 70%: attenzione alla virgola."
           }
         ],
+        "code": "C12-L05-Q7",
+        "each": true,
         "explain": null
       }
     ],
@@ -23321,19 +24714,21 @@ export const LESSONS = {
           {
             "text": "Come si chiama e chi lo vende; il rendimento promesso in euro; quanti amici lo usano; il parere del venditore; quanto dura",
             "right": false,
-            "why": "Prima di mettere soldi in qualsiasi cosa, valuti cinque punti in euro: cos’è, quanto costa, quanto vale oggi, quanto potresti perdere e se puoi permettertelo."
+            "why": "Chi lo vende e quanti amici lo usano non servono a valutare: al venditore conviene dire di sì, e gli amici non sono un dato."
           },
           {
             "text": "Il rendimento promesso; quanto è urgente decidere; se l’offerta è riservata; il premio per chi entra; la garanzia sul guadagno",
             "right": false,
-            "why": "Prima di mettere soldi in qualsiasi cosa, valuti cinque punti in euro: cos’è, quanto costa, quanto vale oggi, quanto potresti perdere e se puoi permettertelo."
+            "why": "Questi sono i segnali d’allarme di una truffa, non il metodo: il metodo serve a valutare in euro, non a riconoscere un inganno."
           },
           {
             "text": "Il cambio del giorno; la commissione in euro; le tasse sul guadagno; l’inflazione dell’anno; il tasso d’interesse fissato dalla banca centrale",
             "right": false,
-            "why": "Prima di mettere soldi in qualsiasi cosa, valuti cinque punti in euro: cos’è, quanto costa, quanto vale oggi, quanto potresti perdere e se puoi permettertelo."
+            "why": "Sono voci utili, ma sparse: il metodo parte da cos’è, quanto costa e quanto puoi perderci, tutto in euro."
           }
         ],
+        "code": "C12-L06-Q1",
+        "each": true,
         "theory": "Prima di mettere soldi in qualsiasi cosa, valuti cinque punti in euro: cos’è, quanto costa, quanto vale oggi, quanto potresti perdere e se puoi permettertelo.",
         "explain": "Questo metodo vale per un’obbligazione, un’azione, un ETF, una valuta, una materia prima o una cripto-attività."
       },
@@ -23348,12 +24743,12 @@ export const LESSONS = {
           {
             "text": "75 €",
             "right": false,
-            "why": "500 × 0,015 = 7,50 €."
+            "why": "Hai letto 1,5% come 15%: la virgola è nel posto sbagliato."
           },
           {
             "text": "0,75 €",
             "right": false,
-            "why": "500 × 0,015 = 7,50 €."
+            "why": "Hai letto 1,5% come 0,15%: la percentuale è più grande di così."
           },
           {
             "text": "7,50 €",
@@ -23362,9 +24757,11 @@ export const LESSONS = {
           {
             "text": "15 €",
             "right": false,
-            "why": "500 × 0,015 = 7,50 €."
+            "why": "Hai preso il doppio: 15 € su 500 € è il 3%, non l’1,5%."
           }
         ],
+        "code": "C12-L06-Q2",
+        "each": true,
         "explain": "Terzo: quanto costa tra cambio, commissioni e costi annui. Quarto: il caso sfavorevole in euro: se il prezzo cala e il cambio peggiora, quanto resta."
       },
       {
@@ -23378,12 +24775,12 @@ export const LESSONS = {
           {
             "text": "350 €",
             "right": false,
-            "why": "500 × 0,70 × 0,90 = 315 €."
+            "why": "Hai tenuto conto solo del calo del prezzo: manca il dollaro che perde il 10% sull’euro."
           },
           {
             "text": "500 €",
             "right": false,
-            "why": "500 × 0,70 × 0,90 = 315 €."
+            "why": "Se prezzo e dollaro scendono, il valore non può restare uguale: i due cali vanno applicati."
           },
           {
             "text": "315 €",
@@ -23392,12 +24789,15 @@ export const LESSONS = {
           {
             "text": "285 €",
             "right": false,
-            "why": "500 × 0,70 × 0,90 = 315 €."
+            "why": "Il conto scende troppo: i due cali si applicano uno dopo l’altro, e il secondo lavora su una cifra già più bassa."
           }
         ],
+        "code": "C12-L06-Q3",
+        "each": true,
         "explain": "Secondo: in che valuta e quanto vale in euro.",
         "variants": [
           {
+            "code": "C12-L06-RA",
             "type": "scelta",
             "mentor": "Cambio al 2% su 400 €: costo?",
             "table": null,
@@ -23409,20 +24809,21 @@ export const LESSONS = {
               {
                 "text": "80 €",
                 "right": false,
-                "why": "400 × 0,02 = 8 €."
+                "why": "Hai letto 2% come 20%: la virgola è nel posto sbagliato."
               },
               {
                 "text": "0,80 €",
                 "right": false,
-                "why": "400 × 0,02 = 8 €."
+                "why": "Hai letto 2% come 0,2%: la percentuale è più grande di così."
               },
               {
                 "text": "20 €",
                 "right": false,
-                "why": "400 × 0,02 = 8 €."
+                "why": "Hai preso il 5%: 20 € su 400 € non è il 2%."
               }
             ],
-            "explain": "Terzo: quanto costa tra cambio, commissioni e costi annui. Quarto: il caso sfavorevole in euro: se il prezzo cala e il cambio peggiora, quanto resta."
+            "explain": "Terzo: quanto costa tra cambio, commissioni e costi annui. Quarto: il caso sfavorevole in euro: se il prezzo cala e il cambio peggiora, quanto resta.",
+            "each": true
           }
         ]
       },
@@ -23440,9 +24841,11 @@ export const LESSONS = {
           "Confronti la perdita con il limite che ti sei dato"
         ],
         "why": "Prima capisci cos’è e chi risponde. Poi calcoli il caso sfavorevole: 500 € diventano 315 €. La perdita è 500 − 315 = 185 €. Infine la confronti con quanto puoi permetterti di perdere.",
+        "code": "C12-L06-Q4",
         "explain": "Il caso favorevole non va dimenticato, ma conta quello sfavorevole: è l’unico che devi saper sopportare. Valutare solo il caso favorevole, o valutare in dollari senza convertire.",
         "variants": [
           {
+            "code": "C12-L06-RB",
             "type": "scelta",
             "mentor": "10% di 2.000 € di risparmi (regola dell’esercizio)?",
             "table": null,
@@ -23450,7 +24853,7 @@ export const LESSONS = {
               {
                 "text": "20 €",
                 "right": false,
-                "why": "2.000 × 0,10 = 200 €."
+                "why": "Hai preso l’1%: il 10% è dieci volte più grande."
               },
               {
                 "text": "200 €",
@@ -23459,15 +24862,16 @@ export const LESSONS = {
               {
                 "text": "2.000 €",
                 "right": false,
-                "why": "2.000 × 0,10 = 200 €."
+                "why": "Hai messo tutto il risparmio a rischio: il 10% ne è solo una parte."
               },
               {
                 "text": "1.800 €",
                 "right": false,
-                "why": "2.000 × 0,10 = 200 €."
+                "why": "Hai tolto il 10% dai risparmi: la regola chiede quanto vale il 10%, non quanto resta."
               }
             ],
-            "explain": "Quinto: quanto puoi permetterti di perdere: negli esempi una regola prudente del 10% dei risparmi, solo come ipotesi dell’esercizio, non una norma."
+            "explain": "Quinto: quanto puoi permetterti di perdere: negli esempi una regola prudente del 10% dei risparmi, solo come ipotesi dell’esercizio, non una norma.",
+            "each": true
           }
         ]
       },
@@ -23482,26 +24886,29 @@ export const LESSONS = {
           {
             "text": "30 €",
             "right": false,
-            "why": "3.000 × 0,10 = 300 €."
+            "why": "Hai spostato la virgola di troppo: così è l’1%, non il 10%."
           },
           {
             "text": "3.000 €",
             "right": false,
-            "why": "3.000 × 0,10 = 300 €."
+            "why": "Così è il 100%, cioè tutti i risparmi: il 10% ne è solo una parte."
           },
           {
             "text": "600 €",
             "right": false,
-            "why": "3.000 × 0,10 = 300 €."
+            "why": "Hai preso il 20%: 600 € su 3.000 € è il doppio del 10%."
           },
           {
             "text": "300 €",
             "right": true
           }
         ],
+        "code": "C12-L06-Q5",
+        "each": true,
         "explain": "Quinto: quanto puoi permetterti di perdere: negli esempi una regola prudente del 10% dei risparmi, solo come ipotesi dell’esercizio, non una norma.",
         "variants": [
           {
+            "code": "C12-L06-RC",
             "type": "scelta",
             "mentor": "Perché si fissa un limite alla perdita?",
             "table": null,
@@ -23513,20 +24920,21 @@ export const LESSONS = {
               {
                 "text": "Per perdere meno possibile con certezza",
                 "right": false,
-                "why": "Il limite protegge dal caso sfavorevole."
+                "why": "Un limite non ti garantisce di perdere poco: dice quanto puoi permetterti di perdere, non come andrà."
               },
               {
                 "text": "Perché lo vieta la legge",
                 "right": false,
-                "why": "Il limite protegge dal caso sfavorevole."
+                "why": "Il limite è una regola tua, non un obbligo: il motivo sta nel tuo portafoglio, non in un divieto."
               },
               {
                 "text": "Per guadagnare di più",
                 "right": false,
-                "why": "Il limite protegge dal caso sfavorevole."
+                "why": "Il limite non fa guadagnare di più: ha uno scopo diverso, che riguarda cosa succede se va male."
               }
             ],
-            "explain": "Il caso favorevole non va dimenticato, ma conta quello sfavorevole: è l’unico che devi saper sopportare. Valutare solo il caso favorevole, o valutare in dollari senza convertire."
+            "explain": "Il caso favorevole non va dimenticato, ma conta quello sfavorevole: è l’unico che devi saper sopportare. Valutare solo il caso favorevole, o valutare in dollari senza convertire.",
+            "each": true
           }
         ]
       },
@@ -23541,12 +24949,12 @@ export const LESSONS = {
           {
             "text": "Investi 500 €, il caso sfavorevole è solo ipotetico",
             "right": false,
-            "why": "Il limite serve a evitare di perdere più di quanto puoi permetterti; un prestito aggiunge rischio."
+            "why": "Dire che il caso sfavorevole è solo ipotetico lo cancella: il limite serve proprio per quando va male."
           },
           {
             "text": "Prendi in prestito la differenza",
             "right": false,
-            "why": "Il limite serve a evitare di perdere più di quanto puoi permetterti; un prestito aggiunge rischio."
+            "why": "Con un prestito metti in gioco soldi che non hai: il rischio resta e in più ti restano da restituire."
           },
           {
             "text": "Riduci l’importo a 300 € o meno, oppure rinunci",
@@ -23555,9 +24963,11 @@ export const LESSONS = {
           {
             "text": "Investi 500 € ma tieni da parte 300 € per le emergenze",
             "right": false,
-            "why": "Il limite serve a evitare di perdere più di quanto puoi permetterti; un prestito aggiunge rischio."
+            "why": "Tenere da parte 300 € per le emergenze non cambia il fatto che 500 € superano il limite che ti sei dato."
           }
         ],
+        "code": "C12-L06-Q6",
+        "each": true,
         "explain": "Quinto: quanto puoi permetterti di perdere: negli esempi una regola prudente del 10% dei risparmi, solo come ipotesi dell’esercizio, non una norma."
       },
       {
@@ -23571,7 +24981,7 @@ export const LESSONS = {
           {
             "text": "300 €",
             "right": false,
-            "why": "1.000 × 0,03 = 30 €."
+            "why": "La virgola è andata un posto più in là: il 3% di 1.000 € è una cifra piccola."
           },
           {
             "text": "30 €",
@@ -23580,14 +24990,16 @@ export const LESSONS = {
           {
             "text": "3 €",
             "right": false,
-            "why": "1.000 × 0,03 = 30 €."
+            "why": "Hai letto 3% come 0,3%: la cedola è più grande di così."
           },
           {
             "text": "1.030 €",
             "right": false,
-            "why": "1.000 × 0,03 = 30 €."
+            "why": "Hai sommato anche i 1.000 € di capitale: la domanda chiede solo quanto si incassa ogni anno."
           }
         ],
+        "code": "C12-L06-Q7",
+        "each": true,
         "explain": "Questo metodo vale per un’obbligazione, un’azione, un ETF, una valuta, una materia prima o una cripto-attività."
       }
     ],

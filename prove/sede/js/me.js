@@ -7,7 +7,6 @@ import { TROPHIES, emblem } from './trophies.js';
 import { PEOPLE } from './people.js';
 import { FIGURES } from './figures.js';
 import { stage, signSvg } from './avvio.js';
-import { IN_APP } from './app.js';
 import { reminders } from './avvisi.js';
 import { canIcon, iconNow, onIcon, setIcon } from './icona.js';
 
@@ -123,15 +122,16 @@ export function makeMe(api) {
     for (let n = 1; n <= api.state.floor; n++) {
       // the floors by name, «Livello 2» as its level: no «Piano 2» (review, 10/11/2026)
       if (HIRED[n]) rows.push([`Hai assunto ${HIRED[n]}`, `Il colloquio ${ofFloor(FLOORS[n - 1])}`, null]);
-      if (api.earnedOn(n) === 8) rows.push([FLOORS[n - 1].ready, `Livello ${n}`, ROOMS[n].share ? n : null, FLOORS[n - 1].color]);
+      if (api.earnedOn(n) === 8) rows.push([FLOORS[n - 1].ready, `Livello ${n}`, api.canShare?.(n) ? n : null, FLOORS[n - 1].color]);
     }
-    if (api.state.floor === FLOORS.length && api.earnedOn(FLOORS.length) === 8) rows.push(['Il grande lancio', 'Sul tetto, con tutto il team', 'lancio']);
+    // the launch has no card of its own until its scene is built: the card of the last floor says the same
+    if (api.state.floor === FLOORS.length && api.earnedOn(FLOORS.length) === 8) rows.push(['Il grande lancio', 'Sul tetto, con tutto il team', null]);
     const items = rows
       .reverse()
       .map(([title, sub, share, color]) => {
         const dot = color ? `<i style="background:${color}"></i>` : '<i></i>';
-        // in the app «Condividi» waits for the card (cubotto 9.14, after the MVP; the first is at floor 4)
-        const btn = share && !IN_APP ? `<button class="share" data-share="${share}">Condividi</button>` : '';
+        // «Condividi» opens the card of that floor, as it is now (07/12/2026, card.js; every finished floor, main.js SHARE_ALL)
+        const btn = share ? `<button class="share" data-share="${share}">Condividi</button>` : '';
         return `<li>${dot}<div><b>${title}</b><span>${sub}</span></div>${btn}</li>`;
       })
       .join('');
@@ -204,7 +204,7 @@ export function makeMe(api) {
     const t = e.target.closest('button');
     if (!t) return;
     api.sfx.tap();
-    if (t.dataset.share) return api.toast('Qui nell’app parte la card «Condividi»: il palazzo com’è adesso, una frase sul traguardo, il personaggio e FEEN. Niente nome né dati.');
+    if (t.dataset.share) return api.share?.(Number(t.dataset.share));
     if (t.dataset.set === 'icona') {
       // the phone keeps it, not the save (icona.js); iOS says the change in its own box
       const on = iconNow() === null;

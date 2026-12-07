@@ -23,6 +23,8 @@ import { loadProgress, saveProgress, askBroken } from './salva.js';
 import { reminders, syncReminders, canRemind } from './avvisi.js';
 import { makeTrophies, TROPHIES, emblem } from './trophies.js';
 import { PEOPLE } from './people.js';
+import { FIGURES } from './figures.js';
+import { drawCard, openShare, closeShare } from './card.js';
 
 const $ = (id) => document.getElementById(id);
 const DEG = Math.PI / 180;
@@ -940,6 +942,7 @@ function back() {
   // until then it went back to «Ti aspetta quando vuoi», the page that is gone)
   const look = avvio?.looking();
   if (!$('avvio').hidden && !look) return !!avvio?.back();
+  if (closeShare()) return true; // the preview of the card «Condividi»
   if (state.busy) return true; // a flight, a landing: it ends by itself
   if (!$('card-wrap').hidden) closeCard(); // a fresh card has no X: back does what «Continua» does
   else if (!$('demo-wrap').hidden) closeSheet($('demo-wrap'));
@@ -989,17 +992,23 @@ function canReview(n, i) {
   const s = built.get(n)?.office?.stages[i];
   return !!s && !!(lessonFor(n, s) || simFor(n, s) || caseFor(n, s) || fieldFor(n, s));
 }
-/** The short lesson of the review: the wrong ones first, then others picked at random, in the lesson's order. */
+/** The short lesson of the review: the wrong ones first, then the exercises to touch (columns, pairs, steps), then
+ *  others picked at random, in the lesson's order. It opens with the screen of the idea, as the lesson does (07/12/2026,
+ *  from a review: «Se fatta al lancio è diversa da quella che puoi rifare dopo… scompare anche la parte di
+ *  spiegazione… scompare anche il "metti in ordine di tipo"»; the user: «fai tutto quello che dice [la review]»): before,
+ *  the review had no idea screen, and five out of seven picked at random could leave the columns out. */
+const TOUCH = new Set(['gruppi', 'abbina', 'ordina', 'slider']);
 function reviewLesson(n, i, lesson) {
   const wrong = new Set(missed.get(n)?.[i] ?? []);
   const all = lesson.exercises;
   const first = all.filter((e) => wrong.has(e.n));
-  const others = all.filter((e) => !wrong.has(e.n));
+  const touch = all.filter((e) => !wrong.has(e.n) && TOUCH.has(e.type));
+  const others = all.filter((e) => !wrong.has(e.n) && !TOUCH.has(e.type));
   for (let k = others.length - 1; k > 0; k--) {
     const j = Math.floor(Math.random() * (k + 1));
     [others[k], others[j]] = [others[j], others[k]];
   }
-  const more = new Set(others.slice(0, Math.max(0, REVIEW_SIZE - first.length)));
+  const more = new Set([...touch, ...others].slice(0, Math.max(0, REVIEW_SIZE - first.length)));
   const pick = [...first, ...all.filter((e) => more.has(e))].slice(0, REVIEW_SIZE);
   return { ...lesson, review: true, exercises: pick.map((e) => ({ ...e, ...otherNumbers(lesson, e), idea: null, help: null, variants: undefined })) };
 }
@@ -1007,13 +1016,16 @@ function reviewLesson(n, i, lesson) {
  *  in «Nei ripassi», made and checked by scripts/lezioni.mjs, and not the one of the review before. */
 const lastNumbers = new Map();
 function otherNumbers(lesson, e) {
-  const n = e.variants?.length;
+  // an exercise to touch stays one: a version written as a «scelta multipla» is not taken for it (07/12/2026: in 36
+  // exercises, from floor 5 on, the review turned pairs, steps and columns into four answers)
+  const versions = (e.variants ?? []).filter((v) => !v.type || v.type === e.type);
+  const n = versions.length;
   if (!n) return null;
   const key = `${lesson.id}/${e.n}`;
   let k = Math.floor(Math.random() * n);
   if (n > 1 && k === lastNumbers.get(key)) k = (k + 1) % n;
   lastNumbers.set(key, k);
-  return e.variants[k];
+  return versions[k];
 }
 const REVIEW_LINE = ['Ripasso fatto: tutte giuste al primo colpo.', 'Ripasso fatto: tutte giuste, con il secondo giro.', 'Ripasso fatto: qualcosa da rivedere con calma.'];
 async function review(n, i) {
@@ -1049,6 +1061,77 @@ async function review(n, i) {
   trophy('ripasso');
   if (r.fixed) setTimeout(() => trophy('riprovi'), 900);
 }
+// The «Ripasso del giorno» (07/12/2026, from a review: «Ripasso del giorno: 3 domande dalle risposte sbagliate»; the
+// user: «fai tutto quello che dice [la review]»): three of the exercises wrong at the first go, from every lesson done, played
+// as a review (other numbers, no «Idea nuova»). The date mixes them, so leaving with the X and coming back finds the
+// same three. One right at the first go leaves the list, and the button on the band of the floor goes when the list is
+// empty (path.js). Nothing counts the days and nothing reminds you of it: you review only when you want (CLAUDE.md §1,
+// §7). To take it away: count() returning 0 hides the button.
+const DAILY_SIZE = 3;
+const DAILY_LINE = ['Ripasso del giorno: tutte giuste al primo colpo.', 'Ripasso del giorno: tutte giuste, con il secondo giro.', 'Ripasso del giorno: qualcosa da rivedere con calma.'];
+function dailyPool() {
+  const pool = [];
+  for (const [n, stages] of missed) {
+    for (const [i, list] of Object.entries(stages)) {
+      const s = ROOMS[n]?.stages[i];
+      const lesson = s && lessonFor(n, s);
+      if (!lesson) continue;
+      for (const k of list) {
+        const e = lesson.exercises.find((x) => x.n === k);
+        if (e) pool.push({ n, i: Number(i), lesson, e });
+      }
+    }
+  }
+  return pool.sort((a, b) => a.n - b.n || a.i - b.i || a.e.n - b.e.n);
+}
+/** A number from 0 to 1 that depends only on the day and on how many have been taken: the same three all day. */
+function dayRandom() {
+  const d = new Date();
+  let h = 2166136261;
+  for (const c of `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return () => {
+    h = Math.imul(h ^ (h >>> 15), 2246822507);
+    h = Math.imul(h ^ (h >>> 13), 3266489909);
+    h ^= h >>> 16;
+    return (h >>> 0) / 4294967296;
+  };
+}
+function dailyPick() {
+  const pool = dailyPool();
+  const rnd = dayRandom();
+  for (let k = pool.length - 1; k > 0; k--) {
+    const j = Math.floor(rnd() * (k + 1));
+    [pool[k], pool[j]] = [pool[j], pool[k]];
+  }
+  return pool.slice(0, DAILY_SIZE);
+}
+async function daily() {
+  if (state.busy) return;
+  const picks = dailyPick();
+  if (!picks.length) return;
+  state.busy = true;
+  closeCard();
+  // numbered 1, 2, 3 here: two lessons can each have an exercise 4
+  const exercises = picks.map((p, k) => ({ ...p.e, ...otherNumbers(p.lesson, p.e), n: k + 1, idea: null, help: null, variants: undefined }));
+  const r = await lezione.play({ id: 'daily', review: true, exercises });
+  state.busy = false;
+  if (!r.done) return; // left with the X: the three wait as they were
+  const still = new Set(r.wrong);
+  picks.forEach((p, k) => {
+    if (still.has(k + 1)) return;
+    const st = missed.get(p.n);
+    if (!st?.[p.i]) return;
+    st[p.i] = st[p.i].filter((x) => x !== p.e.n);
+    if (!st[p.i].length) delete st[p.i];
+    if (!Object.keys(st).length) missed.delete(p.n);
+  });
+  persist();
+  toast(DAILY_LINE[r.outcome]);
+  trophy('ripasso');
+  if (r.fixed) setTimeout(() => trophy('riprovi'), 900);
+  path?.render();
+}
+
 // The veil closes the card only when the touch began on the veil. In Chrome, so on Android, the click that follows a
 // touch goes to whatever is under the finger when it lifts: a touch on an object opened its card on the way up, then
 // its click fell on the veil just come up and closed the card again, so with a finger the card of an object never
@@ -1254,6 +1337,42 @@ function roomPhoto(n) {
   } catch {
     return null;
   }
+}
+
+/** A still photo of the building from outside, as the Ufficio shows it, for the card «Condividi» (07/12/2026): the
+ *  camera goes there for one frame and comes back where it was, zoom and all. */
+function buildingPhoto() {
+  const keep = (r) => ({ ...r, target: r.target.clone(), pan: r.pan.clone() });
+  const put = (to, from) => {
+    Object.assign(to, { ...from, target: to.target.copy(from.target), pan: to.pan.copy(from.pan) });
+  };
+  const was = { cur: keep(rig.cur), goal: keep(rig.goal), preset: rig.preset, tab: state.tab, view: state.view };
+  state.tab = 'ufficio';
+  go('overview', undefined, { instant: true });
+  window.__feen.step(40);
+  let url = null;
+  try {
+    url = renderer.domElement.toDataURL('image/jpeg', 0.9);
+  } catch {}
+  state.tab = was.tab;
+  if (was.view !== 'overview' && was.preset) go(...was.preset, { instant: true });
+  put(rig.cur, was.cur);
+  put(rig.goal, was.goal);
+  rig.preset = was.preset;
+  return url;
+}
+/** The card «Condividi» of floor n (card.js): drawn, then shown as a preview with its button. Since 07/12/2026 every
+ *  finished floor has one (from a review: «una scheda di fine piano da stampare o condividere»; the user: «fai tutto quello che dice [la review]»); before, only floors 4, 7, 9 and the launch were to have it (CLAUDE.md §3). Back to those
+ *  four: SHARE_ALL = false. */
+const SHARE_ALL = true;
+const canShareFloor = (n) => earnedOn(n) === 8 && (SHARE_ALL || !!ROOMS[n]?.share);
+async function shareFloor(n) {
+  if (!canShareFloor(n) || openShare.close) return;
+  const info = FLOORS[n - 1];
+  const who = avvio?.who();
+  const lessons = ROOMS[n].stages.filter((s) => /^Lezione /.test(s.tag)).map((s) => s.title);
+  const canvas = await drawCard({ n, info, photo: buildingPhoto(), figure: who ? FIGURES[who.me] : null, lessons });
+  await openShare(canvas, { name: `feen-livello-${n}.png`, title: `Livello ${n} completato`, toast, sfx });
 }
 
 /** `fromPath`: started from the Percorso, so every stage ends on its card with «Continua», back to the Percorso.
@@ -1492,14 +1611,10 @@ async function floorComplete() {
   const from = new THREE.Color(C.cream);
   const to = new THREE.Color(info.room);
   await tween(1.4, (k) => wall.color.copy(from).lerp(to, k));
-  // the end of a colleague's stretch: in the app here comes «Condividi» (cubotto 9.14, after the MVP)
-  if (ROOMS[n].share && !IN_APP) {
-    toast('Qui nell’app compare «Condividi»: la card con il palazzo com’è adesso.');
-    await wait(2.6);
-  }
   await wait(0.6);
-  // the partner speaks, over the finished floor, before what comes next (CLAUDE.md §4 and §7 «Fine piano»)
-  await partnerSays(floorDoneLine(n));
+  // the partner speaks, over the finished floor, before what comes next (CLAUDE.md §4 and §7 «Fine piano»); beside
+  // «Continua», «Condividi» opens the card of the floor (07/12/2026, card.js)
+  await partnerSays(floorDoneLine(n), canShareFloor(n) ? n : null);
   // after the last floor no floor rises: the crane goes and the roof of the launch is built (27/10/2026). In the app
   // «Continua» goes up there, to the scene of the launch, and then to the card «Condividi».
   if (n === FLOORS.length) {
@@ -1583,16 +1698,19 @@ panel.hidden = true;
 document.body.append(panel);
 /** The partner's panel over the scene; resolves with «Continua». Without a partner yet (a phone that never finished
  *  the first start) it lets the end go on. */
-function partnerSays(line) {
+function partnerSays(line, share = null) {
   const who = avvio?.who();
   if (!who) return Promise.resolve();
+  const acts = share
+    ? `<div class="av-talk-acts"><button class="pill pill-light" data-act="share">Condividi</button><button class="pill pill-dark" data-act="go">Continua</button></div>`
+    : '<button class="pill pill-dark wide" data-act="go">Continua</button>';
   panel.innerHTML = `<div class="av-talk" role="dialog" aria-modal="true" aria-labelledby="fine-who">
       <span class="av-face"><img src="${PEOPLE[who.partner]}" alt="" /></span>
       <div class="av-talk-body">
         <b id="fine-who">${who.partner}</b>
         <p class="av-talk-line" tabindex="-1">${line}</p>
       </div>
-      <button class="pill pill-dark wide">Continua</button>
+      ${acts}
     </div>`;
   $('banner').hidden = true; // the banner of the floor hands over to the partner
   for (const sel of BEHIND) document.querySelector(sel).inert = true;
@@ -1602,7 +1720,9 @@ function partnerSays(line) {
   // the floor just finished in sight above the words, not behind them; «Continua» gives the usual framing back
   frameAbove(state.floor, panel.querySelector('.av-talk').getBoundingClientRect().top);
   return new Promise((resolve) => {
-    panel.querySelector('button').onclick = () => {
+    const shareBtn = panel.querySelector('[data-act="share"]');
+    if (shareBtn) shareBtn.onclick = () => (sfx.tap(), shareFloor(share));
+    panel.querySelector('[data-act="go"]').onclick = () => {
       sfx.tap();
       panel.hidden = true;
       panel.innerHTML = '';
@@ -2064,8 +2184,8 @@ async function start() {
   setTimeout(() => ($('loading').hidden = true), 450);
   trophies = makeTrophies({ sfx, onChange: () => state.tab === 'tu' && me?.render() });
   if (saved) trophies.restore(saved.trophies);
-  path = makePath({ renderer, state, earnedOn, built, LIGHT, toast, play, trophy, roofSays, openStage: (n, i) => openCard(n, i, false), review, canReview, who: () => avvio?.who(), soon: comingSoon, paused: pausedOn });
-  me = makeMe({ state, earnedOn, toast, sfx, sound, toggleSound, trophies, settings, applySettings, persist, who: () => avvio.who(), wipe: wipeAll });
+  path = makePath({ renderer, state, earnedOn, built, LIGHT, toast, play, trophy, roofSays, openStage: (n, i) => openCard(n, i, false), review, canReview, who: () => avvio?.who(), soon: comingSoon, paused: pausedOn, daily: { count: () => dailyPool().length, play: daily } });
+  me = makeMe({ state, earnedOn, toast, sfx, sound, toggleSound, trophies, settings, applySettings, persist, who: () => avvio.who(), wipe: wipeAll, share: shareFloor, canShare: canShareFloor });
   // the reminders are checked and scheduled again at every opening, and when FEEN comes back to the front
   window.feenAvvisiSync = () => syncAvvisi({ force: true });
   syncAvvisi({ force: true });

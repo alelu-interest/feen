@@ -4,7 +4,8 @@
  * The built file knows it is the app (no Demo, js/app.js); this screen gives it the phone's vibration and the size
  * of the text chosen in the phone (09/11/2026), turns its reminders into the phone's notifications (reminders.ts), and
  * keeps a copy of its save in a file of the app, handed back when the page's own storage comes back empty
- * (save-copy.ts, 10/11/2026), and changes the app's icon when the page asks (app-icon.ts, 22/11/2026).
+ * (save-copy.ts, 10/11/2026), changes the app's icon when the page asks (app-icon.ts, 22/11/2026), and hands the card
+ * «Condividi» to the phone's share sheet (share.ts, 07/12/2026).
  */
 
 import { Asset } from 'expo-asset';
@@ -19,6 +20,7 @@ import { iconAnswer, iconScript, readIcon } from './app-icon-data';
 import { planReminders, readPlan } from './reminders';
 import { loadCopy, saveCopy } from './save-copy';
 import { copyScript, readCopy, type SaveCopy } from './save-copy-data';
+import { readShare, shareCard } from './share';
 
 const page = require('../../../assets/sede/sede.html');
 
@@ -60,6 +62,9 @@ function onMessage(e: WebViewMessageEvent, page: WebView<object> | null) {
     // the page chose a character, or the switch of the Tu was touched: the icon changes, and the page hears which it is
     const icon = readIcon(msg);
     if (icon !== undefined) changeIcon(icon).then((now) => page?.injectJavaScript(iconAnswer(now)));
+    // the card «Condividi» (js/card.js): to a file, then the phone's share sheet (share.ts, 07/12/2026)
+    const card = readShare(msg.condividi);
+    if (card) shareCard(card);
     const plan = readPlan(msg.avvisi);
     if (plan) {
       // the phone's answer to a permission request goes back to the page (js/avvisi.js)

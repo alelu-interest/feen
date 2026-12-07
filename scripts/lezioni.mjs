@@ -755,6 +755,10 @@ if (source) {
   if (source.notes.pairs.length) console.log(`Da abbinare («collega»), ${source.notes.pairs.length} domande: ${source.notes.pairs.join(', ')}`);
   if (source.notes.orders.length) console.log(`Da ordinare («metti in ordine»), ${source.notes.orders.length} domande: ${source.notes.orders.join(', ')}`);
   if (source.notes.tables.length) console.log(`Con le cifre in tabella, ${source.notes.tables.length} domande (varianti comprese): ${source.notes.tables.join(', ')}`);
+  if (source.notes.rewritten.length) console.log(`Riscritte da Claude (1. LAVORO/lezioni/sorgente/ritocchi.json, «domande»), ${source.notes.rewritten.length}: ${source.notes.rewritten.join(', ')}`);
+  if (source.notes.reworded.length) console.log(`Parole cambiate in tutti i testi (ritocchi.json, «parole»), ${source.notes.reworded.length} volte`);
+  if (source.notes.whyEach.length) console.log(`Con una spiegazione per ogni risposta sbagliata (ritocchi.json, «perche»), ${source.notes.whyEach.length} fra domande e varianti`);
+  if (source.notes.whyMissing.length) notes.push(`${source.notes.whyMissing.length} risposte sbagliate senza la loro spiegazione in ritocchi.json (la risposta è cambiata?): ${source.notes.whyMissing.slice(0, 12).join('; ')}`);
   if (source.notes.formulas.length) console.log(`Con una formula nella schermata prima delle domande, ${source.notes.formulas.length} lezioni: ${source.notes.formulas.join(', ')}`);
   for (const t of source.notes.touches) notes.push(`un ritocco a una pagina dei Casi non trova più il suo testo, e la pagina è rimasta com'è (${t}): scripts/sorgente.mjs, TOUCHES`);
   if (source.notes.unchecked.length) notes.push(`${source.notes.unchecked.length} lezioni della casa sorgente hanno dati ancora da verificare`);

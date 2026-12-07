@@ -291,6 +291,8 @@ const LESSON_ICONS = {
   11: ['sacco', 'cesto', 'cartellino', 'foglia', 'cerchi'],
   12: ['cambio', 'goccia', 'altalena', 'esagono', 'crollo'],
 };
+// two arrows round a circle, the sign of going over something again; drawn for FEEN in the 24-unit box of the icons
+const DAILY_ICON = `<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19.5 9A8 8 0 0 0 5.2 7.4"/><path d="M4.5 3.8v4h4"/><path d="M4.5 15a8 8 0 0 0 14.3 1.6"/><path d="M19.5 20.2v-4h-4"/></svg>`;
 const iconOf = (n, lesson) => LESSON_ICONS[n]?.[lesson - 2] ?? 'foglio';
 
 // ---------- the measures of the way (on a 390 px phone; the zigzag follows the width) ----------
@@ -473,8 +475,9 @@ export function makePath(api) {
   // the way is built again when a stage is done, and when you or the partner change («Ricomincia da capo», a new
   // choice): your toro stands on it
   // the stage to do now half done or not changes «Inizia» into «Riprendi» (07/12/2026)
+  // and the «Ripasso del giorno» comes and goes with the answers still to see again (07/12/2026)
   const signature = () =>
-    `${state.floor}:${earnedOn(state.floor)}:${api.who?.()?.me ?? ''}:${api.who?.()?.partner ?? ''}:${launched()}:${!!api.paused?.(state.floor, earnedOn(state.floor))}`;
+    `${state.floor}:${earnedOn(state.floor)}:${api.who?.()?.me ?? ''}:${api.who?.()?.partner ?? ''}:${launched()}:${!!api.paused?.(state.floor, earnedOn(state.floor))}:${(api.daily?.count() ?? 0) > 0}`;
   let builtFor = '';
   let last = null; // floor and stage of the last build: the stage just opened arrives with a little jump
 
@@ -554,6 +557,24 @@ export function makePath(api) {
         .map((_, k) => `<i class="${k < e ? 'on' : ''}"></i>`)
         .join('')}</span>`,
     );
+    // The «Ripasso del giorno» (07/12/2026, from a review: «Ripasso del giorno: 3 domande dalle risposte sbagliate»;
+    // the user: «fai tutto quello che dice [la review]»): on the band of the floor you are on, where Duolingo keeps the
+    // guide of a unit, and only while some answers wrong at the first go are still to see again. Three of them, the
+    // same three all day; no counter, no reminder, nothing lost if you never touch it (CLAUDE.md §1). main.js, daily.
+    if (n === state.floor && (api.daily?.count() ?? 0) > 0) {
+      const b = el('button', 'pf-daily', `${DAILY_ICON}<span>Ripasso</span>`);
+      b.type = 'button';
+      b.setAttribute('aria-label', 'Ripasso del giorno: tre domande che non tornavano');
+      b.onclick = (ev) => {
+        ev.stopPropagation();
+        if (state.busy) return;
+        closePop();
+        sfx.tap();
+        api.daily.play();
+      };
+      head.classList.add('has-daily');
+      head.append(b);
+    }
     sec.append(head);
     const track = el('div', 'pf-track');
     sec.append(track);

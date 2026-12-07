@@ -106,6 +106,73 @@ function shownWhy(why, question, notes) {
   if (LETTERED.test(w) || /^[a-d]\)/i.test(w)) return '';
   return w;
 }
+// ---------- Claude's proposals on the questions (07/12/2026) ----------
+// 1. LAVORO/lezioni/sorgente/ritocchi.json, written by Claude after a review (the user: «fai tutto quello che dice [la review]»; the review: «ogni tanto si ripete solo la risposta giusta… senza dire perché la scelta fatta è sbagliata»,
+// «"Ricarica del telefono con importo costante" regala la risposta», «Nella domanda su Sara la risposta corretta
+// contiene la motivazione», «Scarpe… e subito dopo Felpa…», the words «una tantum», «netti all'ora», «4 settimane»):
+//  - «domande»: a question of the Excel rewritten, by its code («C01-L02-Q4»), with only the fields that change;
+//  - «perche»: for a «scelta multipla», why each wrong answer is wrong, keyed by the answer as the Excel writes it.
+//    It is said without giving the right answer away, so it is also the hint of the second try (lezione.js).
+// The Excel of the team is not touched: each is a proposal for the team, listed by «npm run lezioni».
+// RITOCCHI = false puts the Excel back as it is.
+const RITOCCHI = true;
+let fixes = { domande: {}, perche: {} };
+/** The question with Claude's rewrite of it, if there is one. */
+function fixed(code, q, notes) {
+  const d = RITOCCHI && fixes.domande?.[code];
+  if (!d) return q;
+  notes.rewritten.push(code);
+  const { perche, ...rest } = d;
+  return { ...q, ...rest };
+}
+/** «parole»: words changed in every text of the lessons (a question, its answers, the lesson's own text), each as it
+ *  is written in the Excel, with the straight or the curly apostrophe. */
+function reworded(value, notes) {
+  if (typeof value === 'string') {
+    let t = value;
+    for (const [from, to] of fixes.parole ?? []) {
+      for (const f of new Set([from, from.replace(/'/g, '’'), from.replace(/’/g, "'")])) {
+        if (!t.includes(f)) continue;
+        t = t.split(f).join(to);
+        notes.reworded.push(from);
+      }
+    }
+    return t;
+  }
+  if (Array.isArray(value)) return value.map((v) => reworded(v, notes));
+  if (value && typeof value === 'object') return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, reworded(v, notes)]));
+  return value;
+}
+/** «tocca»: a word underlined wherever a question says it, with its definition (07/12/2026, from a review: «Visto il
+ *  target determinate formulazioni le potremmo cambiare: … Saldo»). «saldo» is the idea of the first lesson and stays:
+ *  touching it says what it is, in every question that uses it. */
+function touchable(e) {
+  const out = [];
+  for (const [w, def] of Object.entries((RITOCCHI && fixes.tocca) || {})) {
+    if (new RegExp(`(^|[^\\p{L}])${w}(?![\\p{L}])`, 'iu').test(e.mentor ?? '')) out.push([w, def]);
+  }
+  if (out.length) e.words = [...(e.words ?? []), ...out];
+}
+const key = (t) => tidy(shown(t)).toLowerCase();
+/** Each wrong answer of a «scelta multipla» with its own why, where ritocchi.json has one. */
+function whyEach(e, code, notes) {
+  const p = RITOCCHI && (fixes.domande?.[code]?.perche ?? fixes.perche?.[code]);
+  if (!p || e.type !== 'scelta') return;
+  const by = new Map(Object.entries(p).map(([k, v]) => [key(k), v]));
+  let all = true;
+  for (const o of e.options) {
+    if (o.right) continue;
+    const w = by.get(key(o.text));
+    if (w) o.why = tidy(w);
+    else {
+      all = false;
+      notes.whyMissing.push(`${code}: «${o.text}»`);
+    }
+  }
+  if (all) e.each = true;
+  notes.whyEach.push(code);
+}
+
 // a variant comes alone in a review: one that points at another question cannot be answered there
 const NEEDS_ANOTHER = /^(Nello stesso|Nella stessa|Stess[ao] |Lo stesso |La stessa )/i;
 const NEEDS_ANOTHER_ID = new Set(['C12-L04-RB']); // «Il prezzo sale a 6 €: nuovo valore e variazione?»: how many, from what price?
@@ -572,6 +639,9 @@ function exercise(q0, n, ctx, notes, where) {
     if (!said) notes.plain.push(where);
     if (/^Decidere/.test(q.kind) && NOTE.test(tidy(q.why))) notes.opinion.push(where);
   }
+  e.code = where;
+  whyEach(e, where, notes);
+  touchable(e);
   return e;
 }
 
@@ -583,7 +653,8 @@ function lessonFrom(src, notes) {
   const used = new Set();
   const ctx = { concept: sentences(concept)[0] ?? concept };
   if (src.questions.length !== 7) throw new Error(`${src.id}: le domande devono essere 7, ne ho trovate ${src.questions.length}`);
-  const exercises = src.questions.map((q, k) => {
+  const exercises = src.questions.map((q0, k) => {
+    const q = fixed(`${src.id}-Q${k + 1}`, q0, notes);
     const e = exercise(q, k + 1, ctx, notes, `${src.id}-Q${k + 1}`);
     if (k === 0) {
       // «la regola»: the idea of the lesson is new here, and its card is the key concept
@@ -598,7 +669,8 @@ function lessonFrom(src, notes) {
     return e;
   });
   // the variants: «Nuovo (variante di L1 es.3)» is the other version of exercise 3 in a review
-  src.variants.forEach((v, k) => {
+  src.variants.forEach((v0, k) => {
+    const v = fixed(`${src.id}-${v0.unit}`, v0, notes);
     const n = Number(v.note.match(/es\.\s*(\d)/)?.[1]) || k + 3;
     const base = exercises[n - 1];
     if (!base) return;
@@ -609,7 +681,7 @@ function lessonFrom(src, notes) {
     const explain = base.explain && share(about, base.explain) >= 0.25 ? base.explain : explainFor(about, list, new Set(), [x.line]);
     if (!explain) notes.silent.push(`${src.id}-${v.unit}`);
     delete x.line;
-    (base.variants ??= []).push({ type: x.type, mentor: x.mentor, table: x.table ?? null, options: x.options, groups: x.groups, items: x.items, pairs: x.pairs, order: x.order, why: x.why, explain });
+    (base.variants ??= []).push({ code: x.code, words: x.words, type: x.type, mentor: x.mentor, table: x.table ?? null, options: x.options, groups: x.groups, items: x.items, pairs: x.pairs, order: x.order, why: x.why, explain, each: x.each });
   });
   for (const e of exercises) delete e.line;
   if (!src.data_checked) notes.unchecked.push(src.id);
@@ -629,8 +701,18 @@ const TOUCHES = {
     ['nome: "Materiali per l’ufficio"', 'nome: "Carta, penne e toner"', 1],
   ],
 };
+// The player of FEEN founds the company with the partner (CLAUDE.md §3): the pages called them «il direttore del
+// reparto Soci», «il manager della Tesoreria», words of an office that is not theirs (07/12/2026, from a review: «Casi
+// scritti in maniera completamente diversa per: Registro»). One rule for all the pages, and for the ones to come: the
+// floor is in your hands, in words that say nothing of who reads (CLAUDE.md §8).
+const OWN = [
+  [/Sei il direttore del reparto ([\p{L}]+)\./gu, 'Il reparto $1 oggi è nelle tue mani.'],
+  [/Sei il manager di un’azienda appena nata\./g, 'La tua azienda è appena nata.'],
+  [/Sei il manager della ([\p{L}]+):/gu, 'La $1 oggi è nelle tue mani:'],
+];
 function touched(name, html, notes) {
-  let out = html;
+  let out = SCRUB ? OWN.reduce((t, [re, to]) => t.replace(re, to), html) : html;
+  html = out;
   for (const [from, to, times] of TOUCHES[name] ?? []) {
     const found = out.split(from).length - 1;
     if (found !== times) {
@@ -659,7 +741,12 @@ export async function fromSource(dir) {
     if (err.code === 'ENOENT') return null;
     throw err;
   }
-  const notes = { opinion: [], plain: [], silent: [], scrubbed: [], letters: [], dependent: [], unchecked: [], columns: [], pairs: [], orders: [], touches: [], tables: [], formulas: [] };
+  const notes = { opinion: [], plain: [], silent: [], scrubbed: [], letters: [], dependent: [], unchecked: [], columns: [], pairs: [], orders: [], touches: [], tables: [], formulas: [], rewritten: [], whyEach: [], whyMissing: [], reworded: [] };
+  try {
+    fixes = JSON.parse(await readFile(join(dir, 'ritocchi.json'), 'utf8'));
+  } catch (err) {
+    if (err.code !== 'ENOENT') throw err;
+  }
   const lessons = {};
   const stages = {};
   // a new kind of exercise is explained in one line the first time it is met, in the whole course (CLAUDE.md §6)
@@ -669,6 +756,7 @@ export async function fromSource(dir) {
     ordina: 'Tocca le voci nell’ordine giusto.',
   };
   const met = new Set();
+  if (RITOCCHI) raw.lessons = reworded(raw.lessons, notes);
   for (const src of [...raw.lessons].sort((a, b) => a.floor - b.floor || a.n - b.n)) {
     const l = lessonFrom(src, notes);
     if (l.intro.formula || l.intro.lines.some((x) => x.formula)) notes.formulas.push(src.id);

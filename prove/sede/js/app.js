@@ -5,6 +5,9 @@
 // (http://localhost:4321/_app/sede.html) shows exactly what the phone shows. The prova of prove/sede/ keeps its Demo.
 //   ?app   the prova of prove/sede/ as the app shows it, without a build
 //   ?demo  the app's file with the Demo back (for the checks that need it)
+// On the site (https://feen-sede.vercel.app, any host that is not this Mac) the page is the app too, since 07/12/2026:
+// whoever gets the link sees what a player sees, not the lines of the prova («Qui nell'app parte la card…», «Nell'app:
+// la scena del lancio»), which a review took for placeholders. The Demo stays on localhost, and on the site with ?demo.
 //
 // The text follows the size chosen in the phone (CLAUDE.md §8, «fino a un massimo che non rompe le schermate»):
 // the app passes it in (sede-screen.tsx: window.FEEN_FONT_SCALE before the page loads, window.feenFontScale(x) when it
@@ -15,7 +18,9 @@
 const q = new URLSearchParams(location.search);
 const root = document.documentElement;
 
-export const IN_APP = !q.has('demo') && (root.hasAttribute('data-app') || q.has('app'));
+const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\]|.*\.localhost)$/.test(location.hostname);
+const SITE = /^https?:$/.test(location.protocol) && !LOCAL;
+export const IN_APP = !q.has('demo') && (root.hasAttribute('data-app') || q.has('app') || SITE);
 root.toggleAttribute('data-app', IN_APP);
 
 /** The largest text the screens hold without breaking: iOS «extra extra extra large», the last size before the

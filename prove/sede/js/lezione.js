@@ -61,6 +61,7 @@ export function makeLesson(api) {
   let checked = false;
   let wrong = []; // exercises wrong at the first go
   let still = []; // wrong again at «Ci riprovi»
+  let eased = []; // right at the second try, after the hint: not at the first go, but nothing to try again at the end
   let streak = 0;
   let theorySeen = new Set(); // the new ideas whose theory card has come already (once per idea)
   let doneCount = 0; // for the bar, which never goes back
@@ -268,7 +269,7 @@ export function makeLesson(api) {
     // by a machine)
     const line = (x) => (x.formula ? formula(x.formula) : `<p>${txt(x)}</p>`);
     frame(
-      `<div class="lz-mentor lz-opening">${who(IDEA)}
+      `<div class="lz-mentor lz-opening">${who(lesson.review ? '' : IDEA)}
         <h2 class="lz-q${t.say.length > LONG_TITLE ? ' lz-q-long' : ''}" tabindex="-1">${txt(t.say)}</h2>
         ${t.formula ? formula(t.formula) : ''}
         ${t.sub ? `<p class="lz-sub">${txt(t.sub)}</p>` : ''}</div>
@@ -283,7 +284,7 @@ export function makeLesson(api) {
   function show() {
     const e = lesson.exercises[queue[0]];
     checked = false;
-    ex = { pick: null };
+    ex = { pick: null, off: new Set() };
     let answers = '';
     if (['scelta', 'vf', 'completa', 'scenario'].includes(e.type)) {
       // Vero and Falso keep their place; every other list is shuffled (in «Ci riprovi» too)
@@ -340,6 +341,14 @@ export function makeLesson(api) {
       ${e.source ? `<p class="lz-source">Fonte: ${esc(e.source)}</p>` : ''}
       ${help}${hint}
       <div class="lz-answers">${answers}</div>`);
+    // «Non lo so ancora», where a new idea comes (07/12/2026, from a review: «Pulsante "Non lo so ancora" quando si
+    // introduce un nuovo concetto»): the answer and the idea, without a red «Non è così»; the exercise comes back at
+    // the end, as a mistake does
+    if (e.idea != null && !retry && !lesson.review) {
+      const foot = root.querySelector('.lz-foot');
+      foot.classList.add('two');
+      foot.insertAdjacentHTML('afterbegin', '<button class="pill pill-light" data-act="idk">Non lo so ancora</button>');
+    }
     if (e.type === 'ordina') drawOrder();
     if (e.type === 'gruppi') drawGroups();
     if (e.type === 'slider') {
@@ -528,13 +537,31 @@ export function makeLesson(api) {
     }
   }
 
-  function check() {
+  /** The answer as «Non lo so ancora» shows it: nothing picked, the right one said, and the idea as its line. */
+  function known(e) {
+    const v = { ok: false, unknown: true, why: e.theory ?? '' };
+    if (['scelta', 'vf', 'completa', 'scenario'].includes(e.type)) return { ...v, answer: e.options.find((x) => x.right).text };
+    if (e.type === 'abbina') return { ...v, answer: e.pairs.map((p) => `${p.left} → ${p.right}`).join(' · '), pairs: e.pairs.map((p) => [p.left, p.right]) };
+    if (e.type === 'ordina') return { ...v, answer: e.order.join(' → '), steps: e.order };
+    if (e.type === 'gruppi') return { ...v, answer: e.groups.map((g, k) => `${g}: ${e.items.filter((it) => it.group === k).map((it) => it.text).join(', ')}`).join(' · '), pairs: e.items.map((it) => [it.text, e.groups[it.group]]) };
+    const [lo, hi] = e.range;
+    return { ...v, answer: lo === hi ? fmt(lo, e.slider.unit) : `fra ${fmt(lo, e.slider.unit)} e ${fmt(hi, e.slider.unit)}` };
+  }
+
+  /** «Verifica», or «Non lo so ancora» (unknown). The first wrong answer of a «scelta multipla» whose wrong answers
+   *  each say why (sorgente.mjs, ritocchi.json): that why comes as a hint, the answer picked goes off, and you try
+   *  again (07/12/2026, from a review: «Un secondo tentativo guidato dopo il primo errore. Prima un indizio e poi
+   *  eventualmente la spiegazione»). Right at the second try is not «al primo colpo», and it goes into the review;
+   *  wrong again, the right answer is shown, and the exercise comes back at the end as before. Not in «Ci riprovi»,
+   *  which is already the second go. */
+  function check(unknown = false) {
     const i = queue[0];
     const e = lesson.exercises[i];
+    const v = unknown ? known(e) : verdict(e);
+    const first = !ex.hinted;
+    const hint = !unknown && !v.ok && first && !retry && e.each && e.type === 'scelta' && !!v.why && ex.options.length - ex.off.size > 2;
     checked = true;
-    const v = verdict(e);
-    if (!retry) {
-      if (!v.ok) wrong.push(i);
+    if (!retry && first) {
       doneCount++;
       const before = streak;
       streak = v.ok ? streak + 1 : 0;
@@ -543,15 +570,21 @@ export function makeLesson(api) {
         api.sfx.fanfare?.();
         said(`${streak} di fila.`);
       }
+    }
+    if (hint) return hinted(e, v);
+    if (!retry) {
+      if (!v.ok) wrong.push(i);
+      else if (!first) eased.push(i);
     } else if (!v.ok) still.push(i);
     paint(e, v.ok);
     if (v.ok && streak !== STREAK) api.sfx.reward();
-    if (!v.ok) (api.sfx.wrong ?? api.sfx.tap)();
-    api.buzz(v.ok ? 18 : [30, 60, 30]);
-    // the theory card: only after the first mistake on a new idea, once for each idea (CLAUDE.md §6)
+    if (!v.ok) (unknown ? api.sfx.tap : (api.sfx.wrong ?? api.sfx.tap))();
+    api.buzz(v.ok ? 18 : unknown ? 10 : [30, 60, 30]);
+    // the theory card: only after the first mistake on a new idea, once for each idea (CLAUDE.md §6); after «Non lo so
+    // ancora» the idea is the line itself
     const idea = e.idea || `#${e.n}`;
-    const theory = !v.ok && e.idea != null && !theorySeen.has(idea);
-    if (theory) theorySeen.add(idea);
+    const theory = !unknown && !v.ok && e.idea != null && !theorySeen.has(idea);
+    if (theory || unknown) theorySeen.add(idea);
     remember();
     // the answers stay on screen, but can no longer be changed
     root.querySelector('.lz-answers').inert = true;
@@ -570,10 +603,10 @@ export function makeLesson(api) {
     // about something else): with nothing to open there is no «Spiegami», and «Continua» takes the row.
     const card = theory ? e.theory ?? e.explain : null;
     const more = theory && !e.theory ? null : e.explain;
-    sheet.className = `lz-sheet ${v.ok ? 'ok' : 'no'}`;
+    sheet.className = `lz-sheet ${v.ok ? 'ok' : unknown ? 'idk' : 'no'}`;
     sheet.innerHTML = `<div class="lz-verdict">
-        <span class="lz-mark" aria-hidden="true">${v.ok ? '<svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-9.4"/></svg>' : '<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>'}</span>
-        <h3 tabindex="-1">${v.ok ? 'Giusto' : 'Non è così'}</h3>
+        <span class="lz-mark" aria-hidden="true">${v.ok ? '<svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-9.4"/></svg>' : unknown ? BULB : '<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>'}</span>
+        <h3 tabindex="-1">${v.ok ? (first ? 'Giusto' : 'Giusto, al secondo tentativo') : unknown ? 'Eccola' : 'Non è così'}</h3>
       </div>
       ${v.ok ? '' : rightAnswer(v, shownAbove)}
       ${why ? `<p class="lz-why${whySum ? ' lz-why-sum' : ''}">${whySum ? why.replace(/\.$/, '') : why}</p>` : ''}
@@ -593,6 +626,59 @@ export function makeLesson(api) {
     sheetRoom?.disconnect();
     sheetRoom = new ResizeObserver(makeRoom);
     sheetRoom.observe(sheet);
+  }
+
+  const BULB = '<svg viewBox="0 0 24 24"><path d="M12 3.5a6 6 0 0 1 3.5 10.9V17h-7v-2.6A6 6 0 0 1 12 3.5zM9.5 20.5h5"/></svg>';
+  /** The hint: why the answer picked does not hold, and «Riprova». Leaving now counts the exercise as a mistake. */
+  function hinted(e, v) {
+    ex.hinted = true;
+    ex.off.add(ex.pick);
+    remember(queue[0]);
+    (api.sfx.wrong ?? api.sfx.tap)();
+    api.buzz([30, 60, 30]);
+    const opts = [...root.querySelectorAll('.lz-opt')];
+    opts[ex.pick].classList.add('wrong');
+    opts[ex.pick].disabled = true;
+    opts[ex.pick].setAttribute('aria-pressed', 'false');
+    root.querySelector('[data-act="idk"]')?.remove();
+    root.querySelector('.lz-foot').classList.remove('two');
+    root.querySelector('.lz-answers').inert = true;
+    root.querySelector('.lz-foot').hidden = true;
+    const sheet = root.querySelector('#lz-sheet');
+    const seen = new Set((e.words ?? []).map(([w]) => w).filter((w) => [...root.querySelectorAll('.lz-body .lz-word')].some((b) => b.dataset.word === w)));
+    sheet.className = 'lz-sheet hint';
+    sheet.innerHTML = `<div class="lz-verdict">
+        <span class="lz-mark" aria-hidden="true">${BULB}</span>
+        <h3 tabindex="-1">Non ancora</h3>
+      </div>
+      <p class="lz-why">${words(v.why, e, seen)}</p>
+      <div class="lz-sheet-acts"><button class="pill pill-dark" data-act="again-one">Riprova</button></div>`;
+    sheet.hidden = false;
+    settle();
+    sheet.querySelector('h3').focus({ preventScroll: true });
+    sheetRoom?.disconnect();
+    sheetRoom = new ResizeObserver(makeRoom);
+    sheetRoom.observe(sheet);
+  }
+  /** «Riprova»: the answers again, the one picked off and marked, nothing picked. */
+  function tryAgain() {
+    checked = false;
+    ex.pick = null;
+    sheetRoom?.disconnect();
+    sheetRoom = null;
+    const sheet = root.querySelector('#lz-sheet');
+    sheet.hidden = true;
+    sheet.className = 'lz-sheet';
+    sheet.innerHTML = '';
+    const body = root.querySelector('.lz-body');
+    body.style.paddingBottom = '';
+    body.scrollTop = 0;
+    root.querySelector('.lz-answers').inert = false;
+    root.querySelector('.lz-foot').hidden = false;
+    root.querySelectorAll('.lz-opt').forEach((o) => o.setAttribute('aria-pressed', 'false'));
+    ready();
+    said('Riprova: quella di prima è spenta.');
+    root.querySelector('.lz-opt:not([disabled])')?.focus({ preventScroll: true });
   }
 
   /** The right answer under «Non è così». The steps of an order one on a line with their number, the pairs gone
@@ -635,7 +721,7 @@ export function makeLesson(api) {
       });
     }
     if (e.type === 'completa') {
-      root.querySelector('.lz-sentence').innerHTML = sentence(e, ex.options[ex.pick].text, ok ? 'right' : 'wrong');
+      root.querySelector('.lz-sentence').innerHTML = ex.pick == null ? sentence(e, e.options.find((x) => x.right).text, 'right') : sentence(e, ex.options[ex.pick].text, ok ? 'right' : 'wrong');
       root.querySelectorAll('.lz-opt').forEach((b, i) => ex.options[i].right && b.classList.add('right'));
     }
     if (e.type === 'abbina') {
@@ -664,8 +750,9 @@ export function makeLesson(api) {
    *  from the beginning was a nuisance, and «"Tutte giuste al primo colpo" è falsificabile» by leaving after a mistake).
    *  A review starts again from the beginning, as before. */
   const sign = (l) => l.exercises.map((e) => e.n).join(',');
-  function remember() {
-    keep?.save({ id: lesson.id, sign: sign(lesson), queue: queue.slice(1), retry, wrong: [...wrong], still: [...still], streak, theory: [...theorySeen], done: doneCount });
+  const fitsAll = (a, l) => Array.isArray(a) && a.every((i) => Number.isInteger(i) && i >= 0 && i < l.exercises.length);
+  function remember(also = null) {
+    keep?.save({ id: lesson.id, sign: sign(lesson), queue: queue.slice(1), retry, wrong: also == null ? [...wrong] : [...wrong, also], still: [...still], eased: [...eased], streak, theory: [...theorySeen], done: doneCount });
   }
   /** The point kept for this lesson, if it is still this lesson (the same exercises) and makes sense. */
   function kept(l) {
@@ -721,8 +808,8 @@ export function makeLesson(api) {
     if (done) keep?.save(null);
     keep = null;
     // how it went, for the line at the end: 0 all right at the first go, 1 all right with «Ci riprovi», 2 some to see again
-    const outcome = !wrong.length ? 0 : !still.length ? 1 : 2;
-    r?.({ done, outcome, wrong: wrong.map((i) => lesson.exercises[i].n), fixed: wrong.length - still.length });
+    const outcome = !wrong.length && !eased.length ? 0 : !still.length ? 1 : 2;
+    r?.({ done, outcome, wrong: [...wrong, ...eased].map((i) => lesson.exercises[i].n), fixed: wrong.length - still.length });
   }
 
   // ---------- touches ----------
@@ -752,6 +839,8 @@ export function makeLesson(api) {
     if (act === 'stay') return stay(root.querySelector('#lz-ask'));
     if (act === 'leave') return finish(false);
     if (act === 'check') return check();
+    if (act === 'idk') return check(true);
+    if (act === 'again-one') return tryAgain();
     if (act === 'next') return next();
     if (act === 'again' || act === 'start') return show();
     if (act === 'explain') {
@@ -933,6 +1022,7 @@ export function makeLesson(api) {
       retry = false;
       wrong = [];
       still = [];
+      eased = [];
       streak = 0;
       theorySeen = new Set();
       doneCount = 0;
@@ -948,13 +1038,14 @@ export function makeLesson(api) {
         retry = !!p.retry;
         wrong = [...p.wrong];
         still = [...p.still];
+        eased = fitsAll(p.eased, l) ? [...p.eased] : [];
         streak = Number(p.streak) || 0;
         theorySeen = new Set(p.theory ?? []);
         doneCount = p.done;
         if (queue.length) show();
         else if (!retry && wrong.length) intermezzo();
         else finish(true); // every answer was given, the X came on the last sheet: the lesson is done
-      } else if (l.intro && !l.review) intro();
+      } else if (l.intro) intro();
       else show();
       return end;
     },

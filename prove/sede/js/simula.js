@@ -90,11 +90,21 @@ function forget(floor, which) {
 /** The page of the team with FEEN's look, opened on Caso `which`, and a line to the app when it is completed.
  *  A page with the two Casi of a floor has `apriCaso` and its texts in `COMUNI`; a page with one Caso (floor 1) is
  *  that Caso already, with its texts in `TESTI` and `render` to write them again. */
+/** The sizes of a Caso, as the lessons have them (07/12/2026, from a review: «Casi scritti in maniera completamente
+ *  diversa per… Font size»): the pages write their text at 12–16 px, the lessons at 15 px and up, and only the
+ *  lessons followed the size of the text chosen in the phone. Every size of the page grows by a tenth, half a pixel at
+ *  a time and never under 13 px, and then by the phone's own text size (--fs, app.js), as the lessons do. */
+const grown = (px) => Math.max(13, Math.round(px * 1.1 * 2) / 2);
+function sized(html) {
+  return html.replace(/font-size\s*:\s*([\d.]+)px/g, (_, n) => `font-size:calc(${grown(Number(n))}px * var(--fs, 1))`);
+}
+
 function page(html, floor, which, partner) {
   // the partner's face behind the «M» of the pages, and the partner's name where they write «Il mentore»
   const face = partner && PEOPLE[partner] ? `.mentor .av{background-image:url(${PEOPLE[partner]})}` : '.mentor .av{background:var(--blue);color:#fff;font-size:16px;border-radius:50%;width:34px;height:34px}';
   const name = JSON.stringify(partner ?? 'Il mentore');
-  const add = `<style>${THEME}${face}${typefaces()}</style>
+  const fs = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs')) || 1;
+  const add = `<style>:root{--fs:${fs}}${THEME}${face}${typefaces()}</style>
 <script>(function () {
   var foot = 'Importi e nomi sono inventati.';
   try {
@@ -110,7 +120,8 @@ function page(html, floor, which, partner) {
   document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !ev.defaultPrevented) tell('back'); });
   tell('ready');
 })();<\/script>`;
-  return html.includes('</body>') ? html.replace('</body>', `${add}</body>`) : html + add;
+  const out = sized(html);
+  return out.includes('</body>') ? out.replace('</body>', `${add}</body>`) : out + add;
 }
 
 export function makeSim(api) {
