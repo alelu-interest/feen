@@ -1357,23 +1357,23 @@ export const LESSONS = {
             "table": null,
             "options": [
               {
-                "text": "Controllo, e se non è mio disdico o contesto con la banca",
+                "text": "Controllo cos’è e, se non è mio, disdico o contesto con la banca",
                 "right": true
               },
               {
-                "text": "Aspetto: sono pochi euro",
+                "text": "Aspetto il prossimo estratto conto: se c’è ancora, allora controllo",
                 "right": false,
-                "why": "Anche pochi euro, ripetuti ogni mese, diventano una cifra, e potrebbe essere un addebito non tuo."
+                "why": "Aspettare vuol dire pagare un altro mese: e se l’addebito non è tuo, più tempo passa più è scomodo farselo ridare."
               },
               {
-                "text": "Lo lascio: sarà utile",
+                "text": "Lo lascio: se lo pago ogni mese, l’avrò attivato io tempo fa",
                 "right": false,
-                "why": "Se non sai cos’è, intanto continui a pagarlo: va controllato."
+                "why": "Se non sai cos’è, «l’avrò attivato io» è una speranza, non una verifica: intanto continui a pagarlo."
               },
               {
-                "text": "Chiudo il conto subito",
+                "text": "Chiudo subito il conto e ne apro uno in un’altra banca",
                 "right": false,
-                "why": "Chiudere il conto è troppo: prima si guarda chi ha addebitato e poi si decide."
+                "why": "Cambiare banca per un addebito è troppo: prima si guarda chi ha addebitato e poi si decide."
               }
             ],
             "explain": "Una spesa ricorrente si addebita da sola a intervalli regolari: streaming, musica, abbonamenti ai giochi, cloud, app a pagamento.",
@@ -3832,23 +3832,23 @@ export const LESSONS = {
             "table": null,
             "options": [
               {
-                "text": "Pago subito",
+                "text": "Pago subito, così il pacco non torna indietro",
                 "right": false,
                 "why": "L’urgenza serve a farti pagare senza controllare: è proprio il segnale da non seguire."
               },
               {
-                "text": "Rispondo con i miei dati",
+                "text": "Rispondo all’SMS e chiedo di quale pacco si tratta",
                 "right": false,
-                "why": "Dare i tuoi dati a chi ti scrive così è esattamente quello che vuole chi manda l’SMS."
+                "why": "Rispondere dice a chi scrive che il tuo numero è attivo; e chi ha mandato l’SMS non ti racconterà certo la verità."
               },
               {
                 "text": "Non apro il link e controllo dal sito ufficiale del corriere",
                 "right": true
               },
               {
-                "text": "Inoltro il link agli amici",
+                "text": "Apro il link, ma solo per vedere se il sito sembra quello vero",
                 "right": false,
-                "why": "Inoltrare il link agli amici sposta la trappola su di loro."
+                "why": "Anche solo aprirlo è già un rischio, e i siti finti sono fatti apposta per sembrare quelli veri."
               }
             ],
             "explain": "Lo smishing arriva per SMS, il vishing per telefonata. Cambia il canale, il meccanismo è lo stesso.",
@@ -3962,19 +3962,19 @@ export const LESSONS = {
                 "right": true
               },
               {
-                "text": "Clicco subito",
+                "text": "Clicco: se arriva dall’ufficio paghe, è una cosa di lavoro",
                 "right": false,
-                "why": "Cliccare su un link che chiede l’IBAN è proprio il modo in cui ti agganciano."
+                "why": "Il nome del mittente si copia in un attimo: «arriva dall’ufficio paghe» è proprio quello che l’email vuole farti pensare."
               },
               {
-                "text": "Rispondo con il PIN",
+                "text": "Rispondo a quell’email per chiedere se è davvero loro",
                 "right": false,
-                "why": "Il PIN non c’entra con la conferma dell’IBAN e non va mai comunicato."
+                "why": "Se l’email è finta, la tua risposta arriva a chi l’ha scritta: e indovina cosa ti dirà."
               },
               {
-                "text": "Inoltro all’ufficio senza leggere",
+                "text": "Rispondo con l’IBAN, senza cliccare il link",
                 "right": false,
-                "why": "Inoltrare senza leggere non verifica niente: allarga il problema."
+                "why": "Il link non lo tocchi, ma i tuoi dati partono lo stesso, verso qualcuno che non hai ancora verificato."
               }
             ],
             "explain": "Cambia il canale, il meccanismo è lo stesso. Primo, l’urgenza: «entro un’ora», «il conto sarà bloccato».",
@@ -4279,19 +4279,19 @@ export const LESSONS = {
                 "right": true
               },
               {
-                "text": "Aspettare una settimana",
+                "text": "Aspettare un paio di giorni: magari salta fuori",
                 "right": false,
                 "why": "Ogni ora che aspetti, l’accesso resta aperto a chi ha il telefono."
               },
               {
-                "text": "Cambiare la foto profilo",
+                "text": "Fare denuncia e poi sentire la banca",
                 "right": false,
-                "why": "La foto profilo non protegge niente."
+                "why": "La denuncia serve, ma viene dopo: mentre la fai, chi ha il telefono ha ancora l’accesso aperto."
               },
               {
-                "text": "Ordinare un telefono nuovo",
+                "text": "Cambiare le password dei social",
                 "right": false,
-                "why": "Un telefono nuovo non ferma chi ha in mano quello perso."
+                "why": "I social possono aspettare un’ora: i soldi stanno nell’app della banca, ed è lì che il tempo conta."
               }
             ],
             "explain": "L’altro errore: aspettare qualche giorno per «vedere se i soldi tornano» prima di avvisare la banca.",
@@ -5332,34 +5332,35 @@ export const LESSONS = {
     "exercises": [
       {
         "n": 1,
-        "type": "scelta",
+        "type": "gruppi",
         "label": "Capire (classifica)",
         "moment": "capire",
         "idea": "Quando il gioco diventa un problema",
-        "mentor": "Quali di queste situazioni sono segnali di gioco problematico? a) Giocare ogni tanto con gli amici senza soldi; b) mentire ai genitori su dove vanno i soldi; c) prendere in prestito soldi per giocare; d) pensare sempre al prossimo pacchetto.",
-        "options": [
+        "mentor": "Dividi i segnali di gioco problematico dalle situazioni normali.",
+        "groups": [
+          "Segnale",
+          "Normale"
+        ],
+        "items": [
           {
-            "text": "b), c) e d)",
-            "right": true
+            "text": "Giocare ogni tanto con gli amici senza soldi",
+            "group": 1
           },
           {
-            "text": "Solo a)",
-            "right": false,
-            "why": "Giocare ogni tanto con gli amici, senza soldi, non è il problema: il punto è il controllo, non il fatto di giocare."
+            "text": "Mentire ai genitori su dove vanno i soldi",
+            "group": 0
           },
           {
-            "text": "a) e b)",
-            "right": false,
-            "why": "Mentire ai genitori è un segnale, ma con a) hai incluso un gioco senza soldi con gli amici, dove nessuno perde il controllo."
+            "text": "Prendere in prestito soldi per giocare",
+            "group": 0
           },
           {
-            "text": "Nessuna",
-            "right": false,
-            "why": "Alcune di queste situazioni mostrano che il gioco sta sfuggendo di mano: guarda soprattutto soldi, bugie e pensieri fissi."
+            "text": "Pensare sempre al prossimo pacchetto",
+            "group": 0
           }
         ],
+        "why": "Conta il controllo: bugie, prestiti e pensiero fisso sono segnali. Giocare ogni tanto con gli amici, senza soldi, no.",
         "code": "C03-L04-Q1",
-        "each": true,
         "theory": "Il problema non sta nell’importo in sé ma nella perdita di controllo: quando il gioco prende tempo, soldi e pensieri a scapito del resto, è il momento di parlarne.",
         "explain": "Giocare con soldi (o spendere in giochi con pacchetti a sorpresa) può diventare un problema anche senza perdite enormi."
       },
@@ -5549,22 +5550,22 @@ export const LESSONS = {
             "table": null,
             "options": [
               {
-                "text": "20%",
+                "text": "Circa 20%",
                 "right": false,
-                "why": "20 è la cifra settimanale in euro, non una percentuale: va confrontata con il totale dell’anno."
+                "why": "20 sono gli euro di una settimana, non una percentuale: prima va fatto il totale dell’anno, poi il confronto con lo stipendio."
               },
               {
-                "text": "2%",
+                "text": "Circa 2%",
                 "right": false,
                 "why": "2% verrebbe da 20 su 1.000, ma 20 € sono a settimana e 1.000 € al mese: i periodi vanno resi uguali."
               },
               {
-                "text": "Circa 87%",
+                "text": "Circa 86,7%",
                 "right": false,
-                "why": "Hai confrontato la spesa dell’anno con un totale troppo piccolo: lo stipendio annuo è 12 mesi da 1.000 €."
+                "why": "86,7% viene da 1.040 su 1.200: ma dodici stipendi da 1.000 € fanno 12.000, non 1.200."
               },
               {
-                "text": "Circa 8,7% (1.040 su 12.000)",
+                "text": "Circa 8,7%",
                 "right": true
               }
             ],
@@ -5976,34 +5977,35 @@ export const LESSONS = {
     "exercises": [
       {
         "n": 1,
-        "type": "scelta",
+        "type": "gruppi",
         "label": "Capire (classifica)",
         "moment": "capire",
         "idea": "Proteggersi",
-        "mentor": "Quali regole vanno decise prima di giocare? a) importo massimo mensile; b) quanto spendere «se sto perdendo»; c) nessun prestito; d) pausa di 24 ore dopo una perdita.",
-        "options": [
+        "mentor": "Separa le regole da decidere prima di giocare dalla rincorsa delle perdite.",
+        "groups": [
+          "Da decidere prima",
+          "Rincorsa delle perdite"
+        ],
+        "items": [
           {
-            "text": "Solo a)",
-            "right": false,
-            "why": "Importo massimo mensile è una regola giusta, ma non è l’unica: ne mancano altre che proteggono dalle trappole."
+            "text": "Importo massimo al mese",
+            "group": 0
           },
           {
-            "text": "a), c) e d)",
-            "right": true
+            "text": "Quanto spendere «se sto perdendo»",
+            "group": 1
           },
           {
-            "text": "b) e d)",
-            "right": false,
-            "why": "Decidere quanto spendere «se sto perdendo» non è una regola a mente fredda: è un modo di rincorrere le perdite."
+            "text": "Nessun prestito",
+            "group": 0
           },
           {
-            "text": "a), b), c) e d)",
-            "right": false,
-            "why": "Controlla b): decidere in anticipo quanto spendere «se sto perdendo» è già una scusa per continuare."
+            "text": "Pausa di 24 ore dopo una perdita",
+            "group": 0
           }
         ],
+        "why": "Le regole si decidono a mente fredda, prima. Decidere quanto spendere «se sto perdendo» è già rincorrere le perdite.",
         "code": "C03-L06-Q1",
-        "each": true,
         "theory": "La protezione migliore è una regola decisa a mente fredda, prima: durante il gioco il cervello è meno lucido. Il limite non si ritocca per rifarsi.",
         "explain": "La regola funziona se è scritta, semplice e senza eccezioni: un importo mensile; stop quando lo raggiungi; nessun prestito da amici o da casa; pausa di 24 ore dopo una perdita; metodi di pagamento collegati al telefono tolti o limitati; notifiche del gioco spente."
       },
@@ -6663,34 +6665,35 @@ export const LESSONS = {
     "exercises": [
       {
         "n": 1,
-        "type": "scelta",
+        "type": "gruppi",
         "label": "Capire (classifica)",
         "moment": "capire",
         "idea": "Creator e finfluencer",
-        "mentor": "Quali sono segnali d’allarme? a) «Rendimento garantito»; b) «Ecco tutti i rischi e le mie perdite»; c) «Ti scrivo in privato per spiegarti»; d) «Link affiliato dichiarato nella descrizione».",
-        "options": [
+        "mentor": "Dividi le frasi di un creator fra segnali d’allarme e trasparenza.",
+        "groups": [
+          "Allarme",
+          "Trasparenza"
+        ],
+        "items": [
           {
-            "text": "b) e d)",
-            "right": false,
-            "why": "Una dichiarazione trasparente dice che c’è un interesse, ma è un segnale diverso da quelli che spingono a fidarsi in fretta."
+            "text": "«Rendimento garantito»",
+            "group": 0
           },
           {
-            "text": "Solo a)",
-            "right": false,
-            "why": "Ne hai trovato uno, ma ce n’è almeno un altro che porta fuori dalle regole di un consiglio serio."
+            "text": "«Ecco tutti i rischi e le mie perdite»",
+            "group": 1
           },
           {
-            "text": "a) e c)",
-            "right": true
+            "text": "«Ti scrivo in privato per spiegarti»",
+            "group": 0
           },
           {
-            "text": "Nessuno",
-            "right": false,
-            "why": "Qualche segnale c’è: basta chiedersi chi promette cosa e perché ti vuole fuori dai canali pubblici."
+            "text": "«Link affiliato dichiarato nella descrizione»",
+            "group": 1
           }
         ],
+        "why": "«Garantito» e il messaggio in privato sono allarmi. Il link affiliato dichiarato è trasparenza: l’interesse resta, ma lo sai.",
         "code": "C04-L02-Q1",
-        "each": true,
         "theory": "Chi parla di soldi online spesso guadagna da ciò che racconta: link, codici, iscrizioni, sponsor. Questo non lo rende per forza disonesto, ma devi sapere da dove arrivano i suoi guadagni prima di fidarti del suo consiglio.",
         "explain": "I segnali d’allarme più frequenti sono cinque: promesse certe («garantito», «nessun rischio»); urgenza («ultimi posti»); gruppi privati dove ti scrive qualcuno («messaggio in privato»); richiesta di soldi o dati prima di mostrare qualcosa; risultati senza perdite e senza spiegare il rischio."
       },
@@ -7417,19 +7420,19 @@ export const LESSONS = {
                 "right": true
               },
               {
-                "text": "Sì, sempre",
+                "text": "No: dipende da quanto rende ogni anno",
                 "right": false,
-                "why": "La garanzia ha condizioni, quindi non vale sempre e per tutti."
+                "why": "Il rendimento è un’altra faccenda: la garanzia riguarda i soldi che hai messo, e ha le sue condizioni."
               },
               {
-                "text": "Sì, per i minorenni",
+                "text": "Sì: «garantito» vuol dire che riprendi tutto quando vuoi",
                 "right": false,
-                "why": "Chi garantisce e per quanto tempo conta più dell’età di chi compra."
+                "why": "«Quando vuoi» nella promessa non c’è: se esci prima del tempo, la garanzia può non valere più."
               },
               {
-                "text": "Sì, se è scritto in grande",
+                "text": "Sì: per legge chi vende deve ridarti la cifra versata",
                 "right": false,
-                "why": "Scriverlo in grande non cambia le condizioni scritte sotto, che sono quelle che contano."
+                "why": "Nessuna legge ti ridà i soldi in automatico: la garanzia è una promessa di qualcuno, e vale quanto è solido lui."
               }
             ],
             "explain": "«Capitale garantito a scadenza» dipende dalla solidità di chi lo garantisce e dall’aspettare la scadenza. «Zero commissioni» non vuol dire zero costi: i costi possono essere nascosti nel prezzo o in altre voci.",
@@ -7647,34 +7650,35 @@ export const LESSONS = {
     "exercises": [
       {
         "n": 1,
-        "type": "scelta",
+        "type": "gruppi",
         "label": "Capire (classifica)",
         "moment": "capire",
         "idea": "Bonus, gratis, prova e cashback",
-        "mentor": "Quali cose vanno lette prima di accettare un bonus? a) quanto devo spendere; b) per quanto tempo; c) il colore del pulsante; d) come si disdice.",
-        "options": [
+        "mentor": "Dividi quello che va letto prima di accettare un bonus da quello che non conta.",
+        "groups": [
+          "Da leggere",
+          "Non conta"
+        ],
+        "items": [
           {
-            "text": "a), b) e d)",
-            "right": true
+            "text": "Quanto devo spendere",
+            "group": 0
           },
           {
-            "text": "Solo c)",
-            "right": false,
-            "why": "Il colore del pulsante non dice niente su quanto spendi: da leggere sono costi, durata e disdetta."
+            "text": "Per quanto tempo",
+            "group": 0
           },
           {
-            "text": "a) e c)",
-            "right": false,
-            "why": "Il colore del pulsante non conta, e a) e c) lasciano fuori la durata e la disdetta, che invece contano."
+            "text": "Il colore del pulsante",
+            "group": 1
           },
           {
-            "text": "b) e c)",
-            "right": false,
-            "why": "La durata conta, ma il colore del pulsante no: ci sono altre voci da guardare."
+            "text": "Come si disdice",
+            "group": 0
           }
         ],
+        "why": "Contano quanto spendi, per quanto tempo e come esci: lì sta il prezzo nascosto. Il colore del pulsante non cambia niente.",
         "code": "C04-L05-Q1",
-        "each": true,
         "theory": "Un’offerta va giudicata dal costo totale nel tempo, non dal titolo. Il «gratis» è quasi sempre un inizio: la spesa arriva dopo, quando l’attenzione è calata.",
         "explain": "Il bonus di benvenuto è di solito condizionato: devi spendere, depositare o restare iscritto per un certo tempo."
       },
@@ -8199,23 +8203,23 @@ export const LESSONS = {
             "table": null,
             "options": [
               {
-                "text": "Accetto tutto",
+                "text": "Accetto tutto, tanto lo chiedono anche le altre app",
                 "right": false,
-                "why": "Accettare tutto vuol dire dare accesso a dati che il gioco non usa per funzionare."
+                "why": "Che lo chiedano in tante non lo rende necessario: a un gioco semplice foto e contatti non servono per funzionare."
               },
               {
                 "text": "Nego ciò che non serve e leggo l’informativa",
                 "right": true
               },
               {
-                "text": "Cambio telefono",
+                "text": "Nego le foto e do i contatti, che sono meno privati",
                 "right": false,
-                "why": "Cambiare telefono non cambia cosa chiede l’app: i permessi si controllano dentro l’app stessa."
+                "why": "I contatti non sono meno privati: sono i numeri di altre persone, e a un gioco semplice non servono."
               },
               {
-                "text": "Disinstallo il sistema",
+                "text": "Accetto: se è sullo store, è sicura",
                 "right": false,
-                "why": "Disinstallare il sistema non è possibile né utile: i permessi si gestiscono app per app."
+                "why": "Lo store non decide al posto tuo quali dati dare: un’app può essere in regola e chiedere lo stesso più del necessario."
               }
             ],
             "explain": "Un’app o un gioco devono chiedere solo i dati che servono: se ti chiedono contatti e posizione per un gioco semplice, vale la pena rifiutare.",
@@ -10259,19 +10263,19 @@ export const LESSONS = {
                 "right": true
               },
               {
-                "text": "Uno sconto sul premio",
+                "text": "Un periodo in cui puoi ripensarci e disdire gratis",
                 "right": false,
-                "why": "Lo sconto sul premio non c’entra: la carenza riguarda quando la polizza comincia a valere."
+                "why": "Quello è il diritto di ripensamento: la carenza non ti fa uscire dalla polizza, riguarda quando comincia a proteggerti."
               },
               {
-                "text": "Il massimo rimborsabile",
+                "text": "Un periodo in cui la polizza è sospesa se non paghi",
                 "right": false,
-                "why": "Il massimo rimborsabile è il tetto, cioè il massimale: la carenza parla di tempo, non di soldi."
+                "why": "Quella è la sospensione per chi salta un pagamento: la carenza c’è anche se paghi puntuale."
               },
               {
-                "text": "La quota a carico dell’assicurato",
+                "text": "La parte del danno che resta a carico tuo",
                 "right": false,
-                "why": "La quota a carico dell’assicurato è franchigia o scoperto: la carenza riguarda i giorni iniziali, non il danno."
+                "why": "Quella è la franchigia, o lo scoperto: la carenza parla di tempo, non di quanto danno resta a te."
               }
             ],
             "explain": "Un incidente al giorno 45 non è coperto (carenza). Guardare solo il premio mensile e saltare le esclusioni, la durata minima e il costo di uscita.",
@@ -11635,23 +11639,23 @@ export const LESSONS = {
             "table": null,
             "options": [
               {
-                "text": "Il datore (e il lavoratore con la trattenuta)",
+                "text": "Il datore, che trattiene anche la quota del lavoratore",
                 "right": true
               },
               {
-                "text": "Solo il lavoratore autonomo",
+                "text": "Il lavoratore, da solo, con la dichiarazione dei redditi",
                 "right": false,
-                "why": "Il lavoratore autonomo versa da sé, ma la domanda parla del dipendente, che ha un datore."
+                "why": "Versare da soli è la vita dell’autonomo: per il dipendente i conti si fanno prima che lo stipendio arrivi."
               },
               {
-                "text": "Il Comune",
+                "text": "Lo Stato, con le tasse che incassa",
                 "right": false,
-                "why": "Il Comune non c’entra con i contributi di chi lavora: serve qualcuno legato al contratto."
+                "why": "Lo Stato incassa le tasse, ma i contributi sono un’altra voce: nascono dal rapporto di lavoro, busta paga per busta paga."
               },
               {
-                "text": "Nessuno",
+                "text": "L’INPS, che li preleva dallo stipendio ogni mese",
                 "right": false,
-                "why": "Per un dipendente regolare i contributi ci sono sempre: è proprio ciò che lo distingue dal lavoro in nero."
+                "why": "L’INPS i contributi li riceve, non li versa: e dal tuo stipendio non preleva niente di persona."
               }
             ],
             "explain": "Confrontare le offerte guardando solo la cifra: il dipendente vede il netto sul conto, l’autonomo deve ancora pagare imposte e contributi, e chi lavora senza regole non ha tutele.",
@@ -12314,19 +12318,19 @@ export const LESSONS = {
             "table": null,
             "options": [
               {
-                "text": "Nessuna",
+                "text": "Nessuna, se ti pagano puntuale",
                 "right": false,
-                "why": "Il lavoro in nero toglie quasi tutte le tutele: dire nessuna non torna."
+                "why": "Anche con la paga puntuale, senza contratto sulla carta non esisti: prova a farti male o a chiedere gli arretrati."
               },
               {
-                "text": "Solo le ferie",
+                "text": "Le ferie, ma i contributi restano",
                 "right": false,
-                "why": "Le ferie sono poca cosa rispetto a tutto quello che manca senza contratto."
+                "why": "Senza contratto nessuno versa niente per te: quello che dici che resta è proprio tra le prime cose a sparire."
               },
               {
-                "text": "Solo il caffè",
+                "text": "La tredicesima e poco altro",
                 "right": false,
-                "why": "Il caffè non è una tutela: pensa a cosa serve se ti fai male o quando arriva il momento della pensione."
+                "why": "La tredicesima è il meno: pensa a cosa serve se ti fai male o quando arriva il momento della pensione."
               },
               {
                 "text": "Contributi e prova del lavoro",
@@ -12441,23 +12445,23 @@ export const LESSONS = {
             "table": null,
             "options": [
               {
-                "text": "Accetto: va bene",
+                "text": "Accetto comunque, per un lavoretto basta un accordo a voce",
                 "right": false,
-                "why": "Non avere nulla di scritto ti lascia senza prova del lavoro: accettare così è rischioso."
+                "why": "Anche un lavoretto è lavoro: con il solo accordo a voce non ti resta in mano nessuna prova di ore e paga."
               },
               {
-                "text": "Lavoro di più",
+                "text": "Inizio a lavorare e il contratto lo chiedo dopo qualche mese",
                 "right": false,
-                "why": "Lavorare di più non aggiunge tutele: senza contratto sono solo più ore senza prova."
+                "why": "Intanto quei mesi li lavori senza tutele: se ti fai male o non ti pagano, non hai niente da mostrare."
               },
               {
                 "text": "Lo considero un segnale di lavoro irregolare e mi informo",
                 "right": true
               },
               {
-                "text": "Chiedo meno soldi",
+                "text": "Chiedo una paga più alta al posto del contratto",
                 "right": false,
-                "why": "Pagare meno non rende regolare il lavoro: il problema è il contratto, non la cifra."
+                "why": "Qualche euro in più non compra le tutele: senza contratto restano fuori infortunio e malattia."
               }
             ],
             "explain": "Il lavoro nero è un’attività senza contratto né contributi: se ti fai male non hai la copertura prevista, non maturi pensione e non hai prova del lavoro svolto.",
@@ -13000,23 +13004,23 @@ export const LESSONS = {
             "table": null,
             "options": [
               {
-                "text": "Sì: solo il reddito",
+                "text": "Sì: è il reddito di un anno diviso per i familiari",
                 "right": false,
-                "why": "L’ISEE guarda più cose del reddito: due famiglie con lo stesso stipendio possono avere un ISEE diverso."
+                "why": "Non basta: due famiglie con lo stesso reddito e le stesse persone possono avere ISEE diversi."
               },
               {
-                "text": "Sì: solo il patrimonio",
+                "text": "No: misura il patrimonio, il reddito non entra",
                 "right": false,
-                "why": "Il «Sì» non regge: l’ISEE non si limita al reddito, e il patrimonio da solo non basta a descriverlo."
+                "why": "Il reddito entra eccome: l’ISEE non guarda una voce sola, mette insieme più cose della famiglia."
               },
               {
                 "text": "No: tiene conto anche di patrimonio e componenti",
                 "right": true
               },
               {
-                "text": "No: solo i voti",
+                "text": "No: tiene conto anche dei voti e del merito",
                 "right": false,
-                "why": "I voti scolastici non entrano nell’ISEE: guarda quanto ha la famiglia e quante persone sono."
+                "why": "I voti contano per certe borse, non per l’ISEE: quello fotografa la situazione economica della famiglia."
               }
             ],
             "explain": "Pensare che l’ISEE sia il reddito: è un indicatore che include patrimonio e composizione del nucleo.",
@@ -13406,23 +13410,23 @@ export const LESSONS = {
             "table": null,
             "options": [
               {
-                "text": "Per pagare di più",
+                "text": "Per dichiarare i redditi e pagare le imposte",
                 "right": false,
-                "why": "Non serve a pagare di più: il suo effetto va nella direzione opposta."
+                "why": "Quella è la dichiarazione dei redditi, un altro modulo: con la DSU non paghi imposte, descrivi la situazione di casa."
               },
               {
                 "text": "Per avere un ISEE e accedere a riduzioni",
                 "right": true
               },
               {
-                "text": "Per perdere la borsa",
+                "text": "Per dimostrare all’ateneo la media dei voti",
                 "right": false,
-                "why": "Presentarla non toglie niente: la borsa si chiede proprio con l’ISEE."
+                "why": "Nella DSU i voti non ci sono: dentro trovi redditi, patrimonio e chi vive in famiglia."
               },
               {
-                "text": "Non serve a nulla",
+                "text": "Per iscriversi al test d’ingresso",
                 "right": false,
-                "why": "Serve eccome: dall’ISEE dipendono tasse e agevolazioni."
+                "why": "Al test ci si iscrive anche senza: la DSU entra in gioco dopo, quando si decide quanto paghi."
               }
             ],
             "explain": "ISEE Tassa annua fino a 10.000 € 0 € da 10.000,01 a 20.000 € 600 € da 20.000,01 a 30.000 € 1.200 € oltre 30.000 € 2.000 €",
@@ -13802,19 +13806,19 @@ export const LESSONS = {
                 "right": true
               },
               {
-                "text": "In un sito a pagamento",
+                "text": "Portali a pagamento che raccolgono i bandi di ogni regione",
                 "right": false,
                 "why": "I bandi ufficiali sono pubblici e gratuiti: non serve pagare qualcuno per trovarli."
               },
               {
-                "text": "In una chat anonima",
+                "text": "Gruppi social di studenti che hanno già vinto una borsa",
                 "right": false,
-                "why": "Una chat anonima non è una fonte affidabile: nessuno ti garantisce che un bando sia vero o ancora aperto."
+                "why": "Lì trovi dritte utili, ma il bando va letto alla fonte: requisiti e scadenze cambiano da un anno all’altro."
               },
               {
-                "text": "Non esistono bandi",
+                "text": "Banche che offrono prestiti agli studenti",
                 "right": false,
-                "why": "I bandi esistono, con scadenze precise: basta sapere dove sono pubblicati."
+                "why": "La banca ti propone un prestito, da restituire con gli interessi: una borsa è un’altra cosa e non passa da lì."
               }
             ],
             "explain": "Diffida di chi chiede soldi per «trovarti» una borsa: i bandi ufficiali sono gratuiti. Una borsa dell’ente fittizio dà 3.000 € l’anno e l’esonero dalle tasse (600 € nella fascia) a chi ha ISEE fino a 15.000 € e consegue 40 CFU all’anno.",
@@ -14149,19 +14153,19 @@ export const LESSONS = {
                 "right": true
               },
               {
-                "text": "Per un viaggio",
+                "text": "Appena ti iscrivi, prima ancora di cercare borse di studio e altri aiuti",
                 "right": false,
-                "why": "Un viaggio non è una spesa essenziale: lo pagheresti con interessi per qualcosa che non serve a studiare."
+                "why": "Il prestito lo restituisci con gli interessi, la borsa no: partire dal prestito è pagare quello che potevi avere gratis."
               },
               {
-                "text": "Per un telefono",
+                "text": "Per vivere fuori sede con più comodità, se la rata mensile è bassa",
                 "right": false,
-                "why": "Un telefono si può comprare anche dopo: non è una spesa che serve per studiare."
+                "why": "Una rata bassa fa sembrare tutto leggero, ma la comodità in più la ripaghi con gli interessi, per anni."
               },
               {
-                "text": "Sempre",
+                "text": "Per le spese che vuoi, tanto si ripaga col primo stipendio",
                 "right": false,
-                "why": "Un prestito si valuta spesa per spesa: se hai altre strade, costa più del necessario."
+                "why": "Il primo stipendio non è una certezza, la rata sì: un debito per spese che non servono a studiare pesa a lungo."
               }
             ],
             "explain": "Scegliere la rata più bassa senza guardare il costo totale, oppure indebitarsi per spese non necessarie (un telefono nuovo, un viaggio) con la scusa che «serve per studiare».",
@@ -14488,19 +14492,19 @@ export const LESSONS = {
                 "right": true
               },
               {
-                "text": "Nulla: la promessa basta",
+                "text": "Lo sconto di oggi, le rate e quanti posti sono rimasti",
                 "right": false,
-                "why": "Una promessa a voce non vale niente se non c’è niente di scritto."
+                "why": "Sconti e posti che finiscono servono a metterti fretta: non dicono se il corso vale né se la promessa regge."
               },
               {
-                "text": "Lo sconto più alto",
+                "text": "Una conferma a voce dal direttore della scuola",
                 "right": false,
-                "why": "Lo sconto non dice se la scuola mantiene la promessa: conta cosa mettono per iscritto."
+                "why": "Una conferma a voce vale quanto la promessa di prima: domani nessuno può dimostrare cosa ti hanno detto."
               },
               {
-                "text": "Di firmare oggi",
+                "text": "Di bloccare il posto oggi con un acconto",
                 "right": false,
-                "why": "Firmare oggi è proprio quello che vuole chi mette fretta: di solito si firma dopo aver letto."
+                "why": "Pagare oggi è proprio quello che vuole chi mette fretta: prima si guarda cosa offrono davvero, poi si decide."
               }
             ],
             "explain": "Segnali di corsi-trappola: «lavoro garantito», «sconto solo oggi», pagamento anticipato dell’intero importo, titolo non riconosciuto, difficoltà a ottenere il contratto scritto, pressione a decidere subito.",
@@ -15511,23 +15515,23 @@ export const LESSONS = {
             "table": null,
             "options": [
               {
-                "text": "Perché sono sempre uguali",
+                "text": "Per scoprire quanto risparmi pagando a rate",
                 "right": false,
-                "why": "Non sono per forza uguali: a rate si può pagare di più, ed è proprio quello che vuoi scoprire."
+                "why": "A rate di solito non si risparmia: fra interessi e spese, il totale tende a superare il prezzo pagato subito."
               },
               {
-                "text": "Perché la rata non conta",
+                "text": "Per sapere se la rata sta nel budget del mese",
                 "right": false,
-                "why": "La rata conta eccome: sommate tutte danno il totale da confrontare con il prezzo a vista."
+                "why": "Se la rata sta nel budget lo vedi dalla rata, senza confronti: mettere i due prezzi accanto dice un’altra cosa."
               },
               {
                 "text": "Per vedere quanto costa davvero il credito",
                 "right": true
               },
               {
-                "text": "Perché a rate costa meno",
+                "text": "Per capire quanti mesi dura il debito",
                 "right": false,
-                "why": "Non è detto che a rate costi meno: con interessi e spese spesso costa più di pagare subito."
+                "why": "I mesi li leggi nel numero di rate: per quello non serve mettere i due prezzi uno accanto all’altro."
               }
             ],
             "explain": "Il costo del credito è rata × n − prezzo. Pagare a rate toglie flessibilità: le rate sono impegni fissi per mesi.",
@@ -15878,23 +15882,23 @@ export const LESSONS = {
             "table": null,
             "options": [
               {
-                "text": "Perché l’affitto diventa proprietà",
+                "text": "Perché dopo tanti anni di affitto la casa diventa tua",
                 "right": false,
-                "why": "Pagando l’affitto non diventi proprietario di niente: quindi non è questo il motivo."
+                "why": "Pagando l’affitto non compri un pezzo di casa: anche dopo vent’anni resta tutta del proprietario."
               },
               {
-                "text": "Si paga un servizio e si mantiene flessibilità",
+                "text": "Perché paghi un servizio e mantieni flessibilità",
                 "right": true
               },
               {
-                "text": "Perché non ha alcun costo",
+                "text": "Perché a fine contratto ti ridanno gli affitti",
                 "right": false,
-                "why": "L’affitto un costo ce l’ha eccome: ogni mese esce dal conto."
+                "why": "A fine contratto torna indietro la cauzione, se la casa è a posto. Gli affitti versati restano al proprietario."
               },
               {
-                "text": "Perché è sempre più conveniente",
+                "text": "Perché l’affitto costa meno della rata di un mutuo",
                 "right": false,
-                "why": "Non è sempre più conveniente: dipende da quanto resti, dall’anticipo e dal confronto con la rata."
+                "why": "Non è detto: in certe città l’affitto supera la rata. Il motivo sta in quello che l’affitto ti dà in cambio."
               }
             ],
             "explain": "Chi affitta paga il canone: non costruisce un patrimonio ma ha flessibilità (si può cambiare città o casa) e pochi costi extra.",
@@ -16569,19 +16573,19 @@ export const LESSONS = {
                 "right": true
               },
               {
-                "text": "Perché accadrà di sicuro",
+                "text": "Per prevedere di quanto saliranno i tassi nei prossimi anni",
                 "right": false,
-                "why": "Non è una previsione: lo scenario peggiore serve a farsi trovare pronti, anche se magari non si avvera."
+                "why": "Nessuno sa dove andranno i tassi: lo scenario peggiore è una prova di tenuta, non una previsione."
               },
               {
-                "text": "Perché lo chiede il notaio",
+                "text": "Perché è un calcolo che il notaio controlla prima della firma",
                 "right": false,
-                "why": "Il notaio non c’entra: è un controllo che fai tu, per capire se la rata regge anche nei mesi difficili."
+                "why": "Il notaio guarda che l’atto sia in regola, non se arrivi a fine mese: quel conto tocca a chi firma."
               },
               {
-                "text": "Perché fa scendere i tassi",
+                "text": "Per convincere la banca a darti un tasso più basso",
                 "right": false,
-                "why": "Pensare al peggio non cambia i tassi: serve a te, per sapere se reggi."
+                "why": "La banca non abbassa il tasso perché hai fatto i compiti: questo conto serve a te, prima di firmare."
               }
             ],
             "explain": "Con un tasso variabile la rata può salire: si simula uno scenario con tasso più alto e si verifica se il budget regge ancora.",
@@ -17909,23 +17913,23 @@ export const LESSONS = {
             "table": null,
             "options": [
               {
-                "text": "Perché solo l’emittente può rimborsare il prestito",
+                "text": "Perché è l’emittente che deve rimborsare il prestito",
                 "right": true
               },
               {
-                "text": "Perché non conta",
+                "text": "Perché la cedola più alta la paga l’emittente più solido",
                 "right": false,
-                "why": "Il rischio non è lo stesso per tutti: dipende da chi deve ripagarti, quindi conta eccome."
+                "why": "Funziona al contrario: una cedola più alta è il prezzo di un rischio più alto. Chi è solido paga meno."
               },
               {
-                "text": "Perché le cedole sono sempre garantite",
+                "text": "Perché così scopri quale banca garantisce il rimborso",
                 "right": false,
-                "why": "Le cedole non sono mai garantite per tutti: dipende da chi emette il titolo."
+                "why": "Chi ti vende il titolo fa da tramite: se le cose vanno male, la banca non ci mette i soldi suoi."
               },
               {
-                "text": "Perché lo impone la banca",
+                "text": "Perché un nome famoso rende il titolo senza rischi",
                 "right": false,
-                "why": "La banca non c’entra con questa scelta: è la tua valutazione di chi ti deve restituire i soldi."
+                "why": "Anche nomi molto famosi sono finiti a non pagare i debiti: la fama non mette al riparo nessuno."
               }
             ],
             "explain": "Il modo più semplice per ridurre il rischio è non mettere tutto su un solo emittente (diversificazione). Una promessa di rendimento molto alto senza documenti verificabili è un segnale d’allarme, non un’opportunità.",
@@ -18932,19 +18936,19 @@ export const LESSONS = {
                 "right": true
               },
               {
-                "text": "Un rimborso garantito",
+                "text": "Incassa una cedola fissa, qualunque sia il risultato",
                 "right": false,
-                "why": "Un rimborso garantito è la promessa di chi ti presta soldi, non di chi compra una quota."
+                "why": "La cedola fissa è roba da obbligazioni. Con un’azione hai una quota: quello che incassi segue come va la società."
               },
               {
-                "text": "Cedole fisse",
+                "text": "Riavrà i soldi investiti a una data di scadenza",
                 "right": false,
-                "why": "Le cedole fisse appartengono alle obbligazioni: l’azione è una quota, non un prestito."
+                "why": "Una scadenza ce l’ha un prestito. L’azione no: per riavere i soldi devi venderla, al prezzo di quel giorno."
               },
               {
-                "text": "Nulla",
+                "text": "Riceve una parte degli utili, garantita ogni anno",
                 "right": false,
-                "why": "Da socio qualcosa ottieni: sei dentro la società, non fuori."
+                "why": "Gli utili possono arrivare, ma nessuno li promette: in un anno storto la società può non distribuire niente."
               }
             ],
             "explain": "La quota che possiedi è il numero delle tue azioni diviso per il totale.",
@@ -19326,23 +19330,23 @@ export const LESSONS = {
             "table": null,
             "options": [
               {
-                "text": "Perché i ricavi non contano",
+                "text": "Perché i ricavi possono includere i soldi presi in prestito",
                 "right": false,
-                "why": "I ricavi contano eccome, ma da soli non dicono quanto resta alla società."
+                "why": "Un prestito non è un ricavo: i ricavi sono quello che la società incassa vendendo. E vendere di più non dice tutto."
               },
               {
-                "text": "I costi possono crescere di più e far calare l’utile",
+                "text": "Perché i costi possono salire di più e ridurre l’utile",
                 "right": true
               },
               {
-                "text": "Perché l’utile è sempre garantito",
+                "text": "Perché l’utile si calcola prima di togliere i costi",
                 "right": false,
-                "why": "L’utile non è mai garantito: dipende da quanto crescono i costi rispetto ai ricavi."
+                "why": "È il contrario: l’utile arriva dopo i costi, non prima. Per questo incassare di più non racconta tutta la storia."
               },
               {
-                "text": "Perché il margine è sempre fisso",
+                "text": "Perché conta quanti clienti ha la società, non quanto incassa",
                 "right": false,
-                "why": "Il margine cambia al variare di ricavi e costi: non è un numero fisso."
+                "why": "I clienti fanno piacere, ma non sono il metro: tanti clienti e tanto incasso non dicono quanto resta a fine anno."
               }
             ],
             "explain": "L’utile è la differenza: ricavi meno costi. Il margine è l’utile diviso per i ricavi, in percentuale: dice quanti centesimi restano ogni euro incassato.",
@@ -20507,19 +20511,19 @@ export const LESSONS = {
             "table": null,
             "options": [
               {
-                "text": "Perché diversificare non serve",
+                "text": "Perché per eliminarlo servono molte più società",
                 "right": false,
-                "why": "Diversificare serve eccome, ma riduce solo il rischio di una società."
+                "why": "Il numero non è il punto: con dieci società o con mille, questo rischio non si divide come quello di una sola."
               },
               {
-                "text": "Perché il rischio di mercato non esiste",
+                "text": "Perché chi diversifica compra anche le società peggiori",
                 "right": false,
-                "why": "Il rischio di mercato esiste eccome: dipende dal mercato nel suo insieme."
+                "why": "Qualche società debole nel mucchio c’è, ma quello è il rischio della singola. Il rischio di mercato è un’altra storia."
               },
               {
-                "text": "Perché le società sono tutte uguali",
+                "text": "Perché diversificare protegge solo quando i prezzi salgono",
                 "right": false,
-                "why": "Le società non sono tutte uguali: il motivo è un altro."
+                "why": "Diversificare lavora proprio quando una società va male, non quando tutto sale. Il suo limite sta altrove."
               },
               {
                 "text": "Perché in una crisi calano tutte le società insieme",
@@ -20774,23 +20778,23 @@ export const LESSONS = {
             "table": null,
             "options": [
               {
-                "text": "Viene tolto ogni anno e riduce il capitale degli anni successivi",
+                "text": "Si paga ogni anno e riduce il capitale degli anni dopo",
                 "right": true
               },
               {
-                "text": "Si paga una volta sola",
+                "text": "La percentuale sale col tempo: 1%, poi 2%, poi 3%",
                 "right": false,
-                "why": "Il costo non si paga una volta sola: si ripete ogni anno."
+                "why": "L'1% resta 1% anche dopo vent’anni: la percentuale non si muove. Si muove il conto di quanto ti ha tolto in tutto."
               },
               {
-                "text": "Fa salire i rendimenti",
+                "text": "Si accumula e si paga tutto insieme, quando vendi",
                 "right": false,
-                "why": "Il costo toglie soldi, non li aggiunge: non può far salire i rendimenti."
+                "why": "Non aspetta la vendita: il costo esce dal fondo un po’ alla volta, mentre tu nemmeno te ne accorgi."
               },
               {
-                "text": "Non pesa mai",
+                "text": "Si paga solo sui guadagni, e i guadagni crescono nel tempo",
                 "right": false,
-                "why": "Un costo dell'1% pesa, perché non si ferma al primo anno."
+                "why": "Magari: il costo annuo si paga anche quando il fondo perde. Si calcola su quello che hai, non su quanto guadagni."
               }
             ],
             "explain": "Lo stesso vale per i costi: una commissione annua dell'1% sembra piccola, ma ogni anno riduce il capitale e quindi anche il risultato degli anni dopo.",
@@ -21173,19 +21177,19 @@ export const LESSONS = {
             "table": null,
             "options": [
               {
-                "text": "Il rischio di mercato",
+                "text": "Quello che scenda l’intero mercato",
                 "right": false,
                 "why": "Il paniere non ti protegge se scende tutto il mercato: in quel caso scendono quasi tutte le società."
               },
               {
-                "text": "Ogni rischio",
+                "text": "Quello di comprare proprio prima di un calo",
                 "right": false,
-                "why": "Nessun paniere cancella ogni rischio: il mercato può scendere lo stesso."
+                "why": "Il momento resta un’incognita anche col paniere: se compri in cima, scendi insieme a tutto il resto."
               },
               {
-                "text": "Nessun rischio",
+                "text": "Quello di perdere soldi, qualunque sia la causa",
                 "right": false,
-                "why": "Un effetto c’è: avere più società nel paniere cambia il rischio, anche se non lo azzera."
+                "why": "Nessun paniere cancella ogni rischio: il mercato può scendere lo stesso."
               },
               {
                 "text": "Quello di aver scelto la società sbagliata",
@@ -21511,19 +21515,19 @@ export const LESSONS = {
             "table": null,
             "options": [
               {
-                "text": "Garantisce di batterlo",
+                "text": "Sceglie le società migliori dell’indice",
                 "right": false,
-                "why": "Nessun ETF può garantire risultati sopra l’indice: una promessa così non esiste."
+                "why": "Scegliere le migliori è il mestiere di un gestore. Qui nessuno sceglie: dentro ci finisce tutta la lista."
               },
               {
-                "text": "Non ha costi",
+                "text": "Prova a battere l’indice con costi più bassi",
                 "right": false,
-                "why": "Un costo c’è sempre, anche se spesso è basso: si chiama TER."
+                "why": "I costi bassi ci sono, di solito. La gara no: un ETF indicizzato non corre per arrivare davanti a nessuno."
               },
               {
-                "text": "Compra una sola società",
+                "text": "Segue l’indice, ma vende i titoli che scendono",
                 "right": false,
-                "why": "Un ETF contiene tante società insieme, non una sola."
+                "why": "Se una società scende, il suo peso nella lista cala da solo. L’ETF non vende per salvarsi: resta fedele alla lista."
               },
               {
                 "text": "Segue l’indice, senza cercare di batterlo",
@@ -22227,27 +22231,27 @@ export const LESSONS = {
           {
             "code": "C11-L04-RC",
             "type": "scelta",
-            "mentor": "Perché tre ETF non bastano a dire che sei diversificato?",
+            "mentor": "Perché avere tre ETF non vuol dire aver diversificato?",
             "table": null,
             "options": [
               {
-                "text": "Perché tre sono pochi",
+                "text": "Perché ne servono almeno dieci",
                 "right": false,
                 "why": "Il numero non è il problema: con dieci fondi uguali non cambierebbe niente."
               },
               {
-                "text": "Possono contenere le stesse società",
+                "text": "Perché possono contenere le stesse società",
                 "right": true
               },
               {
-                "text": "Perché i fondi non diversificano",
+                "text": "Perché i loro prezzi possono andare in direzioni opposte",
                 "right": false,
-                "why": "Un fondo di per sé raccoglie più società: il problema nasce da come si incastrano tre fondi insieme."
+                "why": "Se uno sale mentre l’altro scende, la diversificazione sta lavorando. Il guaio è quando si muovono come gemelli."
               },
               {
-                "text": "Perché costano troppo",
+                "text": "Perché conta il costo, non quanti sono",
                 "right": false,
-                "why": "Il costo è un altro discorso: non dice se i tre fondi sono diversi tra loro."
+                "why": "Il costo pesa su quanto rendono, ma non dice niente su quanto i tre fondi siano diversi tra loro."
               }
             ],
             "explain": "Due fondi possono avere in comune molte società: la sovrapposizione è la parte del patrimonio che è nelle stesse società.",
@@ -22566,23 +22570,23 @@ export const LESSONS = {
             "table": null,
             "options": [
               {
-                "text": "Perché non si può vendere",
+                "text": "Perché per venderlo devi aspettare la scadenza",
                 "right": false,
-                "why": "Un ETF si può vendere: il punto è a che prezzo, in quel momento."
+                "why": "Un ETF non ha scadenza e si vende quando vuoi. Il punto è a che prezzo, in quel momento."
               },
               {
-                "text": "Perché è garantito",
+                "text": "Perché i costi possono mangiarsi tutto in pochi mesi",
                 "right": false,
-                "why": "Un ETF non è garantito: il suo valore segue il mercato, su e giù."
+                "why": "I costi di un ETF di solito sono bassi: in pochi mesi pesano poco. Se i soldi servono presto, a pesare è altro."
               },
               {
-                "text": "Il mercato può essere basso proprio allora",
+                "text": "Perché il mercato può essere basso proprio allora",
                 "right": true
               },
               {
-                "text": "Perché costa troppo",
+                "text": "Perché rende qualcosa solo dopo almeno dieci anni",
                 "right": false,
-                "why": "Il costo di un ETF di solito è basso: non è questo che pesa se i soldi servono presto."
+                "why": "Nessun calendario fisso: un ETF può salire anche in un mese. Solo che può fare anche il contrario, senza avvisare."
               }
             ],
             "explain": "Il rischio di mercato resta: se l’indice scende del 30%, l’ETF scende circa del 30%. La differenza dall’indice (in inglese tracking difference) è lo scostamento tra il risultato dell’ETF e quello dell’indice, dovuto ai costi e a come è costruito.",
@@ -23570,23 +23574,23 @@ export const LESSONS = {
             "table": null,
             "options": [
               {
-                "text": "Sì, sempre",
+                "text": "Sì: ti danno il cambio di riferimento",
                 "right": false,
-                "why": "Fidarti dell’etichetta è comodo, ma conviene chiederti dove altro potrebbe guadagnare chi cambia i soldi."
+                "why": "Sarebbe bello. Ma chi cambia soldi ci deve campare: guarda che cambio ti applica, oltre alla scritta in vetrina."
               },
               {
                 "text": "No: il costo può essere nello spread",
                 "right": true
               },
               {
-                "text": "Sì, se il cambio è alto",
+                "text": "Sì: per legge non può esserci altro costo",
                 "right": false,
-                "why": "Un cambio alto o basso dice quanto vale una valuta, non se chi cambia ci sta guadagnando sopra."
+                "why": "Nessuna legge vieta a chi cambia di guadagnarci. La scritta parla della commissione, e lì si ferma."
               },
               {
-                "text": "No, ma solo per i dollari",
+                "text": "No, ma solo se cambi pochi soldi",
                 "right": false,
-                "why": "Il meccanismo non dipende dalla valuta: vale per i dollari come per qualunque altra, quindi quel «solo» non regge."
+                "why": "Quel costo non guarda la cifra: c’è su dieci euro come su mille. Più cambi, più ne lasci per strada."
               }
             ],
             "explain": "Pensare che «0 commissioni» significhi «gratis»: il costo può essere nascosto nel cambio. L’altro errore è confrontare solo le commissioni, senza guardare il tasso applicato.",
@@ -24210,19 +24214,19 @@ export const LESSONS = {
             "table": null,
             "options": [
               {
-                "text": "Perché è sempre una truffa",
+                "text": "Quando comprano in tanti è sempre una truffa",
                 "right": false,
                 "why": "Dire che è sempre una truffa è troppo: il punto è che la folla non dimostra niente, non che sia per forza un inganno."
               },
               {
-                "text": "Perché i prezzi salgono sempre",
+                "text": "Se lo comprano già tutti, vuol dire che il prezzo non salirà più",
                 "right": false,
-                "why": "I prezzi non salgono sempre: se la folla compra il prezzo può salire, ma può anche crollare."
+                "why": "Un prezzo già salito può salire ancora, o crollare domani. La folla non ti dice quale delle due."
               },
               {
-                "text": "Perché non si può vendere",
+                "text": "Più gente compra, più il prezzo scende",
                 "right": false,
-                "why": "Venderli si può, spesso: il problema non è la vendita, è che «lo fanno tutti» non dice niente sul valore."
+                "why": "Di solito è il contrario: se comprano in tanti il prezzo sale. Il guaio è che può scendere altrettanto in fretta."
               },
               {
                 "text": "È effetto gregge e nessuna autorità garantisce il prezzo",
