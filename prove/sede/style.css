@@ -4457,6 +4457,36 @@ body.in-lesson .toast {
   padding: 10px 12px;
   font-size: calc(15px * var(--fs));
   text-align: center;
+  /* an item is also carried with the finger onto its pair (07/12/2026, lezione.js): the page does not go with it */
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+/* carried: the item stays where it was, faint; a copy follows the finger; the one it would pair with lights up */
+.lz-match .lz-cell.lifted {
+  opacity: 0.25;
+}
+.lz-match .lz-cell.over {
+  border-color: var(--action);
+  background: var(--brand-soft);
+  box-shadow: 0 4px 0 var(--action-edge);
+  color: var(--brand-ink);
+}
+.lz-cell.lz-ghost {
+  position: fixed;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  margin: 0;
+  text-align: center;
+  pointer-events: none;
+  border-color: var(--action);
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  box-shadow: 0 10px 22px rgba(20, 33, 61, 0.22);
+  transition: none;
 }
 .lz-cell[data-pair] {
   border-color: var(--ink-2);

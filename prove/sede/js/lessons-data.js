@@ -808,7 +808,7 @@ export const LESSONS = {
         ],
         "code": "C01-L01-Q7",
         "explain": "Il saldo è un flusso: misura quanto entra ed esce in un periodo. Il patrimonio è uno stock: quanto possiedi in un dato giorno.",
-        "help": "Tocca una voce a sinistra, poi la sua a destra."
+        "help": "Tocca una voce a sinistra, poi la sua a destra. Puoi anche trascinarla."
       }
     ],
     "source": "C01-L01"
@@ -12203,7 +12203,7 @@ export const LESSONS = {
     "id": "p6-l6",
     "code": "L6",
     "floor": 6,
-    "title": "I diritti di chi lavora, lavoro nero e minori",
+    "title": "I diritti di chi lavora, anche da minorenne, e i rischi del nero",
     "intro": {
       "say": "Chi lavora ha diritti anche se non li legge nessuno",
       "sub": "Un contratto, una retribuzione dovuta, regole sull’orario, la sicurezza e le tutele in caso di infortunio e malattia.",
@@ -12215,7 +12215,7 @@ export const LESSONS = {
         "type": "scelta",
         "label": "Capire",
         "moment": "capire",
-        "idea": "I diritti di chi lavora, lavoro nero e minori",
+        "idea": "I diritti di chi lavora, anche da minorenne, e i rischi del nero",
         "mentor": "Quali di queste cose sono diritti di chi lavora regolarmente? a) un contratto o comunicazione scritta; b) contributi versati; c) restare senza prova del lavoro; d) limiti di orario.",
         "options": [
           {
@@ -25423,7 +25423,7 @@ export const STAGES = {
       "idea": "Dopo l’anno di lavoro si fa i conti con il fisco: chi guadagna dichiara i propri redditi, e alcune spese o situazioni familiari riducono l’imposta."
     },
     {
-      "title": "I diritti di chi lavora, lavoro nero e minori",
+      "title": "I diritti di chi lavora, anche da minorenne, e i rischi del nero",
       "idea": "Chi lavora ha diritti anche se non li legge nessuno: un contratto, una retribuzione dovuta, regole sull’orario, la sicurezza e le tutele in caso di infortunio e malattia."
     },
     {

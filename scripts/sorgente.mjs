@@ -828,7 +828,7 @@ export async function fromSource(dir) {
   // a new kind of exercise is explained in one line the first time it is met, in the whole course (CLAUDE.md §6)
   const HELP = {
     gruppi: 'Tocca la colonna dove va la voce accesa. Puoi anche trascinarla.',
-    abbina: 'Tocca una voce a sinistra, poi la sua a destra.',
+    abbina: 'Tocca una voce a sinistra, poi la sua a destra. Puoi anche trascinarla.',
     ordina: 'Tocca le voci nell’ordine giusto.',
   };
   const met = new Set();

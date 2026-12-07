@@ -819,6 +819,8 @@ export function makeLesson(api) {
 
   // ---------- touches ----------
   root.addEventListener('click', (ev) => {
+    // the click that follows a pair carried with the finger is not a touch (see «the pairs under the finger», below)
+    if (performance.now() - carried < 600 && ev.target.closest?.('.lz-match')) return;
     const b = ev.target.closest('button');
     // any other touch closes the definition of a word, and goes on doing what it does
     if (defWord && !b?.dataset.word) undefine();
@@ -962,6 +964,74 @@ export function makeLesson(api) {
   root.addEventListener('pointerup', (ev) => letGo(ev, true));
   root.addEventListener('pointercancel', (ev) => letGo(ev, false));
 
+  // ---------- the pairs under the finger: a touch as before, or a drag onto the other one ----------
+  // 07/12/2026 evening, from the team, under a photo of the pairs: «non possiamo farli più interattivi? tipo
+  // trascinando le cose in giro»; the user: «Sì, aggiungilo». A touch stays a click and goes to matchTap, as before. A
+  // finger that moves carries a copy of the item; let go on an item of the other column, the two are a pair (the pair
+  // either of them had is undone, as with two touches). Let go anywhere else, nothing changes. The keyboard and the
+  // screen reader keep the two touches.
+  let carry = null; // { cell, id, x, y, ghost, over, at }
+  let carried = -Infinity; // when the last pair carried was let go: the click that comes after it is not a touch
+  const PAIR_CELL = '.lz-match [data-left], .lz-match [data-right]';
+  const sideOf = (c) => (c.dataset.left !== undefined ? 'left' : 'right');
+  const unlift = (c) => {
+    c.ghost?.remove();
+    c.cell.classList.remove('lifted');
+    c.over?.classList.remove('over');
+  };
+  root.addEventListener('pointerdown', (ev) => {
+    if (checked || !lesson || lesson.exercises[queue[0]]?.type !== 'abbina' || ev.button > 0) return;
+    // one finger at a time; but a finger whose end never came (it left the screen) does not lock the exercise
+    if (carry && performance.now() - carry.at < 4000) return;
+    if (carry) unlift(carry);
+    carry = null;
+    const cell = ev.target.closest(PAIR_CELL);
+    if (!cell || cell.disabled) return;
+    carry = { cell, id: ev.pointerId, x: ev.clientX, y: ev.clientY, ghost: null, over: null, at: performance.now() };
+  });
+  root.addEventListener('pointermove', (ev) => {
+    if (!carry || ev.pointerId !== carry.id) return;
+    const dx = ev.clientX - carry.x;
+    const dy = ev.clientY - carry.y;
+    if (!carry.ghost) {
+      if (Math.hypot(dx, dy) < 10) return; // a finger that trembles is still a touch
+      const c = carry.cell;
+      const r = c.getBoundingClientRect();
+      const cs = getComputedStyle(c);
+      const g = document.createElement('div');
+      g.className = 'lz-cell lz-ghost';
+      g.setAttribute('aria-hidden', 'true');
+      g.textContent = c.textContent;
+      Object.assign(g.style, { left: `${r.left}px`, top: `${r.top}px`, width: `${r.width}px`, height: `${r.height}px`, padding: cs.padding, fontSize: cs.fontSize, lineHeight: cs.lineHeight });
+      root.appendChild(g);
+      carry.ghost = g;
+      c.classList.add('lifted');
+    }
+    carry.ghost.style.transform = `translate(${dx}px, ${dy}px) rotate(-2deg)`;
+    // the item it would pair with, under the finger, says so; one of its own column does not
+    const under = document.elementFromPoint(ev.clientX, ev.clientY)?.closest?.(PAIR_CELL);
+    const over = under && sideOf(under) !== sideOf(carry.cell) ? under : null;
+    if (over === carry.over) return;
+    carry.over?.classList.remove('over');
+    over?.classList.add('over');
+    carry.over = over;
+  });
+  const dropPair = (ev, done) => {
+    if (!carry || ev.pointerId !== carry.id) return;
+    const c = carry;
+    carry = null;
+    if (!c.ghost) return; // a touch: its click does it
+    unlift(c);
+    carried = performance.now();
+    if (!done || checked || !c.over) return;
+    api.sfx.tap();
+    api.buzz?.(12);
+    const [l, r] = sideOf(c.cell) === 'left' ? [c.cell, c.over] : [c.over, c.cell];
+    pairUp(Number(l.dataset.left), Number(r.dataset.right));
+  };
+  root.addEventListener('pointerup', (ev) => dropPair(ev, true));
+  root.addEventListener('pointercancel', (ev) => dropPair(ev, false));
+
   // the definition stays by its word: when the word moves (scrolling, a turned phone) or on Esc, it goes away
   root.addEventListener('scroll', () => defWord && undefine(), true);
   window.addEventListener('resize', () => defWord && undefine());
@@ -976,21 +1046,25 @@ export function makeLesson(api) {
     const side = b.dataset.left !== undefined ? 'left' : 'right';
     const i = Number(b.dataset[side]);
     const pairOf = side === 'left' ? ex.match[i] : Object.keys(ex.match).find((l) => ex.match[l] === i);
-    let tell = '';
     if (pairOf !== undefined && !ex.sel) {
       if (side === 'left') delete ex.match[i];
       else delete ex.match[pairOf];
-      tell = `Coppia sciolta: ${b.textContent}.`;
-    } else if (!ex.sel || ex.sel.side === side) {
-      ex.sel = ex.sel?.side === side && ex.sel.i === i ? null : { side, i };
-    } else {
-      const l = side === 'left' ? i : ex.sel.i;
-      const r = side === 'right' ? i : ex.sel.i;
-      for (const key of Object.keys(ex.match)) if (ex.match[key] === r) delete ex.match[key];
-      ex.match[l] = r;
-      ex.sel = null;
-      tell = `${ex.left[l]} con ${ex.right[r]}.`;
+      return drawMatch(`Coppia sciolta: ${b.textContent}.`);
     }
+    if (!ex.sel || ex.sel.side === side) {
+      ex.sel = ex.sel?.side === side && ex.sel.i === i ? null : { side, i };
+      return drawMatch();
+    }
+    pairUp(side === 'left' ? i : ex.sel.i, side === 'right' ? i : ex.sel.i);
+  }
+  /** Left item l and right item r become a pair, by two touches or by a drag: the pair either had is undone. */
+  function pairUp(l, r) {
+    for (const key of Object.keys(ex.match)) if (ex.match[key] === r) delete ex.match[key];
+    ex.match[l] = r;
+    ex.sel = null;
+    drawMatch(`${ex.left[l]} con ${ex.right[r]}.`);
+  }
+  function drawMatch(tell = '') {
     // the pairs share a number, so they read without colour too
     const order = Object.keys(ex.match).map(Number).sort((a, c) => a - c);
     root.querySelectorAll('[data-left],[data-right]').forEach((c) => {
