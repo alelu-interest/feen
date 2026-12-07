@@ -1419,42 +1419,58 @@ function buildingPhoto() {
  *  same building cut the same way, a review: «sono tutte uguali»; the user, among three ways: «A, la stanza»). The
  *  room as the Ufficio shows it from inside, but drawn on a wide picture of its own, so the room fills it instead of
  *  being a strip across a tall phone; then the screen, the camera and the view come back as they were. */
-function roomShot(n, w = 1440, h = 720) {
+function roomShot(n, w = 1440, h = 675) {
   const keep = (r) => ({ ...r, target: r.target.clone(), pan: r.pan.clone() });
   const put = (to, from) => {
     Object.assign(to, { ...from, target: to.target.copy(from.target), pan: to.pan.copy(from.pan) });
   };
-  const was = { cur: keep(rig.cur), goal: keep(rig.goal), preset: rig.preset, tab: state.tab, view: state.view };
+  const was = { cur: keep(rig.cur), goal: keep(rig.goal), preset: rig.preset, tab: state.tab, floor: state.viewFloor };
   const size = renderer.getSize(new THREE.Vector2());
   const ratio = renderer.getPixelRatio();
   const aspect = camera.aspect;
+  const pose = { pos: camera.position.clone(), rot: camera.quaternion.clone() }; // put back at the end
   state.tab = 'ufficio';
   go('interior', n, { instant: true });
   window.__feen.step(40);
+  // the plate of the floor stays out of the photo: the band of the card says the name already, and the plate was cut
+  // by the top of the frame
+  const sign = built.get(n)?.shell.userData.signName;
+  const signWas = sign?.visible;
+  if (sign) sign.visible = false;
   renderer.setPixelRatio(1);
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
   camera.updateProjectionMatrix();
-  // the same line of sight, as close as this wider frame allows: the room, floor to ceiling, and a little air
-  const at = rig.cur.target;
-  camera.position.sub(at).setLength(fitDist(4.6, ROOM_SHOT_H)).add(at);
+  // the same line of sight, closer than from the phone, a little lower and to the left: the room from the plant by
+  // the glass to the last piece of furniture, its band on top, the stone core only a sliver on the right (checked on
+  // the twelve rooms, 07/12/2026 evening)
+  const look = rig.cur.target; // no pan: go() has just reset it
+  const dir = camera.position.clone().sub(look).normalize();
+  const at = look.clone().add(ROOM_SHOT_SHIFT);
+  camera.position.copy(at).addScaledVector(dir, fitDist(4.6, ROOM_SHOT_H));
+  camera.lookAt(at);
   renderer.render(scene, camera);
   let url = null;
   try {
     url = renderer.domElement.toDataURL('image/jpeg', 0.9);
   } catch {}
+  if (sign) sign.visible = signWas;
   renderer.setPixelRatio(ratio);
   renderer.setSize(size.x, size.y, false);
   camera.aspect = aspect;
   camera.updateProjectionMatrix();
+  camera.position.copy(pose.pos);
+  camera.quaternion.copy(pose.rot);
   state.tab = was.tab;
   if (was.preset) go(...was.preset, { instant: true });
+  state.viewFloor = was.floor;
   put(rig.cur, was.cur);
   put(rig.goal, was.goal);
   rig.preset = was.preset;
   return url;
 }
-const ROOM_SHOT_H = 2.9; // how much of the height the photo of a room takes in, in metres of the scene
+const ROOM_SHOT_H = 2.55; // how much of the height the photo of a room takes in, in metres of the scene
+const ROOM_SHOT_SHIFT = new THREE.Vector3(-0.15, -0.05, 0); // where it looks, from the middle of the room
 /** The card «Condividi» of floor n (card.js): drawn, then shown as a preview with its button. Since 07/12/2026 every
  *  finished floor has one (from a review: «una scheda di fine piano da stampare o condividere»; the user: «fai tutto quello che dice [la review]»); before, only floors 4, 7, 9 and the launch were to have it (CLAUDE.md §3). Back to those
  *  four: SHARE_ALL = false. */
@@ -1466,7 +1482,8 @@ async function shareFloor(n) {
   const who = avvio?.who();
   const lessons = ROOMS[n].stages.filter((s) => /^Lezione /.test(s.tag)).map((s) => s.title);
   const canvas = await drawCard({ n, info, room: roomShot(n), figure: who ? FIGURES[who.me] : null, lessons });
-  await openShare(canvas, { name: `feen-livello-${n}.png`, title: `Livello ${n} completato`, toast, sfx });
+  const alt = `La card del livello ${n}, ${info.name}: la sua stanza, le lezioni, il tuo personaggio e FEEN. Niente nome né dati.`;
+  await openShare(canvas, { name: `feen-livello-${n}.png`, title: `Livello ${n} completato`, alt, toast, sfx });
 }
 
 // ---------- the launch (lancio.js, 07/12/2026 evening) ----------

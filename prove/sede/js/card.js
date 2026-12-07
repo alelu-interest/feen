@@ -111,7 +111,7 @@ function roomCard(g, { info, pic, fig, lessons, list }) {
   const px = 60;
   const py = 290;
   const pw = W - 120;
-  const ph = 480;
+  const ph = 450;
   g.save();
   rounded(g, px, py, pw, ph, 36);
   g.clip();
@@ -125,21 +125,21 @@ function roomCard(g, { info, pic, fig, lessons, list }) {
   }
   g.restore();
 
-  const top = py + ph + 40; // where the lower half starts
-  const bottom = H - 140; // above the line at the foot
+  const top = py + ph + 28; // where the lower half starts
+  const bottom = H - 136; // above FEEN and the line at the foot
+  const lx = 400; // where the lessons start
   // your character, whole, standing on the left
   const fx = 50;
-  const fw = 340;
+  const fw = lx - 20 - fx;
   if (fig) {
     const k = Math.min(fw / fig.width, (bottom - top) / fig.height);
     const dw = fig.width * k;
     const dh = fig.height * k;
     g.drawImage(fig, fx + (fw - dw) / 2, bottom - dh, dw, dh);
   }
-  // the lessons, by their titles: the biggest size at which all of them stand
-  const lx = 430;
+  // the lessons, by their titles: the biggest size at which all of them stand (26 px on the twelve levels of today)
   const lw = W - 60 - lx;
-  const head = top + 46;
+  const head = top + 40;
   let size = 26;
   let rows;
   for (; size >= 21; size--) {
@@ -161,7 +161,7 @@ function roomCard(g, { info, pic, fig, lessons, list }) {
   for (const ls of rows) {
     if (y + gap + ls.length * step > bottom) break;
     y += gap;
-    g.fillStyle = info.color;
+    g.fillStyle = info.deep; // the light colour of some levels was hardly seen on their page (1.9 : 1 on the Tesoreria)
     g.beginPath();
     g.arc(lx + 7, y + step * 0.6, 6, 0, Math.PI * 2);
     g.fill();
@@ -234,7 +234,7 @@ function buildingCard(g, { info, pic, fig, lessons, list, dots }) {
 const toBlob = (c) => new Promise((ok) => c.toBlob(ok, 'image/png'));
 
 /** The preview, over everything, with «Condividi» and «Chiudi». Resolves when it closes. */
-export function openShare(canvas, { name, title, toast, sfx }) {
+export function openShare(canvas, { name, title, alt = 'La card da condividere, con il tuo personaggio e FEEN. Niente nome né dati.', toast, sfx }) {
   const url = canvas.toDataURL('image/png');
   const app = !!window.ReactNativeWebView;
   const file = typeof File === 'function' ? new File([], name, { type: 'image/png' }) : null;
@@ -243,7 +243,7 @@ export function openShare(canvas, { name, title, toast, sfx }) {
   veil.className = 'share-veil';
   veil.innerHTML = `<div class="share-box" role="dialog" aria-modal="true" aria-labelledby="share-title">
       <h3 id="share-title" tabindex="-1">${title}</h3>
-      <img class="share-pic" src="${url}" alt="La card: il livello, le lezioni, il tuo personaggio e FEEN. Niente nome né dati." />
+      <img class="share-pic" src="${url}" alt="${alt}" />
       <div class="share-acts"><button class="pill pill-light" data-act="close">Chiudi</button><button class="pill pill-dark" data-act="share">${canShare ? 'Condividi' : 'Salva l’immagine'}</button></div>
     </div>`;
   const from = document.activeElement;
