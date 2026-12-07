@@ -366,7 +366,7 @@ export const LESSONS = {
         "label": "Capire (classifica)",
         "moment": "capire",
         "idea": "Entrate, uscite e saldo",
-        "mentor": "Metti in ordine di tipo.",
+        "mentor": "Fissa, variabile o entrata?",
         "groups": [
           "Fisse",
           "Variabili",
@@ -378,11 +378,11 @@ export const LESSONS = {
             "group": 0
           },
           {
-            "text": "Pizza con amici",
+            "text": "Pizza",
             "group": 1
           },
           {
-            "text": "Regalo di compleanno",
+            "text": "Regalo ricevuto",
             "group": 2
           },
           {
@@ -779,35 +779,36 @@ export const LESSONS = {
       },
       {
         "n": 7,
-        "type": "scelta",
-        "label": "Ripasso/collegamento",
-        "moment": "ripasso",
+        "type": "abbina",
+        "label": "Capire (collega)",
+        "moment": "capire",
         "idea": null,
-        "mentor": "Perché pagando con carta o telefono si perde il senso della spesa rispetto ai contanti?",
-        "options": [
+        "mentor": "Collega ogni parola a cosa vuol dire.",
+        "pairs": [
           {
-            "text": "Con la carta si spende sempre di meno",
-            "right": false,
-            "why": "Nessuna regola dice che con la carta si spende meno: cambia solo come senti la spesa."
+            "left": "Entrate",
+            "right": "I soldi che ricevi",
+            "why": "Il saldo è quello che entra meno quello che esce; quando resta positivo, mese dopo mese diventa patrimonio."
           },
           {
-            "text": "I contanti non si possono perdere",
-            "right": false,
-            "why": "I contanti si perdono eccome, ma il punto della domanda è un altro: come si sente la spesa."
+            "left": "Uscite",
+            "right": "I soldi che spendi",
+            "why": "Il saldo è quello che entra meno quello che esce; quando resta positivo, mese dopo mese diventa patrimonio."
           },
           {
-            "text": "Non vedi uscire fisicamente i soldi",
-            "right": true
+            "left": "Saldo del mese",
+            "right": "Entrate meno uscite",
+            "why": "Il saldo è quello che entra meno quello che esce; quando resta positivo, mese dopo mese diventa patrimonio."
           },
           {
-            "text": "La carta non lascia traccia dei movimenti",
-            "right": false,
-            "why": "I movimenti della carta restano registrati: il punto è cosa senti quando paghi, non cosa resta scritto."
+            "left": "Patrimonio",
+            "right": "Quello che metti insieme mese dopo mese",
+            "why": "Il saldo è quello che entra meno quello che esce; quando resta positivo, mese dopo mese diventa patrimonio."
           }
         ],
         "code": "C01-L01-Q7",
-        "each": true,
-        "explain": "Il motivo per cui molti non sanno dove vanno i soldi è che le uscite invisibili (contanti, piccoli acquisti, pagamenti con carta o telefono, acquisti dentro i giochi) non si sentono come quelle fisse."
+        "explain": "Il saldo è un flusso: misura quanto entra ed esce in un periodo. Il patrimonio è uno stock: quanto possiedi in un dato giorno.",
+        "help": "Tocca una voce a sinistra, poi la sua a destra."
       }
     ],
     "source": "C01-L01"
@@ -855,7 +856,7 @@ export const LESSONS = {
             "group": 1
           }
         ],
-        "why": "Ogni euro speso è un euro che non puoi spendere altrove: il vero costo di un acquisto è la migliore alternativa a cui rinunci.",
+        "why": "Con la scuola in un altro paese i mezzi servono per arrivarci e il pranzo serve comunque; console e pizzeria fanno piacere, ma si possono rimandare.",
         "code": "C01-L02-Q1",
         "theory": "Ogni euro speso è un euro che non puoi spendere altrove: il vero costo di un acquisto è la migliore alternativa a cui rinunci.",
         "explain": "Per questo la domanda utile non è «bisogno o desiderio?», ma «quanta parte di questa spesa è bisogno e quanta desiderio?»."
@@ -911,7 +912,7 @@ export const LESSONS = {
         ],
         "code": "C01-L02-Q3",
         "each": true,
-        "explain": "Un modo concreto per sentirlo è convertire il prezzo in ore di lavoro: se con un lavoretto ti metti in tasca 8 € l’ora, una felpa da 120 € sono 15 ore di lavoro.",
+        "explain": "Un modo concreto per sentirlo è convertire il prezzo in ore di lavoro: se con un lavoretto ti metti in tasca 8 € l’ora, un paio di scarpe da 120 € sono 15 ore di lavoro.",
         "variants": [
           {
             "code": "C01-L02-RA",
@@ -1065,7 +1066,7 @@ export const LESSONS = {
                 "why": "Hai preso il prezzo come se fossero ore: va diviso per quello che guadagni in un’ora."
               }
             ],
-            "explain": "Un modo concreto per sentirlo è convertire il prezzo in ore di lavoro: se con un lavoretto ti metti in tasca 8 € l’ora, una felpa da 120 € sono 15 ore di lavoro.",
+            "explain": "Un modo concreto per sentirlo è convertire il prezzo in ore di lavoro: se con un lavoretto ti metti in tasca 8 € l’ora, un paio di scarpe da 120 € sono 15 ore di lavoro.",
             "each": true
           }
         ]
@@ -1104,41 +1105,21 @@ export const LESSONS = {
       },
       {
         "n": 7,
-        "type": "scelta",
-        "label": "Ripasso (L1)",
-        "moment": "ripasso",
+        "type": "ordina",
+        "label": "Calcolare (ordina)",
+        "moment": "calcolare",
         "idea": null,
-        "mentor": "Sara ha saldo −26 €. Se riduce «pizza e uscite» da 45 € a 30 € e «vestiti» da 25 € a 10 €, qual è il nuovo saldo?",
-        "options": [
-          {
-            "text": "−26 €",
-            "right": false,
-            "why": "Hai lasciato il saldo com’era: i tagli alle due voci lo cambiano."
-          },
-          {
-            "text": "+19 €",
-            "right": false,
-            "why": "Hai sommato il vecchio importo di pizza e uscite al saldo: conta quanto risparmi, cioè la differenza."
-          },
-          {
-            "text": "−11 €",
-            "right": false,
-            "why": "Hai contato un solo taglio: le voci ridotte sono due."
-          },
-          {
-            "text": "+4 €",
-            "right": true
-          }
+        "mentor": "Metti in ordine, da quella che costa di più in un mese a quella che costa meno.",
+        "order": [
+          "Panino da 4 € venti volte al mese",
+          "Caffè da 1 € ogni giorno",
+          "Maglietta da 25 € una volta sola",
+          "Abbonamento da 10 € al mese"
         ],
+        "why": "In un mese il panino fa 20 × 4 = 80 €, il caffè 30 × 1 = 30 €, la maglietta 25 € una volta, l’abbonamento 10 €: le piccole spese ripetute pesano di più.",
         "code": "C01-L02-Q7",
-        "each": true,
-        "words": [
-          [
-            "saldo",
-            "quello che ti resta: entrate meno uscite"
-          ]
-        ],
-        "explain": "Se spendi 120 € per una felpa, il costo non è solo 120 €: è anche il viaggio, il corso o il risparmio che quei 120 € avrebbero finanziato."
+        "explain": "Pensare che «si costa poco, non conta»: i piccoli acquisti ripetuti spostano il bilancio più di un acquisto grande fatto una volta sola.",
+        "help": "Tocca le voci nell’ordine giusto."
       }
     ],
     "source": "C01-L02"
@@ -1402,35 +1383,20 @@ export const LESSONS = {
       },
       {
         "n": 6,
-        "type": "scelta",
-        "label": "Decidere",
+        "type": "ordina",
+        "label": "Decidere (ordina)",
         "moment": "decidere",
         "idea": null,
-        "mentor": "Hai cinque abbonamenti: quale disdici per primo, quello più caro o quello meno usato?",
-        "options": [
-          {
-            "text": "Sempre il più caro, a prescindere dall’uso",
-            "right": false,
-            "why": "Il prezzo da solo non basta: un abbonamento caro che usi sempre può valere più di uno economico mai aperto."
-          },
-          {
-            "text": "Nessuno, tanto sono tutti piccoli importi",
-            "right": false,
-            "why": "Tanti piccoli importi sommati ogni mese fanno una cifra: lasciarli tutti vuol dire pagarli tutti."
-          },
-          {
-            "text": "Quello con il costo per utilizzo più alto",
-            "right": true
-          },
-          {
-            "text": "L’ultimo che hai attivato, qualunque sia il costo",
-            "right": false,
-            "why": "La data di attivazione non dice niente su quanto lo usi o su quanto ti costa."
-          }
+        "mentor": "Metti in ordine, da disdire per primo a disdire per ultimo, guardando quanto costa ogni volta che lo usi.",
+        "order": [
+          "App di foto da 5 € al mese mai aperta",
+          "Streaming da 10 € al mese usato 4 volte",
+          "Pass dei giochi da 12 € al mese usato 6 volte",
+          "Musica da 10 € al mese usata 30 volte"
         ],
+        "why": "Conta quanto paghi ogni volta che lo usi: l’app di foto costa 5 € per niente, lo streaming 10 ÷ 4 = 2,50 € a volta, il pass 12 ÷ 6 = 2 €, la musica circa 33 centesimi.",
         "code": "C01-L03-Q6",
-        "each": true,
-        "explain": "Il meccanismo è pensato per essere comodo: dai l’autorizzazione una volta e il pagamento continua finché non lo disdici."
+        "explain": "Un’ultima cosa: a 14–17 anni di solito paghi con una prepagata o con la carta di un genitore."
       },
       {
         "n": 7,
@@ -1462,7 +1428,7 @@ export const LESSONS = {
         ],
         "code": "C01-L03-Q7",
         "each": true,
-        "explain": "Un’ultima cosa: a 14–17 anni di solito paghi con una prepagata o con la carta di un genitore."
+        "explain": "Il confronto tra pagamento mensile e annuale richiede un calcolo, non un’impressione: se un servizio costa 4,99 € al mese o 49,90 € all’anno, l’annuale equivale a 4,16 € al mese, ma ti obbliga a pagare in anticipo e a ricordarti di disdire prima del rinnovo."
       }
     ],
     "source": "C01-L03"
@@ -1508,8 +1474,7 @@ export const LESSONS = {
         ],
         "code": "C01-L04-Q1",
         "theory": "Un budget non è un divieto: è decidere prima dove va ogni euro, così che non lo decida il caso a fine mese.",
-        "explain": "Su 200 € al mese tra paghetta e lavoretti: 100 € bisogni, 60 € desideri, 40 € risparmio.",
-        "help": "Tocca una voce a sinistra, poi la sua a destra."
+        "explain": "Su 200 € al mese tra paghetta e lavoretti: 100 € bisogni, 60 € desideri, 40 € risparmio."
       },
       {
         "n": 2,
@@ -1755,35 +1720,45 @@ export const LESSONS = {
       },
       {
         "n": 7,
-        "type": "scelta",
-        "label": "Ripasso (L3)",
+        "type": "gruppi",
+        "label": "Ripasso (classifica)",
         "moment": "ripasso",
         "idea": null,
-        "mentor": "Quale voce disdici per aumentare la quota di risparmio senza toccare i bisogni?",
-        "options": [
+        "mentor": "Bisogno, desiderio o risparmio?",
+        "groups": [
+          "Bisogni",
+          "Desideri",
+          "Risparmi"
+        ],
+        "items": [
           {
-            "text": "Un abbonamento da 4,99 € al mese mai usato",
-            "right": true
+            "text": "Pranzo a scuola",
+            "group": 0
           },
           {
-            "text": "La ricarica del telefono che usi ogni giorno",
-            "right": false,
-            "why": "La ricarica la usi ogni giorno: tagliarla vuol dire toccare un bisogno."
+            "text": "Mezzi per la scuola",
+            "group": 0
           },
           {
-            "text": "Il pranzo a scuola nei giorni di rientro",
-            "right": false,
-            "why": "Il pranzo è un bisogno: disdirlo toccherebbe proprio quello che vuoi lasciare com’è."
+            "text": "Cinema",
+            "group": 1
           },
           {
-            "text": "L’abbonamento ai mezzi per andare a scuola",
-            "right": false,
-            "why": "Ti serve per andare a scuola: è un bisogno e non si tocca."
+            "text": "Gioco nuovo",
+            "group": 1
+          },
+          {
+            "text": "Salvadanaio per la gita",
+            "group": 2
+          },
+          {
+            "text": "Fondo imprevisti",
+            "group": 2
           }
         ],
+        "why": "I bisogni sono le spese che servono comunque, i desideri si possono rimandare, e il risparmio è quello che metti da parte per dopo, per una meta o per un imprevisto.",
         "code": "C01-L04-Q7",
-        "each": true,
-        "explain": "Su 200 € al mese tra paghetta e lavoretti: 100 € bisogni, 60 € desideri, 40 € risparmio."
+        "explain": "L’altro errore è non prevedere le spese irregolari: il budget salta al primo imprevisto."
       }
     ],
     "source": "C01-L04"
@@ -1804,34 +1779,44 @@ export const LESSONS = {
     "exercises": [
       {
         "n": 1,
-        "type": "scelta",
-        "label": "Capire",
+        "type": "gruppi",
+        "label": "Capire (classifica)",
         "moment": "capire",
         "idea": "Tracciare le spese senza mollare dopo una settimana",
-        "mentor": "A cosa serve la categoria?",
-        "options": [
+        "mentor": "Cibo, trasporti o giochi?",
+        "groups": [
+          "Cibo",
+          "Trasporti",
+          "Giochi"
+        ],
+        "items": [
           {
-            "text": "Raggruppare i movimenti per vedere dove va il denaro",
-            "right": true
+            "text": "Kebab",
+            "group": 0
           },
           {
-            "text": "Far crescere il saldo senza dover spendere di meno",
-            "right": false,
-            "why": "Una categoria non cambia il saldo: ti aiuta solo a vedere dove vanno i soldi."
+            "text": "Biglietto del bus",
+            "group": 1
           },
           {
-            "text": "Ridurre in automatico le spese che si ripetono",
-            "right": false,
-            "why": "Le categorie non tagliano niente da sole: sei tu a decidere cosa ridurre."
+            "text": "Skin nel gioco",
+            "group": 2
           },
           {
-            "text": "Registrare solo le spese sopra i 50 €, che contano di più",
-            "right": false,
-            "why": "Le categorie servono per tutti i movimenti, anche i piccoli, che sommati contano."
+            "text": "Panino",
+            "group": 0
+          },
+          {
+            "text": "Ricarica dei mezzi",
+            "group": 1
+          },
+          {
+            "text": "Pass del gioco",
+            "group": 2
           }
         ],
+        "why": "Una categoria mette insieme le spese dello stesso tipo: così, a fine settimana, vedi quanto è andato in cibo, quanto in trasporti e quanto in giochi.",
         "code": "C01-L05-Q1",
-        "each": true,
         "theory": "Il budget è un’ipotesi, le spese tracciate sono la prova: il metodo migliore è quello che continui a usare.",
         "explain": "Tracciare le spese vuol dire registrare ogni movimento e assegnarlo a una categoria (trasporti, cibo, uscite, abbonamenti, giochi, varie)."
       },
@@ -1846,7 +1831,7 @@ export const LESSONS = {
           {
             "text": "Vero",
             "right": false,
-            "why": "Il budget è un’ipotesi, le spese tracciate sono la prova: il metodo migliore è quello che continui a usare."
+            "why": "L’app della prepagata spesso mette da sola le spese in una categoria, ma sbaglia: gli errori vanno corretti a mano."
           },
           {
             "text": "Falso",
@@ -2060,8 +2045,7 @@ export const LESSONS = {
         ],
         "why": "Prima poche categorie, così segnare è facile; a fine settimana i totali ti dicono cosa cambiare.",
         "code": "C01-L05-Q6",
-        "explain": "La revisione periodica conta più dello strumento: un controllo di 10 minuti alla settimana e uno più lungo a fine mese.",
-        "help": "Tocca le voci nell’ordine giusto."
+        "explain": "La revisione periodica conta più dello strumento: un controllo di 10 minuti alla settimana e uno più lungo a fine mese."
       },
       {
         "n": 7,
@@ -2357,34 +2341,19 @@ export const LESSONS = {
       },
       {
         "n": 6,
-        "type": "scelta",
-        "label": "Decidere",
-        "moment": "decidere",
+        "type": "ordina",
+        "label": "Calcolare (ordina)",
+        "moment": "calcolare",
         "idea": null,
-        "mentor": "Offerta con sconto del 20% per 6 mesi, poi prezzo pieno più alto di quella attuale: la prendi?",
-        "options": [
-          {
-            "text": "Sì, perché il 20% di sconto è un buon risparmio",
-            "right": false,
-            "why": "Lo sconto dura solo 6 mesi, poi il prezzo pieno è più alto: il risparmio può sparire."
-          },
-          {
-            "text": "No, mai: le promozioni sono sempre dei trucchi",
-            "right": false,
-            "why": "Una promozione può convenire: va guardata con il conto, non scartata a priori."
-          },
-          {
-            "text": "Sì, se questo mese sono in ritardo con il budget",
-            "right": false,
-            "why": "Il ritardo col budget non dice se l’offerta costa meno: serve il conto sul totale."
-          },
-          {
-            "text": "Decido dopo aver calcolato il totale a 12 mesi",
-            "right": true
-          }
+        "mentor": "Metti in ordine, dall’offerta che costa di più in un anno a quella che costa meno.",
+        "order": [
+          "10 € al mese",
+          "8 € al mese più 20 € di attivazione",
+          "7 € al mese per sei mesi, poi 12 €",
+          "9 € al mese"
         ],
+        "why": "In un anno: 10 × 12 = 120 €; 8 × 12 + 20 = 116 €; 7 × 6 + 12 × 6 = 114 €; 9 × 12 = 108 €. Il prezzo del primo mese da solo non basta.",
         "code": "C01-L06-Q6",
-        "each": true,
         "explain": "Va letto anche se il prezzo è bloccato per un periodo o può cambiare, e quanto dura la promozione. Chi non ha ancora 18 anni di solito non intesta il contratto: se lo fa un genitore, il confronto va fatto insieme."
       },
       {
@@ -2773,34 +2742,34 @@ export const LESSONS = {
       },
       {
         "n": 7,
-        "type": "scelta",
-        "label": "Ripasso (Piano 1)",
-        "moment": "ripasso",
+        "type": "abbina",
+        "label": "Capire (collega)",
+        "moment": "capire",
         "idea": null,
-        "mentor": "Tra i movimenti di Giulia (paghetta, caffè 3,50 €, cinema 12 €, bonifico della nonna, abbonamento musica 9,99 €), qual è la spesa ricorrente e quanto costa all’anno?",
-        "options": [
+        "mentor": "Collega ogni parola a cosa vuol dire.",
+        "pairs": [
           {
-            "text": "Il caffè: 3,50 € alla settimana, 182 € l’anno",
-            "right": false,
-            "why": "Il caffè lo prendi quando ti va, non è un addebito che si ripete da solo ogni mese."
+            "left": "IBAN",
+            "right": "L’indirizzo per ricevere soldi",
+            "why": "L’IBAN serve a chi ti manda soldi; il saldo disponibile toglie dal contabile i pagamenti già autorizzati ma non ancora registrati."
           },
           {
-            "text": "Il cinema: 12 € al mese, 144 € l’anno",
-            "right": false,
-            "why": "Il cinema è una scelta di quella settimana: per chi lo conta come fisso, mancherebbe la ripetizione automatica."
+            "left": "Accredito",
+            "right": "Soldi che entrano sul conto",
+            "why": "L’IBAN serve a chi ti manda soldi; il saldo disponibile toglie dal contabile i pagamenti già autorizzati ma non ancora registrati."
           },
           {
-            "text": "La paghetta: 20 € alla settimana",
-            "right": false,
-            "why": "La paghetta è un’entrata, e la domanda cerca una spesa."
+            "left": "Saldo contabile",
+            "right": "Quanto risulta registrato",
+            "why": "L’IBAN serve a chi ti manda soldi; il saldo disponibile toglie dal contabile i pagamenti già autorizzati ma non ancora registrati."
           },
           {
-            "text": "L’abbonamento musica da 9,99 €/mese: 119,88 € l’anno",
-            "right": true
+            "left": "Saldo disponibile",
+            "right": "Quanto puoi spendere adesso",
+            "why": "L’IBAN serve a chi ti manda soldi; il saldo disponibile toglie dal contabile i pagamenti già autorizzati ma non ancora registrati."
           }
         ],
         "code": "C02-L01-Q7",
-        "each": true,
         "explain": "Un conto tiene traccia dei soldi: ogni volta che ne entrano o ne escono viene registrato un movimento."
       }
     ],
@@ -3100,35 +3069,35 @@ export const LESSONS = {
       },
       {
         "n": 7,
-        "type": "scelta",
-        "label": "Ripasso (L1)",
-        "moment": "ripasso",
+        "type": "abbina",
+        "label": "Calcolare (collega)",
+        "moment": "calcolare",
         "idea": null,
-        "mentor": "Marco ha 2.300 € e paga 34,20 € di bollo l’anno solo se la giacenza media supera 5.000 €: lo paga?",
-        "options": [
+        "mentor": "Collega ogni caso alla parte coperta se la banca fallisce.",
+        "pairs": [
           {
-            "text": "Sì: il bollo si paga sempre, su qualunque conto",
-            "right": false,
-            "why": "Il bollo di 34,20 € non scatta su tutti i conti: dipende dalla soglia della giacenza media."
+            "left": "80.000 € su un conto",
+            "right": "80.000 €",
+            "why": "Il limite è 100.000 € per persona e per banca: due conti nella stessa banca si sommano, un conto cointestato si divide fra le due persone, e le azioni non sono depositi."
           },
           {
-            "text": "Sì: lo paga perché ha più di 2.000 € sul conto",
-            "right": false,
-            "why": "La soglia è 5.000 €, non 2.000 €: guarda la giacenza media e confrontala con quella."
+            "left": "60.000 € su ciascuno di due conti nella stessa banca",
+            "right": "100.000 €",
+            "why": "Il limite è 100.000 € per persona e per banca: due conti nella stessa banca si sommano, un conto cointestato si divide fra le due persone, e le azioni non sono depositi."
           },
           {
-            "text": "No: il bollo è sempre 0 € su tutti i conti",
-            "right": false,
-            "why": "Il bollo non è zero per tutti: dipende dalla soglia di giacenza media."
+            "left": "120.000 € su un conto cointestato a due persone",
+            "right": "120.000 €",
+            "why": "Il limite è 100.000 € per persona e per banca: due conti nella stessa banca si sommano, un conto cointestato si divide fra le due persone, e le azioni non sono depositi."
           },
           {
-            "text": "No: la sua giacenza media è sotto i 5.000 €",
-            "right": true
+            "left": "Azioni comprate tramite la banca",
+            "right": "0 €",
+            "why": "Il limite è 100.000 € per persona e per banca: due conti nella stessa banca si sommano, un conto cointestato si divide fra le due persone, e le azioni non sono depositi."
           }
         ],
         "code": "C02-L02-Q7",
-        "each": true,
-        "explain": null
+        "explain": "L’altro errore: credere che tutto ciò che hai in banca sia un deposito (titoli e polizze non lo sono)."
       }
     ],
     "source": "C02-L02"
@@ -3422,41 +3391,30 @@ export const LESSONS = {
       },
       {
         "n": 7,
-        "type": "scelta",
-        "label": "Ripasso (L2)",
-        "moment": "ripasso",
+        "type": "abbina",
+        "label": "Capire (collega)",
+        "moment": "capire",
         "idea": null,
-        "mentor": "Una carta di debito è collegata a un conto con 900 €: tutto il saldo è coperto dalla garanzia sui depositi se la banca fallisce?",
-        "options": [
+        "mentor": "Collega ogni parola a cosa vuol dire.",
+        "pairs": [
           {
-            "text": "No: la carta non è coperta",
-            "right": false,
-            "why": "La garanzia protegge i soldi sul conto, non guarda se c’è una carta collegata."
+            "left": "Plafond",
+            "right": "Quello che hai caricato sulla prepagata",
+            "why": "Sulla prepagata spendi solo il plafond; con il contactless, oltre una certa cifra, serve il PIN; i limiti di spesa spesso si cambiano dall’app."
           },
           {
-            "text": "No: solo i conti sopra i 100.000 € sono coperti",
-            "right": false,
-            "why": "Il limite è un tetto, non un minimo: i conti piccoli sono coperti."
+            "left": "Contactless",
+            "right": "Pagare avvicinando la carta",
+            "why": "Sulla prepagata spendi solo il plafond; con il contactless, oltre una certa cifra, serve il PIN; i limiti di spesa spesso si cambiano dall’app."
           },
           {
-            "text": "Sì, ma solo il 50%",
-            "right": false,
-            "why": "Non c’è nessuna percentuale: entro il tetto la somma è coperta per intero."
-          },
-          {
-            "text": "Sì: 900 € sono sotto il limite di 100.000 €",
-            "right": true
+            "left": "Limite di spesa",
+            "right": "Il massimo che puoi spendere in un giorno o in un mese",
+            "why": "Sulla prepagata spendi solo il plafond; con il contactless, oltre una certa cifra, serve il PIN; i limiti di spesa spesso si cambiano dall’app."
           }
         ],
         "code": "C02-L03-Q7",
-        "each": true,
-        "words": [
-          [
-            "saldo",
-            "quello che ti resta: entrate meno uscite"
-          ]
-        ],
-        "explain": "Una regola semplice per gli acquisti online su siti che non conosci: usa una carta con poco denaro sopra, non una collegata a un conto con tutti i soldi."
+        "explain": "Ogni carta ha limiti: un massimo di spesa giornaliero e mensile, un limite per i prelievi e, per i pagamenti contactless (con l’avvicinamento), un importo massimo oltre cui chiede il PIN."
       }
     ],
     "source": "C02-L03"
@@ -3478,34 +3436,29 @@ export const LESSONS = {
     "exercises": [
       {
         "n": 1,
-        "type": "scelta",
-        "label": "Capire",
+        "type": "abbina",
+        "label": "Capire (collega)",
         "moment": "capire",
         "idea": "Pagare dopo",
-        "mentor": "Cos’è il costo del credito?",
-        "options": [
+        "mentor": "Collega ogni parola a cosa vuol dire.",
+        "pairs": [
           {
-            "text": "Il prezzo pieno del bene, senza contare gli sconti",
-            "right": false,
-            "why": "Quello è il prezzo del bene, mentre il costo del credito è quello che si aggiunge."
+            "left": "Rata",
+            "right": "Quanto paghi ogni volta",
+            "why": "Per sapere quanto costa davvero una cosa a rate si guarda il totale; quello che paghi oltre il prezzo è il costo del credito."
           },
           {
-            "text": "Quanto paghi in più del prezzo per avere il bene subito",
-            "right": true
+            "left": "Totale delle rate",
+            "right": "Quanto paghi in tutto",
+            "why": "Per sapere quanto costa davvero una cosa a rate si guarda il totale; quello che paghi oltre il prezzo è il costo del credito."
           },
           {
-            "text": "La commissione che paghi ogni volta che ricarichi la prepagata",
-            "right": false,
-            "why": "La commissione sulla prepagata è un altro costo, che non riguarda pagare a rate."
-          },
-          {
-            "text": "L’aumento dei prezzi che c’è da un anno all’altro",
-            "right": false,
-            "why": "L’aumento dei prezzi è un’altra cosa: qui si parla di quanto costa pagare dopo."
+            "left": "Costo del credito",
+            "right": "Quanto paghi in più del prezzo",
+            "why": "Per sapere quanto costa davvero una cosa a rate si guarda il totale; quello che paghi oltre il prezzo è il costo del credito."
           }
         ],
         "code": "C02-L04-Q1",
-        "each": true,
         "theory": "Pagare a rate non cancella il prezzo: sposta il costo nel futuro e a volte lo aumenta.",
         "explain": "La differenza con il prezzo di partenza è il costo del credito. I ritardi hanno un costo: penali e, in alcuni casi, una segnalazione nelle banche dati che può rendere più difficile ottenere credito in futuro."
       },
@@ -4063,35 +4016,44 @@ export const LESSONS = {
       },
       {
         "n": 7,
-        "type": "scelta",
-        "label": "Ripasso (L3)",
-        "moment": "ripasso",
+        "type": "gruppi",
+        "label": "Capire (classifica)",
+        "moment": "capire",
         "idea": null,
-        "mentor": "Quale carta usi per un pagamento su un sito che non conosci per perdere meno?",
-        "options": [
+        "mentor": "Truffa o normale?",
+        "groups": [
+          "Truffa",
+          "Normale"
+        ],
+        "items": [
           {
-            "text": "Quella con meno denaro sopra, come una prepagata",
-            "right": true
+            "text": "Scadenza entro 2 ore",
+            "group": 0
           },
           {
-            "text": "La carta di debito del conto principale",
-            "right": false,
-            "why": "La carta del conto principale è legata a più soldi: se i dati escono, c’è più da perdere."
+            "text": "Link da aprire subito",
+            "group": 0
           },
           {
-            "text": "Qualsiasi carta: il rischio è uguale",
-            "right": false,
-            "why": "Il rischio dipende da quanto denaro c’è sulla carta, quindi non è uguale."
+            "text": "Richiesta del codice OTP",
+            "group": 0
           },
           {
-            "text": "Nessuna carta: solo contanti online",
-            "right": false,
-            "why": "Online i contanti non si possono usare."
+            "text": "Mittente che non conosci",
+            "group": 0
+          },
+          {
+            "text": "Avviso nell’app della banca",
+            "group": 1
+          },
+          {
+            "text": "Estratto conto di fine mese",
+            "group": 1
           }
         ],
+        "why": "I segnali sono quattro: fretta, un link da usare subito, un mittente che non torna e dati che nessuno ti chiede davvero. L’app e l’estratto della banca li apri tu.",
         "code": "C02-L05-Q7",
-        "each": true,
-        "explain": "Apri l’app o il sito che usi di solito, o chiama il numero che già conosci, e verifica lì. Pensare che una truffa si riconosca sempre dagli errori di scrittura: molte oggi sono scritte bene."
+        "explain": "Il phishing è un messaggio (email, chat, social) che finge di arrivare da qualcuno di fidato per farti cliccare un link o dare dei dati."
       }
     ],
     "source": "C02-L05"
@@ -4371,35 +4333,44 @@ export const LESSONS = {
       },
       {
         "n": 7,
-        "type": "scelta",
-        "label": "Ripasso (L5)",
-        "moment": "ripasso",
+        "type": "gruppi",
+        "label": "Capire (classifica)",
+        "moment": "capire",
         "idea": null,
-        "mentor": "Un messaggio ha urgenza, link e richiesta di dati: lo apri per controllare?",
-        "options": [
+        "mentor": "Fare o non fare?",
+        "groups": [
+          "Da fare",
+          "Da non fare"
+        ],
+        "items": [
           {
-            "text": "Sì: apro il link e poi decido",
-            "right": false,
-            "why": "Aprire il link per controllare è già rischioso: basta un tocco."
+            "text": "Bloccare la carta",
+            "group": 0
           },
           {
-            "text": "Sì: rispondo con i dati che chiedono",
-            "right": false,
-            "why": "Rispondere con i dati è dare al truffatore quello che cerca."
+            "text": "Girare soldi non tuoi",
+            "group": 1
           },
           {
-            "text": "No: verifico dall’app o dal sito",
-            "right": true
+            "text": "Dare il codice OTP",
+            "group": 1
           },
           {
-            "text": "Sì, ma solo da un altro telefono",
-            "right": false,
-            "why": "Cambiare telefono non cambia il link: il rischio è lo stesso."
+            "text": "Avvisare la banca",
+            "group": 0
+          },
+          {
+            "text": "Tenere le prove",
+            "group": 0
+          },
+          {
+            "text": "Prestare il conto",
+            "group": 1
           }
         ],
+        "why": "Dopo una frode si blocca la carta, si avvisa la banca e si tengono le prove; i soldi di uno sconosciuto non si girano e il proprio conto non si presta, nemmeno per pochi euro.",
         "code": "C02-L06-Q7",
-        "each": true,
-        "explain": "Per le operazioni non autorizzate, la regola è che la banca deve di norma rimborsare entro la giornata lavorativa successiva alla richiesta."
+        "explain": "L’altro errore: aspettare qualche giorno per «vedere se i soldi tornano» prima di avvisare la banca."
       }
     ],
     "source": "C02-L06"
@@ -4738,22 +4709,22 @@ export const LESSONS = {
           {
             "left": "«Ha dato rosso sei volte, ora esce nero»",
             "right": "Fallacia del giocatore",
-            "why": "Il cervello non calcola il valore atteso: reagisce a emozioni e schemi."
+            "why": "Sono quattro trappole diverse: la roulette non ricorda i colpi passati, «quasi» non è una vittoria, i soldi già spesi sono persi comunque, e giocare per rifarsi fa perdere altro."
           },
           {
             "left": "«Due simboli su tre: ci sono quasi»",
             "right": "Quasi-vincita",
-            "why": "Il cervello non calcola il valore atteso: reagisce a emozioni e schemi."
+            "why": "Sono quattro trappole diverse: la roulette non ricorda i colpi passati, «quasi» non è una vittoria, i soldi già spesi sono persi comunque, e giocare per rifarsi fa perdere altro."
           },
           {
             "left": "«Ho già speso 30 €, non posso fermarmi ora»",
             "right": "Costo affondato",
-            "why": "Il cervello non calcola il valore atteso: reagisce a emozioni e schemi."
+            "why": "Sono quattro trappole diverse: la roulette non ricorda i colpi passati, «quasi» non è una vittoria, i soldi già spesi sono persi comunque, e giocare per rifarsi fa perdere altro."
           },
           {
             "left": "«Ho perso 20 €, ne gioco altri 20 per rifarmi»",
             "right": "Rincorsa delle perdite",
-            "why": "Il cervello non calcola il valore atteso: reagisce a emozioni e schemi."
+            "why": "Sono quattro trappole diverse: la roulette non ricorda i colpi passati, «quasi» non è una vittoria, i soldi già spesi sono persi comunque, e giocare per rifarsi fa perdere altro."
           }
         ],
         "code": "C03-L02-Q1",
@@ -5694,22 +5665,22 @@ export const LESSONS = {
           {
             "left": "Compra quote di aziende e le tiene per anni",
             "right": "Investitore",
-            "why": "Investire significa possedere qualcosa che nel tempo produce valore (utili, interessi) e tenere i costi bassi; fare trading con la leva significa scommettere su un movimento di prezzo in poco tempo, con un’esposizione molto più grande del capitale versato."
+            "why": "Chi investe possiede qualcosa che nel tempo produce valore; chi usa la leva scommette su un prezzo in poco tempo e può perdere tutto; il dado è solo un gioco."
           },
           {
             "left": "Apre e chiude CFD nello stesso giorno con leva",
             "right": "Trader con leva",
-            "why": "Investire significa possedere qualcosa che nel tempo produce valore (utili, interessi) e tenere i costi bassi; fare trading con la leva significa scommettere su un movimento di prezzo in poco tempo, con un’esposizione molto più grande del capitale versato."
+            "why": "Chi investe possiede qualcosa che nel tempo produce valore; chi usa la leva scommette su un prezzo in poco tempo e può perdere tutto; il dado è solo un gioco."
           },
           {
             "left": "Paga 2 € per tirare un dado e vincere 9 €",
             "right": "Scommessa/gioco",
-            "why": "Investire significa possedere qualcosa che nel tempo produce valore (utili, interessi) e tenere i costi bassi; fare trading con la leva significa scommettere su un movimento di prezzo in poco tempo, con un’esposizione molto più grande del capitale versato."
+            "why": "Chi investe possiede qualcosa che nel tempo produce valore; chi usa la leva scommette su un prezzo in poco tempo e può perdere tutto; il dado è solo un gioco."
           }
         ],
         "code": "C03-L05-Q1",
         "theory": "Investire significa possedere qualcosa che nel tempo produce valore (utili, interessi) e tenere i costi bassi; fare trading con la leva significa scommettere su un movimento di prezzo in poco tempo, con un’esposizione molto più grande del capitale versato. La leva non cambia la probabilità di vincere: cambia quanto si vince e quanto si perde.",
-        "explain": "Pensare che la leva sia un «moltiplicatore di guadagni». È un moltiplicatore di tutto, perdite comprese."
+        "explain": "Con leva 10:1 un capitale di 100 € controlla 1.000 €: se il prezzo sale del 4%, il guadagno è 40 € (+40% sul capitale); se scende del 10%, la perdita è 100 €, cioè tutto il capitale."
       },
       {
         "n": 2,
@@ -5762,7 +5733,7 @@ export const LESSONS = {
         ],
         "code": "C03-L05-Q3",
         "each": true,
-        "explain": "Con leva 10:1 un capitale di 100 € controlla 1.000 €: se il prezzo sale del 4%, il guadagno è 40 € (+40% sul capitale); se scende del 10%, la perdita è 100 €, cioè tutto il capitale.",
+        "explain": "Pensare che la leva sia un «moltiplicatore di guadagni». È un moltiplicatore di tutto, perdite comprese.",
         "variants": [
           {
             "code": "C03-L05-RA",
@@ -5790,7 +5761,7 @@ export const LESSONS = {
                 "right": true
               }
             ],
-            "explain": "Con leva 10:1 un capitale di 100 € controlla 1.000 €: se il prezzo sale del 4%, il guadagno è 40 € (+40% sul capitale); se scende del 10%, la perdita è 100 €, cioè tutto il capitale.",
+            "explain": "Pensare che la leva sia un «moltiplicatore di guadagni». È un moltiplicatore di tutto, perdite comprese.",
             "each": true
           }
         ]
@@ -6340,27 +6311,27 @@ export const LESSONS = {
           {
             "left": "«Ultimi 3 pezzi»",
             "right": "Scarsità",
-            "why": "La pubblicità non ti dice solo cosa c’è da comprare: usa meccanismi ricorrenti per farti decidere in fretta."
+            "why": "Pochi pezzi è scarsità, il tempo che scade è urgenza, «lo hanno preso in tanti» è prova sociale, e il prezzo alto accanto a quello basso è l’ancoraggio."
           },
           {
             "left": "«Offerta valida ancora 10 minuti»",
             "right": "Urgenza",
-            "why": "La pubblicità non ti dice solo cosa c’è da comprare: usa meccanismi ricorrenti per farti decidere in fretta."
+            "why": "Pochi pezzi è scarsità, il tempo che scade è urgenza, «lo hanno preso in tanti» è prova sociale, e il prezzo alto accanto a quello basso è l’ancoraggio."
           },
           {
             "left": "«5.000 persone l’hanno già preso»",
             "right": "Prova sociale",
-            "why": "La pubblicità non ti dice solo cosa c’è da comprare: usa meccanismi ricorrenti per farti decidere in fretta."
+            "why": "Pochi pezzi è scarsità, il tempo che scade è urgenza, «lo hanno preso in tanti» è prova sociale, e il prezzo alto accanto a quello basso è l’ancoraggio."
           },
           {
             "left": "«Da 120 € a 79 €»",
             "right": "Ancoraggio",
-            "why": "La pubblicità non ti dice solo cosa c’è da comprare: usa meccanismi ricorrenti per farti decidere in fretta."
+            "why": "Pochi pezzi è scarsità, il tempo che scade è urgenza, «lo hanno preso in tanti» è prova sociale, e il prezzo alto accanto a quello basso è l’ancoraggio."
           }
         ],
         "code": "C04-L01-Q1",
         "theory": "La pubblicità non ti dice solo cosa c’è da comprare: usa meccanismi ricorrenti per farti decidere in fretta. Conoscerli non è diffidare di tutto, è rimettere il tempo di decidere nelle tue mani.",
-        "explain": "Il problema nasce quando scarsità, urgenza o sconto sono inventati o non verificabili. Un modo semplice per difendersi è fare una pausa: aspettare 24 ore, confrontare il prezzo, chiedersi se si voleva davvero quella cosa prima di vedere l’annuncio."
+        "explain": "L’ancoraggio mostra un prezzo alto vicino a uno basso («da 120 € a 79 €»), così il secondo sembra un affare. La frizione ridotta toglie ostacoli al pagamento: un solo tocco, carta già salvata, pagamento a rate."
       },
       {
         "n": 2,
@@ -6381,7 +6352,7 @@ export const LESSONS = {
           }
         ],
         "code": "C04-L01-Q2",
-        "explain": "La prova sociale dice che molti altri lo fanno («2.000 persone lo stanno guardando»). L’ancoraggio mostra un prezzo alto vicino a uno basso («da 120 € a 79 €»), così il secondo sembra un affare."
+        "explain": "La prova sociale dice che molti altri lo fanno («2.000 persone lo stanno guardando»)."
       },
       {
         "n": 3,
@@ -6431,7 +6402,7 @@ export const LESSONS = {
         },
         "code": "C04-L01-Q3",
         "each": true,
-        "explain": "Nessuna di queste tecniche è di per sé illegale o disonesta: un’offerta limitata può essere vera.",
+        "explain": "Nessuna di queste tecniche è di per sé illegale o disonesta: un’offerta limitata può essere vera. Il problema nasce quando scarsità, urgenza o sconto sono inventati o non verificabili.",
         "variants": [
           {
             "code": "C04-L01-RA",
@@ -6637,7 +6608,7 @@ export const LESSONS = {
         ],
         "code": "C04-L01-Q6",
         "each": true,
-        "explain": "La prova sociale dice che molti altri lo fanno («2.000 persone lo stanno guardando»). L’ancoraggio mostra un prezzo alto vicino a uno basso («da 120 € a 79 €»), così il secondo sembra un affare."
+        "explain": "Un modo semplice per difendersi è fare una pausa: aspettare 24 ore, confrontare il prezzo, chiedersi se si voleva davvero quella cosa prima di vedere l’annuncio."
       },
       {
         "n": 7,

@@ -576,7 +576,7 @@ export function makeLesson(api) {
       if (!v.ok) wrong.push(i);
       else if (!first) eased.push(i);
     } else if (!v.ok) still.push(i);
-    paint(e, v.ok);
+    paint(e, v.ok, unknown);
     if (v.ok && streak !== STREAK) api.sfx.reward();
     if (!v.ok) (unknown ? api.sfx.tap : (api.sfx.wrong ?? api.sfx.tap))();
     api.buzz(v.ok ? 18 : unknown ? 10 : [30, 60, 30]);
@@ -712,8 +712,9 @@ export function makeLesson(api) {
     if (dy > 0) body.scrollBy({ top: dy, behavior: document.documentElement.hasAttribute('data-calm') ? 'auto' : 'smooth' });
   }
 
-  /** What was right and what was not, on the answers themselves. */
-  function paint(e, ok) {
+  /** What was right and what was not, on the answers themselves. After «Non lo so ancora» (unknown) nothing was
+   *  answered, so nothing goes red. */
+  function paint(e, ok, unknown = false) {
     if (['scelta', 'vf', 'scenario'].includes(e.type)) {
       root.querySelectorAll('.lz-opt').forEach((b, i) => {
         if (ex.options[i].right) b.classList.add('right');
@@ -732,10 +733,14 @@ export function makeLesson(api) {
       });
     }
     if (e.type === 'ordina') root.querySelectorAll('.lz-seq .lz-cell').forEach((b, i) => b.classList.add(ex.seq[i] === e.order[i] ? 'right' : 'wrong'));
-    if (e.type === 'slider') root.querySelector('.lz-slider').classList.add(ok ? 'right' : 'wrong');
+    if (e.type === 'slider' && !unknown) root.querySelector('.lz-slider').classList.add(ok ? 'right' : 'wrong');
     if (e.type === 'gruppi') {
       root.querySelectorAll('.lz-col').forEach((c) => c.classList.remove('ask', 'over'));
-      root.querySelectorAll('.lz-col .lz-chip').forEach((b) => {
+      // the light copy of the lit item, in every column until the first goes in (drawGroups, peek), is not an answer:
+      // it goes. Before (07/12/2026) «Non lo so ancora» on columns still empty stopped here, on a copy with no item, and
+      // the sheet never came up
+      root.querySelectorAll('.lz-col .lz-peek').forEach((p) => p.remove());
+      root.querySelectorAll('.lz-col .lz-chip[data-item]').forEach((b) => {
         const i = Number(b.dataset.item);
         b.classList.add(ex.where[i] === e.items[i].group ? 'right' : 'wrong');
       });

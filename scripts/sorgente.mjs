@@ -710,8 +710,25 @@ const OWN = [
   [/Sei il manager di un’azienda appena nata\./g, 'La tua azienda è appena nata.'],
   [/Sei il manager della ([\p{L}]+):/gu, 'La $1 oggi è nelle tue mani:'],
 ];
+// What was written for who edits, not for who plays, as the lessons have it taken away (SCRUB, above): the pointers
+// to a lesson after an answer, «(L1, L2)», «(L4)», «(L2, Cap. 4 L6)» (131 in the pages of floors 3–12), and «da
+// verificare» inside a sentence (07/12/2026, from a review: «L3 (Lezione 3 o Livello 3???)», said of the lessons,
+// and the same pointers were still in the Casi). The foot of the page, «Prototipo… da verificare», the app already
+// changes (simula.js).
+const EDITORS = [
+  [/\s*\((?:(?:L\d|Cap\.\s*\d+)[,\s]*)+\)/g, ''],
+  [/\s*\(da verificare[^)]*\)/g, ''],
+  [/,\s*da verificare\)/g, ')'],
+];
 function touched(name, html, notes) {
-  let out = SCRUB ? OWN.reduce((t, [re, to]) => t.replace(re, to), html) : html;
+  let out = html;
+  if (SCRUB) {
+    out = OWN.reduce((t, [re, to]) => t.replace(re, to), out);
+    for (const [re, to] of EDITORS) {
+      notes.casi += (out.match(re) ?? []).length;
+      out = out.replace(re, to);
+    }
+  }
   html = out;
   for (const [from, to, times] of TOUCHES[name] ?? []) {
     const found = out.split(from).length - 1;
@@ -741,7 +758,7 @@ export async function fromSource(dir) {
     if (err.code === 'ENOENT') return null;
     throw err;
   }
-  const notes = { opinion: [], plain: [], silent: [], scrubbed: [], letters: [], dependent: [], unchecked: [], columns: [], pairs: [], orders: [], touches: [], tables: [], formulas: [], rewritten: [], whyEach: [], whyMissing: [], reworded: [] };
+  const notes = { opinion: [], plain: [], silent: [], scrubbed: [], letters: [], dependent: [], unchecked: [], columns: [], pairs: [], orders: [], touches: [], tables: [], formulas: [], rewritten: [], whyEach: [], whyMissing: [], reworded: [], casi: 0 };
   try {
     fixes = JSON.parse(await readFile(join(dir, 'ritocchi.json'), 'utf8'));
   } catch (err) {
