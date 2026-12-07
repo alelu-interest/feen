@@ -7,7 +7,7 @@
 
 import { IN_APP } from './app.js'; // first: the page knows at once whether it is the app (no Demo) or the prova
 import * as THREE from 'three';
-import { C, manager, updateTweens, tween, wait, ease, sfx, sound, buzz, haptics, motion, sphere, canvasTexture, strokeText, rbox, mat, inkOn } from './kit.js';
+import { C, updateTweens, tween, wait, ease, sfx, sound, buzz, haptics, motion, sphere, canvasTexture, strokeText, rbox, mat, inkOn } from './kit.js';
 import { B, FLOORS, floorY, makeSky, makeCampus, makeFloorShell, makeRoofSite } from './world.js';
 import { ROOMS, furnishRoom, stageNum, stageLabel } from './office.js';
 import { makePath } from './path.js';
@@ -2022,14 +2022,9 @@ function hideCoach() {
 }
 
 // ---------- start ----------
-manager.onProgress = (_, loaded, total) => {
-  $('load-bar').style.transform = `scaleX(${Math.max(0.04, loaded / total)})`;
-};
-
 async function start() {
   resize();
   await Promise.all([document.fonts.load('800 40px "Montserrat"'), document.fonts.load('700 40px "Montserrat"'), document.fonts.load('400 16px "Montserrat"')]).catch(() => {});
-  $('load-bar').style.transform = 'scaleX(1)'; // everything is made in code: nothing else to load
 
   sky = makeSky();
   sky.raycast = () => {};

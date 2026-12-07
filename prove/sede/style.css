@@ -1031,30 +1031,14 @@ body:has(#card-wrap:not([hidden])) .trophy-pop {
   opacity: 0;
   pointer-events: none;
 }
-.logo {
-  font-family: var(--title);
-  font-weight: 800;
-  font-size: 56px;
-  letter-spacing: -0.04em;
-}
-.load-bar {
-  width: 160px;
-  height: 4px;
-  border-radius: 2px;
-  background: var(--line);
-  overflow: hidden;
-}
-.load-bar i {
-  display: block;
-  height: 100%;
-  background: var(--action);
-  transform: scaleX(0.04);
-  transform-origin: left;
-  transition: transform 0.2s var(--ease);
-}
+/* empty while FEEN starts; only the line when something does not load (main.js, start) */
 .load-note {
+  max-width: 300px;
+  padding: 0 24px;
+  text-align: center;
+  text-wrap: balance;
   color: var(--muted);
-  font-size: calc(14px * var(--fs));
+  font-size: calc(15px * var(--fs));
 }
 .rotate {
   display: none;
