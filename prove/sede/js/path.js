@@ -472,7 +472,9 @@ export function makePath(api) {
   const launched = () => state.floor === FLOORS.length && earnedOn(state.floor) === 8;
   // the way is built again when a stage is done, and when you or the partner change («Ricomincia da capo», a new
   // choice): your toro stands on it
-  const signature = () => `${state.floor}:${earnedOn(state.floor)}:${api.who?.()?.me ?? ''}:${api.who?.()?.partner ?? ''}:${launched()}`;
+  // the stage to do now half done or not changes «Inizia» into «Riprendi» (07/12/2026)
+  const signature = () =>
+    `${state.floor}:${earnedOn(state.floor)}:${api.who?.()?.me ?? ''}:${api.who?.()?.partner ?? ''}:${launched()}:${!!api.paused?.(state.floor, earnedOn(state.floor))}`;
   let builtFor = '';
   let last = null; // floor and stage of the last build: the stage just opened arrives with a little jump
 
@@ -625,10 +627,12 @@ export function makePath(api) {
       if (st === 'next') {
         next = i;
         blocks.push(box(x, y + h + out, ring, ring));
-        const go = el('button', 'pn-start', soon ? 'In arrivo' : 'Inizia');
+        // a lesson left half way says so: it goes on from where it was (lezione.js, 07/12/2026)
+        const again = !soon && api.paused?.(n, i);
+        const go = el('button', 'pn-start', soon ? 'In arrivo' : again ? 'Riprendi' : 'Inizia');
         go.style.left = `calc(50% + ${x}px)`;
         go.style.top = `${y - out - 8}px`; // its tail touches the ring
-        go.setAttribute('aria-label', `${stageLabel(n, i)}: ${s.title}. ${soon ? 'In arrivo con il prossimo aggiornamento' : 'Inizia, 3 minuti'}`);
+        go.setAttribute('aria-label', `${stageLabel(n, i)}: ${s.title}. ${soon ? 'In arrivo con il prossimo aggiornamento' : again ? 'Riprendi da dove eri' : 'Inizia, 3 minuti'}`);
         go.onclick = (ev) => {
           ev.stopPropagation();
           start(n);
@@ -848,7 +852,7 @@ export function makePath(api) {
     } else {
       const go = el('button', 'pop-go');
       if (st === 'next') {
-        go.textContent = api.soon?.(n) ? 'In arrivo' : 'Inizia · 3 min';
+        go.textContent = api.soon?.(n) ? 'In arrivo' : api.paused?.(n, i) ? 'Riprendi da dove eri' : 'Inizia · 3 min';
         go.onclick = (ev) => {
           ev.stopPropagation();
           start(n);

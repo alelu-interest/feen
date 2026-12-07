@@ -64,6 +64,8 @@ export function makeLesson(api) {
   let streak = 0;
   let theorySeen = new Set(); // the new ideas whose theory card has come already (once per idea)
   let doneCount = 0; // for the bar, which never goes back
+  // where a lesson left with the X is kept (main.js), to go on from there next time: { from, save } (07/12/2026)
+  let keep = null;
 
   // ---------- the frame: X, the bar, the exercise, the button ----------
   function bar() {
@@ -550,6 +552,7 @@ export function makeLesson(api) {
     const idea = e.idea || `#${e.n}`;
     const theory = !v.ok && e.idea != null && !theorySeen.has(idea);
     if (theory) theorySeen.add(idea);
+    remember();
     // the answers stay on screen, but can no longer be changed
     root.querySelector('.lz-answers').inert = true;
     root.querySelector('.lz-foot').hidden = true;
@@ -653,6 +656,24 @@ export function makeLesson(api) {
     }
   }
 
+  // ---------- left with the X: the lesson goes on from where it was ----------
+  /** After every answer the point is kept: the exercises still to play (the one answered now is done, even if you
+   *  leave before «Continua»), the mistakes, the streak. With the X and «Esco», or with the app closed, nothing is lost:
+   *  the next time the same lesson goes on from there, the mistakes still come back at the end and «Tutte giuste al
+   *  primo colpo» stays true only if it was (07/12/2026, the user: «riprende da dove eri», after a review: starting again
+   *  from the beginning was a nuisance, and «"Tutte giuste al primo colpo" è falsificabile» by leaving after a mistake).
+   *  A review starts again from the beginning, as before. */
+  const sign = (l) => l.exercises.map((e) => e.n).join(',');
+  function remember() {
+    keep?.save({ id: lesson.id, sign: sign(lesson), queue: queue.slice(1), retry, wrong: [...wrong], still: [...still], streak, theory: [...theorySeen], done: doneCount });
+  }
+  /** The point kept for this lesson, if it is still this lesson (the same exercises) and makes sense. */
+  function kept(l) {
+    const p = keep?.from;
+    const fits = (a) => Array.isArray(a) && a.every((i) => Number.isInteger(i) && i >= 0 && i < l.exercises.length);
+    return p && p.id === l.id && p.sign === sign(l) && fits(p.queue) && fits(p.wrong) && fits(p.still) && Number.isInteger(p.done) ? p : null;
+  }
+
   function next() {
     queue.shift();
     if (queue.length) return show();
@@ -676,8 +697,9 @@ export function makeLesson(api) {
     fit();
   }
 
-  // ---------- leaving: «La lezione riparte dall'inizio. L'ufficio resta com'è» ----------
-  const ask = () => askLeave(root, root.querySelector('#lz-ask'), 'lz-ask-t', 'La lezione riparte dall’inizio. L’ufficio resta com’è.');
+  // ---------- leaving: «Quando torni, riprendi da qui. L'ufficio resta com'è» (a review: «La lezione riparte…») ----------
+  const ask = () =>
+    askLeave(root, root.querySelector('#lz-ask'), 'lz-ask-t', keep ? 'Quando torni, riprendi da qui.<br>L’ufficio resta com’è.' : 'La lezione riparte dall’inizio. L’ufficio resta com’è.');
 
   // what lies under the lesson is out of reach of the finger, the keyboard and the screen reader
   const BEHIND = ['.top', '#a11y', '#btn-back', '.bottom', '#path', '#me', '#avvio'];
@@ -695,6 +717,9 @@ export function makeLesson(api) {
     reach(true);
     const r = resolve;
     resolve = null;
+    // done: nothing to go on from any more
+    if (done) keep?.save(null);
+    keep = null;
     // how it went, for the line at the end: 0 all right at the first go, 1 all right with «Ci riprovi», 2 some to see again
     const outcome = !wrong.length ? 0 : !still.length ? 1 : 2;
     r?.({ done, outcome, wrong: wrong.map((i) => lesson.exercises[i].n), fixed: wrong.length - still.length });
@@ -721,7 +746,9 @@ export function makeLesson(api) {
       return define(b, w, def);
     }
     api.sfx.tap();
-    if (act === 'x') return ask();
+    // before the first «Verifica» there is nothing to lose: the X just goes (07/12/2026, from a review: «"Vuoi uscire?
+    // La lezione riparte dall'inizio" compare anche prima della prima risposta»)
+    if (act === 'x') return doneCount ? ask() : finish(false);
     if (act === 'stay') return stay(root.querySelector('#lz-ask'));
     if (act === 'leave') return finish(false);
     if (act === 'check') return check();
@@ -897,9 +924,11 @@ export function makeLesson(api) {
   }
 
   return {
-    /** Plays a lesson; resolves with { done, outcome, wrong, fixed } when it ends or you leave. */
-    play(l) {
+    /** Plays a lesson; resolves with { done, outcome, wrong, fixed } when it ends or you leave. k = { from, save }: the
+     *  point kept when this lesson was left, and where to keep it (main.js); a review has none. */
+    play(l, k = null) {
       lesson = l;
+      keep = l.review ? null : k;
       queue = l.exercises.map((_, i) => i);
       retry = false;
       wrong = [];
@@ -911,9 +940,23 @@ export function makeLesson(api) {
       root.hidden = false;
       document.body.classList.add('in-lesson');
       reach(false);
-      if (l.intro && !l.review) intro();
+      const end = new Promise((r) => (resolve = r));
+      const p = kept(l);
+      if (p) {
+        // where it was: no idea screen again, the bar as it was, the mistakes still to come back
+        queue = [...p.queue];
+        retry = !!p.retry;
+        wrong = [...p.wrong];
+        still = [...p.still];
+        streak = Number(p.streak) || 0;
+        theorySeen = new Set(p.theory ?? []);
+        doneCount = p.done;
+        if (queue.length) show();
+        else if (!retry && wrong.length) intermezzo();
+        else finish(true); // every answer was given, the X came on the last sheet: the lesson is done
+      } else if (l.intro && !l.review) intro();
       else show();
-      return new Promise((r) => (resolve = r));
+      return end;
     },
   };
 }

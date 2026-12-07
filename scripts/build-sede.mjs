@@ -4,7 +4,7 @@
 //
 //   node scripts/build-sede.mjs           → assets/sede/sede.html
 //   node scripts/build-sede.mjs --fonts   → first downloads the typefaces from Google Fonts
-//                                           into assets/sede/fonts/ (latin and latin-ext only)
+//                                           into prove/sede/fonts/ (latin and latin-ext only)
 //
 // Run it again after every change to prove/sede/, before a build for the phone.
 
@@ -17,7 +17,9 @@ import { build } from 'esbuild';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const src = join(root, 'prove/sede');
 const out = join(root, 'assets/sede');
-const fontsDir = join(out, 'fonts');
+// the typefaces live with the prova, which serves them from its own site (07/12/2026, from a review: «"Nessun dato
+// esce" e poi mandiamo l'IP e lo user agent dei nostri studentelli a Google»); here they go inside the one file
+const fontsDir = join(src, 'fonts');
 
 const FONTS_URL =
   'https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap';
@@ -51,7 +53,7 @@ async function fetchFonts() {
     local += block.replace(url, name).replace(/font-weight: [^;]+;/, `font-weight: ${weight};`) + '\n';
   }
   await writeFile(join(fontsDir, 'fonts.css'), local);
-  console.log(`typefaces: ${byUrl.size} files in assets/sede/fonts/`);
+  console.log(`typefaces: ${byUrl.size} files in prove/sede/fonts/`);
 }
 
 async function fontsInline() {
@@ -107,7 +109,7 @@ const [js, fonts] = await Promise.all([bundle(), fontsInline()]);
 
 // what the page took from the web or from files next to it: in the app it is inside, or not needed
 html = html.replace(/\s*<link rel="preconnect"[^>]*>/g, '');
-html = html.replace(/\s*<link href="https:\/\/fonts\.googleapis\.com[^>]*>/, '');
+html = html.replace(/\s*<link rel="stylesheet" href="fonts\/fonts\.css" \/>/, '');
 html = html.replace(/\s*<link rel="(apple-touch-icon|icon|manifest)"[^>]*>/g, '');
 html = html.replace(/\s*<script type="importmap">[\s\S]*?<\/script>/, '');
 // the check looks at the page only: the scripts may build src="${…}" for images they carry inline (js/people.js)

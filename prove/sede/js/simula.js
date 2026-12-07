@@ -53,14 +53,22 @@ h1,h2,h3,.btn{font-family:'Montserrat',Arial,sans-serif}
 .mentor b{font-size:13px;color:var(--muted)}
 .mentor p{margin:2px 0 0;font-weight:600}`;
 
-/** The typefaces of the app, for the frame: a page inside a frame does not get the ones of the page around it. */
+/** The typefaces of the app, for the frame: a page inside a frame does not get the ones of the page around it. In the
+ *  app they are inside the file; on the site they come from fonts/fonts.css, whose files are named next to it, so
+ *  each url() is made whole against the sheet (the frame would look for them at the root). Until 07/12/2026 the site
+ *  took them from Google, a sheet the page cannot read: on the site the Casi were in Arial (from a review: «Casi
+ *  scritti in maniera completamente diversa… Font»). */
 function typefaces() {
   let css = '';
   for (const sheet of document.styleSheets) {
     try {
-      for (const rule of sheet.cssRules) if (rule instanceof CSSFontFaceRule) css += rule.cssText;
+      for (const rule of sheet.cssRules) {
+        if (!(rule instanceof CSSFontFaceRule)) continue;
+        const base = sheet.href ?? document.baseURI;
+        css += rule.cssText.replace(/url\("?([^")]+)"?\)/g, (all, u) => (u.startsWith('data:') ? all : `url("${new URL(u, base).href}")`));
+      }
     } catch {
-      // a sheet from another site (the prova takes its typefaces from the web): the frame falls back on the phone's
+      // a sheet from another site: the frame falls back on the phone's typefaces
     }
   }
   return css;

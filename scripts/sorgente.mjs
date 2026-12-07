@@ -73,14 +73,24 @@ const sentences = (t) =>
 // ---------- what is not for the player ----------
 const SCRUB = true;
 const EDITOR_NOTE = /\s*\([^()]*da verificare[^()]*\)/gi; // «(dato da verificare)», «(da verificare il conteggio)»
-const POINTER = /\s*\((?:Cap\.?\s*\d+(?:[\s,]*L\d+)?|L\d+)\)/g; // «(Cap. 5)», «(L3)», «(Cap. 10 L5)»
+// a pointer to another page of the team's document: the kid reads «L3» and does not know if it is a lesson or a
+// level (07/12/2026, from a review: «L3 (Lezione 3 o Livello 3???)»). A bracket of pointers only goes: «(Cap. 5)»,
+// «(L3)», «(L4, L5)», «(L2, Cap. 11 L3)», «(lo vediamo in L3)»; a pointer at the end of a bracket that says something
+// else goes on its own: «(il dividendo, L5)» → «(il dividendo)»; and «di L1 e L2» inside a sentence: «il modello
+// semplificato di L1 e L2, senza…» → «il modello semplificato, senza…». Before, only «(L3)» and «(Cap. 5)» went.
+const REF = String.raw`(?:L\d+|Cap\.?\s*\d+(?:\s*L\d+)?)`;
+const REFS = String.raw`${REF}(?:\s*(?:,|e)\s*${REF})*`;
+const POINTER = new RegExp(String.raw`\s*\((?:[Vv]edi |[Cc]fr\.? |[Ll]o vediamo in |[Ll]o vedremo in |[Cc]ome visto in )?${REFS}\)`, 'g');
+const TAIL = new RegExp(String.raw`,\s*${REFS}(?=\))`, 'g');
+const INLINE = new RegExp(String.raw`\s+di ${REFS}(?=[,.;:)])`, 'g');
+const unpoint = (t) => t.replace(POINTER, '').replace(TAIL, '').replace(INLINE, '');
 const LETTERED = /(^|[\s:;,(«])[a-d]\)\s/i; // a list «a) … b) …», or an answer named by its letter
 /** A text of the Excel as the player reads it: without the editor's notes and the pointers to other pages. */
 function shown(t, notes) {
   const raw = tidy(t);
   if (!SCRUB) return raw;
-  const out = raw.replace(EDITOR_NOTE, '').replace(POINTER, '').replace(/\s+([.,;:!?])/g, '$1').trim();
-  if (notes && out !== raw) notes.scrubbed.push(raw.match(EDITOR_NOTE)?.[0]?.trim() ?? raw.match(POINTER)?.[0]?.trim());
+  const out = unpoint(raw.replace(EDITOR_NOTE, '')).replace(/\s+([.,;:!?])/g, '$1').trim();
+  if (notes && out !== raw) notes.scrubbed.push(raw.match(EDITOR_NOTE)?.[0]?.trim() ?? (raw.match(POINTER) ?? raw.match(TAIL) ?? raw.match(INLINE))?.[0]?.trim());
   return out;
 }
 /** The explanation of a question. The Excel keeps the letters of the PDF («B). Il fondo…», «a) cede alla pressione;
@@ -436,7 +446,7 @@ const SAY_MAX = 230;
  *  one after it would not follow; a list («Primo: … Secondo: …») comes whole or not at all; a last line that only
  *  announces what does not come («Il calcolo ha due passi.») goes. No lines at all is fine: the idea stands alone. */
 function introOf(src, concept) {
-  const clean = (t) => tidy(String(t ?? '').replace(POINTERS, ''));
+  const clean = (t) => tidy((SCRUB ? unpoint : String)(String(t ?? '').replace(POINTERS, '')));
   const parts = sentences(clean(concept));
   let say = clean(concept);
   if (say.length > SAY_MAX && parts.length > 1) say = parts[0];

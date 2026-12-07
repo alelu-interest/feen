@@ -819,7 +819,7 @@ export const LESSONS = {
             "right": true
           }
         ],
-        "explain": "Pensare che «si costa poco, non conta»: i piccoli acquisti ripetuti spostano il bilancio più di un acquisto grande una tantum (lo vediamo in L3)."
+        "explain": "Pensare che «si costa poco, non conta»: i piccoli acquisti ripetuti spostano il bilancio più di un acquisto grande una tantum."
       },
       {
         "n": 3,
@@ -10608,7 +10608,7 @@ export const LESSONS = {
           "Togli l’imposta e trovi il netto"
         ],
         "why": "Si parte dal lordo e si tolgono i contributi: resta l’imponibile. Sull’imponibile si calcola l’imposta e, togliendo anche quella, si arriva al netto.",
-        "explain": "Il controllo di base è: lordo − contributi = imponibile fiscale; imponibile fiscale − imposta = netto. Qui usiamo il modello semplificato di L1 e L2, senza detrazioni e addizionali: in una busta reale compaiono anche queste."
+        "explain": "Il controllo di base è: lordo − contributi = imponibile fiscale; imponibile fiscale − imposta = netto. Qui usiamo il modello semplificato, senza detrazioni e addizionali: in una busta reale compaiono anche queste."
       },
       {
         "n": 3,
@@ -10821,7 +10821,7 @@ export const LESSONS = {
                 "why": "1.500 − 137,85 − 313 = 1.049,15 €."
               }
             ],
-            "explain": "Il controllo di base è: lordo − contributi = imponibile fiscale; imponibile fiscale − imposta = netto. Qui usiamo il modello semplificato di L1 e L2, senza detrazioni e addizionali: in una busta reale compaiono anche queste."
+            "explain": "Il controllo di base è: lordo − contributi = imponibile fiscale; imponibile fiscale − imposta = netto. Qui usiamo il modello semplificato, senza detrazioni e addizionali: in una busta reale compaiono anche queste."
           }
         ]
       },
@@ -10853,7 +10853,7 @@ export const LESSONS = {
             "why": "Una richiesta scritta lascia traccia."
           }
         ],
-        "explain": "Qui usiamo il modello semplificato di L1 e L2, senza detrazioni e addizionali: in una busta reale compaiono anche queste."
+        "explain": "Qui usiamo il modello semplificato, senza detrazioni e addizionali: in una busta reale compaiono anche queste."
       },
       {
         "n": 7,
@@ -10883,7 +10883,7 @@ export const LESSONS = {
             "right": true
           }
         ],
-        "explain": "Il controllo di base è: lordo − contributi = imponibile fiscale; imponibile fiscale − imposta = netto. Qui usiamo il modello semplificato di L1 e L2, senza detrazioni e addizionali: in una busta reale compaiono anche queste."
+        "explain": "Il controllo di base è: lordo − contributi = imponibile fiscale; imponibile fiscale − imposta = netto. Qui usiamo il modello semplificato, senza detrazioni e addizionali: in una busta reale compaiono anche queste."
       }
     ],
     "source": "C06-L03"
@@ -11944,7 +11944,7 @@ export const LESSONS = {
           ],
           "ask": "Quanto costa un anno vicino a casa?"
         },
-        "explain": "Per stimare il totale si calcola un costo annuo e lo si moltiplica per gli anni del percorso. Poi si controlla da dove arrivano i soldi: famiglia, lavoro, borse di studio, prestiti (L4, L5)."
+        "explain": "Per stimare il totale si calcola un costo annuo e lo si moltiplica per gli anni del percorso. Poi si controlla da dove arrivano i soldi: famiglia, lavoro, borse di studio, prestiti."
       },
       {
         "n": 3,
@@ -12001,7 +12001,7 @@ export const LESSONS = {
                 "why": "(1.500 + 300) × 2 = 3.600 €."
               }
             ],
-            "explain": "Per stimare il totale si calcola un costo annuo e lo si moltiplica per gli anni del percorso. Poi si controlla da dove arrivano i soldi: famiglia, lavoro, borse di studio, prestiti (L4, L5)."
+            "explain": "Per stimare il totale si calcola un costo annuo e lo si moltiplica per gli anni del percorso. Poi si controlla da dove arrivano i soldi: famiglia, lavoro, borse di studio, prestiti."
           }
         ]
       },
@@ -12119,7 +12119,7 @@ export const LESSONS = {
                 "right": true
               }
             ],
-            "explain": "Per stimare il totale si calcola un costo annuo e lo si moltiplica per gli anni del percorso. Poi si controlla da dove arrivano i soldi: famiglia, lavoro, borse di studio, prestiti (L4, L5)."
+            "explain": "Per stimare il totale si calcola un costo annuo e lo si moltiplica per gli anni del percorso. Poi si controlla da dove arrivano i soldi: famiglia, lavoro, borse di studio, prestiti."
           }
         ]
       },
@@ -12151,7 +12151,7 @@ export const LESSONS = {
             "right": true
           }
         ],
-        "explain": "Poi si controlla da dove arrivano i soldi: famiglia, lavoro, borse di studio, prestiti (L4, L5). Un costo meno visibile è quello opportunità: i mesi in cui non si lavora perché si studia; lo citiamo ma non lo calcoliamo."
+        "explain": "Poi si controlla da dove arrivano i soldi: famiglia, lavoro, borse di studio, prestiti. Un costo meno visibile è quello opportunità: i mesi in cui non si lavora perché si studia; lo citiamo ma non lo calcoliamo."
       },
       {
         "n": 7,
@@ -12980,7 +12980,7 @@ export const LESSONS = {
             "why": "40 − 30 = 10; 10 ÷ 40 = 25%."
           }
         ],
-        "explain": "Una borsa dell’ente fittizio dà 3.000 € l’anno e l’esonero dalle tasse (600 € nella fascia di L3) a chi ha ISEE fino a 15.000 € e consegue 40 CFU all’anno.",
+        "explain": "Una borsa dell’ente fittizio dà 3.000 € l’anno e l’esonero dalle tasse (600 € nella fascia) a chi ha ISEE fino a 15.000 € e consegue 40 CFU all’anno.",
         "variants": [
           {
             "type": "scelta",
@@ -13066,7 +13066,7 @@ export const LESSONS = {
                 "why": "I bandi ufficiali sono pubblici e gratuiti."
               }
             ],
-            "explain": "Diffida di chi chiede soldi per «trovarti» una borsa: i bandi ufficiali sono gratuiti. Una borsa dell’ente fittizio dà 3.000 € l’anno e l’esonero dalle tasse (600 € nella fascia di L3) a chi ha ISEE fino a 15.000 € e consegue 40 CFU all’anno."
+            "explain": "Diffida di chi chiede soldi per «trovarti» una borsa: i bandi ufficiali sono gratuiti. Una borsa dell’ente fittizio dà 3.000 € l’anno e l’esonero dalle tasse (600 € nella fascia) a chi ha ISEE fino a 15.000 € e consegue 40 CFU all’anno."
           }
         ]
       },
@@ -13128,7 +13128,7 @@ export const LESSONS = {
             "why": "L’ISEE 13.821,14 € paga 600 €."
           }
         ],
-        "explain": "Una borsa dell’ente fittizio dà 3.000 € l’anno e l’esonero dalle tasse (600 € nella fascia di L3) a chi ha ISEE fino a 15.000 € e consegue 40 CFU all’anno."
+        "explain": "Una borsa dell’ente fittizio dà 3.000 € l’anno e l’esonero dalle tasse (600 € nella fascia) a chi ha ISEE fino a 15.000 € e consegue 40 CFU all’anno."
       }
     ],
     "source": "C07-L04"
@@ -17690,7 +17690,7 @@ export const LESSONS = {
       "sub": "Chi la compra diventa socio e partecipa ai risultati, buoni o cattivi. Non ha una scadenza né un rimborso promesso.",
       "lines": [
         "Un negozio di quartiere può diventare una società divisa in azioni.",
-        "Chi ne compra una è un azionista, cioè un socio: possiede una parte della società e, se i conti vanno bene, può incassare una parte degli utili (il dividendo, L4) o vedere salire il prezzo dell’azione."
+        "Chi ne compra una è un azionista, cioè un socio: possiede una parte della società e, se i conti vanno bene, può incassare una parte degli utili (il dividendo) o vedere salire il prezzo dell’azione."
       ]
     },
     "exercises": [
@@ -17945,7 +17945,7 @@ export const LESSONS = {
             "why": "Un’azione non ha rendimento garantito e anche una promessa scritta non è una garanzia di risultato; senza numeri verificabili non puoi valutare, e i soldi devono essere quelli che puoi permetterti di perdere."
           }
         ],
-        "explain": "Chi ne compra una è un azionista, cioè un socio: possiede una parte della società e, se i conti vanno bene, può incassare una parte degli utili (il dividendo, L4) o vedere salire il prezzo dell’azione."
+        "explain": "Chi ne compra una è un azionista, cioè un socio: possiede una parte della società e, se i conti vanno bene, può incassare una parte degli utili (il dividendo) o vedere salire il prezzo dell’azione."
       },
       {
         "n": 7,
@@ -23365,7 +23365,7 @@ export const LESSONS = {
             "why": "500 × 0,015 = 7,50 €."
           }
         ],
-        "explain": "Terzo: quanto costa tra cambio, commissioni e costi annui (L2, Cap. 11 L3). Quarto: il caso sfavorevole in euro: se il prezzo cala e il cambio peggiora, quanto resta."
+        "explain": "Terzo: quanto costa tra cambio, commissioni e costi annui. Quarto: il caso sfavorevole in euro: se il prezzo cala e il cambio peggiora, quanto resta."
       },
       {
         "n": 3,
@@ -23422,7 +23422,7 @@ export const LESSONS = {
                 "why": "400 × 0,02 = 8 €."
               }
             ],
-            "explain": "Terzo: quanto costa tra cambio, commissioni e costi annui (L2, Cap. 11 L3). Quarto: il caso sfavorevole in euro: se il prezzo cala e il cambio peggiora, quanto resta."
+            "explain": "Terzo: quanto costa tra cambio, commissioni e costi annui. Quarto: il caso sfavorevole in euro: se il prezzo cala e il cambio peggiora, quanto resta."
           }
         ]
       },

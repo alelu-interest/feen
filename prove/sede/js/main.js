@@ -756,7 +756,9 @@ function renderCta() {
     $('cta-title').textContent = st.title;
   } else {
     $('cta-tag').textContent = 'Piano completato';
-    $('cta-title').textContent = n < FLOORS.length ? `Si apre il piano ${n + 1}…` : 'Nell’app: la scena del lancio';
+    // in the app no line about the app (07/12/2026, from a review: «A fine gioco "Piano completato" "Nell'app: la
+    // scena del lancio"»): the stage is ready, as the toast says when the roof is built; the scene is still to make
+    $('cta-title').textContent = n < FLOORS.length ? `Si apre il piano ${n + 1}…` : IN_APP ? 'Il palco del lancio è pronto' : 'Nell’app: la scena del lancio';
     cta.disabled = true;
   }
 }
@@ -1311,7 +1313,14 @@ async function completeNext({ pretend = true, fromPath = false, real = false } =
       await wait(1.6);
       $('fake-lesson').hidden = true;
     }
-    const r = await lezione.play(lesson);
+    // left with the X it goes on from there next time (lezione.js): the point is kept at every answer
+    const r = await lezione.play(lesson, {
+      from: pausedOn(n, i) ? paused : null,
+      save: (p) => {
+        paused = p && { floor: n, stage: i, ...p };
+        persist();
+      },
+    });
     if (!r.done) {
       state.busy = false;
       return false;
@@ -1717,6 +1726,7 @@ async function finishFloor() {
 /** Back to a floor in progress: from the start, floor 1 with no stage done, or a floor halfway. */
 function reset(floor = 1, earned = 0) {
   if (state.busy) return;
+  paused = null; // another stage to do: a lesson left half way is no longer the one
   // from the start: the trophies and what they remember go too
   if (floor === 1 && earned === 0) {
     trophies?.reset();
@@ -1786,6 +1796,10 @@ let simula = null; // a Caso of the team, in its frame (simula.js, 17/11/2026)
 let trophies = null;
 const played = new Map(); // n → [true if all right at the first go, …] for the stages done in this prova
 const missed = new Map(); // n → { stage: [exercises wrong at the first go] }, for the review (compito C5)
+// a lesson left with the X, where it was (lezione.js, 07/12/2026: «riprende da dove eri»): { floor, stage, …the point }.
+// One at a time: the stages open one after the other, so only the one to do now can be half done.
+let paused = null;
+const pausedOn = (n, i) => paused?.floor === n && paused?.stage === i;
 // the settings of the Tu; `movimento` is null until the switch is touched, and meanwhile follows the phone
 const settings = { avvisi: true, vibrazione: true, movimento: null };
 /** Vibration and reduced motion act at once, everywhere (cubotto 9.7, 09/11/2026): kit.js reads them in buzz() and
@@ -1826,6 +1840,7 @@ function persist() {
     looked: Object.fromEntries([...looked].map(([n, s]) => [n, [...s]])),
     trophies: trophies.list(),
     hinted,
+    paused,
     settings: { ...settings, suoni: sound.on },
     avvisi: reminders.save(),
   });
@@ -1839,6 +1854,7 @@ function restore(d) {
   for (const [n, a] of Object.entries(d.looked ?? {})) looked.set(Number(n), new Set(a));
   // saved before 22/11/2026: whoever has opened an object from the Ufficio knows that the floors open
   hinted = !!d.hinted || looked.size > 0;
+  paused = d.paused && typeof d.paused === 'object' ? d.paused : null;
   Object.assign(settings, { avvisi: d.settings?.avvisi ?? true, vibrazione: d.settings?.vibrazione ?? true, movimento: d.settings?.movimento ?? null });
   applySettings();
   if (d.settings?.suoni === false && sound.on) toggleSound();
@@ -2053,7 +2069,7 @@ async function start() {
   setTimeout(() => ($('loading').hidden = true), 450);
   trophies = makeTrophies({ sfx, onChange: () => state.tab === 'tu' && me?.render() });
   if (saved) trophies.restore(saved.trophies);
-  path = makePath({ renderer, state, earnedOn, built, LIGHT, toast, play, trophy, roofSays, openStage: (n, i) => openCard(n, i, false), review, canReview, who: () => avvio?.who(), soon: comingSoon });
+  path = makePath({ renderer, state, earnedOn, built, LIGHT, toast, play, trophy, roofSays, openStage: (n, i) => openCard(n, i, false), review, canReview, who: () => avvio?.who(), soon: comingSoon, paused: pausedOn });
   me = makeMe({ state, earnedOn, toast, sfx, sound, toggleSound, trophies, settings, applySettings, persist, who: () => avvio.who(), wipe: wipeAll });
   // the reminders are checked and scheduled again at every opening, and when FEEN comes back to the front
   window.feenAvvisiSync = () => syncAvvisi({ force: true });
@@ -2076,6 +2092,8 @@ async function start() {
       // false when you leave the first lesson with the X: the first start waits on it
       return completeNext({ fromPath: true, real: true });
     },
+    // the first lesson left half way: «Riprendi la lezione» instead of «Inizia la lezione»
+    paused: () => pausedOn(1, 0),
     done: () => setTab('percorso'),
     remind,
   });

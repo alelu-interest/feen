@@ -553,8 +553,8 @@ export function makeAvvio(api) {
   // ---------- the steps that happen in the sede ----------
   async function lezione() {
     screen('av-off', '');
-    // left with the X: the lesson starts again from the beginning when you want (CLAUDE.md §6), and meanwhile the
-    // sede is under the finger
+    // left with the X: the lesson goes on from where it was when you want (CLAUDE.md §6), and meanwhile the sede is
+    // under the finger
     if ((await api.firstLesson()) === false) return looking();
     go('avvisi');
   }
@@ -568,7 +568,9 @@ export function makeAvvio(api) {
    *  lesson. */
   function looking() {
     api.toSede();
-    screen('av-look', `<h2 class="sr-only">La tua azienda</h2><button class="pill pill-dark wide" data-act="lesson-again">Inizia la lezione · 3 min</button>`);
+    // left half way it goes on from there (lezione.js, 07/12/2026), and the button says so
+    const label = api.paused?.() ? 'Riprendi la lezione' : 'Inizia la lezione · 3 min';
+    screen('av-look', `<h2 class="sr-only">La tua azienda</h2><button class="pill pill-dark wide" data-act="lesson-again">${label}</button>`);
   }
 
   // what lies under the screens is out of reach of the finger, the keyboard and the screen reader
@@ -717,7 +719,7 @@ export function makeAvvio(api) {
     /** Back to the step reached, or to the test on a phone that never opened FEEN. */
     resume() {
       if (!s) s = fresh();
-      // a lesson cut in half starts again from the beginning (CLAUDE.md §6)
+      // a lesson cut in half goes on from where it was (CLAUDE.md §6, lezione.js)
       show();
     },
     /** «Ricomincia da capo» and DEMO: everything goes, the test comes back. */

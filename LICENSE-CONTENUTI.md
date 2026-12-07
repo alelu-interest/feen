@@ -21,7 +21,7 @@ Questi pezzi hanno la licenza dei loro autori, che si trova accanto a loro:
 
 - **three.js** (`prove/sede/vendor/three/`): MIT, vedi `prove/sede/vendor/three/LICENSE`.
 - **Fluent Emoji** di Microsoft (`assets/office/`): MIT, vedi `assets/office/LICENSE-fluentui-emoji.txt`.
-- **Montserrat** (`assets/sede/fonts/`): SIL Open Font License 1.1, vedi `OFL-Montserrat.txt` nella stessa cartella.
+- **Montserrat** (`prove/sede/fonts/`): SIL Open Font License 1.1, vedi `OFL-Montserrat.txt` nella stessa cartella.
 
 `assets/sede/sede.html` è costruito da `scripts/build-sede.mjs` e mette insieme tutti i pezzi qui sopra: ognuno resta con la sua licenza.
 

@@ -1059,7 +1059,9 @@ body:has(#card-wrap:not([hidden])) .trophy-pop {
 .rotate {
   display: none;
 }
-@media (orientation: landscape) and (max-height: 500px) {
+/* only a phone turned sideways: on a computer a short window is not a phone to turn (07/12/2026, from a review: «Con
+   altezza ridotta compare solo "Gira il telefono in verticale"») */
+@media (orientation: landscape) and (max-height: 500px) and (hover: none) and (pointer: coarse) {
   .rotate {
     position: fixed;
     inset: 0;
