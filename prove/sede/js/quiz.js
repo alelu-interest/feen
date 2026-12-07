@@ -1,28 +1,35 @@
-// Copied as it is from the team's original (1. LAVORO/test/originale/quiz.js, 07/11/2026): change it there first. In the
+// Copied from the team's original (1. LAVORO/test/originale/quiz.js, 07/11/2026), which stays as it arrived. In the
 // prova it drives the test of the first start (avvio.js) and the character of the Tu (me.js).
+// 07/12/2026 (the user: «riequilibra le frasi del test»): two statements on the rischio axis changed and one reworded,
+// the rest as in the original. «rigori» became «raddoppia» (penalties ask for football, which many never play, and
+// whoever never plays says no for a reason that is not risk), «risiko» became «vantaggio» (it asked to know two board
+// games, and in a simulated class it leant to «attack» more than any other statement), and «feste» no longer says
+// «A Natale», which not every family keeps.
+// Why and how to undo: 1. LAVORO/test/riequilibrio-2026-12-07/LEGGIMI.md.
 // FEEN · il test dei personaggi (03/11/2026): the 12 statements of the Tu, how they are scored, the point on the
 // map and the four types with their pregio and trappola. Statements in the style of 16personalities: one per screen,
 // seven circles from «D’accordo» (+3) to «In disaccordo» (−3). Six statements per axis, three keyed each way, so
 // whoever agrees with everything lands in the middle, not in a quadrant. The words never say «he» or «she» about
 // whoever plays (CLAUDE.md §8): no adjective about the player is ever gendered.
 // The statements never talk about money (review, 03/11/2026: «domande che sembrano distanti… rivelare»): everyday
-// life, one area each, and the result reveals the type with money. Rischio: thrills, stakes, margins of safety,
-// guessing. Tradizione: rituals, routines, re-watching versus new food, new music, new versions of an app.
+// life, one area each, and the result reveals the type with money. Rischio: thrills, guessing, plans, margins of
+// safety, doubling a prize, holding a lead. Tradizione: rituals, routines, re-watching versus new food, new music,
+// new versions of an app.
 
 // the two axes of the map (CLAUDE.md §4): `rischio` up = more risk, `tradizione` right = traditional, left = innovative
 // `sign`: +1 when «D’accordo» moves towards rischio alto or tradizionale, −1 when it moves the other way
 export const QUESTIONS = [
   { id: 'montagne-russe', axis: 'rischio', sign: 1, text: 'Al luna park, le montagne russe più alte sono la prima cosa che cerchi.' },
-  { id: 'feste', axis: 'tradizione', sign: 1, text: 'A Natale e ai compleanni ti piace che si facciano le cose di sempre, nello stesso modo.' },
+  { id: 'feste', axis: 'tradizione', sign: 1, text: 'Alle feste e ai compleanni ti piace che si facciano le cose di sempre, nello stesso modo.' },
   { id: 'crocette', axis: 'rischio', sign: -1, text: 'In una verifica a crocette dove le risposte sbagliate tolgono punti, quelle in dubbio le lasci in bianco.' },
   { id: 'piatto', axis: 'tradizione', sign: -1, text: 'Al ristorante scegli volentieri un piatto che non hai mai assaggiato.' },
   { id: 'vacanza', axis: 'rischio', sign: 1, text: 'In vacanza preferisci decidere giorno per giorno, anche a costo di non trovare posto.' },
   { id: 'serie', axis: 'tradizione', sign: 1, text: 'Rivedi volentieri una serie che conosci già, piuttosto che iniziarne una nuova.' },
   { id: 'batteria', axis: 'rischio', sign: -1, text: 'Quando la batteria del telefono scende sotto il 50%, cerchi già un caricatore.' },
   { id: 'app', axis: 'tradizione', sign: -1, text: 'Quando un’app che usi cambia aspetto, la nuova versione ti piace subito.' },
-  { id: 'rigori', axis: 'rischio', sign: 1, text: 'Se una partita finisce ai rigori, ti offri per tirare.' },
+  { id: 'raddoppia', axis: 'rischio', sign: 1, text: 'In un gioco, se puoi raddoppiare il premio rischiando di perderlo, ci provi.' },
   { id: 'strada', axis: 'tradizione', sign: 1, text: 'Per andare a scuola fai sempre la stessa strada, anche quando potresti cambiarla.' },
-  { id: 'risiko', axis: 'rischio', sign: -1, text: 'A giochi come Risiko o Monopoly preferisci difenderti che attaccare.' },
+  { id: 'vantaggio', axis: 'rischio', sign: -1, text: 'Quando sei in vantaggio, preferisci tenerti il risultato piuttosto che rischiare per vincere di più.' },
   { id: 'canzoni', axis: 'tradizione', sign: -1, text: 'Le canzoni che ascolti le scopri prima che diventino famose.' },
 ];
 
