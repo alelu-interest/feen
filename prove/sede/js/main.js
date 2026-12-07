@@ -1490,7 +1490,8 @@ async function openDiploma() {
     hangDiploma();
   }
   await diploma.open({ who: avvio?.who(), date: diplomaOn, fresh });
-  if (state.tab === 'tu') me?.render();
+  // the Tu again only when the card has just appeared: drawn again, the card opened from would lose the focus
+  if (fresh && state.tab === 'tu') me?.render();
 }
 /** The light behind the cloth: the product stays in shadow against it, never shown (CLAUDE.md §3). Only while the
  *  scene is on: the roof by day, the rest of the time, as it always was. */

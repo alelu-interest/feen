@@ -87,8 +87,8 @@ export function makeMe(api) {
     // signed with one touch (avvio.js, sign-alt): «Firmato» written, as on the contract, not a squiggle you never drew
     const typed = '<svg class="contract-name" viewBox="0 0 120 40"><text x="60" y="28" text-anchor="middle">Firmato</text></svg>';
     const drawn = who?.sign?.length ? signSvg(who.sign, 'contract-sign') : who ? typed : '<svg viewBox="0 0 120 40"><path d="M6 28c10-16 18-18 20-8s8 10 14-2 12-12 14 0 10 8 18-4 14-8 18 2 10 6 22-2"/></svg>';
-    // «l’11 novembre», «l’1 marzo», «l’8 aprile»: the article is elided before a day that starts with a vowel sound
-    const when = who?.signed ? `${/^(1|8|11)\b/.test(who.signed) ? 'l’' : 'il '}${who.signed}` : 'al primo avvio';
+    // «l’11 novembre», «il 7 dicembre» (diploma.js, onDay)
+    const when = who?.signed ? onDay(who.signed) : 'al primo avvio';
     return `<section class="me-card contract">
       <div class="contract-paper" aria-hidden="true">
         <i></i><i></i><i style="width:70%"></i>
@@ -105,7 +105,7 @@ export function makeMe(api) {
   /** The diploma, once given (diploma.js, 07/12/2026 evening): under the contract, the same card, a landscape paper;
    *  a touch opens the sheet again. */
   function diplomaCard() {
-    const when = api.diploma?.date();
+    const when = api.launched?.() && api.diploma?.date();
     if (!when) return '';
     const who = api.who();
     const k = 100 / FLOORS.length;
