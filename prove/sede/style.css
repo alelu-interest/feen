@@ -4814,10 +4814,15 @@ body.in-lesson .toast {
   width: 100%;
   padding: 8px 8px;
   font-size: calc(var(--lz-chip-in, 15px) * var(--fs) * var(--lz-k, 1));
-  /* a long word breaks where Italian breaks it («abbona-mento»), not where the column ends */
+  /* a word that fits stays whole: the breaks are on only where one does not fit even with the smallest text (lezione.js
+     wholeWords, 07/12/2026: «presti-to» broke to fill a line); then it breaks where Italian breaks it, not where the column ends */
+  hyphens: manual;
+  -webkit-hyphens: manual;
+  overflow-wrap: break-word;
+}
+.lz-cols.lz-hyph .lz-col .lz-chip {
   hyphens: auto;
   -webkit-hyphens: auto;
-  overflow-wrap: break-word;
 }
 /* while an item is lit every column offers itself; the one under the finger that carries one says so */
 .lz-col.ask {

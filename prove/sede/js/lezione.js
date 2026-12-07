@@ -438,11 +438,13 @@ export function makeLesson(api) {
   /** In three narrow columns a long word did not fit and broke in two («Abbona-mento», 22/11/2026: four readers of
    *  the album stopped there). The items in the columns take a text a little smaller, as far as the smallest an answer
    *  gets (13 px, times the text of the phone), when that keeps every word whole; where even that is not enough (a
-   *  small phone with the largest text) the word still breaks where Italian breaks it, as before. */
+   *  small phone with the largest text) the word still breaks where Italian breaks it, as before. A word that fits whole
+   *  never breaks (07/12/2026: with the breaks always on, «presti-to» broke to fill a line, in a column where it fit). */
   function wholeWords() {
     const cols = root.querySelector('.lz-cols');
     if (!cols) return;
     cols.style.removeProperty('--lz-chip-in');
+    cols.classList.remove('lz-hyph');
     const chips = [...cols.querySelectorAll('.lz-chip')];
     if (!chips.length) return;
     const cs = getComputedStyle(chips[0]);
@@ -453,7 +455,10 @@ export function makeLesson(api) {
     const widest = Math.max(...chips.flatMap((c) => c.textContent.split(/\s+/).map((w) => pen.measureText(w).width)));
     if (!(widest > room)) return;
     const least = 13 * (parseFloat(getComputedStyle(root).getPropertyValue('--fs')) || 1);
-    const want = Math.max(least, (size * room) / widest);
+    const fits = (size * room) / widest; // the size at which the longest word fits whole
+    // only when even the smallest text cannot keep it whole may a word break, where Italian breaks it
+    if (fits < least) cols.classList.add('lz-hyph');
+    const want = Math.max(least, fits);
     if (want >= size) return;
     // the size in the style sheet is a base times the text of the phone and the fit of the page: the base goes down by as much
     const base = parseFloat(getComputedStyle(cols).getPropertyValue('--lz-chip-in')) || 15;
