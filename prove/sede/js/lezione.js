@@ -753,7 +753,7 @@ export function makeLesson(api) {
    *  the next time the same lesson goes on from there, the mistakes still come back at the end and «Tutte giuste al
    *  primo colpo» stays true only if it was (07/12/2026, the user: «riprende da dove eri», after a review: starting again
    *  from the beginning was a nuisance, and «"Tutte giuste al primo colpo" è falsificabile» by leaving after a mistake).
-   *  A review starts again from the beginning, as before. */
+   *  A review goes on from where it was too, since the evening of the same day (main.js, keepReview). */
   const sign = (l) => l.exercises.map((e) => e.n).join(',');
   const fitsAll = (a, l) => Array.isArray(a) && a.every((i) => Number.isInteger(i) && i >= 0 && i < l.exercises.length);
   function remember(also = null) {
@@ -1019,10 +1019,10 @@ export function makeLesson(api) {
 
   return {
     /** Plays a lesson; resolves with { done, outcome, wrong, fixed } when it ends or you leave. k = { from, save }: the
-     *  point kept when this lesson was left, and where to keep it (main.js); a review has none. */
+     *  point kept when this lesson was left, and where to keep it (main.js); a review too (keepReview). */
     play(l, k = null) {
       lesson = l;
-      keep = l.review ? null : k;
+      keep = k; // a review keeps its point too, since 07/12/2026 evening (main.js, keepReview)
       queue = l.exercises.map((_, i) => i);
       retry = false;
       wrong = [];

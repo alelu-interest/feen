@@ -5909,43 +5909,52 @@ body[data-fine] .bottom {
   opacity: 0.75;
 }
 
-/* the «Ripasso del giorno» on the band of the floor you are on (07/12/2026): on the right, where Duolingo keeps the
-   guide of a unit; white on the band, as the name is, on a darker plate; pressed, it sinks into its edge */
-.pf-head.has-daily {
-  padding-right: calc(18px + 112px * var(--fs));
-}
+/* the «Ripasso del giorno» (07/12/2026): since the evening a button of the Percorso and not of a floor (a review: «non
+   è legata a quel livello specifico»; on the band it was a floor's). Low on the right over the bar, where it stays while
+   the way scrolls; white with the app's blue, as «Ripassa» is, and pressed it sinks into its edge. While the card of a
+   stage is open it steps aside, as «Inizia» does. js/path.js, daily. */
 .pf-daily {
-  position: absolute;
-  right: 14px;
-  top: 50%;
-  transform: translateY(-50%);
+  position: fixed;
+  right: max(16px, calc((100% - 560px) / 2 + 16px));
+  bottom: calc(var(--safe-b) + 100px);
+  z-index: 7;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 0 12px 0 10px;
-  border: 2px solid rgba(255, 255, 255, 0.5);
-  border-radius: 14px;
-  background: rgba(0, 0, 0, 0.16);
-  color: #ffffff;
+  gap: 7px;
+  min-height: 48px;
+  padding: 0 18px 0 14px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--brand-ink);
   font: inherit;
-  font-size: calc(14px * var(--fs));
+  font-size: calc(15px * var(--fs));
   font-weight: 800;
-  letter-spacing: 0.01em;
-  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.22);
+  white-space: nowrap;
+  box-shadow: 0 4px 0 var(--line), 0 10px 22px rgba(20, 33, 61, 0.14);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  transition: opacity 0.15s var(--ease), visibility 0.15s, transform 0.12s var(--ease), box-shadow 0.12s var(--ease);
+}
+.pf-daily[hidden] {
+  display: none;
 }
 .pf-daily:active {
-  transform: translateY(calc(-50% + 3px));
-  box-shadow: 0 0 0 rgba(0, 0, 0, 0.22);
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--line), 0 6px 14px rgba(20, 33, 61, 0.12);
 }
 .pf-daily:focus-visible {
-  outline: 3px solid #ffffff;
-  outline-offset: 2px;
+  outline: 3px solid var(--brand-ink);
+  outline-offset: 3px;
 }
 .pf-daily svg {
   flex: none;
+}
+/* hidden for the keyboard too, not only for the eye (visibility goes at the end of the fade) */
+.view.path:has(.pop) .pf-daily {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 /* «Condividi» beside «Continua» at the end of a floor (07/12/2026, card.js) */
@@ -6004,4 +6013,397 @@ body[data-fine] .bottom {
 .share-acts .pill {
   flex: 1 1 0;
   min-width: 0;
+}
+
+/* ---- il lancio (07/12/2026 sera; js/lancio.js, playLaunch in main.js) ----
+   The stage on the roof fills the upper part of the screen (the preset «roof»); below it you and the partner, and the
+   partner's line in a bubble over them, as the choice of the character. Plate, bar and «Sede» step aside. */
+.lancio {
+  position: fixed;
+  inset: 0;
+  z-index: 26;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: linear-gradient(to top, var(--veil) 0%, var(--veil) 22%, transparent 62%);
+  animation: fade-in 0.4s var(--ease);
+}
+.lancio[hidden] {
+  display: none;
+}
+.lancio-box {
+  display: grid;
+  gap: 12px;
+  width: min(100% - 28px, 480px);
+  margin: 0 auto calc(var(--safe-b) + 16px);
+}
+.lancio-say {
+  position: relative;
+  justify-self: start;
+  max-width: 88%;
+  padding: 14px 16px;
+  border-radius: 22px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  animation: rise 0.3s var(--ease);
+}
+/* the point, down towards the partner, on the left */
+.lancio-say::after {
+  content: '';
+  position: absolute;
+  left: 22%;
+  bottom: -9px;
+  width: 18px;
+  height: 18px;
+  background: var(--surface);
+  border-radius: 0 0 4px 0;
+  transform: rotate(45deg);
+}
+.lancio-say b {
+  display: block;
+  font-family: var(--title);
+  font-size: calc(13px * var(--fs));
+  font-weight: 800;
+  color: var(--brand-ink);
+}
+.lancio-say p {
+  margin: 2px 0 0;
+  font-size: calc(16px * var(--fs));
+  line-height: 1.4;
+  outline: none;
+}
+.lancio.said .lancio-say {
+  animation: none;
+}
+.lancio-two {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 2%;
+  height: min(26dvh, 210px);
+}
+.lancio-two img {
+  height: 100%;
+  width: auto;
+  max-width: 49%;
+  object-fit: contain;
+  object-position: bottom;
+  user-select: none;
+  -webkit-user-drag: none;
+  animation: lancio-in 0.5s var(--ease) both;
+}
+.lancio-two .lancio-me {
+  animation-delay: 0.12s;
+}
+@keyframes lancio-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+.lancio-acts {
+  display: flex;
+  gap: 10px;
+}
+.lancio-acts .pill {
+  flex: 1 1 0;
+  min-width: 0;
+}
+body[data-lancio] :is(.top, .bottom, .tabs, #btn-back) {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lancio,
+  .lancio-say,
+  .lancio-two img {
+    animation: none;
+  }
+}
+
+/* ---- the diploma (07/12/2026 evening, js/diploma.js) ---- */
+/* a page like the contract of the first start: the paper in the middle of the free space, «Continua» under it. The
+   paper is framed in the app's blue (the contract in floor 1's colour) with the twelve colours of the floors along its
+   top, as on the backdrop of the stage (world.js, launchStage) */
+.dip {
+  position: fixed;
+  inset: 0;
+  z-index: 88;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: calc(var(--safe-t) + 16px) 16px calc(var(--safe-b) + 16px);
+  background: var(--page);
+  animation: fade-in 0.25s var(--ease);
+}
+.dip-box {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  /* centred while it fits; on a short phone with large text it starts at the top and scrolls */
+  justify-content: safe center;
+  /* room for the paper's shadow, which the scrolling box would cut */
+  margin: -12px -16px 0;
+  padding: 12px 16px 30px;
+}
+.dip-paper {
+  position: relative;
+  overflow: hidden; /* the stamp, big before it lands, never makes the page scroll sideways */
+  flex: none;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 0 22px 18px;
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--paper-ink);
+  border: 6px solid var(--blue-700);
+  box-shadow: var(--shadow);
+  animation: rise 0.4s var(--ease);
+}
+.dip-strip {
+  display: flex;
+  height: 8px;
+  margin: 0 -22px 18px;
+}
+.dip-strip i {
+  flex: 1;
+}
+.dip-paper h2 {
+  margin: 0 0 8px;
+  font: 800 calc(25px * var(--fs-l)) / 1.15 var(--title);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  outline: none;
+}
+.dip-line {
+  margin: 0 0 14px;
+  font-size: calc(15px * var(--fs));
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+/* the twelve departments in two columns, in the order of the building: 1–6 on the left, 7–12 on the right. When the
+   longest name («Pianificazione», about 7.2em) does not fit in half the width, as with large text on a small phone, one
+   column: a name is never broken in the middle */
+.dip-list {
+  container-type: inline-size;
+  font-size: calc(14px * var(--fs));
+}
+.dip-floors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(6, auto);
+  grid-auto-flow: column;
+  gap: 6px 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 1em;
+  font-weight: 600;
+}
+@container (max-width: 19em) {
+  .dip-floors {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    grid-auto-flow: row;
+  }
+}
+.dip-floors li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+/* the tick in the floor's deep colour, white on it */
+.dip-floors i {
+  flex: none;
+  width: calc(18px * var(--fs-l));
+  height: calc(18px * var(--fs-l));
+  border-radius: 50%;
+  background: var(--c);
+}
+.dip-floors i::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 12.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E") center / 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 12.5l3.5 3.5 7.5-8'/%3E%3C/svg%3E") center / 100% no-repeat;
+}
+.dip-date {
+  margin: 16px 0 6px;
+  font-size: calc(13px * var(--fs));
+  font-weight: 600;
+  color: var(--paper-ink-2);
+}
+/* the two signatures side by side, each over its line: the partner's in ink, yours in the pen's blue (as in the Tu) */
+.dip-signs {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 10px;
+  align-items: end;
+}
+.dip-sign {
+  container-type: inline-size; /* «Firmato» shrinks to its column (cqi) */
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.dip-sign svg {
+  display: block;
+  width: 100%;
+  max-width: 120px;
+  height: 40px;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.dip-sign .dip-partner {
+  stroke: var(--paper-ink);
+  stroke-width: 2.2;
+}
+.dip-sign .dip-mine {
+  stroke: var(--action);
+  stroke-width: 7;
+}
+.dip-typed {
+  display: flex;
+  align-items: flex-end;
+  height: 40px;
+  font: italic 600 min(calc(24px * var(--fs-l)), 24cqi) var(--text);
+  color: var(--action);
+  white-space: nowrap;
+}
+.dip-sign > span:last-child {
+  margin-top: 4px;
+  padding-top: 5px;
+  border-top: 1.5px solid var(--paper-ink);
+  font-size: calc(13px * var(--fs));
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+/* the stamp, as the contract's (.av-stamp), in the app's blue: between the two signatures, as the seal of a diploma */
+.dip-stamp {
+  align-self: center;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 84px;
+  height: 84px;
+  border: 3px solid var(--blue-700);
+  outline: 1px solid var(--blue-700);
+  outline-offset: -8px;
+  border-radius: 50%;
+  color: var(--blue-700);
+  text-align: center;
+  line-height: 1.1;
+  opacity: 0;
+  transform: rotate(-14deg) scale(1.6);
+  pointer-events: none;
+}
+.dip-stamp b {
+  font-family: var(--title);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.dip-stamp small {
+  font-size: 8.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.dip-paper.stamped .dip-stamp {
+  opacity: 0.85;
+  transform: rotate(-14deg) scale(1);
+  transition: opacity 0.25s ease-out, transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.25);
+}
+.dip-go {
+  flex: none;
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
+html[data-calm] .dip,
+html[data-calm] .dip-paper,
+html[data-calm] .dip-paper.stamped .dip-stamp {
+  animation: none;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dip,
+  .dip-paper,
+  .dip-paper.stamped .dip-stamp {
+    animation: none;
+    transition: none;
+  }
+}
+/* the diploma in the Tu, under the contract: the same card, landscape paper, a touch opens the sheet */
+.dip-row {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+}
+.dip-row:active {
+  transform: scale(0.99);
+}
+.dip-row-title {
+  display: block;
+  margin: 0 0 6px;
+  font-family: var(--title);
+  font-weight: 700;
+  font-size: calc(19px * var(--fs));
+  letter-spacing: -0.01em;
+}
+.dip-row .me-note {
+  display: block;
+}
+.dip-thumb {
+  position: relative;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 64px; /* as wide as the contract's paper (.contract-paper), so the two titles line up */
+  height: 50px;
+  padding: 11px 7px 6px;
+  border-radius: 6px;
+  background: var(--paper);
+  border: 3px solid var(--blue-700);
+  box-shadow: var(--shadow-sm);
+}
+.dip-thumb::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: var(--strip);
+}
+.dip-thumb i {
+  display: block;
+  height: 4px;
+  width: 100%;
+  border-radius: 2px;
+  background: var(--paper-line);
+}
+.dip-thumb b {
+  position: absolute;
+  right: -11px;
+  bottom: -9px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--blue-700);
+  border-radius: 50%;
+  outline: 1px solid var(--blue-700);
+  outline-offset: -5px;
+  color: var(--blue-700);
+  font: 800 7.5px/1 var(--title);
+  opacity: 0.9;
+  transform: rotate(-14deg);
 }

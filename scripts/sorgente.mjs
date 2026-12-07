@@ -323,9 +323,39 @@ function lettered(t) {
   return { stem: text.slice(0, marks[0].index).replace(/[:.]\s*$/, '').trim(), items, order: marks.map((m) => m[2]) };
 }
 const sameLetters = (a, b) => a.order.length === b.order.length && a.order.every((l) => b.items[l] != null);
+/** «Collega: a) premio; b) franchigia. 1) prezzo della polizza; 2) parte fissa del danno a tuo carico.» with the right
+ *  answer «a-1, b-2»: the words by letter, what they mean by number, the answer in codes. The pairs, or null when it
+ *  is not written so, or a code is missing, unknown or used twice. (07/12/2026, from the team, on a screenshot of the
+ *  first one: «ma questa tipologia di livelli non possiamo farli più interattivi? tipo trascinando le cose in giro».
+ *  Six questions of floors 5–7 are written so, and the app showed them as four lines of codes to choose from,
+ *  «a-3, b-2, c-4, d-1», while the «Collega» written «a) …; b) …» were already pairs to match.) */
+function coded(q) {
+  const text = tidy(q.text).replace(/[.]$/, '');
+  const nums = [...text.matchAll(/(^|[.;,:]\s+)(\d)\)\s+/g)];
+  if (nums.length < 2) return null;
+  const asked = lettered(text.slice(0, nums[0].index));
+  if (!asked) return null;
+  const means = {};
+  for (const [k, m] of nums.entries()) {
+    const to = k + 1 < nums.length ? nums[k + 1].index : text.length;
+    const said = text.slice(m.index + m[0].length, to).replace(/[.;,]\s*$/, '').trim();
+    if (!said || means[m[2]] != null) return null;
+    means[m[2]] = said;
+  }
+  const codes = tidy(q.options[q.right])
+    .replace(/[.]$/, '')
+    .split(/[,;]\s*/)
+    .map((x) => x.trim().match(/^([a-f])\s*[-–]\s*(\d)$/));
+  if (codes.some((c) => !c) || codes.length !== asked.order.length || codes.length !== nums.length) return null;
+  const to = Object.fromEntries(codes.map((c) => [c[1], c[2]]));
+  if (!asked.order.every((l) => means[to[l]] != null) || new Set(Object.values(to)).size !== codes.length) return null;
+  return { ask: sentence(asked.stem), pairs: asked.order.map((l) => ({ left: cap(asked.items[l]), right: cap(means[to[l]]) })) };
+}
 /** A question to match, as «abbina le coppie», or null. */
 function pairsOf(q) {
   if (!/^Collega\b/i.test(tidy(q.text))) return null;
+  const byCode = coded(q);
+  if (byCode) return byCode.pairs.length > 5 || new Set(byCode.pairs.map((p) => p.right.toLowerCase())).size !== byCode.pairs.length ? null : byCode;
   const asked = lettered(q.text);
   const right = lettered(q.options[q.right]);
   if (!asked || !right || right.stem || !sameLetters(asked, right) || asked.order.length > 5) return null;
@@ -630,6 +660,9 @@ function exercise(q0, n, ctx, notes, where) {
       seen.add(k);
     }
     e = { n, type: 'scelta', label: q.kind, moment, idea: null, mentor: text, options };
+    // a «Collega» or «Ordina» that none of the rules above could read stays four lines to choose from, as the six
+    // written in codes («a-3, b-2…») did until 07/12/2026: the build says so, for when a new Excel writes one another way
+    if (/^(Collega|Ordina|Metti in ordine)\b/i.test(text)) notes.stuck.push(where);
     const table = figures(text);
     if (table) {
       e.table = table;
@@ -644,6 +677,10 @@ function exercise(q0, n, ctx, notes, where) {
   touchable(e);
   return e;
 }
+
+/** What a question is about, for its «Spiegami»: what the mentor says; but when the answer is only codes («a-3, b-2»,
+ *  coded) the mentor says «Collega.» and the words are in the question, as they were before it became pairs. */
+const topic = (e, q) => (/^[a-f]\s*[-–]\s*\d/.test(tidy(q.options[q.right])) ? tidy(q.text) : e.mentor);
 
 /** A lesson of the Excel as the app plays it. */
 function lessonFrom(src, notes) {
@@ -661,7 +698,7 @@ function lessonFrom(src, notes) {
       e.idea = tidy(src.title.split(':')[0]);
       e.theory = concept;
     }
-    const about = `${e.mentor} ${q.options[q.right]} ${q.why}`;
+    const about = `${topic(e, q)} ${q.options[q.right]} ${q.why}`;
     // the closest sentence not said yet; if none of those is about the question, the closest one already said for
     // another (the player meets it twice only by opening «Spiegami» both times); if not even that, none
     e.explain = explainFor(about, list, used, [e.line, e.theory]) ?? explainFor(about, list, new Set(), [e.line, e.theory]);
@@ -676,7 +713,7 @@ function lessonFrom(src, notes) {
     if (!base) return;
     if (SCRUB && (NEEDS_ANOTHER.test(tidy(v.text)) || NEEDS_ANOTHER_ID.has(`${src.id}-${v.unit}`))) return void notes.dependent.push(`${src.id}-${v.unit}`);
     const x = exercise(v, n, ctx, notes, `${src.id}-${v.unit}`);
-    const about = `${x.mentor} ${v.options[v.right]} ${v.why}`;
+    const about = `${topic(x, v)} ${v.options[v.right]} ${v.why}`;
     // «Spiegami» of the variant: the base's, when it is about the same thing; else the closest sentence
     const explain = base.explain && share(about, base.explain) >= 0.25 ? base.explain : explainFor(about, list, new Set(), [x.line]);
     if (!explain) notes.silent.push(`${src.id}-${v.unit}`);
@@ -693,6 +730,25 @@ function lessonFrom(src, notes) {
 // found exactly as many times as written: when a new page comes and a change no longer fits, the build says so and
 // leaves that page as it is. Each one is also in 1. LAVORO/lezioni/sorgente/LEGGIMI.md, to be put right at the source.
 const TOUCHES = {
+  'piano-1-caso-1.html': [
+    // 07/12/2026 evening, from a review: «Il primo caso secondo me è troppo difficile»; the user: «Lo alleggerisco io».
+    // The sums are easy (the plain computer, or the printer put off, and the plan holds); what weighed was the reading:
+    // three screens of 1.500, 2.400 and 2.200 px, 250 words each, every number said two or three times. Same choices,
+    // same sums, same two questions: away the five boxes of numbers and the notes that repeat the screen («importi
+    // fittizi», «non possono essere cancellati», «non è un prestito», the subscription in the chart), the list of the
+    // choices that the trade-offs say again, the two lines of what is missing that the message says; and when the plan
+    // does not hold the partner says where to look, instead of «Denaro mancante per eseguire tutti i pagamenti».
+    ["intro: \"La tua azienda è appena nata. Hai {iniziale} disponibili e devi organizzare le prime spese. Il giorno {giornoIncasso} riceverai {incasso} da un cliente. Prima, però, ci sono pagamenti da fare.\",", "intro: \"La tua azienda è appena nata. Prima che il cliente ti paghi, ci sono delle spese da fare.\",", 1],
+    ["<p class=\"hint\" style=\"margin:0\">${T1.notaFittizi}</p></div>", "</div>", 1],
+    ["<p class=\"hint\" style=\"margin:0\">${T1.impegnatiNota}</p></div>", "</div>", 1],
+    ["<div class=\"card\">${kpi(A)}</div>", "", 1],
+    ["<div class=\"msg err\" role=\"status\"><b>${T2.mancante}</b><br><span class=\"small\">${T2.mancanteNota}</span></div>", "<div role=\"status\">${mentore(`Il giorno ${A.critica} i soldi finiscono, e l’incasso arriva il giorno ${INCASSO.giorno}. Delle tre scelte, quale ti serve davvero adesso?`)}</div>", 1],
+    ["<p class=\"note\">${t(T2.notaAbbonamento, { importo: euro(-abb.importo) })}</p>", "", 1],
+    // the line under each group says again what its two options say («0 € nei quindici giorni: per ora lavori in digitale»)
+    ["<p class=\"sub\">${d.sotto}</p>", "", 1],
+    ["\r\n      <h3 style=\"font-size:16px;margin:14px 0 6px\">${T3.scelteTitolo}</h3>\r\n      <ul class=\"plain rows\">${scelte.map(s => `<li><span class=\"day\">Giorno ${s.d.giorno}</span><span>${s.o.riepilogo}</span><span class=\"amt\">${euro(s.o.importo)}</span></li>`).join(\"\")}</ul>\r\n      <dl class=\"dl\" style=\"margin-top:10px\">\r\n        <dt>${T3.uscite}</dt><dd>${euro(A.uscite)}</dd>\r\n        <dt>${T3.finale}</dt><dd>${euro(A.finale)}</dd></dl></div>", "</div>", 1],
+    ["\r\n      <div class=\"card\"><dl class=\"dl\">\r\n        <dt>${t(T3.mancanzaPrimo, { giorno: A.critica })}</dt><dd class=\"neg\">${euro(A.mancanzaPrimo)}</dd>\r\n        <dt>${t(T3.mancanzaMax, { giorno: A.gMin })}</dt><dd class=\"neg\">${euro(A.mancanzaMax)}</dd></dl></div>", "", 1],
+  ],
   'piano-1-caso-2.html': [
     // 19/11/2026, from a tester: «categorie troppo facile»: the name of a payment said the category it goes into
     // («Abbonamento aggiuntivo» → Abbonamenti, «Materiali per l'ufficio» → Materiali). Now it says what was bought,
@@ -761,7 +817,7 @@ export async function fromSource(dir) {
     if (err.code === 'ENOENT') return null;
     throw err;
   }
-  const notes = { opinion: [], plain: [], silent: [], scrubbed: [], letters: [], dependent: [], unchecked: [], columns: [], pairs: [], orders: [], touches: [], tables: [], formulas: [], rewritten: [], whyEach: [], whyMissing: [], reworded: [], casi: 0 };
+  const notes = { opinion: [], stuck: [], plain: [], silent: [], scrubbed: [], letters: [], dependent: [], unchecked: [], columns: [], pairs: [], orders: [], touches: [], tables: [], formulas: [], rewritten: [], whyEach: [], whyMissing: [], reworded: [], casi: 0 };
   try {
     fixes = JSON.parse(await readFile(join(dir, 'ritocchi.json'), 'utf8'));
   } catch (err) {

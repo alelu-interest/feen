@@ -475,9 +475,8 @@ export function makePath(api) {
   // the way is built again when a stage is done, and when you or the partner change («Ricomincia da capo», a new
   // choice): your toro stands on it
   // the stage to do now half done or not changes «Inizia» into «Riprendi» (07/12/2026)
-  // and the «Ripasso del giorno» comes and goes with the answers still to see again (07/12/2026)
   const signature = () =>
-    `${state.floor}:${earnedOn(state.floor)}:${api.who?.()?.me ?? ''}:${api.who?.()?.partner ?? ''}:${launched()}:${!!api.paused?.(state.floor, earnedOn(state.floor))}:${(api.daily?.count() ?? 0) > 0}`;
+    `${state.floor}:${earnedOn(state.floor)}:${api.who?.()?.me ?? ''}:${api.who?.()?.partner ?? ''}:${launched()}:${!!api.paused?.(state.floor, earnedOn(state.floor))}`;
   let builtFor = '';
   let last = null; // floor and stage of the last build: the stage just opened arrives with a little jump
 
@@ -557,24 +556,7 @@ export function makePath(api) {
         .map((_, k) => `<i class="${k < e ? 'on' : ''}"></i>`)
         .join('')}</span>`,
     );
-    // The «Ripasso del giorno» (07/12/2026, from a review: «Ripasso del giorno: 3 domande dalle risposte sbagliate»;
-    // the user: «fai tutto quello che dice [la review]»): on the band of the floor you are on, where Duolingo keeps the
-    // guide of a unit, and only while some answers wrong at the first go are still to see again. Three of them, the
-    // same three all day; no counter, no reminder, nothing lost if you never touch it (CLAUDE.md §1). main.js, daily.
-    if (n === state.floor && (api.daily?.count() ?? 0) > 0) {
-      const b = el('button', 'pf-daily', `${DAILY_ICON}<span>Ripasso</span>`);
-      b.type = 'button';
-      b.setAttribute('aria-label', 'Ripasso del giorno: tre domande che non tornavano');
-      b.onclick = (ev) => {
-        ev.stopPropagation();
-        if (state.busy) return;
-        closePop();
-        sfx.tap();
-        api.daily.play();
-      };
-      head.classList.add('has-daily');
-      head.append(b);
-    }
+    // the «Ripasso del giorno» is not on the band any more since the evening of 07/12/2026: below, `daily`
     sec.append(head);
     const track = el('div', 'pf-track');
     sec.append(track);
@@ -809,7 +791,9 @@ export function makePath(api) {
       ev.stopPropagation();
       sfx.tap();
       api.trophy?.('telo');
-      api.toast(api.roofSays());
+      // the scene of the launch, again (main.js, playLaunch, 07/12/2026 evening)
+      if (api.launch) api.launch();
+      else api.toast(api.roofSays());
     };
     track.append(b);
     track.style.height = `${TOP + 88 + LIP + BOTTOM}px`; // .pn--launch: a bigger coin, 104 × 88
@@ -882,7 +866,7 @@ export function makePath(api) {
         const again = api.canReview?.(n, i);
         // a lesson comes back short, 5 exercises; a Caso and a Prova sul campo are played again whole (16/11/2026)
         const whole = s.tag === 'Caso' || s.tag === 'Prova sul campo';
-        go.textContent = again ? `Ripassa · ${whole ? 3 : 2} min` : 'Guarda la scheda';
+        go.textContent = again ? (api.reviewing?.(n, i) ? 'Riprendi il ripasso' : `Ripassa · ${whole ? 3 : 2} min`) : 'Guarda la scheda';
         go.onclick = (ev) => {
           ev.stopPropagation();
           if (state.busy) return;
@@ -948,8 +932,31 @@ export function makePath(api) {
   }
   const calm = () => document.documentElement.hasAttribute('data-calm') || matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // ---------- the «Ripasso del giorno» ----------
+  // 07/12/2026, from a review: «Ripasso del giorno: 3 domande dalle risposte sbagliate» (the user: «fai tutto quello che
+  // dice [la review]»). Three answers wrong at the first go, from every lesson done, the same three all day; no counter,
+  // no reminder, nothing lost if you never touch it (CLAUDE.md §1); main.js, daily. In the afternoon it was on the band
+  // of the floor you are on; the same evening the review said «non è legata a quel livello specifico», and it is a
+  // button of the Percorso: low on the right, over the bar, staying there while the way scrolls, white with the app's
+  // blue and not in the colour of a floor (style.css, .pf-daily). Only while there is something to see again.
+  const daily = el('button', 'pf-daily', `${DAILY_ICON}<span>Ripasso</span>`);
+  daily.type = 'button';
+  daily.hidden = true;
+  daily.setAttribute('aria-label', 'Ripasso del giorno: tre domande che non tornavano');
+  daily.onclick = (ev) => {
+    ev.stopPropagation();
+    if (state.busy) return;
+    closePop();
+    sfx.tap();
+    api.daily.play();
+  };
+  // before the way in the page, though it stands low on the screen: the keyboard and the screen reader find it at once,
+  // not after the 8 stages of every floor
+  root.insertBefore(daily, layer);
+
   // ---------- what main.js calls ----------
   function render() {
+    daily.hidden = !((api.daily?.count() ?? 0) > 0);
     if (signature() !== builtFor) build();
     const info = FLOORS[state.floor - 1];
     sub.textContent = `${info.name} · ${earnedOn(state.floor)} di 8`;

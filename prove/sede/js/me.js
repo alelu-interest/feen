@@ -9,6 +9,8 @@ import { FIGURES } from './figures.js';
 import { stage, signSvg } from './avvio.js';
 import { reminders } from './avvisi.js';
 import { canIcon, iconNow, onIcon, setIcon } from './icona.js';
+import { IN_APP } from './app.js';
+import { DIPLOMA, onDay } from './diploma.js';
 
 const cap = (t) => t[0].toUpperCase() + t.slice(1);
 const ofFloor = (f) => f.the.replace(/^la /, 'della ').replace(/^il /, 'del '); // «della Tesoreria», «del piano dei Soci»
@@ -100,6 +102,20 @@ export function makeMe(api) {
     </section>`;
   }
 
+  /** The diploma, once given (diploma.js, 07/12/2026 evening): under the contract, the same card, a landscape paper;
+   *  a touch opens the sheet again. */
+  function diplomaCard() {
+    const when = api.diploma?.date();
+    if (!when) return '';
+    const who = api.who();
+    const k = 100 / FLOORS.length;
+    const strip = `linear-gradient(to right, ${FLOORS.map((f, i) => `${f.color} ${i * k}% ${(i + 1) * k}%`).join(', ')})`;
+    return `<button class="me-card dip-row" data-diploma>
+      <span class="dip-thumb" style="--strip:${strip}" aria-hidden="true"><i></i><i></i><i style="width:70%"></i><b>FEEN</b></span>
+      <span><span class="dip-row-title">${DIPLOMA}</span><span class="me-note">${who ? `Con ${who.partner}, ${onDay(when)}.` : `${cap(onDay(when))}.`}</span></span>
+    </button>`;
+  }
+
   /** The Traguardi, in two groups (28/10/2026, the user: «raggrupperei i traguardi… tipo i traguardi di FIFA»): the
    *  trophies, with a name and a line of their own, and under them the diary of what happened. No counters. */
   function milestones() {
@@ -121,11 +137,14 @@ export function makeMe(api) {
     const rows = [['Hai firmato il contratto tra soci', 'Il primo giorno nell’azienda', null]];
     for (let n = 1; n <= api.state.floor; n++) {
       // the floors by name, «Livello 2» as its level: no «Piano 2» (review, 10/11/2026)
-      if (HIRED[n]) rows.push([`Hai assunto ${HIRED[n]}`, `Il colloquio ${ofFloor(FLOORS[n - 1])}`, null]);
+      // in the app the interview is not built yet (CLAUDE.md §7): the diary says only what happened (07/12/2026, from a
+      // review: «Alcuni segnaposto ancora presenti», four «Hai assunto…» for interviews nobody had)
+      if (HIRED[n] && !IN_APP) rows.push([`Hai assunto ${HIRED[n]}`, `Il colloquio ${ofFloor(FLOORS[n - 1])}`, null]);
       if (api.earnedOn(n) === 8) rows.push([FLOORS[n - 1].ready, `Livello ${n}`, api.canShare?.(n) ? n : null, FLOORS[n - 1].color]);
     }
-    // the launch has no card of its own until its scene is built: the card of the last floor says the same
-    if (api.state.floor === FLOORS.length && api.earnedOn(FLOORS.length) === 8) rows.push(['Il grande lancio', 'Sul tetto, con tutto il team', null]);
+    // the launch, with its scene and its card since 07/12/2026 evening (lancio.js, main.js shareLaunch): you and the
+    // partner, nobody else until the interviews are built («Sul tetto, con tutto il team» told of a day that never came)
+    if (api.launched?.()) rows.push(['Il grande lancio', `Sul tetto, con ${api.who()?.partner ?? 'il tuo socio'}`, 'lancio']);
     const items = rows
       .reverse()
       .map(([title, sub, share, color]) => {
@@ -183,7 +202,7 @@ export function makeMe(api) {
   }
 
   function render() {
-    body.innerHTML = character() + contract() + milestones() + settingsCard();
+    body.innerHTML = character() + contract() + diplomaCard() + milestones() + settingsCard();
     // the floor you are on by its name, no number on a square (10/11/2026, review)
     const top = FLOORS[api.state.floor - 1];
     document.getElementById('me-sub').innerHTML = `<span class="me-dot" style="background:${top.color}"></span>${top.name}`;
@@ -204,7 +223,9 @@ export function makeMe(api) {
     const t = e.target.closest('button');
     if (!t) return;
     api.sfx.tap();
+    if (t.dataset.share === 'lancio') return api.shareLaunch?.();
     if (t.dataset.share) return api.share?.(Number(t.dataset.share));
+    if (t.hasAttribute('data-diploma')) return api.diploma?.open();
     if (t.dataset.set === 'icona') {
       // the phone keeps it, not the save (icona.js); iOS says the change in its own box
       const on = iconNow() === null;

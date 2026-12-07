@@ -9342,34 +9342,34 @@ export const LESSONS = {
     "exercises": [
       {
         "n": 1,
-        "type": "scelta",
+        "type": "abbina",
         "label": "Capire",
         "moment": "capire",
         "idea": "L’assicurazione",
-        "mentor": "Collega: a) premio; b) franchigia; c) scoperto; d) massimale. 1) tetto massimo che l’assicurazione può pagare; 2) parte fissa del danno a tuo carico; 3) prezzo della polizza; 4) quota percentuale del danno a tuo carico.",
-        "options": [
+        "mentor": "Collega.",
+        "pairs": [
           {
-            "text": "a-1, b-2, c-3, d-4",
-            "right": false,
-            "why": "Abbinare in fila non funziona: rileggi cosa dice la definizione 1 su quanto può pagare l’assicurazione."
+            "left": "Premio",
+            "right": "Prezzo della polizza",
+            "why": "Premio = prezzo; franchigia = parte fissa a tuo carico; scoperto = quota percentuale a tuo carico; massimale = tetto."
           },
           {
-            "text": "a-3, b-2, c-4, d-1",
-            "right": true
+            "left": "Franchigia",
+            "right": "Parte fissa del danno a tuo carico",
+            "why": "Premio = prezzo; franchigia = parte fissa a tuo carico; scoperto = quota percentuale a tuo carico; massimale = tetto."
           },
           {
-            "text": "a-2, b-3, c-1, d-4",
-            "right": false,
-            "why": "Qui al premio hai dato una parte del danno, ma il premio è quello che paghi tu per avere la polizza."
+            "left": "Scoperto",
+            "right": "Quota percentuale del danno a tuo carico",
+            "why": "Premio = prezzo; franchigia = parte fissa a tuo carico; scoperto = quota percentuale a tuo carico; massimale = tetto."
           },
           {
-            "text": "a-4, b-1, c-2, d-3",
-            "right": false,
-            "why": "Hai dato al premio la quota percentuale del danno, ma il premio si paga prima, quando compri la polizza."
+            "left": "Massimale",
+            "right": "Cifra più alta che l’assicurazione può pagare",
+            "why": "Premio = prezzo; franchigia = parte fissa a tuo carico; scoperto = quota percentuale a tuo carico; massimale = tetto."
           }
         ],
         "code": "C05-L04-Q1",
-        "each": true,
         "theory": "Con un’assicurazione paghi una somma certa e piccola (il premio) per far pagare a qualcun altro un danno grande ma poco probabile. Si assicurano i rischi che non potresti permetterti di pagare da solo, non quelli piccoli.",
         "explain": "Il massimale è il tetto massimo che l’assicurazione può pagare, anche se il danno è più alto. Un fatto onesto da dire: in media, una persona paga all’assicurazione più di quanto riceva in rimborsi, altrimenti l’assicurazione non potrebbe sostenere i costi."
       },
@@ -10431,34 +10431,29 @@ export const LESSONS = {
     "exercises": [
       {
         "n": 1,
-        "type": "scelta",
+        "type": "abbina",
         "label": "Capire",
         "moment": "capire",
         "idea": "Lordo, netto e costo per chi paga",
-        "mentor": "Collega: a) lordo; b) netto; c) costo per chi paga. 1) quanto arriva sul conto; 2) retribuzione prima delle trattenute; 3) lordo più contributi a carico di chi paga.",
-        "options": [
+        "mentor": "Collega.",
+        "pairs": [
           {
-            "text": "a-2, b-1, c-3",
-            "right": true
+            "left": "Lordo",
+            "right": "Retribuzione prima delle trattenute",
+            "why": "Lordo = prima delle trattenute; netto = quanto arriva sul conto; costo per chi paga = lordo più contributi a suo carico."
           },
           {
-            "text": "a-1, b-2, c-3",
-            "right": false,
-            "why": "Qui il lordo è la cifra che arriva sul conto: ripensa a cosa viene tolto prima che i soldi arrivino a te."
+            "left": "Netto",
+            "right": "Quanto arriva sul conto",
+            "why": "Lordo = prima delle trattenute; netto = quanto arriva sul conto; costo per chi paga = lordo più contributi a suo carico."
           },
           {
-            "text": "a-3, b-1, c-2",
-            "right": false,
-            "why": "Lordo e costo per chi paga sono scambiati: nel costo ci sono anche i contributi che versa il datore."
-          },
-          {
-            "text": "a-2, b-3, c-1",
-            "right": false,
-            "why": "Netto e costo per chi paga sono invertiti: uno è ciò che resta a te, l’altro è ciò che esce dall’azienda."
+            "left": "Costo per chi paga",
+            "right": "Lordo più i contributi che l’azienda aggiunge",
+            "why": "Lordo = prima delle trattenute; netto = quanto arriva sul conto; costo per chi paga = lordo più contributi a suo carico."
           }
         ],
         "code": "C06-L01-Q1",
-        "each": true,
         "theory": "Il compenso scritto nel contratto (lordo) non è quello che arriva sul conto (netto), e non è nemmeno quanto costa a chi paga. Sono tre numeri diversi per la stessa persona.",
         "explain": "Il lordo è la retribuzione prima delle trattenute. Dal lordo si tolgono i contributi a carico del lavoratore (che finanziano la futura pensione e altre tutele) e le imposte sul reddito: quello che resta è il netto."
       },
@@ -10822,34 +10817,29 @@ export const LESSONS = {
     "exercises": [
       {
         "n": 1,
-        "type": "scelta",
+        "type": "abbina",
         "label": "Capire",
         "moment": "capire",
         "idea": "Contributi e IRPEF",
-        "mentor": "Collega: a) contributi; b) IRPEF. 1) finanziano pensione e tutele di chi lavora; 2) imposta sul reddito che finanzia i servizi pubblici.",
-        "options": [
+        "mentor": "Collega.",
+        "pairs": [
           {
-            "text": "a-1, b-2",
-            "right": true
+            "left": "Contributi",
+            "right": "Finanziano pensione e tutele di chi lavora",
+            "why": "I contributi vanno a pensione e tutele, l’IRPEF ai servizi pubblici; l’aliquota è la percentuale dell’IRPEF, una per ogni scaglione."
           },
           {
-            "text": "a-2, b-1",
-            "right": false,
-            "why": "I due sono scambiati: pensa a quale dei due è un’imposta sul reddito."
+            "left": "IRPEF",
+            "right": "Imposta sul reddito che finanzia i servizi pubblici",
+            "why": "I contributi vanno a pensione e tutele, l’IRPEF ai servizi pubblici; l’aliquota è la percentuale dell’IRPEF, una per ogni scaglione."
           },
           {
-            "text": "Entrambi finanziano la pensione",
-            "right": false,
-            "why": "Solo uno dei due finanzia pensione e tutele: l’altro va ai servizi pubblici."
-          },
-          {
-            "text": "Entrambi sono imposte sul reddito",
-            "right": false,
-            "why": "I contributi non sono un’imposta sul reddito: servono a pensione e tutele di chi lavora."
+            "left": "Aliquota",
+            "right": "Percentuale dell’imposta su una fascia di reddito",
+            "why": "I contributi vanno a pensione e tutele, l’IRPEF ai servizi pubblici; l’aliquota è la percentuale dell’IRPEF, una per ogni scaglione."
           }
         ],
         "code": "C06-L02-Q1",
-        "each": true,
         "theory": "Le trattenute sono di due tipi: i contributi, che finanziano pensione e altre tutele di chi lavora, e le imposte, che finanziano i servizi pubblici. L’imposta sul reddito (IRPEF) è progressiva: l’aliquota più alta si applica solo alla parte di reddito che supera la soglia, non a tutto.",
         "explain": "L’IRPEF è l’imposta sul reddito delle persone: si calcola per scaglioni."
       },
@@ -11548,34 +11538,29 @@ export const LESSONS = {
     "exercises": [
       {
         "n": 1,
-        "type": "scelta",
+        "type": "abbina",
         "label": "Capire",
         "moment": "capire",
         "idea": "Tipi di lavoro",
-        "mentor": "Collega: a) dipendente; b) autonomo; c) occasionale. 1) emette fatture e paga imposte e contributi da sé; 2) ha orari e direttive e il datore versa i contributi; 3) lavoro episodico con ritenuta e limiti di importo.",
-        "options": [
+        "mentor": "Collega.",
+        "pairs": [
           {
-            "text": "a-1, b-2, c-3",
-            "right": false,
-            "why": "Dipendente e autonomo sono scambiati: guarda chi ha orari e direttive e chi emette fatture."
+            "left": "Dipendente",
+            "right": "Ha orari e direttive e il datore versa i contributi",
+            "why": "Chi emette fatture lavora per conto suo: è l’autonomo. Chi ha orari e direttive lavora per qualcuno: è il dipendente. Occasionale vuol dire ogni tanto."
           },
           {
-            "text": "a-3, b-2, c-1",
-            "right": false,
-            "why": "Qui nessun abbinamento torna: parti da quello che hai più chiaro e vai per esclusione."
+            "left": "Autonomo",
+            "right": "Emette fatture e paga imposte e contributi da sé",
+            "why": "Chi emette fatture lavora per conto suo: è l’autonomo. Chi ha orari e direttive lavora per qualcuno: è il dipendente. Occasionale vuol dire ogni tanto."
           },
           {
-            "text": "a-2, b-3, c-1",
-            "right": false,
-            "why": "Il dipendente è a posto, ma gli altri due sono scambiati: pensa a chi paga imposte e contributi da sé."
-          },
-          {
-            "text": "a-2, b-1, c-3",
-            "right": true
+            "left": "Occasionale",
+            "right": "Lavoro episodico con ritenuta e limiti di importo",
+            "why": "Chi emette fatture lavora per conto suo: è l’autonomo. Chi ha orari e direttive lavora per qualcuno: è il dipendente. Occasionale vuol dire ogni tanto."
           }
         ],
         "code": "C06-L04-Q1",
-        "each": true,
         "theory": "La stessa cifra può voler dire cose molto diverse a seconda del tipo di lavoro: cambiano chi versa i contributi, chi paga le imposte, quali tutele ci sono (ferie, malattia, infortunio) e quanto resta davvero.",
         "explain": "Il lavoratore dipendente lavora per un datore, con orari e direttive: il datore versa i contributi, trattiene le imposte e ci sono ferie, malattia e altre tutele."
       },
@@ -11883,34 +11868,29 @@ export const LESSONS = {
     "exercises": [
       {
         "n": 1,
-        "type": "scelta",
+        "type": "abbina",
         "label": "Capire",
         "moment": "capire",
         "idea": "Dichiarazione dei redditi, detrazioni e famiglia",
-        "mentor": "Collega: a) detrazione; b) deduzione. 1) si sottrae dal reddito prima dell’imposta; 2) si sottrae dall’imposta già calcolata.",
-        "options": [
+        "mentor": "Collega.",
+        "pairs": [
           {
-            "text": "a-1, b-2",
-            "right": false,
-            "why": "Detrazione e deduzione sono scambiate: una agisce sul reddito prima dell’imposta, l’altra sull’imposta già calcolata."
+            "left": "Detrazione",
+            "right": "Si sottrae dall’imposta già calcolata",
+            "why": "La deduzione abbassa il reddito, prima del calcolo; la detrazione abbassa l’imposta, a calcolo fatto. La dichiarazione mette in fila tutto l’anno."
           },
           {
-            "text": "Sono la stessa cosa",
-            "right": false,
-            "why": "Non sono la stessa cosa: agiscono in due momenti diversi del calcolo."
+            "left": "Deduzione",
+            "right": "Si sottrae dal reddito prima dell’imposta",
+            "why": "La deduzione abbassa il reddito, prima del calcolo; la detrazione abbassa l’imposta, a calcolo fatto. La dichiarazione mette in fila tutto l’anno."
           },
           {
-            "text": "a-2, b-1",
-            "right": true
-          },
-          {
-            "text": "Nessuna delle due esiste",
-            "right": false,
-            "why": "Entrambe esistono e riducono l’imposta, ognuna a modo suo."
+            "left": "Dichiarazione dei redditi",
+            "right": "Riepilogo di quanto hai guadagnato in un anno e delle imposte già pagate",
+            "why": "La deduzione abbassa il reddito, prima del calcolo; la detrazione abbassa l’imposta, a calcolo fatto. La dichiarazione mette in fila tutto l’anno."
           }
         ],
         "code": "C06-L05-Q1",
-        "each": true,
         "theory": "Dopo l’anno di lavoro si fa i conti con il fisco: chi guadagna dichiara i propri redditi, e alcune spese o situazioni familiari riducono l’imposta. Anche un lavoretto estivo può avere effetti sulla famiglia, perché chi guadagna troppo non risulta più «a carico» dei genitori.",
         "explain": "Una detrazione si sottrae dall’imposta già calcolata; una deduzione si sottrae dal reddito prima di calcolare l’imposta."
       },
@@ -12569,34 +12549,29 @@ export const LESSONS = {
     "exercises": [
       {
         "n": 1,
-        "type": "scelta",
+        "type": "abbina",
         "label": "Capire",
         "moment": "capire",
         "idea": "Quanto costa studiare",
-        "mentor": "Collega: a) tasse universitarie; b) affitto; c) libri. 1) costo di vita; 2) costo diretto di studio; 3) costo di materiali.",
-        "options": [
+        "mentor": "Collega.",
+        "pairs": [
           {
-            "text": "a-1, b-2, c-3",
-            "right": false,
-            "why": "Il «costo di vita» è quello che pagheresti comunque per vivere: ricontrolla a quale voce hai dato l’affitto."
+            "left": "Tasse universitarie",
+            "right": "Costo diretto di studio",
+            "why": "Le tasse sono un costo diretto di studio, l’affitto è costo di vita, i libri sono materiali."
           },
           {
-            "text": "a-2, b-1, c-3",
-            "right": true
+            "left": "Affitto",
+            "right": "Costo di vita",
+            "why": "Le tasse sono un costo diretto di studio, l’affitto è costo di vita, i libri sono materiali."
           },
           {
-            "text": "a-3, b-1, c-2",
-            "right": false,
-            "why": "Le tasse non sono materiali: quello che paghi all’ateneo non è carta, libri o attrezzi."
-          },
-          {
-            "text": "a-2, b-3, c-1",
-            "right": false,
-            "why": "L’affitto non è un materiale di studio, e i libri non sono una spesa per vivere: due voci sono scambiate."
+            "left": "Libri",
+            "right": "Costo di materiali",
+            "why": "Le tasse sono un costo diretto di studio, l’affitto è costo di vita, i libri sono materiali."
           }
         ],
         "code": "C07-L01-Q1",
-        "each": true,
         "theory": "Il costo di un percorso di studi non è solo la tassa: ci sono i materiali, gli spostamenti e, se si studia lontano da casa, l’affitto e la vita quotidiana. Spesso le spese di vita pesano più delle tasse.",
         "explain": "Si distinguono i costi diretti (tasse e contributi, libri e materiali, trasporti) e i costi di vita (affitto, cibo, bollette, quando si vive fuori sede)."
       },

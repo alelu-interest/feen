@@ -25,6 +25,8 @@ import { makeTrophies, TROPHIES, emblem } from './trophies.js';
 import { PEOPLE } from './people.js';
 import { FIGURES } from './figures.js';
 import { drawCard, openShare, closeShare } from './card.js';
+import { makeLaunch } from './lancio.js';
+import { makeDiploma, today as diplomaDay } from './diploma.js';
 
 const $ = (id) => document.getElementById(id);
 const DEG = Math.PI / 180;
@@ -144,6 +146,13 @@ const PRESETS = {
     return { target: [0.35, THREE.MathUtils.clamp(at, lo, hi), 0.4], az: 12, el: 10, dist }; // a little to the right: the core is there
   },
   interior: (n = state.floor) => ({ target: [0, roomY(n), -0.6], az: 7, el: 7, dist: fitDist(4.4, 2.4) }),
+  // the stage of the launch on the roof, close, in the upper part of the screen: below it stand you and the partner
+  // (lancio.js, 07/12/2026 evening)
+  roof: () => {
+    const dist = fitDist(4.3, 2.4);
+    const half = dist * Math.tan((camera.fov * DEG) / 2);
+    return { target: [-0.45, roofSite.position.y + 0.75 - half * 0.45, -0.4], az: 4, el: 11, dist };
+  },
   slot: ({ n, i }) => {
     const p = built.get(n).office.worldPos(i);
     return { target: [p.x, p.y - 0.1, p.z], az: 6, el: 8, dist: fitDist(2.2, 1.7) };
@@ -571,8 +580,16 @@ function onPick(pick) {
     return;
   }
   if (pick.type === 'roof') {
-    toast(roofSays(), { low: true });
     trophy('telo');
+    playLaunch();
+    return;
+  }
+  if (pick.type === 'diploma') {
+    // the diploma on the wall: from outside a touch enters the floor, as for the objects; close up it opens
+    if (looking) return openDiploma();
+    sfx.whoosh();
+    hintDone();
+    go('interior', pick.n);
     return;
   }
   if (pick.type === 'floor' && !looking) {
@@ -583,7 +600,8 @@ function onPick(pick) {
 }
 // Claude's, approved by the user on 05/12/2026; the partner by the word the app uses everywhere («la tua socia»,
 // «il tuo socio»): the mentor's old name was the last one left here
-const roofSays = () => `Il tetto del lancio: sul palco salirete tu, ${avvio?.who()?.partnerWord ?? 'il tuo socio'} e i colleghi.`;
+// a fallback only: the stage plays the launch (playLaunch); no colleagues, since the interviews are not built (§4)
+const roofSays = () => `Il palco del lancio: tu e ${avvio?.who()?.partnerWord ?? 'il tuo socio'}.`;
 /** What an object not earned yet says, in black and white in its place: which stage brings it. The stage's title goes in quotes, as a title. */
 function arrives(st, n, i) {
   // the number is the circle's in the Percorso, and the lesson has no number of its own (22/11/2026, stageLabel)
@@ -756,11 +774,14 @@ function renderCta() {
     if (plateFloor() !== n) $('cta-tag').textContent = `${FLOORS[n - 1].name} · ${hire ? 'Colloquio' : `Tappa ${stageNum(n, state.earned)}`}`;
     else $('cta-tag').textContent = hire ? `Colloquio · ${stageLabel(n, state.earned)}` : stageLabel(n, state.earned);
     $('cta-title').textContent = st.title;
+  } else if (n === FLOORS.length) {
+    // the game is over: the pill plays the launch again (lancio.js, 07/12/2026 evening; before, from a review: «A fine
+    // gioco "Piano completato" "Nell'app: la scena del lancio"», a scene that was not there)
+    $('cta-tag').textContent = 'Il tetto';
+    $('cta-title').textContent = 'Il grande lancio';
   } else {
     $('cta-tag').textContent = 'Piano completato';
-    // in the app no line about the app (07/12/2026, from a review: «A fine gioco "Piano completato" "Nell'app: la
-    // scena del lancio"»): the stage is ready, as the toast says when the roof is built; the scene is still to make
-    $('cta-title').textContent = n < FLOORS.length ? `Si apre il piano ${n + 1}…` : IN_APP ? 'Il palco del lancio è pronto' : 'Nell’app: la scena del lancio';
+    $('cta-title').textContent = `Si apre il piano ${n + 1}…`;
     cta.disabled = true;
   }
 }
@@ -894,6 +915,7 @@ function openCard(n, i, fresh, { result = '', prizes = [] } = {}) {
   $('card-idea').hidden = fresh;
   // «Ripassa» only where there is something to play again (the review, below): a lesson, a Caso, a Prova sul campo
   $('card-review').hidden = fresh || !canReview(n, i);
+  $('card-review').textContent = reviewingOn(n, i) ? 'Riprendi il ripasso' : 'Ripassa';
   $('card-continue').hidden = !fresh;
   $('card-review').parentElement.hidden = $('card-review').hidden && $('card-continue').hidden;
   $('card-close').hidden = fresh;
@@ -943,6 +965,8 @@ function back() {
   const look = avvio?.looking();
   if (!$('avvio').hidden && !look) return !!avvio?.back();
   if (closeShare()) return true; // the preview of the card «Condividi»
+  if (diploma?.close()) return true; // the diploma: back does what «Continua» does
+  if (launch?.close()) return true; // the launch: back does what «Continua» does
   if (state.busy) return true; // a flight, a landing: it ends by itself
   if (!$('card-wrap').hidden) closeCard(); // a fresh card has no X: back does what «Continua» does
   else if (!$('demo-wrap').hidden) closeSheet($('demo-wrap'));
@@ -982,7 +1006,7 @@ $('card-review').onclick = () => {
 // ---------- the review (CLAUDE.md §7 «Ripasso», cubotto 8, 09/11/2026) ----------
 // Only when you want it, from the card of a stage done (Percorso) or of an object (Ufficio). A lesson comes back short:
 // 5 of its exercises, the ones wrong at the first go first, with the answers in a new order (the lesson engine
-// shuffles them) and the sums with other numbers (otherNumbers); nothing is new any more, so no «Idea nuova», no help line, no theory card. The X and the bar are the
+// shuffles them) and the sums with other numbers (versionOf); nothing is new any more, so no «Idea nuova», no help line, no theory card. The X and the bar are the
 // lesson's. A Caso is played again from the start. No object lands and nothing changes in the Ufficio: at the end a
 // line on how it went, and you are back where you were.
 const REVIEW_SIZE = 5;
@@ -1010,22 +1034,38 @@ function reviewLesson(n, i, lesson) {
   }
   const more = new Set([...touch, ...others].slice(0, Math.max(0, REVIEW_SIZE - first.length)));
   const pick = [...first, ...all.filter((e) => more.has(e))].slice(0, REVIEW_SIZE);
-  return { ...lesson, review: true, exercises: pick.map((e) => ({ ...e, ...otherNumbers(lesson, e), idea: null, help: null, variants: undefined })) };
+  return fromRecipe(lesson, pick.map((e) => ({ e: e.n, v: versionOf(lesson, e) })));
+}
+/** A review as it came out (which exercises, which numbers), so that one left half way is found again as it was: the
+ *  same exercises with the same numbers, at the question reached (07/12/2026 evening, from a review: «Le lezioni
+ *  continuano a ripartire dall'inizio se quittate prima della fine»: whoever has every stage done only plays reviews,
+ *  and they started again from the beginning). The recipe is kept, not the exercises: after an update the review is
+ *  made again from the lesson as it is now, or not at all if an exercise is gone. */
+function fromRecipe(lesson, recipe) {
+  const exercises = [];
+  for (const { e: en, v } of recipe) {
+    const e = lesson.exercises.find((x) => x.n === en);
+    const versions = e && versionsOf(e);
+    if (!e || !Number.isInteger(v) || v >= versions.length) return null;
+    exercises.push({ ...e, ...(v >= 0 ? versions[v] : null), idea: null, help: null, variants: undefined });
+  }
+  return { ...lesson, review: true, exercises, recipe };
 }
 /** A sum comes back with other numbers (CLAUDE.md §7; cubotto 8.4, 16/11/2026): one of the versions the card gives
  *  in «Nei ripassi», made and checked by scripts/lezioni.mjs, and not the one of the review before. */
 const lastNumbers = new Map();
-function otherNumbers(lesson, e) {
-  // an exercise to touch stays one: a version written as a «scelta multipla» is not taken for it (07/12/2026: in 36
-  // exercises, from floor 5 on, the review turned pairs, steps and columns into four answers)
-  const versions = (e.variants ?? []).filter((v) => !v.type || v.type === e.type);
-  const n = versions.length;
-  if (!n) return null;
+// an exercise to touch stays one: a version written as a «scelta multipla» is not taken for it (07/12/2026: in 36
+// exercises, from floor 5 on, the review turned pairs, steps and columns into four answers)
+const versionsOf = (e) => (e.variants ?? []).filter((v) => !v.type || v.type === e.type);
+/** Which version comes out this time: -1 for the exercise as it is (no versions). */
+function versionOf(lesson, e) {
+  const n = versionsOf(e).length;
+  if (!n) return -1;
   const key = `${lesson.id}/${e.n}`;
   let k = Math.floor(Math.random() * n);
   if (n > 1 && k === lastNumbers.get(key)) k = (k + 1) % n;
   lastNumbers.set(key, k);
-  return versions[k];
+  return k;
 }
 const REVIEW_LINE = ['Ripasso fatto: tutte giuste al primo colpo.', 'Ripasso fatto: tutte giuste, con il secondo giro.', 'Ripasso fatto: qualcosa da rivedere con calma.'];
 async function review(n, i) {
@@ -1036,8 +1076,12 @@ async function review(n, i) {
   const lesson = lessonFor(n, s);
   const sim = lesson ? null : simFor(n, s);
   let r;
-  if (lesson) r = await lezione.play(reviewLesson(n, i, lesson));
-  else if (sim) r = await simula.play(sim, { floorName: FLOORS[n - 1].name, tag: SIM_TAG[sim.which] });
+  if (lesson) {
+    const key = `${n}/${i}`;
+    const was = reviewing?.key === key ? reviewing : null;
+    const rl = (was && fromRecipe(lesson, was.recipe)) || reviewLesson(n, i, lesson);
+    r = await lezione.play(rl, keepReview(key, rl, was));
+  } else if (sim) r = await simula.play(sim, { floorName: FLOORS[n - 1].name, tag: SIM_TAG[sim.which] });
   else {
     // the object of the card flies home first, or the photo would have it floating in front of the room
     await unshow();
@@ -1111,9 +1155,19 @@ async function daily() {
   if (!picks.length) return;
   state.busy = true;
   closeCard();
-  // numbered 1, 2, 3 here: two lessons can each have an exercise 4
-  const exercises = picks.map((p, k) => ({ ...p.e, ...otherNumbers(p.lesson, p.e), n: k + 1, idea: null, help: null, variants: undefined }));
-  const r = await lezione.play({ id: 'daily', review: true, exercises });
+  // numbered 1, 2, 3 here: two lessons can each have an exercise 4. Left half way, the same three with the same
+  // numbers, from the question reached, as long as it is the same day and the same three
+  const d = new Date();
+  const key = `daily/${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}/${picks.map((p) => `${p.lesson.id}.${p.e.n}`).join(',')}`;
+  const was = reviewing?.key === key ? reviewing : null;
+  const exercises = picks.map((p, k) => {
+    const v = was?.recipe[k]?.v;
+    const versions = versionsOf(p.e);
+    const at = Number.isInteger(v) && v < versions.length ? v : versionOf(p.lesson, p.e);
+    return { e: p.e, v: at, ex: { ...p.e, ...(at >= 0 ? versions[at] : null), n: k + 1, idea: null, help: null, variants: undefined } };
+  });
+  const dl = { id: 'daily', review: true, exercises: exercises.map((x) => x.ex), recipe: exercises.map((x) => ({ e: x.e.n, v: x.v })) };
+  const r = await lezione.play(dl, keepReview(key, dl, was));
   state.busy = false;
   if (!r.done) return; // left with the X: the three wait as they were
   const still = new Set(r.wrong);
@@ -1361,6 +1415,46 @@ function buildingPhoto() {
   rig.preset = was.preset;
   return url;
 }
+/** A still photo of the room of floor n, for the card of that level (07/12/2026 evening: the twelve cards had the
+ *  same building cut the same way, a review: «sono tutte uguali»; the user, among three ways: «A, la stanza»). The
+ *  room as the Ufficio shows it from inside, but drawn on a wide picture of its own, so the room fills it instead of
+ *  being a strip across a tall phone; then the screen, the camera and the view come back as they were. */
+function roomShot(n, w = 1440, h = 720) {
+  const keep = (r) => ({ ...r, target: r.target.clone(), pan: r.pan.clone() });
+  const put = (to, from) => {
+    Object.assign(to, { ...from, target: to.target.copy(from.target), pan: to.pan.copy(from.pan) });
+  };
+  const was = { cur: keep(rig.cur), goal: keep(rig.goal), preset: rig.preset, tab: state.tab, view: state.view };
+  const size = renderer.getSize(new THREE.Vector2());
+  const ratio = renderer.getPixelRatio();
+  const aspect = camera.aspect;
+  state.tab = 'ufficio';
+  go('interior', n, { instant: true });
+  window.__feen.step(40);
+  renderer.setPixelRatio(1);
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+  // the same line of sight, as close as this wider frame allows: the room, floor to ceiling, and a little air
+  const at = rig.cur.target;
+  camera.position.sub(at).setLength(fitDist(4.6, ROOM_SHOT_H)).add(at);
+  renderer.render(scene, camera);
+  let url = null;
+  try {
+    url = renderer.domElement.toDataURL('image/jpeg', 0.9);
+  } catch {}
+  renderer.setPixelRatio(ratio);
+  renderer.setSize(size.x, size.y, false);
+  camera.aspect = aspect;
+  camera.updateProjectionMatrix();
+  state.tab = was.tab;
+  if (was.preset) go(...was.preset, { instant: true });
+  put(rig.cur, was.cur);
+  put(rig.goal, was.goal);
+  rig.preset = was.preset;
+  return url;
+}
+const ROOM_SHOT_H = 2.9; // how much of the height the photo of a room takes in, in metres of the scene
 /** The card «Condividi» of floor n (card.js): drawn, then shown as a preview with its button. Since 07/12/2026 every
  *  finished floor has one (from a review: «una scheda di fine piano da stampare o condividere»; the user: «fai tutto quello che dice [la review]»); before, only floors 4, 7, 9 and the launch were to have it (CLAUDE.md §3). Back to those
  *  four: SHARE_ALL = false. */
@@ -1371,9 +1465,117 @@ async function shareFloor(n) {
   const info = FLOORS[n - 1];
   const who = avvio?.who();
   const lessons = ROOMS[n].stages.filter((s) => /^Lezione /.test(s.tag)).map((s) => s.title);
-  const canvas = await drawCard({ n, info, photo: buildingPhoto(), figure: who ? FIGURES[who.me] : null, lessons });
+  const canvas = await drawCard({ n, info, room: roomShot(n), figure: who ? FIGURES[who.me] : null, lessons });
   await openShare(canvas, { name: `feen-livello-${n}.png`, title: `Livello ${n} completato`, toast, sfx });
 }
+
+// ---------- the launch (lancio.js, 07/12/2026 evening) ----------
+let launch = null;
+let launchGlow = null;
+// ---------- the diploma (diploma.js, 07/12/2026 evening) ----------
+// From a message of a review: «quando finisci tutto una fake laurea stile il contratto firmato all'inizio»; the user,
+// among three ways: «un foglio nuovo». Given once, after the scene of the launch (whoever finished the game before it
+// existed gets it the first time the launch plays again); its day is saved; then it hangs in the Direzione beside the
+// contract, and it opens again from there and from the Tu. Without it: no `diploma` (makeDiploma below).
+let diploma = null;
+let diplomaOn = null; // the day it was given, as it is written on it
+/** The diploma on the wall of the Direzione, once given (office.js, setDiploma). */
+const hangDiploma = () => built.get(1)?.office?.setDiploma(!!diplomaOn && launched());
+async function openDiploma() {
+  if (!diploma || diploma.isOpen() || !launched()) return;
+  const fresh = !diplomaOn;
+  if (fresh) {
+    diplomaOn = diplomaDay();
+    persist();
+    hangDiploma();
+  }
+  await diploma.open({ who: avvio?.who(), date: diplomaOn, fresh });
+  if (state.tab === 'tu') me?.render();
+}
+/** The light behind the cloth: the product stays in shadow against it, never shown (CLAUDE.md §3). Only while the
+ *  scene is on: the roof by day, the rest of the time, as it always was. */
+function makeLaunchGlow() {
+  const tex = canvasTexture(128, 128, (c, w, h) => {
+    const r = c.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
+    r.addColorStop(0, 'rgba(255,226,160,1)');
+    r.addColorStop(0.35, 'rgba(255,190,90,0.75)');
+    r.addColorStop(1, 'rgba(255,190,90,0)');
+    c.fillStyle = r;
+    c.fillRect(0, 0, w, h);
+  });
+  const g = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, opacity: 0 }));
+  g.scale.set(1.9, 1.9, 1);
+  g.position.set(-0.45, 0.9, -1.12); // behind the product, in front of the backdrop (world.js, launchStage)
+  g.visible = false;
+  return g;
+}
+/** The scene of the launch: up to the roof, the light, you and the partner, two lines, then back where you were.
+ *  After the last floor it comes by itself (`end`, while that floor is still busy ending); then the stage on the roof,
+ *  the pill and the launch in the Percorso play it again, only when nothing else is going on. One at a time: two taps
+ *  on the pill during the flight started two scenes, the first waited for ever and the app stayed busy (07/12/2026). */
+let launching = false;
+async function playLaunch({ end = false } = {}) {
+  const who = avvio?.who();
+  if (launching || (state.busy && !end) || !launch || !who || !roofSite?.userData.stage.visible) return;
+  launching = true;
+  const before = state.busy;
+  state.busy = true;
+  const tab = state.tab;
+  hideSheets();
+  if (tab !== 'ufficio') setTab('ufficio');
+  // from the first moment of the flight: no plate, no «Sede», no bar, and nothing behind to reach with the keyboard
+  document.body.dataset.lancio = '';
+  for (const sel of BEHIND) document.querySelector(sel).inert = true;
+  try {
+    go('roof');
+    launchGlow.visible = true;
+    const calm = motion.calm;
+    if (calm) launchGlow.material.opacity = 0.9;
+    else tween(1.2, (k) => (launchGlow.material.opacity = 0.9 * k));
+    await wait(calm ? 0.2 : 1.1);
+    await launch.play({
+      who,
+      share: shareLaunch,
+      party: () => {
+        sfx.fanfare();
+        buzz(40);
+        confetti(new THREE.Vector3(-0.45, roofSite.position.y + 1.4, -0.6), { color: C.gold, paint: '#89B7E9' }, 70);
+      },
+    });
+    // the diploma, the first time (diploma.js): after «Continua» of the launch, still on the roof
+    if (!diplomaOn) await openDiploma();
+    if (calm) launchGlow.material.opacity = 0;
+    else await tween(0.4, (k) => (launchGlow.material.opacity = 0.9 * (1 - k)));
+  } finally {
+    launchGlow.visible = false;
+    for (const sel of BEHIND) document.querySelector(sel).inert = false;
+    delete document.body.dataset.lancio;
+    go('overview');
+    if (tab !== 'ufficio') setTab(tab);
+    state.busy = before;
+    launching = false;
+  }
+  if (state.tab === 'tu') me?.render(); // the diary has the launch now
+}
+/** The card of the launch (card.js): the building with the stage on top, the twelve floors, your character. */
+async function shareLaunch() {
+  if (openShare.close) return;
+  const who = avvio?.who();
+  const info = { name: 'Il lancio', ready: 'Il lancio è fatto', deep: '#015488', light: '#EAF2FB', color: '#89B7E9' };
+  const canvas = await drawCard({
+    n: 12,
+    info,
+    photo: buildingPhoto(),
+    figure: who ? FIGURES[who.me] : null,
+    lessons: FLOORS.map((f) => f.name),
+    dots: FLOORS.map((f) => f.color),
+    kicker: 'IL TETTO · IL GRANDE LANCIO',
+    list: 'I dodici reparti',
+    foot: 'Dodici livelli su dodici',
+  });
+  await openShare(canvas, { name: 'feen-lancio.png', title: 'Il grande lancio', toast, sfx });
+}
+const launched = () => state.floor === FLOORS.length && earnedOn(FLOORS.length) === 8;
 
 /** `fromPath`: started from the Percorso, so every stage ends on its card with «Continua», back to the Percorso.
  *  `real`: the lesson is played (from the Percorso and the first start); the green pill and DEMO only pretend.
@@ -1631,7 +1833,9 @@ async function floorComplete() {
     renderPlate();
     renderCta();
     sfx.reward();
-    toast(IN_APP ? 'Il tetto è pronto: il palco del lancio.' : 'Il tetto è pronto. Nell’app «Continua» porta qui, alla scena del lancio, e poi alla card «Condividi».', { low: true });
+    // the stage is up: the launch (lancio.js, 07/12/2026 evening; before, a toast said the scene would come «nell'app»)
+    await wait(0.5);
+    await playLaunch({ end: true });
     state.busy = false;
     return;
   }
@@ -1775,6 +1979,7 @@ function setup(floor, earned) {
   for (let n = 1; n <= floor; n++) buildFloor(n, n < floor ? 8 : earned);
   roofSite.position.y = floorY(floor + 1);
   roofFinished(floor === FLOORS.length && earned >= 8);
+  hangDiploma();
   fitShadow();
   // the rooms just built take the light
   applyLight();
@@ -1847,11 +2052,13 @@ async function finishFloor() {
 function reset(floor = 1, earned = 0) {
   if (state.busy) return;
   paused = null; // another stage to do: a lesson left half way is no longer the one
+  reviewing = null;
   // from the start: the trophies and what they remember go too
   if (floor === 1 && earned === 0) {
     trophies?.reset();
     for (const m of [played, missed, eggsFound, looked]) m.clear();
     hinted = false;
+    diplomaOn = null;
   }
   hideSheets();
   shown = null;
@@ -1867,6 +2074,8 @@ function reset(floor = 1, earned = 0) {
 // ---------- wiring ----------
 // the pill pretends to finish the next stage: a control of the prova, like Demo; in the app it is not there
 $('cta').onclick = () => {
+  // after the last floor it plays the launch again, in the app too
+  if (launched()) return sfx.tap(), playLaunch();
   if (IN_APP) return;
   sfx.tap();
   completeNext();
@@ -1920,6 +2129,19 @@ const missed = new Map(); // n → { stage: [exercises wrong at the first go] },
 // One at a time: the stages open one after the other, so only the one to do now can be half done.
 let paused = null;
 const pausedOn = (n, i) => paused?.floor === n && paused?.stage === i;
+// a review left with the X (07/12/2026 evening): { key, recipe, point }, the key «n/i» or «daily/…». One at a time too.
+let reviewing = null;
+const reviewingOn = (n, i) => reviewing?.key === `${n}/${i}`;
+/** Where a review keeps its point (lezione.js), and the point it left, if it is this review. */
+function keepReview(key, rl, was) {
+  return {
+    from: was && JSON.stringify(was.recipe) === JSON.stringify(rl.recipe) ? was.point : null,
+    save: (p) => {
+      reviewing = p && { key, recipe: rl.recipe, point: p };
+      persist();
+    },
+  };
+}
 // the settings of the Tu; `movimento` is null until the switch is touched, and meanwhile follows the phone
 const settings = { avvisi: true, vibrazione: true, movimento: null };
 /** Vibration and reduced motion act at once, everywhere (cubotto 9.7, 09/11/2026): kit.js reads them in buzz() and
@@ -1961,6 +2183,8 @@ function persist() {
     trophies: trophies.list(),
     hinted,
     paused,
+    reviewing,
+    diploma: diplomaOn,
     settings: { ...settings, suoni: sound.on },
     avvisi: reminders.save(),
   });
@@ -1975,6 +2199,8 @@ function restore(d) {
   // saved before 22/11/2026: whoever has opened an object from the Ufficio knows that the floors open
   hinted = !!d.hinted || looked.size > 0;
   paused = d.paused && typeof d.paused === 'object' ? d.paused : null;
+  reviewing = d.reviewing && typeof d.reviewing === 'object' && typeof d.reviewing.key === 'string' && Array.isArray(d.reviewing.recipe) ? d.reviewing : null;
+  diplomaOn = typeof d.diploma === 'string' ? d.diploma : null;
   Object.assign(settings, { avvisi: d.settings?.avvisi ?? true, vibrazione: d.settings?.vibrazione ?? true, movimento: d.settings?.movimento ?? null });
   applySettings();
   if (d.settings?.suoni === false && sound.on) toggleSound();
@@ -2157,6 +2383,10 @@ async function start() {
   scene.add(roofSite);
   roofSite.userData.stage.userData.pick = { type: 'roof' };
   pickables.push(roofSite.userData.stage);
+  launchGlow = makeLaunchGlow();
+  roofSite.userData.stage.add(launchGlow);
+  launch = makeLaunch({ sfx, buzz });
+  diploma = makeDiploma({ sfx, buzz });
   // the progress kept on the phone (D1); a save that cannot be read asks before anything is lost (D2)
   let saved = loadProgress();
   if (saved?.broken) {
@@ -2184,8 +2414,8 @@ async function start() {
   setTimeout(() => ($('loading').hidden = true), 450);
   trophies = makeTrophies({ sfx, onChange: () => state.tab === 'tu' && me?.render() });
   if (saved) trophies.restore(saved.trophies);
-  path = makePath({ renderer, state, earnedOn, built, LIGHT, toast, play, trophy, roofSays, openStage: (n, i) => openCard(n, i, false), review, canReview, who: () => avvio?.who(), soon: comingSoon, paused: pausedOn, daily: { count: () => dailyPool().length, play: daily } });
-  me = makeMe({ state, earnedOn, toast, sfx, sound, toggleSound, trophies, settings, applySettings, persist, who: () => avvio.who(), wipe: wipeAll, share: shareFloor, canShare: canShareFloor });
+  path = makePath({ renderer, state, earnedOn, built, LIGHT, toast, play, trophy, roofSays, openStage: (n, i) => openCard(n, i, false), review, canReview, who: () => avvio?.who(), soon: comingSoon, paused: pausedOn, reviewing: reviewingOn, launch: playLaunch, daily: { count: () => dailyPool().length, play: daily } });
+  me = makeMe({ state, earnedOn, toast, sfx, sound, toggleSound, trophies, settings, applySettings, persist, who: () => avvio.who(), wipe: wipeAll, share: shareFloor, canShare: canShareFloor, shareLaunch, launched, diploma: { date: () => diplomaOn, open: openDiploma } });
   // the reminders are checked and scheduled again at every opening, and when FEEN comes back to the front
   window.feenAvvisiSync = () => syncAvvisi({ force: true });
   syncAvvisi({ force: true });

@@ -471,6 +471,67 @@ function contractTexture() {
   });
 }
 
+/** The diploma: the twelve colours of the floors along the top, its title, a few lines, the twelve floors as dots,
+ *  the two signatures and FEEN's stamp in the app's blue (the sheet itself: diploma.js). */
+function diplomaTexture() {
+  // drawn on 500 × 350 at twice that, as the contract
+  return canvasTexture(1000, 700, (g) => {
+    g.scale(2, 2);
+    const [w, h] = [500, 350];
+    const BLUE = '#015488';
+    g.fillStyle = '#FFFDF8';
+    g.fillRect(0, 0, w, h);
+    FLOORS.forEach((f, i) => {
+      g.fillStyle = f.color;
+      g.fillRect((i * w) / FLOORS.length, 0, w / FLOORS.length + 0.5, 16);
+    });
+    strokeText(g, 'Diploma', w / 2, 70, 46, { fill: C.ink });
+    g.fillStyle = '#D6CEC1';
+    for (let i = 0; i < 2; i++) {
+      const lw = i ? 220 : 300;
+      roundRect(g, (w - lw) / 2, 112 + i * 26, lw, 11, 5.5);
+      g.fill();
+    }
+    FLOORS.forEach((f, i) => {
+      g.fillStyle = f.deep;
+      g.beginPath();
+      g.arc(w / 2 + (i - 5.5) * 26, 192, 8, 0, Math.PI * 2);
+      g.fill();
+    });
+    g.fillStyle = '#B9B0A3';
+    g.fillRect(40, 300, 150, 3);
+    g.fillRect(230, 300, 150, 3);
+    g.lineWidth = 5;
+    g.lineCap = 'round';
+    g.strokeStyle = C.navy;
+    g.beginPath();
+    g.moveTo(52, 286);
+    g.bezierCurveTo(78, 236, 102, 300, 128, 262);
+    g.bezierCurveTo(146, 238, 164, 290, 182, 268);
+    g.stroke();
+    g.strokeStyle = BLUE;
+    g.beginPath();
+    g.moveTo(244, 284);
+    g.bezierCurveTo(270, 246, 292, 298, 316, 266);
+    g.bezierCurveTo(334, 242, 352, 286, 372, 270);
+    g.stroke();
+    g.save();
+    g.translate(w - 62, h - 76);
+    g.rotate(-0.25);
+    g.strokeStyle = BLUE;
+    g.lineWidth = 5;
+    g.beginPath();
+    g.arc(0, 0, 40, 0, Math.PI * 2);
+    g.stroke();
+    g.lineWidth = 2;
+    g.beginPath();
+    g.arc(0, 0, 31, 0, Math.PI * 2);
+    g.stroke();
+    strokeText(g, 'FEEN', 0, 0, 20, { fill: BLUE });
+    g.restore();
+  });
+}
+
 // ---------- shared pieces ----------
 function roundedRectPath(p, x, y, w, h, r) {
   p.moveTo(x + r, y);
@@ -2618,6 +2679,20 @@ function contractFrame() {
   return g;
 }
 
+/** The diploma (07/12/2026 evening, diploma.js) in the contract's light wooden frame, landscape. */
+function diplomaFrame() {
+  const g = new THREE.Group();
+  const [w, h, t, rim] = [0.5, 0.38, 0.035, 0.03];
+  g.add(box(w, h, 0.012, C.wood, { center: true, at: [0, 0, 0.006] }));
+  g.add(squareRim(w, h, rim, t, mat(C.wood)));
+  const mount = new THREE.Mesh(new THREE.PlaneGeometry(w - 2 * rim, h - 2 * rim), mat(C.white, { roughness: 0.9 }));
+  mount.position.z = 0.014;
+  const paper = new THREE.Mesh(new THREE.PlaneGeometry(0.38, 0.266), new THREE.MeshStandardMaterial({ map: diplomaTexture(), roughness: 0.85 }));
+  paper.position.z = 0.016;
+  g.add(mount, paper);
+  return g;
+}
+
 /** Scales an object to fill its place: on a surface it stands on its base, on a wall it hangs centred. */
 function fitInPlace(inner, [maxW, maxH, maxD = Infinity], wall) {
   const size = new THREE.Box3().setFromObject(inner).getSize(new THREE.Vector3());
@@ -2722,6 +2797,14 @@ function furnishDirezione(room, world) {
   const contract = contractFrame();
   contract.position.set(1.3, 1.12, B.inB + 0.01);
   room.add(contract);
+  // the diploma, once the game is finished (07/12/2026 evening, diploma.js): beside the contract, which steps left to
+  // make room; landscape, so the two sheets are told apart at a glance. Shown by setDiploma (furnishRoom)
+  const diploma = diplomaFrame();
+  diploma.position.set(1.63, 1.15, B.inB + 0.01);
+  diploma.visible = false;
+  diploma.userData.pick = { type: 'diploma', n: 1 };
+  room.add(diploma);
+  room.userData.wall = { contract, diploma };
 }
 
 /** The low sideboard: a wooden top that juts out at both ends like the desk's, a cream body with three doors and
@@ -4112,6 +4195,13 @@ export function furnishRoom(floorGroup, info, world) {
     paint,
     /** The place of a stage, or null if that stage brings no object. */
     slotOf: (stage) => slots.find((s) => s.stage === stage) ?? null,
+    /** The diploma on the wall of the Direzione, once the game is finished (diplomaFrame); other floors have none. */
+    setDiploma(on) {
+      const wall = room.userData.wall;
+      if (!wall) return;
+      wall.diploma.visible = on;
+      wall.contract.position.x = on ? 1.06 : 1.3;
+    },
     setEarned(n) {
       for (const s of slots) {
         s.earned = s.stage < n;
