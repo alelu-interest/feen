@@ -28,10 +28,18 @@ import { FLOORS } from './world.js';
 import { ROOMS, stageNum, stageLabel } from './office.js';
 import { FIGURES } from './figures.js';
 import { HAPPY } from './happy.js';
+import { POSES } from './poses.js';
 import { IN_APP } from './app.js';
 
 const DEG = Math.PI / 180;
 const HIRES = { 2: ['Samir', 'Irene'], 5: ['Teo', 'Giada'], 8: ['Leo', 'Marta'], 10: ['Dario', 'Sofia'] };
+// the partner beside the Case changes pose from floor to floor (08/12/2026, from a review: «un po' statica sta
+// christine», the same «parla» on all twelve floors; the user chose «viva e diversa»): one of the four that suit a
+// partner, on the floor's theme (the scams of the Treasury, the gamble of the Gaming, the payslip, crypto), never the
+// same on two floors in a row. Not «felice»: that is your toro's, and the couple in one pose would look like twins
+const PARTNER_POSE = [null, 'parla', 'soddisfatto', 'confuso', 'interdetto', 'soddisfatto', 'confuso', 'parla', 'interdetto', 'soddisfatto', 'parla', 'confuso', 'interdetto'];
+/** A figure in a pose: «parla» is the one of the choice (figures.js), the others are in poses.js; all stand alike. */
+const poseOf = (name, pose) => (pose && pose !== 'parla' && POSES[name]?.[pose]) || FIGURES[name];
 // until the characters are drawn (the candidates, and the mentor before the choice): a pawn in their clothes and hair
 const LOOKS = {
   Elizabeth: ['#34363D', '#E2C27A'],
@@ -720,7 +728,7 @@ export function makePath(api) {
     const partner = who?.partner ?? null;
     const reached = e >= 3;
     const says = mentorSays(partner, n, e > 3);
-    const fig = person(partner, reached, says, who?.partnerWord ?? 'il mentore', true);
+    const fig = person(partner, reached, says, who?.partnerWord ?? 'il mentore', true, null, null, PARTNER_POSE[n]);
     const spot = beside(3, FIG_W, FIG_H, taken) ?? beside(4, FIG_W, FIG_H, taken) ?? beside(2, FIG_W, FIG_H, taken) ?? near(3, FIG_W, FIG_H);
     fig.style.left = `calc(50% + ${spot.x}px)`;
     fig.style.top = `${spot.foot}px`;
@@ -802,14 +810,21 @@ export function makePath(api) {
   }
 
   /** A person beside the way: drawn if there is a drawing, a pawn if not; grey until you get there. */
-  function person(name, reached, say, role, mentor, suit, hair) {
+  function person(name, reached, say, role, mentor, suit, hair, pose) {
     const b = el('button', `pfig${reached ? '' : ' off'}`);
+    let img = null;
+    let hop = null;
+    let back = 0;
     if (name && FIGURES[name]) {
-      const img = el('img');
-      img.src = FIGURES[name];
+      img = el('img');
+      img.src = poseOf(name, pose);
       img.alt = '';
       img.draggable = false;
-      b.append(img);
+      hop = el('span', 'pfig-hop');
+      hop.append(img);
+      b.append(hop);
+      // the partner breathes once you have got there, as your toro does (08/12/2026); grey, it waits still
+      if (mentor && reached) b.classList.add('alive');
     } else {
       const [s, h] = suit ? [suit, hair] : (LOOKS[name] ?? ['#2F3A4A', '#5A3A2A']);
       b.innerHTML = pawn(s, h);
@@ -822,7 +837,18 @@ export function makePath(api) {
       // the trophy after the partner's words, not together with them (22/11/2026, from the album: the line at the
       // top and the trophy in the middle of the page came at once, and four readers saw two notices to read)
       if (mentor) setTimeout(() => api.trophy?.('mentore'), 1800);
-      api.toast(typeof say === 'function' ? say() : say); // the partner has more than one line (mentorSays)
+      const line = typeof say === 'function' ? say() : say; // the partner has more than one line (mentorSays)
+      api.toast(line);
+      // touched, the partner hops as your toro does and speaks in «parla» while the line is up, then goes back to the
+      // floor's pose (08/12/2026); no hop with «Movimento ridotto», the pose still changes
+      if (mentor && img) {
+        if (!calm()) hop.animate([{ transform: 'none' }, { transform: 'translateY(-22px) scale(1.03, 0.97)', offset: 0.4 }, { transform: 'none' }], { duration: 460, easing: 'ease-out' });
+        if (pose && pose !== 'parla') {
+          img.src = poseOf(name, 'parla');
+          clearTimeout(back);
+          back = setTimeout(() => (img.src = poseOf(name, pose)), Math.max(4000, 2000 + String(line).length * 75)); // as long as the toast (main.js)
+        }
+      }
     };
     return b;
   }

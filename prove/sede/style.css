@@ -1710,6 +1710,16 @@ html:not([data-app]) .pf-head::after {
   width: auto;
   pointer-events: none;
 }
+/* the partner beside the Case: it hops when touched, and breathes once you have got there, a beat behind your toro so
+   the two do not move as one (08/12/2026, from a review: «un po' statica sta christine»; js/path.js person) */
+.pfig-hop {
+  display: block;
+  height: 100%;
+}
+.pfig.alive img {
+  transform-origin: 50% 100%;
+  animation: pme-breathe 3.2s ease-in-out -1.3s infinite;
+}
 .pfig::after {
   content: '';
   position: absolute;
