@@ -4280,6 +4280,37 @@ body.in-lesson .toast {
   height: 100%;
   width: auto;
 }
+/* after «Verifica» the partner's face takes a new pose (08/12/2026, posa.js): on the line of the name, and larger at
+   the end of the verdict's line, where the eye is, with a little jump; it overflows the line without making the sheet
+   taller (the room over the sheet is measured, lezione.js makeRoom); still with «Movimento ridotto» */
+.lz-mood {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  width: 44px;
+  height: 48px;
+  margin: -7px 0 -7px auto;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--paper-edge);
+  animation: lz-react 0.42s cubic-bezier(0.3, 0.8, 0.3, 1.4) both;
+}
+.lz-mood img {
+  height: 100%;
+  width: auto;
+}
+@keyframes lz-react {
+  from {
+    transform: translateY(6px) scale(0.7);
+    opacity: 0;
+  }
+  55% {
+    transform: translateY(-4px) scale(1.08);
+    opacity: 1;
+  }
+}
 .lz-vf {
   font-size: calc(13px * var(--fs));
   font-weight: 700;

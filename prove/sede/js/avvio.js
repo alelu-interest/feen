@@ -12,8 +12,15 @@
 // on the phone: closing the app brings you back to the step you reached. Partner and contract texts are
 // Claude's, approved by the user on 05/12/2026 (1. LAVORO/testi/testi-provvisori-2026-11-27.md).
 import { QUESTIONS, SCALE, TIEBREAKS, PROFILES, score } from './quiz.js';
-import { PEOPLE } from './people.js';
-import { FIGURES } from './figures.js';
+import { bust, figure, shown } from './posa.js';
+// the poses (08/12/2026, the user: «le pose vanno sfruttate meglio in tutta l'app… non voglio mai due pose uguali di
+// fila»; posa.js): the eight faces of the opening and the eight figures of the map each in a pose, never the same as
+// the one beside or under it; the two of your type, one laughing and one smiling (TYPE_POSE), and so they come into
+// the choice; touched, one speaks («parla») and the other steps back smiling; the partner explains, then smiles.
+const OPEN_POSE = ['felice', 'parla', 'soddisfatto', 'confuso', 'soddisfatto', 'confuso', 'felice', 'parla'];
+const MAP_POSE = { 'alto-innovativo': ['felice', 'soddisfatto'], 'alto-tradizionale': ['parla', 'confuso'], 'basso-innovativo': ['confuso', 'parla'], 'basso-tradizionale': ['soddisfatto', 'felice'] };
+const TYPE_POSE = ['felice', 'soddisfatto'];
+const LINE_POSE = ['parla', 'soddisfatto'];
 import { FLOORS } from './world.js';
 import { IN_APP } from './app.js';
 import { inkOn } from './kit.js';
@@ -126,10 +133,10 @@ export function miniMap(who, { label = true, names = true } = {}) {
  *  tutti uguali»), and what tells the pairs apart is their clothes. */
 export function stage(who) {
   const [risk, style] = who.quadrant.split('-');
-  const fig = (n) => `<i class="st-fig"><img src="${FIGURES[n]}" alt="" /></i>`;
+  const fig = (n, pose) => `<i class="st-fig"><img src="${figure(n, pose)}" alt="" /></i>`;
   const pairs = ORDER.map((q) => {
     const me = q === who.quadrant;
-    return `<div class="st-pair${me ? ' me' : ''}">${PROFILES[q].names.map(fig).join('')}${me ? '<b class="st-you">Tu</b>' : ''}</div>`;
+    return `<div class="st-pair${me ? ' me' : ''}">${PROFILES[q].names.map((n, j) => fig(n, MAP_POSE[q][j])).join('')}${me ? '<b class="st-you">Tu</b>' : ''}</div>`;
   }).join('');
   const axis = (side, text, on) => `<span class="st-axis ${side}${on ? ' on' : ''}">${text}</span>`;
   // data-me: your row, the upper or the lower one, is the one with the room for «Tu» (style.css, --st-shift)
@@ -145,7 +152,7 @@ export function stage(who) {
 function typeStage(who) {
   const cells = ORDER.map((q) => `<i${q === who.quadrant ? ' class="on"' : ''}></i>`).join('');
   return `<div class="av-type">
-    <div class="tp-pair" aria-hidden="true">${who.profile.names.map((n) => `<i class="tp-fig"><img src="${FIGURES[n]}" alt="" /></i>`).join('')}</div>
+    <div class="tp-pair" aria-hidden="true">${who.profile.names.map((n, j) => `<i class="tp-fig"><img src="${figure(n, TYPE_POSE[j])}" alt="" /></i>`).join('')}</div>
     <p class="tp-tag"><span class="tp-mini" aria-hidden="true">${cells}</span>${keep(who.profile.what)}</p>
   </div>`;
 }
@@ -226,7 +233,7 @@ export function makeAvvio(api) {
   function apertura() {
     // the eight faces in two rows of four, each pair side by side: high risk on top, innovative on the left, as on the
     // map; --k is the order they pop in, --c the column, for the little jump that runs from left to right
-    const faces = ORDER.flatMap((q, i) => PROFILES[q].names.map((n, j) => `<i class="av-head" style="--k:${i * 2 + j};--c:${(i % 2) * 2 + j}"><img src="${PEOPLE[n]}" alt="" /></i>`)).join('');
+    const faces = ORDER.flatMap((q, i) => PROFILES[q].names.map((n, j) => `<i class="av-head" style="--k:${i * 2 + j};--c:${(i % 2) * 2 + j}"><img src="${bust(n, OPEN_POSE[i * 2 + j])}" alt="" /></i>`)).join('');
     screen('av-open', `<h1>Che investitore sei?</h1><div class="av-heads" aria-hidden="true">${faces}</div>`);
     // the faces, the title and the clock start together, once the phone can show them (av-go)
     whenSmooth(() => {
@@ -368,6 +375,12 @@ export function makeAvvio(api) {
   /** The two versions of your type, standing free: a touch brings one forward, the button says who you play with.
    *  Over them one question, in the user's words (17/11/2026: «non c'è più scegli chi dei due ti rappresenta, ci sono
    *  soltanto loro due»; from 10/11 to then nothing was written here, on the review's word: the screen alone did not say it). */
+  /** The pose of `n` in the choice: as on the screen of the type until one is touched; then the one touched speaks and
+   *  the other, the partner, steps back with a smile. */
+  function pickPose(n, names) {
+    if (!s.pick) return TYPE_POSE[names.indexOf(n)];
+    return n === s.pick ? 'parla' : 'soddisfatto';
+  }
   function scelta() {
     const p = whoOf({ ...s, pick: '-' }).profile;
     // coming from the screen of the type, the two move from where they stood into their places here (06/12/2026)
@@ -379,7 +392,7 @@ export function makeAvvio(api) {
     const cards = p.names
       .map(
         (n) =>
-          `<button class="av-person" data-pick="${n}" aria-pressed="${s.pick === n}" aria-label="${s.pick && s.pick !== n ? `${n}, ${role(n)}` : n}"><span class="av-figure"><img src="${FIGURES[n]}" alt="" /></span><b>${n}</b><small class="av-role" aria-hidden="true">${role(n)}</small></button>`,
+          `<button class="av-person" data-pick="${n}" aria-pressed="${s.pick === n}" aria-label="${s.pick && s.pick !== n ? `${n}, ${role(n)}` : n}"><span class="av-figure"><img src="${figure(n, pickPose(n, p.names))}" alt="" /></span><b>${n}</b><small class="av-role" aria-hidden="true">${role(n)}</small></button>`,
       )
       .join('');
     // the line of the one touched comes in a bubble over the two heads, with its tail towards who says it
@@ -421,7 +434,7 @@ export function makeAvvio(api) {
     screen(
       'av-scene',
       `<div class="av-talk">
-        <span class="av-face"><img src="${PEOPLE[who.partner]}" alt="" /></span>
+        <span class="av-face"><img src="${bust(who.partner, LINE_POSE[line])}" alt="" /></span>
         <div class="av-talk-body">
           <b>${who.partner}</b>
           <p class="av-talk-line" tabindex="-1">${PARTNER[line](who)}</p>
@@ -429,6 +442,7 @@ export function makeAvvio(api) {
         <button class="pill pill-dark wide" data-act="line">${last ? 'Vediamo il contratto' : 'Avanti'}</button>
       </div>`,
     );
+    shown(who.partner, LINE_POSE[line]); // what comes next (the first lesson) does not start in the same pose
     // no title on this screen: the screen reader starts from the partner's line, at every line
     root.querySelector('.av-talk-line').focus({ preventScroll: true });
   }
@@ -639,7 +653,9 @@ export function makeAvvio(api) {
       // figures keep their place and their breathing)
       s.pick = b.dataset.pick;
       save();
+      const names = [...root.querySelectorAll('.av-person')].map((x) => x.dataset.pick);
       for (const x of root.querySelectorAll('.av-person')) {
+        x.querySelector('.av-figure img').src = figure(x.dataset.pick, pickPose(x.dataset.pick, names));
         x.setAttribute('aria-pressed', String(x === b));
         // who is not picked becomes the partner, and says so under the name (the user, 22/11/2026, D3 of the bots:
         // whoever did not read thought the choice had gone wrong when the other one came on as the partner)

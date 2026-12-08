@@ -5,7 +5,14 @@
 // two lines, then «Condividi» and «Continua». Nobody else on the stage: the colleagues come with the interviews, which
 // are not built yet (§4); the benches stay empty, as the whole building is. It cannot go wrong, and nothing is asked.
 // The lines are Claude's, approved by the user (07/12/2026 evening). Played again from the stage on the roof, or from the launch in the Percorso.
-import { FIGURES } from './figures.js';
+import { figure } from './posa.js';
+
+// the poses (08/12/2026, posa.js): at the first line the partner speaks and you smile; at the second, the launch, the
+// partner smiles at the secret and you laugh. Never the same pose twice in a row, never the two in the same one
+const POSE = [
+  { partner: 'parla', me: 'soddisfatto' },
+  { partner: 'soddisfatto', me: 'felice' },
+];
 
 // never what the product is (§3, §12.10); nothing about who plays, male or female, and never their character's name (§4)
 export const LINES = [
@@ -32,8 +39,8 @@ export function makeLaunch({ sfx, buzz }) {
           <p tabindex="-1">${LINES[step]}</p>
         </div>
         <div class="lancio-two" aria-hidden="true">
-          <img class="lancio-partner" src="${FIGURES[who.partner]}" alt="" draggable="false" />
-          <img class="lancio-me" src="${FIGURES[who.me]}" alt="" draggable="false" />
+          <img class="lancio-partner" src="${figure(who.partner, POSE[step].partner)}" alt="" draggable="false" />
+          <img class="lancio-me" src="${figure(who.me, POSE[step].me)}" alt="" draggable="false" />
         </div>
         <div class="lancio-acts">
           ${last ? '<button class="pill pill-light" data-act="share">Condividi</button><button class="pill pill-dark" data-act="go">Continua</button>' : '<button class="pill pill-dark wide" data-act="next">Avanti</button>'}

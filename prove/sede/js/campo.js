@@ -6,7 +6,7 @@
 // mentor says so once, honestly, and the end of the month says how it closes, never as a punishment. At the end the
 // two key moments come back and you find the best alternative, without a mark; then the line on the trap and the
 // mentor's last line. The months come from the approved cards (Prova-scheda.md, read by scripts/lezioni.mjs).
-import { PEOPLE } from './people.js';
+import { bust, take, moodOf } from './posa.js';
 import { motion } from './kit.js';
 import { shuffled, hold, held, HOLD, fitRoom, fadeOld } from './caso.js';
 import { askLeave, stay } from './esci.js';
@@ -106,9 +106,10 @@ export function makeField(api) {
     requestAnimationFrame(tick);
   }
 
-  function face(who) {
+  // the partner's face takes the pose of what is said, never the same twice in a row (08/12/2026, posa.js)
+  function face(who, text) {
     const name = who === 'mentore' ? api.who()?.partner : null;
-    return name ? `<span class="cs-face"><img src="${PEOPLE[name]}" alt="" /></span>` : '<span class="cs-face cs-face-none"></span>';
+    return name ? `<span class="cs-face"><img src="${bust(name, take(name, moodOf(text)))}" alt="" /></span>` : '<span class="cs-face cs-face-none"></span>';
   }
   const nameOf = (who) => (who === 'mentore' ? api.who()?.partner ?? 'Il mentore' : 'Il collega');
 
@@ -119,7 +120,7 @@ export function makeField(api) {
     c.insertAdjacentHTML('beforeend', `<div class="cs-msg ${cls}">${html}</div>`);
     c.scrollTo({ top: c.scrollHeight, behavior: motion.calm ? 'auto' : 'smooth' });
   }
-  const line = (who, text, cls = '') => say(`${face(who)}<div class="cs-bubble"><b>${esc(nameOf(who))}</b><p>${esc(text)}</p></div>`, `cs-line ${cls}`);
+  const line = (who, text, cls = '') => say(`${face(who, text)}<div class="cs-bubble"><b>${esc(nameOf(who))}</b><p>${esc(text)}</p></div>`, `cs-line ${cls}`);
   const scene = (text, cls = '') => say(`<p>${esc(text)}</p>`, `cs-scene ${cls}`);
   const mine = (text) => say(`<p>${esc(text)}</p>`, 'cs-mine');
   /** What an answer did: what it cost, in front, then what happened. With `left`, the balance it leaves is said too,

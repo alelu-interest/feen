@@ -22,8 +22,7 @@ import { makeField } from './campo.js';
 import { loadProgress, saveProgress, askBroken } from './salva.js';
 import { reminders, syncReminders, canRemind } from './avvisi.js';
 import { makeTrophies, TROPHIES, emblem } from './trophies.js';
-import { PEOPLE } from './people.js';
-import { FIGURES } from './figures.js';
+import { bust, figure, take } from './posa.js';
 import { drawCard, openShare, closeShare } from './card.js';
 import { makeLaunch } from './lancio.js';
 import { makeDiploma, drawDiploma, today as diplomaDay } from './diploma.js';
@@ -1476,12 +1475,15 @@ const ROOM_SHOT_SHIFT = new THREE.Vector3(-0.15, -0.05, 0); // where it looks, f
  *  four: SHARE_ALL = false. */
 const SHARE_ALL = true;
 const canShareFloor = (n) => earnedOn(n) === 8 && (SHARE_ALL || !!ROOMS[n]?.share);
+// your character on the card of a level: a pose of its own on each, never the same on two levels in a row, and the
+// launch laughing after the twelfth (08/12/2026, the user: «non voglio mai due pose uguali di fila»; posa.js)
+const CARD_POSE = ['felice', 'soddisfatto', 'parla'];
 async function shareFloor(n) {
   if (!canShareFloor(n) || openShare.close) return;
   const info = FLOORS[n - 1];
   const who = avvio?.who();
   const lessons = ROOMS[n].stages.filter((s) => /^Lezione /.test(s.tag)).map((s) => s.title);
-  const canvas = await drawCard({ n, info, room: roomShot(n), figure: who ? FIGURES[who.me] : null, lessons });
+  const canvas = await drawCard({ n, info, room: roomShot(n), figure: who ? figure(who.me, CARD_POSE[(n - 1) % CARD_POSE.length]) : null, lessons });
   const alt = `La card del livello ${n}, ${info.name}: la sua stanza, le lezioni, il tuo personaggio e FEEN. Niente nome né dati.`;
   await openShare(canvas, { name: `feen-livello-${n}.png`, title: `Livello ${n} completato`, alt, toast, sfx });
 }
@@ -1592,7 +1594,7 @@ async function shareLaunch() {
     n: 12,
     info,
     photo: buildingPhoto(),
-    figure: who ? FIGURES[who.me] : null,
+    figure: who ? figure(who.me, 'felice') : null,
     lessons: FLOORS.map((f) => f.name),
     dots: FLOORS.map((f) => f.color),
     kicker: 'IL TETTO · IL GRANDE LANCIO',
@@ -1935,7 +1937,7 @@ function partnerSays(line, share = null) {
     ? `<div class="av-talk-acts"><button class="pill pill-light" data-act="share">Condividi</button><button class="pill pill-dark" data-act="go">Continua</button></div>`
     : '<button class="pill pill-dark wide" data-act="go">Continua</button>';
   panel.innerHTML = `<div class="av-talk" role="dialog" aria-modal="true" aria-labelledby="fine-who">
-      <span class="av-face"><img src="${PEOPLE[who.partner]}" alt="" /></span>
+      <span class="av-face"><img src="${bust(who.partner, take(who.partner, 'felice'))}" alt="" /></span>
       <div class="av-talk-body">
         <b id="fine-who">${who.partner}</b>
         <p class="av-talk-line" tabindex="-1">${line}</p>

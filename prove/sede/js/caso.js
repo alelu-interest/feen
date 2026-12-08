@@ -5,7 +5,7 @@
 // choice shows in a short scene what would have happened, the mentor covers you («Capita anche ai migliori.
 // Riprendiamola») and you choose again, with that answer turned off; the story always reaches the same end, told
 // as «Un mese dopo», then the line that opens the next lesson. The stories come from the approved cards.
-import { PEOPLE } from './people.js';
+import { bust, take, moodOf } from './posa.js';
 import { motion } from './kit.js';
 import { askLeave, stay } from './esci.js';
 
@@ -104,9 +104,10 @@ export function makeCase(api) {
   const chat = () => root.querySelector('.cs-chat');
   const foot = () => root.querySelector('.cs-foot');
 
-  function face(who) {
+  // the partner's face takes the pose of what is said, never the same twice in a row (08/12/2026, posa.js)
+  function face(who, text) {
     const name = who === 'mentore' ? api.who()?.partner : null;
-    return name ? `<span class="cs-face"><img src="${PEOPLE[name]}" alt="" /></span>` : '<span class="cs-face cs-face-none"></span>';
+    return name ? `<span class="cs-face"><img src="${bust(name, take(name, moodOf(text)))}" alt="" /></span>` : '<span class="cs-face cs-face-none"></span>';
   }
   const nameOf = (who) => (who === 'mentore' ? api.who()?.partner ?? 'Il mentore' : 'Il collega');
 
@@ -119,7 +120,7 @@ export function makeCase(api) {
     c.scrollTo({ top: c.scrollHeight, behavior: motion.calm ? 'auto' : 'smooth' });
   }
   // `cls` cs-ask marks the line that holds the question, which has to stay in sight while the choices wait
-  const line = (who, text, cls = '') => say(`${face(who)}<div class="cs-bubble"><b>${esc(nameOf(who))}</b><p>${esc(text)}</p></div>`, `cs-line ${cls}`);
+  const line = (who, text, cls = '') => say(`${face(who, text)}<div class="cs-bubble"><b>${esc(nameOf(who))}</b><p>${esc(text)}</p></div>`, `cs-line ${cls}`);
   const scene = (text, cls = '') => say(`<p>${esc(text)}</p>`, `cs-scene ${cls}`);
   const mine = (text) => say(`<p>${esc(text)}</p>`, 'cs-mine');
 

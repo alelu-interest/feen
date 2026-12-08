@@ -5,7 +5,7 @@ import { FLOORS } from './world.js';
 import { inkOn, motion, buzz } from './kit.js';
 import { TROPHIES, emblem } from './trophies.js';
 import { PEOPLE } from './people.js';
-import { FIGURES } from './figures.js';
+import { bust, figure } from './posa.js';
 import { stage, signSvg } from './avvio.js';
 import { reminders } from './avvisi.js';
 import { canIcon, iconNow, onIcon, setIcon } from './icona.js';
@@ -38,7 +38,7 @@ export function makeMe(api) {
     // before the first start is over (never, in the prova): the two versions of each type side by side
     const cells = TYPES.map(
       ([a, b, what]) => `<div class="quad">
-        <div class="quad-people" aria-hidden="true"><img src="${PEOPLE[a]}" alt="" /><img src="${PEOPLE[b]}" alt="" /></div>
+        <div class="quad-people" aria-hidden="true"><img src="${PEOPLE[a]}" alt="" /><img src="${bust(b, 'soddisfatto')}" alt="" /></div>
         <b>${a} · ${b}</b><span>${what}</span>
       </div>`,
     ).join('');
@@ -63,7 +63,7 @@ export function makeMe(api) {
     const where = [...new Set(p.floors.map((f) => FLOORS[f.n - 1].name))].reduce((a, b) => `${a} ${/^e/i.test(b) ? 'ed' : 'e'} ${b}`);
     return `<section class="me-card me-who">
       <div class="who-hero">
-        <span class="who-figure"><img src="${FIGURES[who.me]}" alt="" /></span>
+        <span class="who-figure"><img src="${figure(who.me, 'soddisfatto')}" alt="" /></span>
         <div class="who-name">
           <h2>${who.me}</h2>
           <p class="who-motto">${p.motto}</p>
@@ -76,7 +76,7 @@ export function makeMe(api) {
         <div class="trap"><dt>Occhio a</dt><dd>${p.trappola} <span>Ne parliamo a ${where}.</span></dd></div>
       </dl>
       <div class="who-partner">
-        <span class="who-face"><img src="${PEOPLE[who.partner]}" alt="" /></span>
+        <span class="who-face"><img src="${bust(who.partner, 'parla')}" alt="" /></span>
         <div><b>${who.partner}</b><span>${cap(who.partnerWord)}</span></div>
       </div>
     </section>`;

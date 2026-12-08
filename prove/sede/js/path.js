@@ -28,7 +28,7 @@ import { FLOORS } from './world.js';
 import { ROOMS, stageNum, stageLabel } from './office.js';
 import { FIGURES } from './figures.js';
 import { HAPPY } from './happy.js';
-import { POSES } from './poses.js';
+import { figure, shown } from './posa.js';
 import { IN_APP } from './app.js';
 
 const DEG = Math.PI / 180;
@@ -38,8 +38,8 @@ const HIRES = { 2: ['Samir', 'Irene'], 5: ['Teo', 'Giada'], 8: ['Leo', 'Marta'],
 // partner, on the floor's theme (the scams of the Treasury, the gamble of the Gaming, the payslip, crypto), never the
 // same on two floors in a row. Not «felice»: that is your toro's, and the couple in one pose would look like twins
 const PARTNER_POSE = [null, 'parla', 'soddisfatto', 'confuso', 'interdetto', 'soddisfatto', 'confuso', 'parla', 'interdetto', 'soddisfatto', 'parla', 'confuso', 'interdetto'];
-/** A figure in a pose: «parla» is the one of the choice (figures.js), the others are in poses.js; all stand alike. */
-const poseOf = (name, pose) => (pose && pose !== 'parla' && POSES[name]?.[pose]) || FIGURES[name];
+/** A figure in a pose (posa.js): the Percorso's own, kept with POSE_ON off. */
+const poseOf = (name, pose) => figure(name, pose || 'parla', true);
 // until the characters are drawn (the candidates, and the mentor before the choice): a pawn in their clothes and hair
 const LOOKS = {
   Elizabeth: ['#34363D', '#E2C27A'],
@@ -729,6 +729,8 @@ export function makePath(api) {
     const reached = e >= 3;
     const says = mentorSays(partner, n, e > 3);
     const fig = person(partner, reached, says, who?.partnerWord ?? 'il mentore', true, null, null, PARTNER_POSE[n]);
+    // the floor you are on: the lesson that starts from here does not open with the partner in the same pose (posa.js)
+    if (next >= 0) shown(partner, PARTNER_POSE[n]);
     const spot = beside(3, FIG_W, FIG_H, taken) ?? beside(4, FIG_W, FIG_H, taken) ?? beside(2, FIG_W, FIG_H, taken) ?? near(3, FIG_W, FIG_H);
     fig.style.left = `calc(50% + ${spot.x}px)`;
     fig.style.top = `${spot.foot}px`;
@@ -840,11 +842,12 @@ export function makePath(api) {
       const line = typeof say === 'function' ? say() : say; // the partner has more than one line (mentorSays)
       api.toast(line);
       // touched, the partner hops as your toro does and speaks in «parla» while the line is up, then goes back to the
-      // floor's pose (08/12/2026); no hop with «Movimento ridotto», the pose still changes
+      // floor's pose (08/12/2026); no hop with «Movimento ridotto», the pose still changes. On a floor where the partner
+      // already stands in «parla», the line comes laughing: never the same pose twice in a row (posa.js)
       if (mentor && img) {
         if (!calm()) hop.animate([{ transform: 'none' }, { transform: 'translateY(-22px) scale(1.03, 0.97)', offset: 0.4 }, { transform: 'none' }], { duration: 460, easing: 'ease-out' });
-        if (pose && pose !== 'parla') {
-          img.src = poseOf(name, 'parla');
+        if (pose) {
+          img.src = poseOf(name, pose === 'parla' ? 'felice' : 'parla');
           clearTimeout(back);
           back = setTimeout(() => (img.src = poseOf(name, pose)), Math.max(4000, 2000 + String(line).length * 75)); // as long as the toast (main.js)
         }

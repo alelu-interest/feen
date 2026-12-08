@@ -10,11 +10,15 @@
 // socio»): who speaks in a Caso is your partner, with the name and the face of the lessons (CLAUDE.md §4: the mentor
 // is the version of your character you did not choose), in the lessons' bubble; the buttons, the answers and the
 // cards have the look of the lessons (the pills on their edge, the answers as cards).
+// 08/12/2026 (the user: «le pose vanno sfruttate meglio… anche nei dialoghi; non voglio mai due pose uguali di
+// fila»): the partner's face beside each line takes the pose of what is said (posa.js, moodOf), never the same twice
+// in a row; a line drawn again (the page draws a screen anew at each touch) keeps the pose it had.
 // A Caso always starts from its beginning (CLAUDE.md §6: left with the X, it starts again), so what the page keeps of
 // an earlier play is cleared first.
 
 import { askLeave, stay } from './esci.js';
 import { PEOPLE } from './people.js';
+import { bust, moodOf, STAND_IN, lastOf, shown } from './posa.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
@@ -103,6 +107,7 @@ function page(html, floor, which, partner) {
   // the partner's face behind the «M» of the pages, and the partner's name where they write «Il mentore»
   const face = partner && PEOPLE[partner] ? `.mentor .av{background-image:url(${PEOPLE[partner]})}` : '.mentor .av{background:var(--blue);color:#fff;font-size:16px;border-radius:50%;width:34px;height:34px}';
   const name = JSON.stringify(partner ?? 'Il mentore');
+  const faces = partner && PEOPLE[partner] ? JSON.stringify(Object.fromEntries(Object.keys(STAND_IN).map((p) => [p, bust(partner, p)]))) : 'null';
   const fs = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs')) || 1;
   const add = `<style>:root{--fs:${fs}}${THEME}${face}${typefaces()}</style>
 <script>(function () {
@@ -112,6 +117,26 @@ function page(html, floor, which, partner) {
     else { TESTI.notaPiede = foot; TESTI.mentore = ${name}; render(); }
   } catch (e) {}
   var tell = function (what) { try { parent.postMessage({ feenSim: what }, '*'); } catch (e) {} };
+  var POSE = ${faces}, STAND = ${JSON.stringify(STAND_IN)}, lastP = ${JSON.stringify(lastOf(partner))}, memo = {};
+  var moodOf = ${moodOf.toString()};
+  var dress = function () {
+    var avs = document.querySelectorAll('.mentor .av');
+    for (var i = 0; i < avs.length; i++) {
+      var av = avs[i];
+      if (av.getAttribute('data-pose')) continue;
+      var p = av.parentNode && av.parentNode.querySelector('p'), t = p ? p.textContent : '';
+      var pose = memo[t];
+      if (!pose) {
+        pose = moodOf(t);
+        if (pose === lastP) pose = STAND[pose];
+        memo[t] = lastP = pose;
+        try { parent.postMessage({ feenPose: pose }, '*'); } catch (e) {}
+      }
+      av.setAttribute('data-pose', pose);
+      av.style.backgroundImage = 'url(' + POSE[pose] + ')';
+    }
+  };
+  if (POSE) { dress(); new MutationObserver(dress).observe(document.body, { childList: true, subtree: true }); }
   document.addEventListener('click', function (ev) {
     var el = ev.target.closest && ev.target.closest('[data-act="completa"]');
     if (el && !el.disabled) setTimeout(function () { tell('done'); }, 0);
@@ -164,6 +189,7 @@ export function makeSim(api) {
 
   window.addEventListener('message', (ev) => {
     if (!frame || ev.source !== frame.contentWindow) return;
+    if (ev.data?.feenPose) return shown(api.who?.()?.partner, ev.data.feenPose);
     const what = ev.data?.feenSim;
     if (what === 'done') {
       api.sfx.tap();

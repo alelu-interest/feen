@@ -18,7 +18,12 @@
 // The partner's face is small, on a line with the name above what is said, and what is said takes the whole width of
 // the page, without a bubble (21/11/2026, from a tester: «sposta la sua faccia in alto o più piccolina e metti la
 // domanda sotto full width», «per dare più importanza al contenuto»). The sums are set as sums (conti.js).
-import { PEOPLE } from './people.js';
+// The face changes with the moment (08/12/2026, the user: «le pose vanno sfruttate meglio… anche nei dialoghi; non
+// voglio mai due pose uguali di fila»; posa.js): the idea is explained («parla»), the questions take turns between
+// thinking it over («confuso») and asking («parla»), a right answer laughs («felice», «soddisfatto» at the second
+// try), a wrong one and the hint think it over with you («confuso»: never a frown at who got it wrong, CLAUDE.md §4),
+// «Eccola» explains, «Riprendiamo…» smiles calmly. Never the same pose twice in a row (take).
+import { bust, take, lastOf } from './posa.js';
 import { askLeave, stay } from './esci.js';
 import { sums, formula, figures } from './conti.js';
 
@@ -192,13 +197,30 @@ export function makeLesson(api) {
     requestAnimationFrame(() => (s.textContent = text));
   }
 
-  function face() {
+  function face(pose) {
     const who = api.who();
-    return who ? `<span class="lz-face"><img src="${PEOPLE[who.partner]}" alt="" /></span>` : '<span class="lz-face lz-face-none"></span>';
+    return who ? `<span class="lz-face"><img src="${bust(who.partner, take(who.partner, pose))}" alt="" /></span>` : '<span class="lz-face lz-face-none"></span>';
+  }
+  /** The face takes a new pose after «Verifica»: on the line of the name, and larger beside the verdict, where the eye
+   *  is, with a little jump (none with «Movimento ridotto», style.css). Returns what goes beside the verdict. */
+  function react(pose) {
+    const who = api.who();
+    if (!who) return '';
+    const src = bust(who.partner, take(who.partner, pose));
+    const f = root.querySelector('.lz-face');
+    if (f?.firstElementChild) f.firstElementChild.src = src;
+    return `<span class="lz-mood" aria-hidden="true"><img src="${src}" alt="" /></span>`;
   }
   const mentorName = () => api.who()?.partner ?? 'Il mentore';
-  /** Who speaks: the face and the name on one line; `tags` at its end («Idea nuova», «Ci riprovi»). */
-  const who = (tags = '') => `<p class="lz-who">${face()}<b>${esc(mentorName())}</b>${tags}</p>`;
+  /** Who speaks: the face and the name on one line; `tags` at its end («Idea nuova», «Ci riprovi»); `pose`, the face's. */
+  const who = (tags = '', pose = 'parla') => `<p class="lz-who">${face(pose)}<b>${esc(mentorName())}</b>${tags}</p>`;
+  // the questions take turns: one thought over with you, one asked (turn counts the screens of questions); after a
+  // face in the same pose, the other of the two, so that a question never has its eyes shut
+  let turn = 0;
+  function askPose() {
+    const w = turn % 2 ? 'confuso' : 'parla';
+    return lastOf(api.who()?.partner) === w ? (w === 'parla' ? 'confuso' : 'parla') : w;
+  }
   const IDEA = '<span class="lz-idea">Idea nuova</span>';
   /** A text of the lesson that is not searched for hard words: safe for the page, with its sums set. */
   const txt = (t) => sums(esc(t));
@@ -237,6 +259,7 @@ export function makeLesson(api) {
     const vf = e.type === 'vf' && !(e.help && !retry);
     const seen = new Set();
     const tags = `${idea ? IDEA : ''}${retry ? '<span class="lz-again">Ci riprovi</span>' : ''}`;
+    const pose = askPose();
     // the figures of the question as a table (sorgente.mjs, figures): the sentences that are not lists stay sentences,
     // the lists that follow one another share a card. The screen reader hears the question as the team wrote it.
     if (e.table) {
@@ -246,14 +269,14 @@ export function makeLesson(api) {
         else blocks.push(p.rows ? [p] : p);
       }
       const shown = blocks.map((b) => (Array.isArray(b) ? figures(b) : `<p class="lz-lead">${words(b.text, e, seen)}</p>`)).join('');
-      return `<div class="lz-mentor">${who(tags)}
+      return `<div class="lz-mentor">${who(tags, pose)}
         <div class="lz-shown" aria-hidden="true">${shown}</div>
         <h2 class="lz-q" tabindex="-1"><span class="sr-only">${esc(e.mentor.slice(0, e.mentor.length - e.table.ask.length))}</span>${words(e.table.ask, e, seen)}</h2></div>`;
     }
     const [lead, ask] = voices(e.mentor);
     // all inside the title, so that a screen reader starting from it hears the situation before the question
     const before = [e.type === 'scenario' ? e.situation : '', lead].filter(Boolean).map((t) => `<span class="lz-lead">${words(t, e, seen)}</span>`).join('');
-    return `<div class="lz-mentor">${who(tags)}
+    return `<div class="lz-mentor">${who(tags, pose)}
       ${vf ? `<span class="lz-vf">${TYPE_ASK.vf}</span>` : ''}
       <h2 class="lz-q" tabindex="-1">${before}${words(ask, e, seen)}</h2></div>`;
   }
@@ -269,7 +292,7 @@ export function makeLesson(api) {
     // by a machine)
     const line = (x) => (x.formula ? formula(x.formula) : `<p>${txt(x)}</p>`);
     frame(
-      `<div class="lz-mentor lz-opening">${who(lesson.review ? '' : IDEA)}
+      `<div class="lz-mentor lz-opening">${who(lesson.review ? '' : IDEA, 'parla')}
         <h2 class="lz-q${t.say.length > LONG_TITLE ? ' lz-q-long' : ''}" tabindex="-1">${txt(t.say)}</h2>
         ${t.formula ? formula(t.formula) : ''}
         ${t.sub ? `<p class="lz-sub">${txt(t.sub)}</p>` : ''}</div>
@@ -283,6 +306,7 @@ export function makeLesson(api) {
   // ---------- one exercise ----------
   function show() {
     const e = lesson.exercises[queue[0]];
+    turn++;
     checked = false;
     ex = { pick: null, off: new Set() };
     let answers = '';
@@ -577,6 +601,7 @@ export function makeLesson(api) {
       }
     }
     if (hint) return hinted(e, v);
+    const mood = react(v.ok ? (first ? 'felice' : 'soddisfatto') : unknown ? 'parla' : 'confuso');
     if (!retry) {
       if (!v.ok) wrong.push(i);
       else if (!first) eased.push(i);
@@ -611,7 +636,7 @@ export function makeLesson(api) {
     sheet.className = `lz-sheet ${v.ok ? 'ok' : unknown ? 'idk' : 'no'}`;
     sheet.innerHTML = `<div class="lz-verdict">
         <span class="lz-mark" aria-hidden="true">${v.ok ? '<svg viewBox="0 0 24 24"><path d="M5.5 12.5l4.2 4.2 8.8-9.4"/></svg>' : unknown ? BULB : '<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></svg>'}</span>
-        <h3 tabindex="-1">${v.ok ? (first ? 'Giusto' : 'Giusto, al secondo tentativo') : unknown ? 'Eccola' : 'Non è così'}</h3>
+        <h3 tabindex="-1">${v.ok ? (first ? 'Giusto' : 'Giusto, al secondo tentativo') : unknown ? 'Eccola' : 'Non è così'}</h3>${mood}
       </div>
       ${v.ok ? '' : rightAnswer(v, shownAbove)}
       ${why ? `<p class="lz-why${whySum ? ' lz-why-sum' : ''}">${whySum ? why.replace(/\.$/, '') : why}</p>` : ''}
@@ -637,6 +662,7 @@ export function makeLesson(api) {
   /** The hint: why the answer picked does not hold, and «Riprova». Leaving now counts the exercise as a mistake. */
   function hinted(e, v) {
     ex.hinted = true;
+    const mood = react('confuso');
     ex.off.add(ex.pick);
     remember(queue[0]);
     (api.sfx.wrong ?? api.sfx.tap)();
@@ -654,7 +680,7 @@ export function makeLesson(api) {
     sheet.className = 'lz-sheet hint';
     sheet.innerHTML = `<div class="lz-verdict">
         <span class="lz-mark" aria-hidden="true">${BULB}</span>
-        <h3 tabindex="-1">Non ancora</h3>
+        <h3 tabindex="-1">Non ancora</h3>${mood}
       </div>
       <p class="lz-why">${words(v.why, e, seen)}</p>
       <div class="lz-sheet-acts"><button class="pill pill-dark" data-act="again-one">Riprova</button></div>`;
@@ -786,7 +812,7 @@ export function makeLesson(api) {
     const line = n === 1 ? 'Riprendiamo quella che non tornava.' : `Riprendiamo ${COUNT[n] ?? `le ${n}`} che non tornavano.`;
     frame(
       `<div class="lz-pause">
-        <div class="lz-mentor">${who()}<p class="lz-say" tabindex="-1">${line}</p></div>
+        <div class="lz-mentor">${who('', 'soddisfatto')}<p class="lz-say" tabindex="-1">${line}</p></div>
       </div>`,
       { foot: false },
     );
@@ -1110,6 +1136,7 @@ export function makeLesson(api) {
       streak = 0;
       theorySeen = new Set();
       doneCount = 0;
+      turn = 0;
       checked = false;
       root.hidden = false;
       document.body.classList.add('in-lesson');
