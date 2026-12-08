@@ -26,7 +26,7 @@ import { PEOPLE } from './people.js';
 import { FIGURES } from './figures.js';
 import { drawCard, openShare, closeShare } from './card.js';
 import { makeLaunch } from './lancio.js';
-import { makeDiploma, today as diplomaDay } from './diploma.js';
+import { makeDiploma, drawDiploma, today as diplomaDay } from './diploma.js';
 
 const $ = (id) => document.getElementById(id);
 const DEG = Math.PI / 180;
@@ -1510,6 +1510,14 @@ async function openDiploma() {
   // the Tu again only when the card has just appeared: drawn again, the card opened from would lose the focus
   if (fresh && state.tab === 'tu') me?.render();
 }
+/** «Condividi» on the diploma (08/12/2026; a review: «il diploma non è condivisibile… solo screennando»): the sheet
+ *  drawn as a picture (diploma.js, drawDiploma), then the same preview as the cards (card.js, openShare). */
+async function shareDiploma() {
+  if (openShare.close || !diplomaOn) return;
+  const canvas = await drawDiploma({ who: avvio?.who(), date: diplomaOn });
+  const alt = 'Il tuo diploma di fondatore: i dodici reparti, la data, le due firme e il timbro di FEEN. Niente nome né dati.';
+  await openShare(canvas, { name: 'feen-diploma.png', title: 'Il tuo diploma', alt, toast, sfx });
+}
 /** The light behind the cloth: the product stays in shadow against it, never shown (CLAUDE.md §3). Only while the
  *  scene is on: the roof by day, the rest of the time, as it always was. */
 function makeLaunchGlow() {
@@ -2404,7 +2412,7 @@ async function start() {
   launchGlow = makeLaunchGlow();
   roofSite.userData.stage.add(launchGlow);
   launch = makeLaunch({ sfx, buzz });
-  diploma = makeDiploma({ sfx, buzz });
+  diploma = makeDiploma({ sfx, buzz, share: shareDiploma });
   // the progress kept on the phone (D1); a save that cannot be read asks before anything is lost (D2)
   let saved = loadProgress();
   if (saved?.broken) {

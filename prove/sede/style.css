@@ -5955,12 +5955,15 @@ body[data-fine] .bottom {
 }
 
 /* the «Ripasso del giorno» (07/12/2026): since the evening a button of the Percorso and not of a floor (a review: «non
-   è legata a quel livello specifico»; on the band it was a floor's). Low on the right over the bar, where it stays while
-   the way scrolls; white with the app's blue, as «Ripassa» is, and pressed it sinks into its edge. While the card of a
+   è legata a quel livello specifico»; on the band it was a floor's). Low in the middle over the bar, where it stays while
+   the way scrolls (08/12/2026: on the right it made the bottom «asimmetrico», the review; the user, among three: «A, al
+   centro»; back to the right with `right: max(16px, calc((100% - 560px) / 2 + 16px))` in place of `left` and the two
+   `translateX`); white with the app's blue, as «Ripassa» is, and pressed it sinks into its edge. While the card of a
    stage is open it steps aside, as «Inizia» does. js/path.js, daily. */
 .pf-daily {
   position: fixed;
-  right: max(16px, calc((100% - 560px) / 2 + 16px));
+  left: 50%;
+  transform: translateX(-50%);
   bottom: calc(var(--safe-b) + 100px);
   z-index: 7;
   display: inline-flex;
@@ -5985,7 +5988,7 @@ body[data-fine] .bottom {
   display: none;
 }
 .pf-daily:active {
-  transform: translateY(3px);
+  transform: translateX(-50%) translateY(3px);
   box-shadow: 0 1px 0 var(--line), 0 6px 14px rgba(20, 33, 61, 0.12);
 }
 .pf-daily:focus-visible {
@@ -6365,11 +6368,18 @@ body[data-lancio] :is(.top, .bottom, .tabs, #btn-back) {
   transform: rotate(-14deg) scale(1);
   transition: opacity 0.25s ease-out, transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.25);
 }
-.dip-go {
+/* «Condividi» and «Continua» side by side under the paper, as at the end of the launch (.lancio-acts) */
+.dip-acts {
   flex: none;
+  display: flex;
+  gap: 10px;
   width: 100%;
   max-width: 420px;
   margin: 0 auto;
+}
+.dip-acts .pill {
+  flex: 1 1 0;
+  min-width: 0;
 }
 html[data-calm] .dip,
 html[data-calm] .dip-paper,

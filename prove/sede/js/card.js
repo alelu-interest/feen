@@ -247,7 +247,8 @@ export function openShare(canvas, { name, title, alt = 'La card da condividere, 
       <div class="share-acts"><button class="pill pill-light" data-act="close">Chiudi</button><button class="pill pill-dark" data-act="share">${canShare ? 'Condividi' : 'Salva l’immagine'}</button></div>
     </div>`;
   const from = document.activeElement;
-  const under = [...document.body.children].filter((c) => c !== veil && !c.hidden);
+  // only what is not inert already: what the diploma or the scene of the launch made inert stays so when this closes
+  const under = [...document.body.children].filter((c) => c !== veil && !c.hidden && !c.inert);
   document.body.append(veil);
   for (const c of under) c.inert = true;
   veil.querySelector('h3').focus({ preventScroll: true });
