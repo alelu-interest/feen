@@ -961,6 +961,17 @@ function openTrophy(id, from) {
 function closeTrophy() {
   closeSheet($('trophy-wrap'));
 }
+/** One of the eight, touched on the map of the Tu (20/12/2026, the user: «dal political compass poi posso anche
+ *  curiosare gli altri personaggi»): their card, written by me.js (peekCard), in a sheet from below as a trophy's.
+ *  Undone with `peek: null` in makeMe's api (me.js then opens nothing). */
+function openPeek(html) {
+  $('peek-body').innerHTML = html;
+  $('peek-card').scrollTop = 0;
+  openSheet($('peek-wrap'));
+}
+function closePeek() {
+  closeSheet($('peek-wrap'));
+}
 
 // ---------- a sheet is a dialog: the focus goes in and stays in, Esc closes it, the focus comes back ----------
 const BEHIND = ['.top', '#a11y', '#btn-back', '.bottom', '#path', '#me'];
@@ -974,7 +985,7 @@ function openSheet(wrap) {
 function closeSheet(wrap) {
   if (wrap.hidden) return;
   wrap.hidden = true;
-  if (!$('card-wrap').hidden || !$('demo-wrap').hidden || !$('trophy-wrap').hidden) return;
+  if (!$('card-wrap').hidden || !$('demo-wrap').hidden || !$('trophy-wrap').hidden || !$('peek-wrap').hidden) return;
   for (const sel of BEHIND) document.querySelector(sel).inert = false;
   if (sheetFrom?.isConnected && !sheetFrom.hidden) sheetFrom.focus({ preventScroll: true });
   sheetFrom = null;
@@ -1006,6 +1017,7 @@ function back() {
   if (!$('card-wrap').hidden) closeCard(); // a fresh card has no X: back does what «Continua» does
   else if (!$('demo-wrap').hidden) closeSheet($('demo-wrap'));
   else if (!$('trophy-wrap').hidden) closeTrophy();
+  else if (!$('peek-wrap').hidden) closePeek();
   else if (state.tab === 'ufficio' && state.view !== 'overview') {
     sfx.whoosh();
     const n = state.viewFloor;
@@ -1040,6 +1052,10 @@ $('card-close').onclick = () => {
 $('trophy-close').onclick = () => {
   sfx.tap();
   closeTrophy();
+};
+$('peek-close').onclick = () => {
+  sfx.tap();
+  closePeek();
 };
 $('card-continue').onclick = () => {
   sfx.tap();
@@ -1253,6 +1269,14 @@ $('trophy-wrap').addEventListener('click', (e) => {
   const began = trophyVeil;
   trophyVeil = false;
   if (began && e.target === $('trophy-wrap')) closeTrophy();
+});
+// and for the card of one of the eight (openPeek)
+let peekVeil = false;
+$('peek-wrap').addEventListener('pointerdown', (e) => (peekVeil = e.target === $('peek-wrap')));
+$('peek-wrap').addEventListener('click', (e) => {
+  const began = peekVeil;
+  peekVeil = false;
+  if (began && e.target === $('peek-wrap')) closePeek();
 });
 
 /** `sub` can be left out when the card that follows says it (the end of a stage): the screen reader still hears
@@ -2157,6 +2181,7 @@ function hideSheets() {
   closeSheet($('card-wrap'));
   closeSheet($('demo-wrap'));
   closeSheet($('trophy-wrap'));
+  closeSheet($('peek-wrap'));
 }
 
 async function finishFloor() {
@@ -2446,6 +2471,9 @@ $('demo-wrap').addEventListener('click', (e) => {
 function dragToClose(sheet, onClose) {
   let drag = null;
   sheet.addEventListener('pointerdown', (e) => {
+    // a sheet whose words scroll (a small phone with big text: the card of one of the eight) is dragged only by its
+    // handle, so that scrolling its words does not close it
+    if (sheet.scrollHeight > sheet.clientHeight + 1 && !e.target.closest('.handle')) return;
     drag = { id: e.pointerId, y: e.clientY, t: performance.now(), dy: 0, on: false };
   });
   sheet.addEventListener('pointermove', (e) => {
@@ -2488,6 +2516,10 @@ dragToClose(document.querySelector('#demo-wrap .sheet'), () => closeSheet($('dem
 dragToClose($('trophy-card'), () => {
   sfx.tap();
   closeTrophy();
+});
+dragToClose($('peek-card'), () => {
+  sfx.tap();
+  closePeek();
 });
 
 /** The hint over the sede is not shown any more (10/11/2026 sera): kept hidden, whatever asks to hide it. */
@@ -2544,7 +2576,7 @@ async function start() {
   trophies = makeTrophies({ sfx, onChange: () => state.tab === 'tu' && me?.render() });
   if (saved) trophies.restore(saved.trophies);
   path = makePath({ renderer, state, earnedOn, built, LIGHT, toast, play, trophy, roofSays, openStage: (n, i) => openCard(n, i, false), review, canReview, who: () => avvio?.who(), soon: comingSoon, paused: pausedOn, reviewing: reviewingOn, launch: playLaunch, daily: { count: () => dailyPool().length, play: daily } });
-  me = makeMe({ state, earnedOn, toast, sfx, sound, toggleSound, trophies, settings, applySettings, persist, who: () => avvio.who(), wipe: wipeAll, share: shareFloor, canShare: canShareFloor, shareLaunch, launched, diploma: { date: () => diplomaOn, open: openDiploma }, contract: { open: openContract }, openTrophy });
+  me = makeMe({ state, earnedOn, toast, sfx, sound, toggleSound, trophies, settings, applySettings, persist, who: () => avvio.who(), wipe: wipeAll, share: shareFloor, canShare: canShareFloor, shareLaunch, launched, diploma: { date: () => diplomaOn, open: openDiploma }, contract: { open: openContract }, openTrophy, peek: openPeek });
   // the reminders are checked and scheduled again at every opening, and when FEEN comes back to the front
   window.feenAvvisiSync = () => syncAvvisi({ force: true });
   syncAvvisi({ force: true });

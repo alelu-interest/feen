@@ -13,11 +13,16 @@
 // Claude's, approved by the user on 05/12/2026 (1. LAVORO/testi/testi-provvisori-2026-11-27.md).
 import { QUESTIONS, SCALE, TIEBREAKS, PROFILES, score } from './quiz.js';
 import { bust, figure, shown } from './posa.js';
+import { FRONTS } from './fronti.js';
 // the poses (08/12/2026, the user: «le pose vanno sfruttate meglio in tutta l'app… non voglio mai due pose uguali di
 // fila»; posa.js): the eight faces of the opening and the eight figures of the map each in a pose, never the same as
 // the one beside or under it; the two of your type, one laughing and one smiling (TYPE_POSE), and so they come into
 // the choice; touched, one speaks («parla») and the other steps back smiling; the partner explains, then smiles.
 const OPEN_POSE = ['felice', 'parla', 'soddisfatto', 'confuso', 'soddisfatto', 'confuso', 'felice', 'parla'];
+// since 20/12/2026 the faces of the opening are seen from the front, as the app's icon (a feedback passed on by the
+// user: «stesso ragionamento front vs 3/4», then «Sì, anche lì»; fronti.js, from 3. STRUMENTI/personaggi/11-fronti.py):
+// one smile for all eight. false goes back to the 3/4 busts in the poses of OPEN_POSE.
+const FRONT_OPEN = true;
 const MAP_POSE = { 'alto-innovativo': ['felice', 'soddisfatto'], 'alto-tradizionale': ['parla', 'confuso'], 'basso-innovativo': ['confuso', 'parla'], 'basso-tradizionale': ['soddisfatto', 'felice'] };
 const TYPE_POSE = ['felice', 'soddisfatto'];
 const LINE_POSE = ['parla', 'soddisfatto'];
@@ -36,7 +41,7 @@ const WOMEN = new Set(ORDER.map((k) => PROFILES[k].names[0]));
 // Pokémon», way A: the test still decides the two, and the one touched steps forward and says a line of its own). The
 // two of a pair are the same type, so they say the same thing in two ways. Claude's, approved 06/12/2026:
 // 1. LAVORO/testi/frasi-della-scelta.md (\u00a0 keeps «e» with the word after it). With SAYS = {} nobody speaks, as before.
-const SAYS = {
+export const SAYS = {
   Elizabeth: 'Una cosa nuova? Voglio provarla per prima.',
   Leopold: 'Se un’idea cambia le regole, io ci sto.',
   Cathie: 'Quando ci credo, vado fino in fondo.',
@@ -136,16 +141,21 @@ export function miniMap(who, { label = true, names = true } = {}) {
  *  no point. Born for the reveal on 17/11/2026, in the Tu too since 22/11/2026 (D7 of the bots); since 06/12/2026 only
  *  in the Tu, and with the characters in their colours: as shadows the bulls were eight shapes alike (the user: «sono
  *  tutti uguali»), and what tells the pairs apart is their clothes. */
-export function stage(who) {
+export function stage(who, { touch = false } = {}) {
   const [risk, style] = who.quadrant.split('-');
-  const fig = (n, pose) => `<i class="st-fig"><img src="${figure(n, pose)}" alt="" /></i>`;
+  // in the Tu every one of the eight can be touched, to meet them (20/12/2026, the user: «dal political compass poi posso
+  // anche curiosare gli altri personaggi»; me.js peekCard): a button with the name, which opens their card
+  const fig = (n, pose, what) =>
+    touch
+      ? `<button type="button" class="st-fig" data-peek="${n}" aria-haspopup="dialog" aria-label="${n}, ${what}${n === who.me ? ': tu' : ''}"><img src="${figure(n, pose)}" alt="" /></button>`
+      : `<i class="st-fig"><img src="${figure(n, pose)}" alt="" /></i>`;
   const pairs = ORDER.map((q) => {
     const me = q === who.quadrant;
-    return `<div class="st-pair${me ? ' me' : ''}">${PROFILES[q].names.map((n, j) => fig(n, MAP_POSE[q][j])).join('')}${me ? '<b class="st-you">Tu</b>' : ''}</div>`;
+    return `<div class="st-pair${me ? ' me' : ''}">${PROFILES[q].names.map((n, j) => fig(n, MAP_POSE[q][j], PROFILES[q].what)).join('')}${me ? '<b class="st-you" aria-hidden="true">Tu</b>' : ''}</div>`;
   }).join('');
-  const axis = (side, text, on) => `<span class="st-axis ${side}${on ? ' on' : ''}">${text}</span>`;
+  const axis = (side, text, on) => `<span class="st-axis ${side}${on ? ' on' : ''}" aria-hidden="true">${text}</span>`;
   // data-me: your row, the upper or the lower one, is the one with the room for «Tu» (style.css, --st-shift)
-  return `<div class="av-stage" data-me="${risk === 'alto' ? 'n' : 's'}" role="img" aria-label="La mappa dei quattro tipi: il tuo è ${who.profile.what}">
+  return `<div class="av-stage${touch ? ' st-touch' : ''}" data-me="${risk === 'alto' ? 'n' : 's'}" role="${touch ? 'group' : 'img'}" aria-label="La mappa dei quattro tipi: in alto chi rischia di più, a sinistra chi innova. Il tuo è ${who.profile.what}">
     ${axis('n', 'Rischio alto', risk === 'alto')}${axis('s', 'Rischio basso', risk === 'basso')}
     ${axis('w', 'Innovativo', style === 'innovativo')}${axis('e', 'Tradizionale', style === 'tradizionale')}
     <div class="st-grid">${pairs}</div>
@@ -239,7 +249,7 @@ export function makeAvvio(api) {
   function apertura() {
     // the eight faces in two rows of four, each pair side by side: high risk on top, innovative on the left, as on the
     // map; --k is the order they pop in, --c the column, for the little jump that runs from left to right
-    const faces = ORDER.flatMap((q, i) => PROFILES[q].names.map((n, j) => `<i class="av-head" style="--k:${i * 2 + j};--c:${(i % 2) * 2 + j}"><img src="${bust(n, OPEN_POSE[i * 2 + j])}" alt="" /></i>`)).join('');
+    const faces = ORDER.flatMap((q, i) => PROFILES[q].names.map((n, j) => `<i class="av-head" style="--k:${i * 2 + j};--c:${(i % 2) * 2 + j}"><img src="${(FRONT_OPEN && FRONTS[n]) || bust(n, OPEN_POSE[i * 2 + j])}" alt="" /></i>`)).join('');
     const cue = OPEN_TIME ? '' : '<button class="av-start" data-act="start">Tocca per iniziare</button>';
     screen('av-open', `<h1>Che investitore sei?</h1><div class="av-heads" aria-hidden="true">${faces}</div>${cue}`);
     // the faces, the title (and, until 20/12/2026, the clock) start together, once the phone can show them (av-go)

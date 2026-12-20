@@ -5,7 +5,7 @@ I contenuti di FEEN sono distribuiti con la licenza **Creative Commons Attribuzi
 - i testi delle lezioni (`prove/sede/js/lessons-data.js`);
 - le pagine dei Casi, due per piano, con i loro testi (`prove/sede/js/sims-data.js`);
 - il test dei personaggi, con le domande e le schede dei tipi (`prove/sede/js/quiz.js`);
-- i disegni degli 8 personaggi, disegnati come tori da **Camilla Ivaldi** (dal 06/12/2026; `prove/sede/js/figures.js`, `prove/sede/js/people.js`), e le icone fatte con le loro facce (`assets/feen/icona/`, `prove/sede/js/icone-data.js`): chi li usa cita «Camilla Ivaldi per FEEN»;
+- i disegni degli 8 personaggi, disegnati come tori da **Camilla Ivaldi** (dal 06/12/2026; `prove/sede/js/figures.js`, `prove/sede/js/people.js`), e le icone fatte con le loro facce (`assets/feen/icona/`, `prove/sede/js/icone-data.js`): chi li usa cita «Camilla Ivaldi per FEEN». Le facce di fronte dell'icona e dell'apertura (`assets/feen/icona/`, `prove/sede/js/icone-data.js`, `prove/sede/js/fronti.js`, dal 20/12/2026) sono ricavate dai suoi disegni con il generatore d'immagini di Canva;
 - i testi dell'interfaccia, dei traguardi e delle schede degli oggetti (`prove/sede/js/`);
 - l'icona di FEEN (`assets/feen/`, `prove/sede/icon*.png`).
 
@@ -28,4 +28,4 @@ Questi pezzi hanno la licenza dei loro autori, che si trova accanto a loro:
 
 ---
 
-FEEN content (the lesson texts, the Case pages, the personality test, the 8 character drawings, interface texts, the FEEN icon) is licensed under CC BY-SA 4.0. The 8 characters as bulls, and the icons made from their faces, are by Camilla Ivaldi: credit them as «Camilla Ivaldi per FEEN». The code is licensed under MIT (see `LICENSE`). three.js and Fluent Emoji are MIT; the Montserrat font is under the SIL Open Font License 1.1, with its licence next to it.
+FEEN content (the lesson texts, the Case pages, the personality test, the 8 character drawings, interface texts, the FEEN icon) is licensed under CC BY-SA 4.0. The 8 characters as bulls, and the icons made from their faces, are by Camilla Ivaldi: credit them as «Camilla Ivaldi per FEEN». The front faces of the icon and of the opening (since 20/12/2026) are made from her drawings with Canva's image generator. The code is licensed under MIT (see `LICENSE`). three.js and Fluent Emoji are MIT; the Montserrat font is under the SIL Open Font License 1.1, with its licence next to it.

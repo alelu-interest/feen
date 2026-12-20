@@ -6,7 +6,8 @@ import { inkOn, motion, buzz, revealY } from './kit.js';
 import { TROPHIES, emblem } from './trophies.js';
 import { PEOPLE } from './people.js';
 import { bust, figure } from './posa.js';
-import { stage, signSvg } from './avvio.js';
+import { stage, signSvg, SAYS } from './avvio.js';
+import { PROFILES } from './quiz.js';
 import { reminders } from './avvisi.js';
 import { canIcon, iconNow, onIcon, setIcon } from './icona.js';
 import { IN_APP } from './app.js';
@@ -23,6 +24,10 @@ const TYPES = [
   ['Christine', 'Bill', 'rischio basso · innovativo'],
   ['Jane', 'Warren', 'rischio basso · tradizionale'],
 ];
+// the quadrants in the order of the map: up left, up right, down left, down right
+const QUADS = ['alto-innovativo', 'alto-tradizionale', 'basso-innovativo', 'basso-tradizionale'];
+// under the map of the Tu, until one of the eight is touched (20/12/2026)
+const PEEK_HINT = '<p class="peek-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-.6a6 6 0 0 1-4.7-2.3L4.6 15a1.6 1.6 0 0 1 2.4-2.1L9 15"/></svg>Tocca un personaggio per conoscerlo.</p>';
 // who joins the team, and when (CLAUDE.md §4)
 const HIRED = { 2: 'il primo collega', 5: 'il secondo collega', 8: 'il terzo collega', 10: 'il quarto collega' };
 
@@ -70,10 +75,15 @@ export function makeMe(api) {
         <div class="who-name">
           <h2>${who.me}</h2>
           <p class="who-motto">${p.motto}</p>
-          <button class="who-chip" data-act="map" aria-expanded="${mapOpen}" aria-controls="who-map"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 4v16M4 12h16"/></svg><span>${p.what.split(' · ').map((w, i, a) => `<span class="nw">${w}${i < a.length - 1 ? ' ·' : ''}</span>`).join(' ')}</span></button>
+          <span class="who-chip"><span class="who-quad" aria-hidden="true">${QUADS.map((q) => `<i${q === who.quadrant ? ' class="on"' : ''}></i>`).join('')}</span><span>${p.what.split(' · ').map((w, i, a) => `<span class="nw">${w}${i < a.length - 1 ? ' ·' : ''}</span>`).join(' ')}</span></span>
         </div>
       </div>
-      <div class="who-map" id="who-map"${mapOpen ? '' : ' hidden'}>${stage(who)}</div>
+      <button class="who-open" data-act="map" aria-expanded="${mapOpen}" aria-controls="who-map">
+        <span class="who-mini" aria-hidden="true">${QUADS.map((q) => `<span class="mq${q === who.quadrant ? ' on' : ''}">${PROFILES[q].names.map((n) => `<img src="${bust(n)}" alt="" />`).join('')}</span>`).join('')}</span>
+        <span class="who-open-t"><b>La mappa degli investitori</b><span>Scopri gli altri sette</span></span>
+        <svg class="who-open-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+      <div class="who-map" id="who-map"${mapOpen ? '' : ' hidden'}>${stage(who, { touch: !!api.peek })}${api.peek ? PEEK_HINT : ''}</div>
       <dl class="who-traits">
         <div class="good"><dt>Pregio</dt><dd>${p.pregio}</dd></div>
         ${power ? `<div class="power"><dt>Potere</dt><dd><b>${power.name}</b> · ${power.what}</dd></div>` : ''}
@@ -84,6 +94,32 @@ export function makeMe(api) {
         <div><b>${who.partner}</b><span>${cap(who.partnerWord)}</span></div>
       </div>
     </section>`;
+  }
+
+  /** One of the eight, touched on the map (20/12/2026, the user: «Enfatizziamo il fatto che si possa espandere il
+   *  political compass che è figo che ci sia. Dal political compass poi posso anche curiosare gli altri personaggi»): in
+   *  a sheet from below, as a trophy's (main.js openPeek), the figure, the type and the name, the line they say at the
+   *  choice (avvio.js SAYS), and the pregio, the potere and «Occhio a» of their type. Claude's choices, to be confirmed
+   *  looking at them; undone with `peek: null` in makeMe's api (main.js): the map is still, as before. */
+  function peekCard(who, name) {
+    const q = QUADS.find((k) => PROFILES[k].names.includes(name));
+    const t = PROFILES[q];
+    const power = powerOf({ quadrant: q });
+    const tag = name === who.me ? 'Sei tu' : name === who.partner ? cap(who.partnerWord) : '';
+    return `<div class="peek-top">
+        <span class="peek-fig"><img src="${figure(name)}" alt="" /></span>
+        <div class="peek-head">
+          <p class="card-eyebrow">${cap(t.what)}</p>
+          <h2 id="peek-title" tabindex="-1">${name}</h2>
+          ${tag ? `<span class="peek-you">${tag}</span>` : ''}
+          ${SAYS[name] ? `<p class="peek-say"><span class="sr-only">${name} dice: </span>${SAYS[name]}</p>` : ''}
+        </div>
+      </div>
+      <dl class="who-traits peek-traits">
+        <div class="good"><dt>Pregio</dt><dd>${t.pregio}</dd></div>
+        ${power ? `<div class="power"><dt>Potere</dt><dd><b>${power.name}</b> · ${power.what}</dd></div>` : ''}
+        <div class="trap"><dt>Occhio a</dt><dd>${t.trappola}</dd></div>
+      </dl>`;
   }
 
   // the arrow at the end of the rows that open a sheet (contract, diploma; 20/12/2026): without it the contract looked
@@ -294,7 +330,20 @@ export function makeMe(api) {
     if (t.dataset.act === 'map') {
       mapOpen = !mapOpen;
       t.setAttribute('aria-expanded', String(mapOpen));
-      body.querySelector('#who-map').hidden = !mapOpen;
+      const map = body.querySelector('#who-map');
+      map.hidden = !mapOpen;
+      // the map opens under the row: on a phone most of it is under the fold, and it is brought up
+      if (mapOpen) requestAnimationFrame(() => revealY(map.querySelector('.av-stage')));
+      return;
+    }
+    if (t.dataset.peek) {
+      const who = api.who();
+      if (!who || !api.peek) return;
+      // the one touched hops, then its card comes up
+      t.classList.remove('hop');
+      void t.offsetWidth;
+      t.classList.add('hop');
+      api.peek(peekCard(who, t.dataset.peek));
       return;
     }
     if (t.dataset.act === 'privacy') {

@@ -25,7 +25,7 @@
 // «Eccola» explains, «Riprendiamo…» smiles calmly. Never the same pose twice in a row (take).
 // Your pregio gives a small power, once in a lesson, on a round button with your face beside «Verifica» (20/12/2026,
 // potere.js; «the superpower of the pregio», below).
-import { bust, take, lastOf } from './posa.js';
+import { bust, figure, take, lastOf, shown } from './posa.js';
 import { askLeave, stay } from './esci.js';
 import { sums, formula, figures } from './conti.js';
 
@@ -100,6 +100,7 @@ export function makeLesson(api) {
       <div class="lz-body">${body}</div>
       ${foot ? '<div class="lz-foot"><button class="pill pill-dark wide" data-act="check" disabled>Verifica</button></div>' : ''}
       <div class="lz-sheet" id="lz-sheet" hidden></div>
+      <div class="lz-pal" id="lz-pal" aria-hidden="true"></div>
       <div class="lz-defs" id="lz-defs" aria-live="polite"></div>
       <p class="sr-only" id="lz-said" aria-live="polite"></p>
       <p class="sp-tip" id="sp-tip" hidden></p>
@@ -142,7 +143,8 @@ export function makeLesson(api) {
     const sheet = root.querySelector('#lz-sheet');
     const marked = [...root.querySelectorAll('.lz-body .right, .lz-body .wrong')];
     if (!sheet || sheet.hidden || !marked.length || root.dataset.fit === 'scroll') return;
-    const covered = () => marked[marked.length - 1].getBoundingClientRect().bottom > root.getBoundingClientRect().top + sheet.offsetTop - 12;
+    const lift = palLift(false);
+    const covered = () => marked[marked.length - 1].getBoundingClientRect().bottom > root.getBoundingClientRect().top + sheet.offsetTop - lift - 12;
     for (let at = FIT.indexOf(root.dataset.fit ?? '') + 1; at < FIT.length && covered(); at++) root.dataset.fit = FIT[at];
   }
   // the phone turns, the window or the text size changes, the typeface arrives after the first exercise
@@ -210,15 +212,43 @@ export function makeLesson(api) {
     const who = api.who();
     return who ? `<span class="lz-face"><img src="${bust(who.partner, take(who.partner, pose))}" alt="" /></span>` : '<span class="lz-face lz-face-none"></span>';
   }
-  /** The face takes a new pose after «Verifica»: on the line of the name, and larger beside the verdict, where the eye
-   *  is, with a little jump (none with «Movimento ridotto», style.css). Returns what goes beside the verdict. */
+  /** The face takes a new pose after «Verifica»: on the line of the name, and the partner whole, in the same pose,
+   *  standing on the sheet that rises, over the verdict, with a little jump (none with «Movimento ridotto»). Since
+   *  20/12/2026 (the user: «Christine deve essere messa 3d "a corpo libero" non dentro un quadrato») the whole figure,
+   *  free, at the top edge of the sheet (#lz-pal, outside the sheet, which scrolls and would cut it; palLift); until
+   *  then the face in a white square at the end of the verdict's line. Returns what went beside the verdict: nothing
+   *  now. Back to the square: return the old `<span class="lz-mood">` with bust(...) and leave #lz-pal empty. */
   function react(pose) {
     const who = api.who();
     if (!who) return '';
-    const src = bust(who.partner, take(who.partner, pose));
+    const p = take(who.partner, pose);
     const f = root.querySelector('.lz-face');
-    if (f?.firstElementChild) f.firstElementChild.src = src;
-    return `<span class="lz-mood" aria-hidden="true"><img src="${src}" alt="" /></span>`;
+    if (f?.firstElementChild) f.firstElementChild.src = bust(who.partner, p);
+    const pal = root.querySelector('#lz-pal');
+    if (pal) pal.innerHTML = `<img src="${figure(who.partner, p)}" alt="" />`;
+    return '';
+  }
+  /** The partner standing on the sheet (react) rises over its top edge: how far, so that what has to stay in sight
+   *  over the sheet stays in sight over the partner too (settle, makeRoom). Where there is no room for it (the sheet
+   *  so tall that the partner would reach the X and the bar, or the answers marked right and wrong would go under it:
+   *  a small phone, «Spiegami» open) the partner steps aside, and comes back when there is room again. `check`: false
+   *  only measures, for settle, which makes the room first. */
+  function palLift(check = true) {
+    const sheet = root.querySelector('#lz-sheet');
+    const pal = root.querySelector('#lz-pal');
+    if (!sheet || !pal || sheet.hidden || !pal.firstElementChild) return 0;
+    root.style.setProperty('--lz-sheet-h', `${sheet.offsetHeight}px`);
+    pal.hidden = false;
+    const lift = Math.max(0, sheet.offsetTop - pal.offsetTop);
+    if (!check) return lift;
+    const marked = [...root.querySelectorAll('.lz-body .right, .lz-body .wrong')];
+    const span = marked.length ? marked[marked.length - 1].getBoundingClientRect().bottom - marked[0].getBoundingClientRect().top : 0;
+    const roomTop = root.querySelector('.lz-body')?.getBoundingClientRect().top - root.getBoundingClientRect().top + 8;
+    if (sheet.offsetTop - lift - 12 - roomTop < Math.max(span, 0)) {
+      pal.hidden = true;
+      return 0;
+    }
+    return lift;
   }
   const mentorName = () => api.who()?.partner ?? 'Il mentore';
   /** Who speaks: the face and the name on one line; `tags` at its end («Idea nuova», «Ci riprovi»); `pose`, the face's. */
@@ -949,8 +979,9 @@ export function makeLesson(api) {
     const body = root.querySelector('.lz-body');
     const sheet = root.querySelector('#lz-sheet');
     if (!body || !sheet || sheet.hidden) return;
-    // where the sheet will stand, not where its rising animation has it now (offsetTop ignores the transform)
-    const top = root.getBoundingClientRect().top + sheet.offsetTop;
+    // where the sheet will stand, not where its rising animation has it now (offsetTop ignores the transform); the
+    // partner standing on it (react) counts as the sheet
+    const top = root.getBoundingClientRect().top + sheet.offsetTop - palLift();
     const covered = body.getBoundingClientRect().bottom - top;
     body.style.paddingBottom = `${Math.max(20, covered + 20)}px`;
     // what to see: the answers marked right and wrong (or the sentence, the slider)
@@ -1032,8 +1063,20 @@ export function makeLesson(api) {
     queue = [...wrong];
     const n = wrong.length;
     const line = n === 1 ? 'Riprendiamo quella che non tornava.' : `Riprendiamo ${COUNT[n] ?? `le ${n}`} che non tornavano.`;
+    // the partner says it, large, in front of you (20/12/2026, the user: «Christine in primo piano più grande che sembra
+    // che te lo dica lei»): the whole figure, the line in a bubble over the head. «Parla», the open hand; after a face
+    // that was «parla» already, «felice», cheering you on: the two drawn large enough for this size (posa.js). Until
+    // then the face small on the line of the name, as on every question. Back: the old `lz-mentor` with who('', 'soddisfatto').
+    const partner = api.who()?.partner;
+    const pose = lastOf(partner) === 'parla' ? 'felice' : 'parla';
+    shown(partner, pose);
     frame(
-      `<div class="lz-pause">
+      partner
+        ? `<div class="lz-pause lz-pep">
+        <p class="lz-say lz-bubble" tabindex="-1"><span class="sr-only">${esc(partner)}: </span>${line}</p>
+        <span class="lz-star" aria-hidden="true"><img src="${figure(partner, pose)}" alt="" /></span>
+      </div>`
+        : `<div class="lz-pause">
         <div class="lz-mentor">${who('', 'soddisfatto')}<p class="lz-say" tabindex="-1">${line}</p></div>
       </div>`,
       { foot: false },

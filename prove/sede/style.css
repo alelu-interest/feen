@@ -4027,39 +4027,291 @@ body[data-avvio]:not([data-avvio='lezione']) .top {
   gap: 8px;
   justify-items: start;
 }
+/* your type, under the motto: a label, no longer the button of the map (20/12/2026: the map has its own row, below);
+   the four quadrants small, yours filled */
 .who-chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  padding: 6px 12px 6px 9px;
-  border-radius: 14px; /* on two lines a full pill pinched the words (revisione della grafica, 10/11/2026 sera) */
+  gap: 7px;
+  padding: 5px 11px 5px 8px;
+  border-radius: 12px; /* on two lines a full pill pinched the words (revisione della grafica, 10/11/2026 sera) */
   text-wrap: balance;
-  background: var(--surface-2);
-  box-shadow: inset 0 0 0 1px var(--line);
+  background: var(--brand-soft);
   font-size: calc(13px * var(--fs));
   font-weight: 700;
-  color: var(--ink-2);
+  line-height: 1.3;
+  color: var(--brand-ink);
   text-align: left;
-}
-.who-chip svg {
-  flex: none;
-  width: 16px;
-  height: 16px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
 }
 .who-chip .nw {
   white-space: nowrap;
 }
-.who-chip[aria-expanded='true'] {
+.who-quad {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  width: 14px;
+  height: 14px;
+}
+.who-quad i {
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--brand-ink) 22%, transparent);
+}
+.who-quad i.on {
+  background: var(--brand-ink);
+}
+/* the map of the eight, from a row of its own (20/12/2026, the user: «Enfatizziamo il fatto che si possa espandere il
+   political compass che è figo che ci sia»): the map small with the eight faces, yours lit, its name and what it does,
+   and the arrow that turns; until then the type's chip opened it, and nothing said so */
+.who-open {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 68px;
+  padding: 10px 14px 10px 10px;
+  border-radius: 18px;
+  background: var(--surface-2);
+  box-shadow: inset 0 0 0 1px var(--line), 0 3px 0 var(--line);
+  color: var(--ink);
+  text-align: left;
+  transition: transform 0.12s var(--ease), box-shadow 0.12s var(--ease);
+}
+.who-open:active {
+  transform: translateY(3px);
+  box-shadow: inset 0 0 0 1px var(--line), 0 0 0 var(--line);
+}
+.who-open[aria-expanded='true'] {
   background: var(--brand-soft);
-  color: var(--brand-ink);
-  box-shadow: none;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--brand-ink) 18%, transparent), 0 3px 0 color-mix(in srgb, var(--brand-ink) 18%, transparent);
+}
+.who-mini {
+  position: relative;
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--surface);
+}
+/* the two axes of the map, in small */
+.who-mini::before,
+.who-mini::after {
+  content: '';
+  position: absolute;
+  background: var(--line);
+}
+.who-mini::before {
+  left: calc(50% - 1px);
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+}
+.who-mini::after {
+  top: calc(50% - 1px);
+  left: 4px;
+  right: 4px;
+  height: 2px;
+}
+.who-mini .mq {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  padding: 1px 2px;
+  border-radius: 9px;
+}
+.who-mini .mq img {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  box-shadow: 0 0 0 1.5px var(--surface);
+}
+.who-mini .mq img + img {
+  margin-left: -7px;
+}
+.who-mini .mq.on {
+  background: var(--brand-soft);
+  box-shadow: inset 0 0 0 1.5px var(--brand-ink);
+}
+.who-open-t {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+.who-open-t b {
+  font-family: var(--title);
+  font-size: calc(16px * var(--fs));
+  font-weight: 800;
+  line-height: 1.2;
+}
+.who-open-t span {
+  font-size: calc(13px * var(--fs));
+  line-height: 1.3;
+  color: var(--muted);
+}
+.who-open-go {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--brand-ink);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.25s var(--ease);
+}
+.who-open[aria-expanded='true'] .who-open-go {
+  transform: rotate(180deg);
 }
 .who-map:not([hidden]) {
   animation: av-pop 0.45s cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+}
+/* in the Tu each of the eight is a button (avvio.js stage, touch): the six that are not you a little less pale than in
+   the reveal, so they look like something to touch; touched, it hops and its card comes up from below (main.js openPeek) */
+.st-touch button.st-fig {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: 14px;
+  transform-origin: 50% 100%;
+  transition: transform 0.15s var(--ease);
+}
+.st-touch button.st-fig:active {
+  transform: scale(0.94);
+}
+.st-touch button.st-fig:focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: 2px;
+}
+.st-touch .st-pair:not(.me) .st-fig {
+  opacity: 0.55;
+}
+.st-touch button.st-fig.hop {
+  animation: st-hop 0.4s cubic-bezier(0.3, 0.8, 0.3, 1.4);
+}
+@keyframes st-hop {
+  40% {
+    transform: translateY(-10px) scale(1.06);
+  }
+}
+.peek-hint {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  font-size: calc(14px * var(--fs));
+  font-weight: 600;
+  color: var(--brand-ink);
+}
+.peek-hint svg {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* the card of one of the eight, in a sheet from below as a trophy's: the figure free beside the type, the name and the
+   line they say; then pregio, potere and «Occhio a». Where it is taller than the screen (a small phone, big text) its
+   words scroll, and it is dragged down only by the handle (main.js dragToClose) */
+.peek-sheet {
+  max-height: calc(100dvh - var(--safe-t) - var(--safe-b) - 24px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  padding-bottom: 24px;
+}
+.peek-top {
+  display: grid;
+  grid-template-columns: 36% 1fr;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+.peek-fig {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+.peek-fig::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -4px;
+  width: 80%;
+  height: 14px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ink) 18%, transparent), transparent);
+}
+.peek-fig img {
+  position: relative;
+  max-width: 100%;
+  max-height: 170px;
+  object-fit: contain;
+  transform-origin: 50% 100%;
+  animation: lz-pal-in 0.46s 0.12s cubic-bezier(0.3, 0.8, 0.3, 1.3) both;
+}
+.peek-head {
+  display: grid;
+  gap: 6px;
+  justify-items: start;
+  padding-right: 34px; /* the X */
+}
+.peek-head .card-eyebrow {
+  margin: 0;
+  color: var(--brand-ink);
+}
+.peek-head h2 {
+  margin: 0;
+  font-family: var(--title);
+  font-size: calc(26px * var(--fs-l));
+  font-weight: 800;
+  line-height: 1;
+  outline: none;
+}
+.peek-you {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--mm-chip);
+  color: var(--mm-chip-ink);
+  font-size: calc(12px * var(--fs));
+  font-weight: 800;
+}
+/* the line they say at the choice, in a bubble, its tail towards the figure */
+.peek-say {
+  position: relative;
+  margin: 4px 0 0;
+  padding: 9px 12px;
+  border-radius: 14px;
+  background: var(--surface-2);
+  font-size: calc(14px * var(--fs));
+  font-weight: 600;
+  line-height: 1.35;
+}
+.peek-say::before {
+  content: '';
+  position: absolute;
+  left: -5px;
+  top: 14px;
+  width: 11px;
+  height: 11px;
+  background: inherit;
+  border-radius: 0 0 0 3px;
+  transform: rotate(45deg);
+}
+.peek-traits dd {
+  font-size: calc(14px * var(--fs));
 }
 /* the map of the reveal, still, in the Tu (22/11/2026, D7 of the bots; avvio.js stage): in the reveal it takes the height
    the page leaves, here it has its own, and the shadows are measured on it */
@@ -4431,6 +4683,86 @@ body.in-lesson .toast {
   line-height: 1.25;
   outline: none;
 }
+/* «Riprendiamo le due che non tornavano»: the partner says it, large, in front of you (20/12/2026, the user:
+   «Christine in primo piano più grande che sembra che te lo dica lei»): the line in a bubble, its tail on the head; the
+   figure under it as large as the screen leaves (it gives way first, down to 130 px: the bubble never does) */
+.lz-pause.lz-pep {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 0;
+}
+.lz-bubble {
+  position: relative;
+  max-width: min(100%, 340px);
+  padding: 16px 22px 18px;
+  border-radius: 24px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  text-align: center;
+  text-wrap: balance;
+  animation: lz-bubble-in 0.34s 0.32s cubic-bezier(0.3, 0.8, 0.3, 1.25) both;
+  transform-origin: 50% 100%;
+}
+.lz-bubble::after {
+  content: '';
+  position: absolute;
+  left: calc(50% - 9px);
+  bottom: -8px;
+  width: 18px;
+  height: 18px;
+  background: inherit;
+  border-radius: 0 0 4px 0;
+  transform: rotate(45deg);
+  box-shadow: 4px 4px 8px rgba(1, 84, 136, 0.06);
+}
+.lz-star {
+  position: relative;
+  flex: 0 1 auto;
+  height: min(42vh, 340px);
+  min-height: 130px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+.lz-star::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -8px;
+  width: 64%;
+  height: 22px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ink) 16%, transparent), transparent);
+}
+.lz-star img {
+  position: relative;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  transform-origin: 50% 100%;
+  animation: lz-star-in 0.5s cubic-bezier(0.3, 0.8, 0.3, 1.2) both;
+}
+@keyframes lz-star-in {
+  from {
+    transform: translateY(40px) scale(0.8);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+}
+@keyframes lz-bubble-in {
+  from {
+    transform: translateY(8px) scale(0.85);
+    opacity: 0;
+  }
+}
 .lz-bar {
   flex: 1;
   height: 12px;
@@ -4509,36 +4841,69 @@ body.in-lesson .toast {
   height: 100%;
   width: auto;
 }
-/* after «Verifica» the partner's face takes a new pose (08/12/2026, posa.js): on the line of the name, and larger at
-   the end of the verdict's line, where the eye is, with a little jump; it overflows the line without making the sheet
-   taller (the room over the sheet is measured, lezione.js makeRoom); still with «Movimento ridotto» */
-.lz-mood {
-  flex: none;
-  display: flex;
-  justify-content: center;
-  align-items: flex-end;
-  width: 44px;
-  height: 48px;
-  margin: -7px 0 -7px auto;
-  overflow: hidden;
-  border-radius: 14px;
-  background: var(--paper);
-  box-shadow: inset 0 0 0 1px var(--paper-edge);
-  animation: lz-react 0.42s cubic-bezier(0.3, 0.8, 0.3, 1.4) both;
+/* after «Verifica» the partner takes a new pose (08/12/2026, posa.js): the face on the line of the name, and the whole
+   figure standing on the sheet that rises, over the right end of the verdict (20/12/2026, the user: «Christine deve
+   essere messa 3d "a corpo libero" non dentro un quadrato»; until then the face in a white square, .lz-mood). It is
+   outside the sheet, which scrolls and would cut it: it follows the sheet's height (--lz-sheet-h, lezione.js palLift),
+   stands on it with its feet over the verdict (--pal-in) and comes up after it with a little jump; what has to stay in
+   sight over the sheet stays over its head too (palLift). With «Movimento ridotto» it is simply there. */
+.lezione {
+  --pal-h: 104px;
+  --pal-in: 50px;
 }
-.lz-mood img {
+.lz-pal {
+  position: absolute;
+  z-index: 2;
+  right: max(14px, calc((100% - 440px) / 2));
+  bottom: calc(var(--lz-sheet-h, 0px) - var(--pal-in));
+  height: var(--pal-h);
+  pointer-events: none;
+}
+.lz-pal:empty,
+.lz-pal[hidden],
+.lz-sheet[hidden] + .lz-pal {
+  display: none;
+}
+/* the floor under its feet, on the sheet */
+.lz-pal::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 70%;
+  height: 12px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--ink) 20%, transparent), transparent);
+  animation: lz-pal-floor 0.46s 0.18s var(--ease) both;
+}
+.lz-pal img {
+  position: relative;
+  display: block;
   height: 100%;
   width: auto;
+  transform-origin: 50% 100%;
+  filter: drop-shadow(0 6px 8px rgba(20, 33, 61, 0.14));
+  animation: lz-pal-in 0.46s 0.18s cubic-bezier(0.3, 0.8, 0.3, 1.3) both;
 }
-@keyframes lz-react {
+@keyframes lz-pal-in {
   from {
-    transform: translateY(6px) scale(0.7);
+    transform: translateY(28px) scale(0.6);
     opacity: 0;
   }
-  55% {
-    transform: translateY(-4px) scale(1.08);
+  60% {
+    transform: translateY(-6px) scale(1.04);
     opacity: 1;
   }
+}
+@keyframes lz-pal-floor {
+  from {
+    opacity: 0;
+  }
+}
+/* the verdict leaves the partner's feet clear */
+.lz-sheet:has(+ .lz-pal:not(:empty)) .lz-verdict {
+  padding-right: 76px;
 }
 .lz-vf {
   font-size: calc(13px * var(--fs));
