@@ -234,7 +234,9 @@ function buildingCard(g, { info, pic, fig, lessons, list, dots }) {
 const toBlob = (c) => new Promise((ok) => c.toBlob(ok, 'image/png'));
 
 /** The preview, over everything, with «Condividi» and «Chiudi». Resolves when it closes. */
-export function openShare(canvas, { name, title, alt = 'La card da condividere, con il tuo personaggio e FEEN. Niente nome né dati.', toast, sfx }) {
+/** `tall`: a picture for the stories (9:16, the contract, contratto.js, 20/12/2026), shown as tall as there is room for
+ *  and only as wide as it is, without the bars of the 4:5 box. */
+export function openShare(canvas, { name, title, alt = 'La card da condividere, con il tuo personaggio e FEEN. Niente nome né dati.', toast, sfx, tall = false }) {
   const url = canvas.toDataURL('image/png');
   const app = !!window.ReactNativeWebView;
   const file = typeof File === 'function' ? new File([], name, { type: 'image/png' }) : null;
@@ -243,7 +245,7 @@ export function openShare(canvas, { name, title, alt = 'La card da condividere, 
   veil.className = 'share-veil';
   veil.innerHTML = `<div class="share-box" role="dialog" aria-modal="true" aria-labelledby="share-title">
       <h3 id="share-title" tabindex="-1">${title}</h3>
-      <img class="share-pic" src="${url}" alt="${alt}" />
+      <img class="share-pic${tall ? ' tall' : ''}" src="${url}" alt="${alt}" />
       <div class="share-acts"><button class="pill pill-light" data-act="close">Chiudi</button><button class="pill pill-dark" data-act="share">${canShare ? 'Condividi' : 'Salva l’immagine'}</button></div>
     </div>`;
   const from = document.activeElement;

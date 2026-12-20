@@ -8,18 +8,20 @@ import { FLOORS } from './world.js';
 import { inkOn } from './kit.js';
 
 const tint = (n) => FLOORS[n - 1].color;
+// 20/12/2026 (the user: «Sì, riscrivile»): four lines still spoke of «il mentore» and of «il giardino», gone from the
+// app (the partner is «il tuo socio» or «la tua socia», the Percorso a flat page since 10/11/2026); Claude's, to approve
 export const TROPHIES = [
   { id: 'asso', name: 'Asso nella manica', color: tint(3), how: 'Finisci il Gaming senza un errore.', line: 'Il Gaming senza sbagliare niente. Cosa nascondi lì sotto?' },
   { id: 'pin', name: 'PIN di ferro', color: tint(2), how: 'Finisci la Tesoreria senza un errore.', line: 'La Tesoreria senza un errore: il codice non lo dai nemmeno a te.' },
   { id: 'scudo', name: 'Scudo anti-sconto', color: tint(4), how: 'Finisci il Marketing senza un errore.', line: 'Il Marketing senza un errore: con te il «-70%» non attacca.' },
-  { id: 'riprovi', name: 'Capita anche ai migliori', how: 'Sbaglia una risposta e rifalla giusta al «Ci riprovi».', line: 'Hai sbagliato e al «Ci riprovi» l’hai fatta giusta. Il mentore l’aveva detto.' },
+  { id: 'riprovi', name: 'Capita anche ai migliori', how: 'Sbaglia una risposta e rifalla giusta al «Ci riprovi».', line: 'Hai sbagliato, e al «Ci riprovi» l’hai fatta giusta. È così che resta in testa.' },
   { id: 'ripasso', name: 'Seconda occhiata', how: 'Ripassa una tappa già fatta.', line: 'Hai ripassato una tappa già fatta. Chi ripassa, ricorda.' },
   { id: 'visita', name: 'Visita guidata', how: 'Apri le schede dei tre oggetti di un piano.', line: 'Hai guardato da vicino tutti e tre gli oggetti di un piano.' },
   { id: 'lente', name: 'Lente d’ingrandimento', how: 'Ingrandisci una stanza fino in fondo, con due dita.', line: 'Fino all’ultimo dettaglio. Come si leggono le commissioni.' },
-  { id: 'ficcanaso', name: 'Ficcanaso', how: 'Tocca una sorpresa nel giardino del Percorso.', line: 'Hai toccato quello che nessuno tocca. Il giardino ha altri segreti.' },
-  { id: 'giardino', name: 'Pollice verde', how: 'Trova la sorpresa del giardino di ogni piano.', line: 'Le sorprese di tutti e dodici i piani: il giardino non ha più segreti.' },
+  { id: 'ficcanaso', name: 'Ficcanaso', how: 'Tocca una delle sorprese lungo il Percorso.', line: 'Hai toccato quello che nessuno tocca. Ogni livello ne nasconde una.' },
+  { id: 'giardino', name: 'Pollice verde', how: 'Trova la sorpresa di ogni livello, lungo il Percorso.', line: 'Tutte e dodici le sorprese: il Percorso non ha più segreti.' },
   { id: 'sei', secret: true, name: 'Sei!', line: 'Dal dado del Gaming è uscito 6. Non vuol dire niente: il prossimo tiro non lo sa.' },
-  { id: 'mentore', secret: true, name: 'Un passo avanti', line: 'Hai cercato il mentore nel Percorso. Ti aspettava già.' },
+  { id: 'mentore', secret: true, name: 'Un passo avanti', line: 'Hai cercato chi ha firmato il contratto con te. Era già lì, un passo avanti.' },
   { id: 'telo', secret: true, name: 'Bel tentativo', line: 'Hai provato a sbirciare sotto il telo. Il prodotto resta un segreto.' },
 ];
 
@@ -54,7 +56,9 @@ export function makeTrophies({ sfx, onChange }) {
     showing = true;
     pop.style.setProperty('--c', t.color ?? 'var(--achievement)');
     pop.style.setProperty('--on-c', t.color ? inkOn(t.color) : '#ffffff'); // the icon reads on the light floors too
-    pop.innerHTML = `<span class="trophy-emblem">${emblem(t.id)}</span><span><span class="trophy-pop-tag">Traguardo</span><b>${t.name}</b></span>`;
+    // a secret says so, with the ring it has in the Tu (20/12/2026, «Enfatizziamo i tre traguardi segreti»)
+    pop.classList.toggle('secret', !!t.secret);
+    pop.innerHTML = `<span class="trophy-emblem">${emblem(t.id)}</span><span><span class="trophy-pop-tag">${t.secret ? 'Traguardo segreto' : 'Traguardo'}</span><b>${t.name}</b></span>`;
     pop.hidden = false;
     pop.classList.remove('in');
     void pop.offsetWidth;

@@ -2796,6 +2796,7 @@ function furnishDirezione(room, world) {
   // the contract hangs over the sideboard, facing you (25/10/2026: on the left wall it was seen edge-on and cut off)
   const contract = contractFrame();
   contract.position.set(1.3, 1.12, B.inB + 0.01);
+  contract.userData.pick = { type: 'contract', n: 1 }; // close up it opens again (20/12/2026, contratto.js)
   room.add(contract);
   // the diploma, once the game is finished (07/12/2026 evening, diploma.js): beside the contract, which steps left to
   // make room; landscape, so the two sheets are told apart at a glance. Shown by setDiploma (furnishRoom)

@@ -2,7 +2,7 @@
 // settings (CLAUDE.md §7). Since 07/11/2026 the character is the one of the test of the first start (avvio.js).
 import { ROOMS } from './office.js';
 import { FLOORS } from './world.js';
-import { inkOn, motion, buzz } from './kit.js';
+import { inkOn, motion, buzz, revealY } from './kit.js';
 import { TROPHIES, emblem } from './trophies.js';
 import { PEOPLE } from './people.js';
 import { bust, figure } from './posa.js';
@@ -11,6 +11,7 @@ import { reminders } from './avvisi.js';
 import { canIcon, iconNow, onIcon, setIcon } from './icona.js';
 import { IN_APP } from './app.js';
 import { DIPLOMA, onDay } from './diploma.js';
+import { powerOf } from './potere.js';
 
 const cap = (t) => t[0].toUpperCase() + t.slice(1);
 const ofFloor = (f) => f.the.replace(/^la /, 'della ').replace(/^il /, 'del '); // «della Tesoreria», «del piano dei Soci»
@@ -58,6 +59,8 @@ export function makeMe(api) {
    *  motto; the pregio and the trappola in a line each; the map opens from the type, under it; the partner in a line. */
   function yours(who) {
     const p = who.profile;
+    // what the pregio gives in the lessons (potere.js, 20/12/2026), under it
+    const power = powerOf(who);
     // the two lessons can be on the same floor (Christine and Bill: both at Pianificazione): its name once
     // «ed» before a word that starts with e (Marketing ed Esteri, 16/11/2026)
     const where = [...new Set(p.floors.map((f) => FLOORS[f.n - 1].name))].reduce((a, b) => `${a} ${/^e/i.test(b) ? 'ed' : 'e'} ${b}`);
@@ -73,6 +76,7 @@ export function makeMe(api) {
       <div class="who-map" id="who-map"${mapOpen ? '' : ' hidden'}>${stage(who)}</div>
       <dl class="who-traits">
         <div class="good"><dt>Pregio</dt><dd>${p.pregio}</dd></div>
+        ${power ? `<div class="power"><dt>Potere</dt><dd><b>${power.name}</b> · ${power.what}</dd></div>` : ''}
         <div class="trap"><dt>Occhio a</dt><dd>${p.trappola} <span>Ne parliamo a ${where}.</span></dd></div>
       </dl>
       <div class="who-partner">
@@ -82,6 +86,10 @@ export function makeMe(api) {
     </section>`;
   }
 
+  // the arrow at the end of the rows that open a sheet (contract, diploma; 20/12/2026): without it the contract looked
+  // like a card to read, not something to touch
+  const GO = '<svg class="row-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+
   function contract() {
     const who = api.who();
     // signed with one touch (avvio.js, sign-alt): «Firmato» written, as on the contract, not a squiggle you never drew
@@ -89,17 +97,26 @@ export function makeMe(api) {
     const drawn = who?.sign?.length ? signSvg(who.sign, 'contract-sign') : who ? typed : '<svg viewBox="0 0 120 40"><path d="M6 28c10-16 18-18 20-8s8 10 14-2 12-12 14 0 10 8 18-4 14-8 18 2 10 6 22-2"/></svg>';
     // «l’11 novembre», «il 7 dicembre» (diploma.js, onDay)
     const when = who?.signed ? onDay(who.signed) : 'al primo avvio';
-    return `<section class="me-card contract">
-      <div class="contract-paper" aria-hidden="true">
+    const paper = `<span class="contract-paper" aria-hidden="true">
         <i></i><i></i><i style="width:70%"></i>
         ${drawn}
         ${who ? '<b class="contract-stamp">FEEN</b>' : ''}
-      </div>
-      <div>
-        <h2>Contratto tra soci</h2>
-        <p class="me-note">${who ? `Con ${who.partner}, firmato ${when}.` : `Firmato ${when}.`}</p>
-      </div>
-    </section>`;
+      </span>`;
+    if (!who?.signed) {
+      return `<section class="me-card contract">
+        ${paper}
+        <div>
+          <h2>Contratto tra soci</h2>
+          <p class="me-note">${who ? `Con ${who.partner}, firmato ${when}.` : `Firmato ${when}.`}</p>
+        </div>
+      </section>`;
+    }
+    // signed: a touch opens it again, to share it or keep it as a PDF (20/12/2026, contratto.js), as the diploma under it
+    return `<button class="me-card contract dip-row" data-contract>
+      ${paper}
+      <span><span class="dip-row-title">Contratto tra soci</span><span class="me-note">Con ${who.partner}, firmato ${when}.</span></span>
+      ${GO}
+    </button>`;
   }
 
   /** The diploma, once given (diploma.js, 07/12/2026 evening): under the contract, the same card, a landscape paper;
@@ -113,6 +130,7 @@ export function makeMe(api) {
     return `<button class="me-card dip-row" data-diploma>
       <span class="dip-thumb" style="--strip:${strip}" aria-hidden="true"><i></i><i></i><i style="width:70%"></i><b>FEEN</b></span>
       <span><span class="dip-row-title">${DIPLOMA}</span><span class="me-note">${who ? `Con ${who.partner}, ${onDay(when)}.` : `${cap(onDay(when))}.`}</span></span>
+      ${GO}
     </button>`;
   }
 
@@ -120,14 +138,19 @@ export function makeMe(api) {
    *  trophies, with a name and a line of their own, and under them the diary of what happened. No counters. */
   function milestones() {
     // a grid of emblems with their names (10/11/2026, review: the Tu too long): a touch tells what it is (toast)
-    const cards = TROPHIES.map((t) => {
+    const card = (t) => {
       const on = api.trophies.has(t.id);
       const name = on || !t.secret ? t.name : 'Segreto';
       const style = on && t.color ? ` style="--c:${t.color};--on-c:${inkOn(t.color)}"` : '';
-      return `<li><button class="trophy${on ? ' on' : ''}" data-trophy="${t.id}"${style} aria-label="${name}${on ? ', preso' : ''}"><span class="trophy-emblem">${emblem(on || !t.secret ? t.id : 'segreto')}</span><b>${name.replace(/(\S+-\S+)/g, '<span class="nw">$1</span>')}</b></button></li>`;
-    }).join('');
+      return `<li><button class="trophy${on ? ' on' : ''}" data-trophy="${t.id}"${style} aria-label="${t.secret && !on ? 'Traguardo segreto' : `${name}${t.secret ? ', segreto' : ''}${on ? ', preso' : ''}`}"><span class="trophy-emblem">${emblem(on || !t.secret ? t.id : 'segreto')}</span><b>${name.replace(/(\S+-\S+)/g, '<span class="nw">$1</span>')}</b></button></li>`;
+    };
+    // the three secrets in a row of their own, under «Segreti», on dark medals with a glint (20/12/2026, the user:
+    // «Enfatizziamo i tre traguardi segreti», strada A of three; before, they closed the grid looking like the others)
+    const secret = TROPHIES.filter((t) => t.secret);
     return `<section class="me-card"><h2>Traguardi</h2>
-      <ul class="trophies">${cards}</ul>
+      <ul class="trophies">${TROPHIES.filter((t) => !t.secret).map(card).join('')}</ul>
+      <h3 class="trophies-secret-h">Segreti</h3>
+      <ul class="trophies trophies-secret">${secret.map(card).join('')}</ul>
       ${diary()}
     </section>`;
   }
@@ -174,12 +197,26 @@ export function makeMe(api) {
         <li class="wipe-row"><button class="link danger" data-act="wipe" aria-expanded="false" aria-controls="wipe-ask">Ricomincia da capo</button>
           <div class="wipe-ask" id="wipe-ask" role="group" aria-labelledby="wipe-q" hidden>
             <p id="wipe-q">Cancelli l’azienda, il personaggio, la firma e i traguardi, e riparti dal test. Non si torna indietro.</p>
+            ${wipeName()}
             <button class="pill pill-light wide" data-act="wipe-no">Annulla</button>
-            <button class="pill pill-danger wide" data-act="wipe-yes">Cancella tutto</button>
+            <button class="pill pill-danger wide" data-act="wipe-yes"${api.who()?.me ? ' disabled' : ''}>Cancella tutto</button>
           </div></li>
       </ul>
     </section>`;
   }
+
+  /** «Ricomincia da capo» wants your character's name typed out (20/12/2026, the user: «quando clicchi cancella app fai
+   *  scrivere il nome del personaggio (es. Bill) a tastiera per verificare che non abbiano missclickato»): «Cancella
+   *  tutto» stays grey until the name is there, in any case and with spaces round it. With no character yet (the test
+   *  not done) there is no name to ask for, and the button works as before. Back to before: return '' here. */
+  function wipeName() {
+    const name = api.who()?.me;
+    if (!name) return '';
+    return `<label class="wipe-name" for="wipe-name">Per confermare, scrivi <b>${name}</b></label>
+            <input class="wipe-input" id="wipe-name" type="text" autocomplete="off" autocorrect="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" data-name="${name}" />`;
+  }
+  const plain = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+  const named = (input) => !!input && plain(input.value) === plain(input.dataset.name);
 
   /** The app's icon with your character's face, or white (icona.js, 22/11/2026): Apple wants a way back to the first
    *  icon in the settings. Only in the app, once the character is chosen; the switch shows what the phone has. */
@@ -226,6 +263,7 @@ export function makeMe(api) {
     if (t.dataset.share === 'lancio') return api.shareLaunch?.();
     if (t.dataset.share) return api.share?.(Number(t.dataset.share));
     if (t.hasAttribute('data-diploma')) return api.diploma?.open();
+    if (t.hasAttribute('data-contract')) return api.contract?.open();
     if (t.dataset.set === 'icona') {
       // the phone keeps it, not the save (icona.js); iOS says the change in its own box
       const on = iconNow() === null;
@@ -251,11 +289,8 @@ export function makeMe(api) {
       }
       return;
     }
-    if (t.dataset.trophy) {
-      const tr = TROPHIES.find((x) => x.id === t.dataset.trophy);
-      const on = api.trophies.has(tr.id);
-      return api.toast(on ? tr.line : tr.secret ? 'Si scopre giocando.' : tr.how);
-    }
+    // a trophy opens its card from below (main.js openTrophy, 20/12/2026): until then a toast at the top of the screen
+    if (t.dataset.trophy) return api.openTrophy(t.dataset.trophy, t);
     if (t.dataset.act === 'map') {
       mapOpen = !mapOpen;
       t.setAttribute('aria-expanded', String(mapOpen));
@@ -278,13 +313,29 @@ export function makeMe(api) {
       const open = t.dataset.act === 'wipe' && ask.hidden;
       ask.hidden = !open;
       wipeBtn.setAttribute('aria-expanded', String(open));
+      const typed = ask.querySelector('#wipe-name');
+      if (typed && !open) {
+        typed.value = ''; // closed, the name goes: next time it is typed again
+        ask.querySelector('[data-act="wipe-yes"]').disabled = true;
+      }
       if (open) ask.querySelector('[data-act="wipe-no"]').focus({ preventScroll: true });
       else wipeBtn.focus({ preventScroll: true });
-      if (open) ask.scrollIntoView({ block: 'nearest', behavior: motion.calm ? 'auto' : 'smooth' });
+      if (open) revealY(ask); // up and down only (kit.js revealY: scrollIntoView also scrolls sideways)
       return;
     }
     // as in the app: everything goes, back to the welcome, the test and the choice of the character
-    if (t.dataset.act === 'wipe-yes') api.wipe();
+    if (t.dataset.act === 'wipe-yes' && (named(ask.querySelector('#wipe-name')) || !api.who()?.me)) api.wipe();
+  });
+
+  // the name typed for «Ricomincia da capo» lights «Cancella tutto» up; Invio on the keyboard confirms, once it is right
+  body.addEventListener('input', (e) => {
+    if (e.target.id !== 'wipe-name') return;
+    body.querySelector('[data-act="wipe-yes"]').disabled = !named(e.target);
+  });
+  body.addEventListener('keydown', (e) => {
+    if (e.target.id !== 'wipe-name' || e.key !== 'Enter') return;
+    e.preventDefault();
+    if (named(e.target)) api.wipe();
   });
 
   // the phone's answer: if it could not change the icon, the switch goes back to the one it has

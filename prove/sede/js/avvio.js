@@ -23,7 +23,7 @@ const TYPE_POSE = ['felice', 'soddisfatto'];
 const LINE_POSE = ['parla', 'soddisfatto'];
 import { FLOORS } from './world.js';
 import { IN_APP } from './app.js';
-import { inkOn } from './kit.js';
+import { inkOn, revealY } from './kit.js';
 import { TEXT as REMIND } from './avvisi.js';
 import { copySoon } from './copia.js';
 import { ICONS, setIcon } from './icona.js';
@@ -56,8 +56,9 @@ const LABELS = ['Molto d’accordo', 'D’accordo', 'Un po’ d’accordo', 'Né
 // The player is never called by the character's name (10/11/2026, six testers out of ten: «Eccoti, Jordan!» and «Io,
 // Jordan, fondo…» made them play someone else's game; Claude's choice on the user's «fai tutto»): the name stays
 // with the character, the face you play with; the texts say «tu».
+// The launch in bold since 20/12/2026 (the user: «Lavoriamo a un grande lancio lo enfatizzerei con un bold»): `.av-talk-line strong`.
 const PARTNER = [
-  (w) => `Eccoti! Sono ${w.partner}, ${w.partnerWord}. Lavoriamo a un grande lancio. Cosa lanciamo? Segreto tra soci.`,
+  (w) => `Eccoti! Sono ${w.partner}, ${w.partnerWord}. <strong>Lavoriamo a un grande lancio.</strong> Cosa lanciamo? Segreto tra soci.`,
   () => 'Prima però una firma.',
 ];
 // the contract (09/11/2026): today's date as it is written on paper, and the partner's signature, already there
@@ -71,7 +72,11 @@ export const PARTNER_SIGN = '<svg viewBox="0 0 120 40" aria-hidden="true"><path 
 // at once. Only before the first answer. Since 06/12/2026 the eight faces, in colour (the user, way 2 of
 // 1. LAVORO/revisione-ux/tipo-2026-12-06/): until then the eight whole figures as shadows, which with the bulls, all in
 // the same pose, were eight shapes alike («fa schifo, sono tutti uguali»).
-const OPEN_TIME = 2900;
+// Since 20/12/2026 it no longer goes on by itself: it stays until a touch anywhere on the screen (the user's feedback:
+// «Che investitore sei non sparisce ma va avanti dopo che clicchi lo schermo»). Once the faces have had their little
+// jump, «Tocca per iniziare» comes in quietly at the bottom, so the screen does not look stuck; it is a real button,
+// for the keyboard and the screen reader. Back to the old way with OPEN_TIME = 2900 (and the cue goes with it).
+const OPEN_TIME = 0;
 const fresh = () => ({ step: 'domande', i: 0, answers: Array(QUESTIONS.length).fill(null), tie: {}, pick: null, line: 0, sign: null, avvisi: null });
 function load() {
   try {
@@ -179,6 +184,7 @@ export function makeAvvio(api) {
   let lock = false;
   let opened = false; // the opening played (or was skipped) in this session
   let openT = 0;
+  let sayRO = null; // keeps the bubble of the choice on the head of the one picked (sayOn)
   let smoothF = 0;
   let pickT = 0; // the reward of the reveal, when your pair stays lit
   let flight = null; // where the two of your type stood on the screen of the type, for the choice that follows
@@ -229,21 +235,26 @@ export function makeAvvio(api) {
   }
 
   // ---------- the screens ----------
-  /** «Che investitore sei?» over the eight shadows, then the first statement (OPEN_TIME). */
+  /** «Che investitore sei?» over the eight faces; a touch, then the first statement (OPEN_TIME). */
   function apertura() {
     // the eight faces in two rows of four, each pair side by side: high risk on top, innovative on the left, as on the
     // map; --k is the order they pop in, --c the column, for the little jump that runs from left to right
     const faces = ORDER.flatMap((q, i) => PROFILES[q].names.map((n, j) => `<i class="av-head" style="--k:${i * 2 + j};--c:${(i % 2) * 2 + j}"><img src="${bust(n, OPEN_POSE[i * 2 + j])}" alt="" /></i>`)).join('');
-    screen('av-open', `<h1>Che investitore sei?</h1><div class="av-heads" aria-hidden="true">${faces}</div>`);
-    // the faces, the title and the clock start together, once the phone can show them (av-go)
+    const cue = OPEN_TIME ? '' : '<button class="av-start" data-act="start">Tocca per iniziare</button>';
+    screen('av-open', `<h1>Che investitore sei?</h1><div class="av-heads" aria-hidden="true">${faces}</div>${cue}`);
+    // the faces, the title (and, until 20/12/2026, the clock) start together, once the phone can show them (av-go)
     whenSmooth(() => {
       if (!root.classList.contains('av-open')) return;
       root.classList.add('av-go');
-      openT = setTimeout(() => {
-        root.classList.add('av-open-out');
-        openT = setTimeout(endOpen, 230);
-      }, OPEN_TIME);
+      if (OPEN_TIME) openT = setTimeout(leaveOpen, OPEN_TIME);
     });
+  }
+  /** The opening fades up and away, then the first statement. */
+  function leaveOpen() {
+    if (root.classList.contains('av-open-out')) return;
+    clearTimeout(openT);
+    root.classList.add('av-open-out');
+    openT = setTimeout(endOpen, 230);
   }
   function endOpen() {
     clearTimeout(openT);
@@ -256,7 +267,9 @@ export function makeAvvio(api) {
   // right, and the type is only done again with «Ricomincia da capo». One quiet word under the circles, from the
   // second statement on: the statement before comes back with its answer still lit. No «Avanti»: going on is what a
   // touch on a circle does. It hangs under the circles without taking room, so they stay where they are. Until
-  // 19/11/2026 there was no way back (the user's choice of 07/11/2026).
+  // 19/11/2026 there was no way back (the user's choice of 07/11/2026). Since 20/12/2026 it sits at the bottom left
+  // of the screen, not under the circles (a feedback passed on by the user: «"indietro" va messo in basso a sx non
+  // sotto i puntini»); still out of the flow, so the circles have not moved.
   const BACK = '<button class="av-back" data-act="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg>Indietro</button>';
   const canBack = () => !root.hidden && !lock && ((s?.step === 'domande' && s.i > 0) || s?.step === 'spareggio');
   function stepBack() {
@@ -290,9 +303,9 @@ export function makeAvvio(api) {
         <div class="av-scale" role="group" aria-label="Quanto sei d’accordo">
           <div class="av-dots">${dots}</div>
           <div class="av-ends" aria-hidden="true">${ends.join('')}</div>
-          ${s.i > 0 ? BACK : ''}
         </div>
-      </div>`,
+      </div>
+      ${s.i > 0 ? BACK : ''}`,
     );
     questionRoom(root.querySelector('.av-q'));
   }
@@ -341,8 +354,9 @@ export function makeAvvio(api) {
       `<div class="av-progress" aria-hidden="true"><div class="av-pips">${pips}</div><span>Ancora una</span></div>
       <h2 class="av-q" aria-label="Ancora una. ${t.text}">${t.text}</h2>
       <div class="av-mid">
-        <div class="av-choice-box"><div class="av-choice">${t.options.map((o) => `<button data-axis="${axis}" data-side="${o.side}" aria-pressed="false">${o.text}</button>`).join('')}</div>${BACK}</div>
-      </div>`,
+        <div class="av-choice-box"><div class="av-choice">${t.options.map((o) => `<button data-axis="${axis}" data-side="${o.side}" aria-pressed="false">${o.text}</button>`).join('')}</div></div>
+      </div>
+      ${BACK}`,
     );
     questionRoom(root.querySelector('.av-q'));
   }
@@ -381,6 +395,56 @@ export function makeAvvio(api) {
     if (!s.pick) return TYPE_POSE[names.indexOf(n)];
     return n === s.pick ? 'parla' : 'soddisfatto';
   }
+  /** The two figures of the choice, from the boxes they had (`before`) to where the touch has put them: each one
+   *  starts as it was on the screen and settles, turning around the middle of its feet (.av-figure, transform-origin). */
+  function patron(before) {
+    root.querySelectorAll('.av-figure').forEach((f, k) => {
+      const a = before[k];
+      if (!a?.width || !f.animate) return;
+      f.getAnimations().forEach((x) => x.cancel());
+      f.style.transition = 'none';
+      const end = getComputedStyle(f).transform;
+      const scale = end === 'none' ? 1 : new DOMMatrix(end).a;
+      const b = f.getBoundingClientRect();
+      const run = f.animate(
+        [
+          { transform: `translate(${a.left + a.width / 2 - (b.left + b.width / 2)}px, ${a.bottom - b.bottom}px) scale(${(a.width / b.width) * scale})` },
+          { transform: end },
+        ],
+        { duration: 420, easing: 'cubic-bezier(0.3, 0, 0.1, 1)' },
+      );
+      const done = () => (f.style.transition = '');
+      run.onfinish = done;
+      run.oncancel = done;
+    });
+  }
+  /** Once one is picked, the bubble sits on its head: out of its row (which keeps its height, so nothing else moves),
+   *  its bottom 10 px over the top of the picture of the one in front (20/12/2026). */
+  function sayOn() {
+    const say = root.querySelector('.av-say');
+    const img = root.querySelector('.av-person[aria-pressed="true"] .av-figure img');
+    if (!say || !img) return;
+    // measured on the layout, not on the screen: the figures may still be moving (patron) and the bubble popping
+    const top = (el) => {
+      let y = 0;
+      for (let e = el; e && e !== root; e = e.offsetParent) y += e.offsetTop;
+      return y;
+    };
+    const place = () => {
+      if (!root.classList.contains('av-pick') || !img.isConnected) return sayRO?.disconnect();
+      const people = say.offsetParent;
+      say.style.setProperty('--say-top', `${Math.round(top(img) - top(people) - say.offsetHeight - 10)}px`);
+    };
+    // and again whenever the picture, the bubble or the letters change size (a picture decoded late, the fonts
+    // arriving, the phone turned): measured once at the start, on a fresh page, it could land far from the head
+    sayRO?.disconnect();
+    sayRO = typeof ResizeObserver === 'function' ? new ResizeObserver(place) : null;
+    // both pictures: the one behind, decoded late, can make the row taller and move the one in front down
+    root.querySelectorAll('.av-person img').forEach((el) => sayRO?.observe(el));
+    sayRO?.observe(say);
+    document.fonts?.ready.then(place);
+    place();
+  }
   function scelta() {
     const p = whoOf({ ...s, pick: '-' }).profile;
     // coming from the screen of the type, the two move from where they stood into their places here (06/12/2026)
@@ -389,10 +453,14 @@ export function makeAvvio(api) {
     // «la tua socia» under a woman, «il tuo socio» under a man, as the partner is called everywhere else (whoOf,
     // partnerWord): until 05/12/2026 it said «il tuo socio» under the women too
     const role = (n) => (WOMEN.has(n) ? 'la tua socia' : 'il tuo socio');
+    // under the name of the one picked, in grey, who the other one becomes: «Bill», and under it «Christine diventerà
+    // la tua socia» (20/12/2026, a feedback passed on by the user: «così uno lo legge insieme a quando legge Bill»).
+    // Until then «la tua socia» stood under the other one, who stepped back beside you.
+    const other = (n) => p.names.find((x) => x !== n);
     const cards = p.names
       .map(
         (n) =>
-          `<button class="av-person" data-pick="${n}" aria-pressed="${s.pick === n}" aria-label="${s.pick && s.pick !== n ? `${n}, ${role(n)}` : n}"><span class="av-figure"><img src="${figure(n, pickPose(n, p.names))}" alt="" /></span><b>${n}</b><small class="av-role" aria-hidden="true">${role(n)}</small></button>`,
+          `<button class="av-person" data-pick="${n}" aria-pressed="${s.pick === n}" aria-label="${s.pick && s.pick !== n ? `${n}, ${role(n)}` : n}"><span class="av-figure"><img src="${figure(n, pickPose(n, p.names))}" alt="" /></span><b>${n}</b><small class="av-role" aria-hidden="true">${other(n)} diventerà ${role(other(n))}</small></button>`,
       )
       .join('');
     // the line of the one touched comes in a bubble over the two heads, with its tail towards who says it
@@ -403,6 +471,7 @@ export function makeAvvio(api) {
       <div class="av-people">${cards}<p class="av-say" data-side="${p.names.indexOf(s.pick) + 1}" role="status">${sayLine(s.pick)}</p></div>
       <button class="pill pill-dark wide" data-act="pick">${s.pick ? `Gioco con ${s.pick}` : ''}</button>`,
     );
+    if (s.pick) sayOn();
     // the two stay the same two: each starts where it stood on the screen of the type, as large as it was there, and
     // settles into its place here, turning around the middle of its feet (.av-figure, transform-origin). The pictures
     // are the ones just shown, so they have their size at once; if not, they wait to be decoded. Until 06/12/2026 two
@@ -613,8 +682,12 @@ export function makeAvvio(api) {
 
   // ---------- touches ----------
   root.addEventListener('click', (e) => {
-    // a touch during the opening: the first statement, at once
-    if (root.classList.contains('av-open')) return endOpen();
+    // a touch anywhere during the opening: the first statement (since 20/12/2026 the only way on, OPEN_TIME)
+    if (root.classList.contains('av-open')) {
+      api.sfx.tap();
+      api.buzz(10);
+      return leaveOpen();
+    }
     const b = e.target.closest('button');
     if (!b || b.disabled || lock) return;
     const act = b.dataset.act;
@@ -650,7 +723,11 @@ export function makeAvvio(api) {
     }
     if (b.dataset.pick) {
       // the one touched steps forward, the other steps back, the button comes up with the name (no re-render: the
-      // figures keep their place and their breathing)
+      // figures keep their place and their breathing). Since 20/12/2026 the one touched goes to the middle and the
+      // other stands behind it, much larger and in shadow, almost a background, as a patron saint (the feedback: «farlo
+      // diventare quasi uno "sfondo"»): the two move there from where they were (FLIP: measured before and after the
+      // change, then each played back from its old place to its new one)
+      const before = [...root.querySelectorAll('.av-figure')].map((f) => f.getBoundingClientRect());
       s.pick = b.dataset.pick;
       save();
       const names = [...root.querySelectorAll('.av-person')].map((x) => x.dataset.pick);
@@ -661,18 +738,25 @@ export function makeAvvio(api) {
         // whoever did not read thought the choice had gone wrong when the other one came on as the partner)
         x.setAttribute('aria-label', x === b ? x.dataset.pick : `${x.dataset.pick}, ${WOMEN.has(x.dataset.pick) ? 'la tua socia' : 'il tuo socio'}`);
       }
-      root.classList.add('picked');
-      // and says its line, in the bubble over the heads (06/12/2026, way A); touching the other one, the other speaks
+      // the line first, in the bubble over the heads (06/12/2026, way A; touching the other one, the other speaks), so
+      // that the bubble has its size when it is brought down onto the head of the one picked (sayOn), measured before
+      // the two start moving (patron)
       const say = root.querySelector('.av-say');
-      if (say && SAYS[s.pick]) {
+      const speaks = say && SAYS[s.pick];
+      if (speaks) {
         say.dataset.side = String([...root.querySelectorAll('.av-person')].indexOf(b) + 1);
         say.innerHTML = sayLine(s.pick);
+      }
+      root.classList.add('picked');
+      if (speaks) {
         // the bubble pops again at every touch, so a second touch on the other one is seen to change who speaks
         say.classList.remove('speak');
         void say.offsetWidth;
         say.classList.add('speak');
         root.classList.add('said');
+        sayOn();
       }
+      if (!calm()) patron(before);
       root.querySelector('[data-act="pick"]').textContent = `Gioco con ${s.pick}`;
       return;
     }
@@ -708,9 +792,9 @@ export function makeAvvio(api) {
       const done = root.querySelector('[data-act="sign"]');
       if (done) done.textContent = 'Firmato';
       root.querySelectorAll('[data-act]').forEach((x) => (x.disabled = true));
-      // the stamp in sight, even when the page had scrolled down to «Firmo» (a short phone, large text)
-      const calm = document.documentElement.hasAttribute('data-calm');
-      root.querySelector('.av-stamp')?.scrollIntoView({ block: 'nearest', behavior: calm ? 'auto' : 'smooth' });
+      // the stamp in sight, even when the page had scrolled down to «Firmo» (a short phone, large text): up and down
+      // only, because scrollIntoView slid the paper to the left (20/12/2026, kit.js revealY)
+      revealY(root.querySelector('.av-stamp'), { calm: document.documentElement.hasAttribute('data-calm') });
       api.sfx.reward?.();
       api.buzz(25);
       // signed is signed: the step is saved now, not when the stamp has finished (10/11/2026, a tester's game: closing the

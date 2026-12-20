@@ -14,6 +14,7 @@ import { makePath } from './path.js';
 import { makeMe } from './me.js';
 import { makeAvvio } from './avvio.js';
 import { makeLesson } from './lezione.js';
+import { powerOf } from './potere.js';
 import { LESSONS, CASES, TRAPS, FIELDS, STAGES } from './lessons-data.js';
 import { SIMS } from './sims-data.js';
 import { makeSim } from './simula.js';
@@ -26,6 +27,7 @@ import { bust, figure, take } from './posa.js';
 import { drawCard, openShare, closeShare } from './card.js';
 import { makeLaunch } from './lancio.js';
 import { makeDiploma, drawDiploma, today as diplomaDay } from './diploma.js';
+import { makeContract, drawContract, contractPdf, sendFile, offerShare } from './contratto.js';
 
 const $ = (id) => document.getElementById(id);
 const DEG = Math.PI / 180;
@@ -583,9 +585,10 @@ function onPick(pick) {
     playLaunch();
     return;
   }
-  if (pick.type === 'diploma') {
-    // the diploma on the wall: from outside a touch enters the floor, as for the objects; close up it opens
-    if (looking) return openDiploma();
+  if (pick.type === 'diploma' || pick.type === 'contract') {
+    // the diploma and the contract on the wall: from outside a touch enters the floor, as for the objects; close up
+    // they open (the contract since 20/12/2026, contratto.js)
+    if (looking) return pick.type === 'diploma' ? openDiploma() : openContract();
     sfx.whoosh();
     hintDone();
     go('interior', pick.n);
@@ -648,6 +651,8 @@ const plateFloor = () => (state.view === 'overview' ? state.floor : state.viewFl
 // on 10/11/2026 (review: let the screen say it). Until a finger first opens a floor, a ring spreads from the room of the
 // floor in progress, without words; once a floor has been opened by touch it never comes back (saved, `hinted`).
 let hinted = false;
+// the line that says what the superpower of your pregio is (lezione.js, potere.js): said once, then never again (saved)
+let powerTold = false;
 const hintAt = new THREE.Vector3();
 let hintShown = false;
 function placeHint() {
@@ -927,6 +932,36 @@ function closeCard() {
   cardResolve = null;
 }
 
+/** A trophy of the Tu, opened by a touch (20/12/2026, the user: «non mi piace come "popuppa" la spiegazione di come
+ *  ottenerlo»; strada A of three, «Scheda dal basso»; dropped a panel opening in the grid and a bubble over the medal).
+ *  Until then a toast in the dark pill came at the top, far from the medal, and went away by itself. Now a card like
+ *  the one of an object: the medal large, as it is in the grid (its colours are taken from the medal touched, so a
+ *  secret one looks the same here), whether it is yours, its name, and what earns it or its line. Back to the toast:
+ *  `api.toast(…)` in place of `api.openTrophy(…)` in me.js. */
+function openTrophy(id, from) {
+  const t = TROPHIES.find((x) => x.id === id);
+  if (!t) return;
+  const on = trophies.has(id);
+  const hidden = t.secret && !on;
+  const medal = $('trophy-medal');
+  medal.innerHTML = emblem(hidden ? 'segreto' : id);
+  const look = from?.querySelector('.trophy-emblem');
+  const cs = look ? getComputedStyle(look) : null;
+  medal.style.setProperty('--medal', cs?.backgroundColor ?? '');
+  medal.style.setProperty('--medal-ink', cs?.color ?? '');
+  medal.style.setProperty('--medal-lip', cs?.getPropertyValue('--lip').trim() || '');
+  $('trophy-card').classList.toggle('won', on);
+  // a secret says it as its banner does when it comes (trophies.js, «Traguardo segreto»)
+  const kind = t.secret ? 'Traguardo segreto' : 'Traguardo';
+  $('trophy-tag').textContent = `${kind} · ${on ? 'preso' : hidden ? 'da scoprire' : 'da prendere'}`;
+  $('trophy-title').textContent = hidden ? 'Segreto' : t.name;
+  $('trophy-line').textContent = on ? t.line : hidden ? 'Si scopre giocando.' : t.how;
+  openSheet($('trophy-wrap'));
+}
+function closeTrophy() {
+  closeSheet($('trophy-wrap'));
+}
+
 // ---------- a sheet is a dialog: the focus goes in and stays in, Esc closes it, the focus comes back ----------
 const BEHIND = ['.top', '#a11y', '#btn-back', '.bottom', '#path', '#me'];
 let sheetFrom = null;
@@ -939,7 +974,7 @@ function openSheet(wrap) {
 function closeSheet(wrap) {
   if (wrap.hidden) return;
   wrap.hidden = true;
-  if (!$('card-wrap').hidden || !$('demo-wrap').hidden) return;
+  if (!$('card-wrap').hidden || !$('demo-wrap').hidden || !$('trophy-wrap').hidden) return;
   for (const sel of BEHIND) document.querySelector(sel).inert = false;
   if (sheetFrom?.isConnected && !sheetFrom.hidden) sheetFrom.focus({ preventScroll: true });
   sheetFrom = null;
@@ -964,11 +999,13 @@ function back() {
   const look = avvio?.looking();
   if (!$('avvio').hidden && !look) return !!avvio?.back();
   if (closeShare()) return true; // the preview of the card «Condividi»
+  if (contract?.close()) return true; // the contract opened again: back does what its X does
   if (diploma?.close()) return true; // the diploma: back does what «Continua» does
   if (launch?.close()) return true; // the launch: back does what «Continua» does
   if (state.busy) return true; // a flight, a landing: it ends by itself
   if (!$('card-wrap').hidden) closeCard(); // a fresh card has no X: back does what «Continua» does
   else if (!$('demo-wrap').hidden) closeSheet($('demo-wrap'));
+  else if (!$('trophy-wrap').hidden) closeTrophy();
   else if (state.tab === 'ufficio' && state.view !== 'overview') {
     sfx.whoosh();
     const n = state.viewFloor;
@@ -987,11 +1024,22 @@ document.addEventListener('keydown', (e) => {
 window.feenBack = () => {
   if (!back()) window.ReactNativeWebView?.postMessage(JSON.stringify({ exit: true }));
 };
+// a screenshot taken in the app (sede-screen.tsx, 20/12/2026): with the contract or the diploma open, the offer to share
+// the picture made for it instead, as Spotify does (contratto.js, offerShare). The two lines are Claude's, to approve
+window.feenScreenshot = () => {
+  if (openShare.close) return;
+  if (contract?.isOpen()) offerShare($('contratto'), { line: 'Lo condividi come storia?', act: shareContract, sfx });
+  else if (diploma?.isOpen() && diplomaOn) offerShare($('diploma'), { line: 'Lo condividi come immagine?', act: shareDiploma, sfx });
+};
 /** The button of floor n in the list: where the keyboard lands when what it was on disappears. */
 const focusFloor = (n) => $('a11y').querySelector(`[data-n="${n}"]:not([data-i])`)?.focus();
 $('card-close').onclick = () => {
   sfx.tap();
   closeCard();
+};
+$('trophy-close').onclick = () => {
+  sfx.tap();
+  closeTrophy();
 };
 $('card-continue').onclick = () => {
   sfx.tap();
@@ -1159,11 +1207,12 @@ async function daily() {
   const d = new Date();
   const key = `daily/${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}/${picks.map((p) => `${p.lesson.id}.${p.e.n}`).join(',')}`;
   const was = reviewing?.key === key ? reviewing : null;
+  // `notes`: the idea of each one's lesson, for «Appunti» (potere.js): three lessons, three ideas
   const exercises = picks.map((p, k) => {
     const v = was?.recipe[k]?.v;
     const versions = versionsOf(p.e);
     const at = Number.isInteger(v) && v < versions.length ? v : versionOf(p.lesson, p.e);
-    return { e: p.e, v: at, ex: { ...p.e, ...(at >= 0 ? versions[at] : null), n: k + 1, idea: null, help: null, variants: undefined } };
+    return { e: p.e, v: at, ex: { ...p.e, ...(at >= 0 ? versions[at] : null), n: k + 1, idea: null, help: null, variants: undefined, notes: p.lesson.intro ?? null } };
   });
   const dl = { id: 'daily', review: true, exercises: exercises.map((x) => x.ex), recipe: exercises.map((x) => ({ e: x.e.n, v: x.v })) };
   const r = await lezione.play(dl, keepReview(key, dl, was));
@@ -1196,6 +1245,14 @@ $('card-wrap').addEventListener('click', (e) => {
   const began = veilPress;
   veilPress = false;
   if (began && e.target === $('card-wrap') && !$('card-close').hidden) closeCard();
+});
+// the same for the card of a trophy (openTrophy): the veil closes it only when the touch began on the veil
+let trophyVeil = false;
+$('trophy-wrap').addEventListener('pointerdown', (e) => (trophyVeil = e.target === $('trophy-wrap')));
+$('trophy-wrap').addEventListener('click', (e) => {
+  const began = trophyVeil;
+  trophyVeil = false;
+  if (began && e.target === $('trophy-wrap')) closeTrophy();
 });
 
 /** `sub` can be left out when the card that follows says it (the end of a stage): the screen reader still hears
@@ -1486,6 +1543,41 @@ async function shareFloor(n) {
   const canvas = await drawCard({ n, info, room: roomShot(n), figure: who ? figure(who.me, CARD_POSE[(n - 1) % CARD_POSE.length]) : null, lessons });
   const alt = `La card del livello ${n}, ${info.name}: la sua stanza, le lezioni, il tuo personaggio e FEEN. Niente nome né dati.`;
   await openShare(canvas, { name: `feen-livello-${n}.png`, title: `Livello ${n} completato`, alt, toast, sfx });
+}
+
+// ---------- the contract, opened again (contratto.js, 20/12/2026) ----------
+// The user: «Il contratto si deve poter riaprire e scaricare pdf condividere sui social ecc un po come quando fai lo
+// screen su spotify». It opens from the Tu (me.js) and from its frame in the Direzione (onPick); «Condividi» makes the
+// picture for the stories and shows it in the preview of the cards, «Scarica PDF» the A4 page. Without it: no
+// `contract` (makeContract in start()).
+let contract = null;
+const signedWho = () => {
+  const who = avvio?.who();
+  return who?.partner && who.signed ? who : null;
+};
+async function openContract() {
+  if (!contract || contract.isOpen()) return;
+  const who = signedWho();
+  if (!who) return toast('Il contratto si firma al primo avvio.');
+  await contract.open({ who });
+}
+async function shareContract() {
+  const who = signedWho();
+  if (openShare.close || !who) return;
+  const canvas = await drawContract({ who });
+  const alt = `Il tuo contratto tra soci con ${who.partner}: i tre articoli, la data, le due firme e il timbro di FEEN, con voi due sotto. Niente nome né dati.`;
+  await openShare(canvas, { name: 'feen-contratto.png', title: 'Il tuo contratto', alt, toast, sfx, tall: true });
+}
+async function pdfContract(btn) {
+  const who = signedWho();
+  if (!who || btn?.disabled) return;
+  if (btn) btn.disabled = true;
+  try {
+    const { bytes, data } = await contractPdf({ who });
+    await sendFile({ bytes, data, name: 'feen-contratto.pdf', mime: 'application/pdf', title: 'Contratto tra soci', toast, saved: 'PDF salvato.' });
+  } finally {
+    if (btn) btn.disabled = false;
+  }
 }
 
 // ---------- the launch (lancio.js, 07/12/2026 evening) ----------
@@ -2064,6 +2156,7 @@ function addBoxes(shell) {
 function hideSheets() {
   closeSheet($('card-wrap'));
   closeSheet($('demo-wrap'));
+  closeSheet($('trophy-wrap'));
 }
 
 async function finishFloor() {
@@ -2086,6 +2179,7 @@ function reset(floor = 1, earned = 0) {
     trophies?.reset();
     for (const m of [played, missed, eggsFound, looked]) m.clear();
     hinted = false;
+    powerTold = false;
     diplomaOn = null;
   }
   hideSheets();
@@ -2210,6 +2304,7 @@ function persist() {
     looked: Object.fromEntries([...looked].map(([n, s]) => [n, [...s]])),
     trophies: trophies.list(),
     hinted,
+    powerTold,
     paused,
     reviewing,
     diploma: diplomaOn,
@@ -2226,6 +2321,7 @@ function restore(d) {
   for (const [n, a] of Object.entries(d.looked ?? {})) looked.set(Number(n), new Set(a));
   // saved before 22/11/2026: whoever has opened an object from the Ufficio knows that the floors open
   hinted = !!d.hinted || looked.size > 0;
+  powerTold = !!d.powerTold;
   paused = d.paused && typeof d.paused === 'object' ? d.paused : null;
   reviewing = d.reviewing && typeof d.reviewing === 'object' && typeof d.reviewing.key === 'string' && Array.isArray(d.reviewing.recipe) ? d.reviewing : null;
   diplomaOn = typeof d.diploma === 'string' ? d.diploma : null;
@@ -2389,6 +2485,10 @@ dragToClose($('card'), () => {
   closeCard();
 });
 dragToClose(document.querySelector('#demo-wrap .sheet'), () => closeSheet($('demo-wrap')));
+dragToClose($('trophy-card'), () => {
+  sfx.tap();
+  closeTrophy();
+});
 
 /** The hint over the sede is not shown any more (10/11/2026 sera): kept hidden, whatever asks to hide it. */
 function hideCoach() {
@@ -2415,6 +2515,7 @@ async function start() {
   roofSite.userData.stage.add(launchGlow);
   launch = makeLaunch({ sfx, buzz });
   diploma = makeDiploma({ sfx, buzz, share: shareDiploma });
+  contract = makeContract({ sfx, share: shareContract, pdf: pdfContract });
   // the progress kept on the phone (D1); a save that cannot be read asks before anything is lost (D2)
   let saved = loadProgress();
   if (saved?.broken) {
@@ -2443,7 +2544,7 @@ async function start() {
   trophies = makeTrophies({ sfx, onChange: () => state.tab === 'tu' && me?.render() });
   if (saved) trophies.restore(saved.trophies);
   path = makePath({ renderer, state, earnedOn, built, LIGHT, toast, play, trophy, roofSays, openStage: (n, i) => openCard(n, i, false), review, canReview, who: () => avvio?.who(), soon: comingSoon, paused: pausedOn, reviewing: reviewingOn, launch: playLaunch, daily: { count: () => dailyPool().length, play: daily } });
-  me = makeMe({ state, earnedOn, toast, sfx, sound, toggleSound, trophies, settings, applySettings, persist, who: () => avvio.who(), wipe: wipeAll, share: shareFloor, canShare: canShareFloor, shareLaunch, launched, diploma: { date: () => diplomaOn, open: openDiploma } });
+  me = makeMe({ state, earnedOn, toast, sfx, sound, toggleSound, trophies, settings, applySettings, persist, who: () => avvio.who(), wipe: wipeAll, share: shareFloor, canShare: canShareFloor, shareLaunch, launched, diploma: { date: () => diplomaOn, open: openDiploma }, contract: { open: openContract }, openTrophy });
   // the reminders are checked and scheduled again at every opening, and when FEEN comes back to the front
   window.feenAvvisiSync = () => syncAvvisi({ force: true });
   syncAvvisi({ force: true });
@@ -2470,7 +2571,19 @@ async function start() {
     done: () => setTab('percorso'),
     remind,
   });
-  lezione = makeLesson({ sfx, buzz, toast, who: () => avvio.who() });
+  lezione = makeLesson({
+    sfx,
+    buzz,
+    toast,
+    who: () => avvio.who(),
+    // the superpower of the pregio (potere.js, 20/12/2026): from the second lesson on, since the first is full already
+    power: () => (state.floor > 1 || state.earned > 0 ? powerOf(avvio.who()) : null),
+    told: () => powerTold,
+    tell: () => {
+      powerTold = true;
+      persist();
+    },
+  });
   // the line on the trap after the third choice: only from an approved card (lezioni/piano-N/trappole.md), by type
   caso = makeCase({ sfx, buzz, who: () => avvio.who(), trapLine: (n) => TRAPS[n]?.[avvio.who()?.quadrant] ?? null });
   // the same line on the trap, after the key moments of the Prova sul campo

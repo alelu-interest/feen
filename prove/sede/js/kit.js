@@ -232,6 +232,30 @@ export const ease = {
 // phone's reduced motion): every movement becomes short and without bounces, the pauses (wait) keep their length
 export const motion = { calm: false };
 
+/** Brings an element into sight by scrolling up or down only, never sideways (20/12/2026). The browser's
+ *  scrollIntoView also scrolls sideways every box around the element that holds something wider than itself, an
+ *  overflow: hidden one included: signing the contract slid the paper to the left under its stamp, still big before
+ *  it lands (the user: «quando firmi il contratto va ancora a sinistra»). Use this, not scrollIntoView. */
+export function revealY(el, { calm = motion.calm } = {}) {
+  if (!el) return;
+  let box = el.parentElement;
+  while (box && !(box.scrollHeight > box.clientHeight && /auto|scroll/.test(getComputedStyle(box).overflowY))) box = box.parentElement;
+  const page = !box;
+  const scroller = box ?? document.scrollingElement;
+  const r = el.getBoundingClientRect();
+  // as scrollIntoView does, the scroller's scroll-padding and the element's scroll-margin count: the Tu keeps what it
+  // brings into sight above the bar at the bottom (style.css, scroll-padding-bottom)
+  const px = (v) => parseFloat(v) || 0;
+  const pad = getComputedStyle(scroller);
+  const own = getComputedStyle(el);
+  const view = page ? 0 : scroller.getBoundingClientRect().top + scroller.clientTop;
+  const top = view + px(pad.scrollPaddingTop) + px(own.scrollMarginTop);
+  const bottom = view + (page ? innerHeight : scroller.clientHeight) - px(pad.scrollPaddingBottom) - px(own.scrollMarginBottom);
+  // «nearest»: what is already in sight does not move; what is taller than the view shows its top
+  const dy = r.top < top || r.height > bottom - top ? r.top - top : r.bottom > bottom ? r.bottom - bottom : 0;
+  if (dy) scroller.scrollBy({ top: dy, behavior: calm ? 'auto' : 'smooth' });
+}
+
 export function tween(dur, update, { easing = ease.inOut, delay = 0, keep = false } = {}) {
   if (motion.calm && !keep) {
     dur = Math.min(dur, 0.12);

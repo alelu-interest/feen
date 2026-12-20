@@ -2071,6 +2071,80 @@ html:not([data-app]) .pf-head::after {
   background: var(--c, var(--achievement));
   color: var(--on-c, #fff);
 }
+/* the three secrets, in a row of their own under «Segreti» (me.js, 20/12/2026, the user: «Enfatizziamo i tre traguardi
+   segreti», strada A): dark medals with the question mark in Azzurro and a glint that passes over them one after the
+   other; found, the medal in Blu with a ring of Azzurro around it. With «Movimento ridotto» the glint stays off. */
+.trophies-secret-h {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 22px 0 0;
+  font-family: var(--title);
+  font-size: calc(12px * var(--fs));
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.trophies-secret-h::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.trophies-secret {
+  margin-top: 14px;
+}
+.trophies-secret .trophy b {
+  color: var(--ink);
+}
+.trophies-secret .trophy-emblem {
+  --lip: #000;
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--achievement) 22%, var(--ink)); /* a touch of Blu, so the black edge shows */
+  color: var(--blue-300);
+}
+.trophies-secret .trophy-emblem::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 38%, color-mix(in srgb, var(--blue-300) 55%, transparent) 50%, transparent 62%);
+  transform: translateX(-100%);
+  animation: secret-glint 5s var(--ease) infinite;
+  pointer-events: none;
+}
+.trophies-secret li:nth-child(2) .trophy-emblem::after {
+  animation-delay: 0.35s;
+}
+.trophies-secret li:nth-child(3) .trophy-emblem::after {
+  animation-delay: 0.7s;
+}
+@keyframes secret-glint {
+  0% {
+    transform: translateX(-100%);
+  }
+  24%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+.trophies-secret .trophy.on .trophy-emblem {
+  --lip: color-mix(in srgb, var(--achievement) 68%, #000);
+  background: var(--achievement);
+  color: #fff;
+  box-shadow: 0 4px 0 var(--lip), 0 0 0 3px var(--surface), 0 0 0 6px var(--blue-300);
+}
+.trophies-secret .trophy.on:active .trophy-emblem {
+  box-shadow: 0 1px 0 var(--lip), 0 0 0 3px var(--surface), 0 0 0 6px var(--blue-300);
+}
+.trophies-secret .trophy.on .trophy-emblem::after {
+  content: none;
+}
+/* a secret just found: the banner says so, and its medal has the ring of the Tu */
+.trophy-pop.secret .trophy-emblem {
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--c, var(--achievement)) 68%, #000), 0 0 0 2px var(--surface), 0 0 0 4px var(--blue-300);
+}
 .diary {
   list-style: none;
   margin: 8px 0 0;
@@ -2210,7 +2284,10 @@ html:not([data-app]) .pf-head::after {
   align-items: stretch;
   gap: 0;
 }
-.wipe-ask {
+.wipe-ask,
+.settings .wipe-ask {
+  /* .settings .wipe-ask (20/12/2026): «.settings li div» set its gap to 1 px, so «Annulla» and «Cancella tutto»
+     touched each other */
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -2230,6 +2307,41 @@ html:not([data-app]) .pf-head::after {
   font-size: calc(14px * var(--fs));
   line-height: 1.45;
   color: var(--ink);
+}
+/* the character's name to type before «Cancella tutto» (20/12/2026, me.js wipeName): the label right on the field,
+   the field as tall as the pills, its text at 17 px at least so that iOS does not zoom the page when it takes focus;
+   «Cancella tutto» grey and flat until the name is right, as «Firmo» is */
+.wipe-name {
+  margin: 4px 0 -4px;
+  font-size: calc(14px * var(--fs));
+  font-weight: 600;
+  color: var(--ink);
+}
+.settings .wipe-name b {
+  font-size: inherit;
+  font-weight: 800;
+}
+.wipe-input {
+  width: 100%;
+  min-height: 52px;
+  padding: 10px 14px;
+  font: 700 max(17px, calc(17px * var(--fs))) var(--title);
+  color: var(--ink);
+  background: var(--surface-2);
+  border: 2px solid var(--line);
+  border-radius: 14px;
+  outline: none;
+}
+.wipe-input:focus-visible,
+.wipe-input:focus {
+  border-color: var(--error-ink);
+}
+.pill-danger[disabled] {
+  background: var(--line);
+  color: var(--ink-2);
+  border-color: var(--line);
+  box-shadow: none;
+  pointer-events: none;
 }
 .pill-danger {
   background: var(--error-soft);
@@ -2471,6 +2583,44 @@ body[data-avvio]:not([data-avvio='lezione']) .top {
     av-open-pop 0.45s cubic-bezier(0.3, 0.8, 0.3, 1.5) calc(150ms + var(--k) * 110ms) both,
     av-hop 0.5s cubic-bezier(0.3, 0.8, 0.3, 1.4) calc(1650ms + var(--c) * 90ms) both;
 }
+/* «Tocca per iniziare» (20/12/2026): since the opening waits for a touch (OPEN_TIME in avvio.js), a quiet line at the
+   bottom comes in after the faces' little jump and breathes slowly; the whole screen answers the touch, not only it */
+.av-start {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--safe-b) + 7vh);
+  transform: translateX(-50%);
+  min-height: 44px;
+  padding: 10px 22px;
+  border: 0;
+  background: none;
+  font: 600 calc(16px * var(--fs)) / 1.2 var(--text);
+  color: var(--muted);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.avvio.av-go .av-start {
+  animation:
+    av-start-in 0.5s var(--ease) 2.3s both,
+    av-start-breathe 2.4s ease-in-out 2.8s infinite;
+}
+.avvio.av-open-out .av-start {
+  animation: none;
+  opacity: 0;
+  transform: translate(-50%, -10px);
+}
+@keyframes av-start-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 8px);
+  }
+}
+/* it breathes in size, not in colour: --muted on the page is 4.7:1, a paler step would fall under 4.5:1 */
+@keyframes av-start-breathe {
+  50% {
+    transform: translateX(-50%) scale(1.05);
+  }
+}
 @keyframes av-open-pop {
   from {
     opacity: 0;
@@ -2614,17 +2764,17 @@ body[data-avvio]:not([data-avvio='lezione']) .top {
 .av-ends .no {
   color: var(--disagree);
 }
-/* back to the statement before (avvio.js, stepBack; 19/11/2026): one quiet word, hung under the circles (and under the
-   two answers of the extra question) without taking room, so they stay where they are on every statement */
-.av-scale,
-.av-choice-box {
-  position: relative;
-}
-.av-back {
-  position: absolute;
-  top: calc(100% + 18px);
-  left: 50%;
-  translate: -50% 0;
+/* back to the statement before (avvio.js, stepBack; 19/11/2026): one quiet word, out of the flow so the circles (and
+   the two answers of the extra question) stay where they are on every statement. Since 20/12/2026 at the bottom left
+   of the screen (the user's feedback: «in basso a sx non sotto i puntini»; until then hung 18px under the circles),
+   its arrow lined up with the left edge of the statement and the circles */
+.avvio.av-page > .av-back {
+  position: fixed;
+  left: max(12px, calc(50% - 228px));
+  bottom: calc(var(--safe-b) + 14px);
+  width: auto;
+  max-width: none;
+  margin: 0;
   display: inline-flex;
   align-items: center;
   gap: 2px;
@@ -3265,6 +3415,40 @@ body[data-avvio]:not([data-avvio='lezione']) .top {
 .avvio.av-pick.said .av-say {
   visibility: visible;
 }
+/* once one is picked it stands in the middle (20/12/2026): the bubble leaves its row (which keeps its height, so nothing
+   moves) and sits on that one's head (--say-top, measured by avvio.js, sayOn), on the side away from the one behind, a
+   little narrower so it leaves that one's face clear, with its tail on the middle of the head. A third line, at the
+   largest text, grows it upwards, into the air over the two, and no longer makes the page scroll */
+.avvio.av-pick.picked .av-say {
+  position: absolute;
+  grid-area: auto; /* placed in its row it would be measured from the row, not from the two */
+  top: var(--say-top, 0px);
+  z-index: 3;
+  min-width: 0;
+  min-height: 0;
+  max-width: calc(50% + 46px);
+  margin: 0;
+}
+.avvio.av-pick.picked .av-say[data-side='2'] {
+  left: calc(50% - 46px);
+}
+.avvio.av-pick.picked .av-say[data-side='1'] {
+  right: calc(50% - 46px);
+}
+.avvio.av-pick.picked .av-say[data-side='2']::after {
+  left: 38px;
+  right: auto;
+}
+.avvio.av-pick.picked .av-say[data-side='1']::after {
+  left: auto;
+  right: 38px;
+}
+.avvio.av-pick.picked .av-say[data-side='2'].speak {
+  transform-origin: 46px 100%;
+}
+.avvio.av-pick.picked .av-say[data-side='1'].speak {
+  transform-origin: calc(100% - 46px) 100%;
+}
 .av-say.speak {
   animation: av-say-in 0.28s var(--ease) both;
   transform-origin: 25cqw 100%;
@@ -3281,7 +3465,11 @@ body[data-avvio]:not([data-avvio='lezione']) .top {
 .avvio.av-pick > .av-people {
   flex: 1 0 auto;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  /* minmax: the line under the name («Christine diventerà la tua socia», hidden until one is picked) must not widen
+     its half of the row (20/12/2026) */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  /* the row of the bubble keeps its two lines even once the bubble has left it (picked) */
+  grid-template-rows: minmax(calc(18px * var(--fs) * 2.6 + 29px), auto) auto;
   align-items: end;
   align-content: center;
   gap: 8px;
@@ -3341,10 +3529,47 @@ body[data-avvio]:not([data-avvio='lezione']) .top {
 .av-person:active .av-figure img {
   transform: scale(0.97);
 }
-/* the one not picked steps back, the figure and the name; under them «il tuo socio» stays at full ink (22/11/2026,
-   D3 of the bots: the button used to fade whole, and a line in it would have faded too) */
-.av-pick.picked .av-person[aria-pressed='false'] :is(.av-figure, b) {
-  opacity: 0.38;
+/* the one picked goes to the middle; the other stands behind it, half again as large and in shadow, almost a background,
+   as a patron saint (20/12/2026, a feedback passed on by the user: «deve essere ancora più grande così che dia l'idea
+   di "santo protettore"… farlo diventare quasi uno "sfondo"»; until then it stepped back beside the one picked, at
+   0.94, and with its ponytail or its horns it could look the larger of the two). Both take the whole row, one over the
+   other, each figure as wide as half the row as before; the one behind keeps its name in the layout, unseen, so the
+   feet of the two stay on one floor. Only the pictures take a touch: the one in front where it is drawn, the one
+   behind where it shows (the head over the other), and a touch there makes it the one picked. Under the name of the one
+   picked, in grey, «Christine diventerà la tua socia» (.av-role, avvio.js). */
+.av-person {
+  position: relative;
+  grid-template-columns: minmax(0, 1fr); /* nor the button's own column, which sizes the figure */
+}
+.av-pick.picked .av-person {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  width: 100%;
+  pointer-events: none;
+}
+.av-pick.picked .av-person .av-figure {
+  width: calc((100% - 8px) / 2);
+}
+.av-pick.picked .av-person img {
+  pointer-events: auto;
+}
+.av-pick.picked .av-person[aria-pressed='true'] {
+  z-index: 2;
+}
+.av-pick.picked .av-person[aria-pressed='false'] :is(b, .av-role) {
+  visibility: hidden;
+}
+/* the one behind stands a little to the side it came from, so that its face shows beside the head and the bubble of
+   the one in front (with both on the middle the bubble covered its face, and its tail seemed to come from it) */
+.av-pick.picked .av-person[aria-pressed='false'] .av-figure {
+  opacity: 0.3;
+  transform: translateX(var(--patron-x)) scale(var(--patron, 1.5));
+}
+.av-pick.picked .av-person:nth-child(1) {
+  --patron-x: -46%;
+}
+.av-pick.picked .av-person:nth-child(2) {
+  --patron-x: 36%;
 }
 .av-person b,
 .av-person .av-figure {
@@ -3355,19 +3580,15 @@ body[data-avvio]:not([data-avvio='lezione']) .top {
   font-family: var(--text);
   font-size: calc(15px * var(--fs));
   font-weight: 600;
-  color: var(--ink-2);
+  color: var(--disagree);
+  white-space: nowrap;
   visibility: hidden;
 }
-.av-pick.picked .av-person[aria-pressed='false'] .av-role {
+.av-pick.picked .av-person[aria-pressed='true'] .av-role {
   visibility: visible;
+  white-space: normal;
+  text-wrap: balance;
   animation: rise 0.3s var(--ease) both;
-}
-/* only the figure steps forward or back, from its feet: the two names stay on one line */
-.av-pick.picked .av-person[aria-pressed='false'] .av-figure {
-  transform: scale(0.94);
-}
-.av-pick.picked .av-person[aria-pressed='true'] .av-figure {
-  transform: scale(1.05);
 }
 .av-person[aria-pressed='true'] .av-figure::before {
   background: radial-gradient(closest-side, color-mix(in srgb, var(--action) 45%, transparent), transparent);
@@ -3457,6 +3678,10 @@ body[data-avvio]:not([data-avvio='lezione']) .top {
   font-weight: 500;
   outline: none; /* the line takes the focus for the screen reader (avvio.js), no ring around it */
 }
+/* «Lavoriamo a un grande lancio.» in bold (20/12/2026); a <strong>, not a <b>, which takes the name's style above */
+.av-talk-line strong {
+  font-weight: 800;
+}
 .av-talk .pill {
   grid-column: 1 / -1;
 }
@@ -3464,7 +3689,11 @@ body[data-avvio]:not([data-avvio='lezione']) .top {
 /* the contract */
 .av-paper {
   position: relative;
-  overflow: hidden; /* the stamp, big before it lands, never makes the page scroll sideways */
+  /* the stamp, big before it lands, never makes the page scroll sideways. Clip, not only hidden (20/12/2026): a hidden
+     box can still be scrolled by the page's code, and signing slid the paper to the left under the stamp; a clipped
+     one cannot be scrolled at all (iOS 16 and up; hidden stays for older browsers) */
+  overflow: hidden;
+  overflow: clip;
   margin-top: 6px !important;
   padding: 22px 22px 14px;
   border-radius: 8px;
@@ -5929,6 +6158,9 @@ body[data-fine] .bottom {
 :root[data-calm] .av-head {
   animation-delay: 0s !important;
 }
+:root[data-calm] .avvio.av-go .av-start {
+  animation: none;
+}
 
 /* ---------- a Caso of the team, in its frame (js/simula.js, 17/11/2026) ---------- */
 .sim-tag {
@@ -6226,7 +6458,10 @@ body[data-lancio] :is(.top, .bottom, .tabs, #btn-back) {
 }
 .dip-paper {
   position: relative;
-  overflow: hidden; /* the stamp, big before it lands, never makes the page scroll sideways */
+  /* the stamp, big before it lands, never makes the page scroll sideways; clipped, so nothing can slide the paper
+     sideways either (20/12/2026, as the contract's .av-paper) */
+  overflow: hidden;
+  overflow: clip;
   flex: none;
   width: 100%;
   max-width: 420px;
@@ -6492,4 +6727,380 @@ html[data-calm] .dip-paper.stamped .dip-stamp {
   font: 800 7.5px/1 var(--title);
   opacity: 0.9;
   transform: rotate(-14deg);
+}
+
+/* ---------- the superpower of the pregio (20/12/2026, js/potere.js, lezione.js) ----------
+   Once in a lesson, on a round button with your face at the left of the foot: the foot keeps its height (54 px), so
+   the exercise keeps the room it was measured in. The answer put out by «Colpo d'occhio» is grey and dashed, never red:
+   nobody picked it. «Appunti» is a card over the question. The line over the button: dark, its point on the button. */
+.lz-foot.sp {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.lz-foot.sp .pill.wide {
+  width: auto;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.lz-foot.sp.two .pill {
+  padding-inline: 10px;
+}
+.sp-power {
+  flex: none;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  width: 54px;
+  height: 54px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 3px solid var(--blue-200);
+  box-shadow: 0 4px 0 var(--action-edge);
+  transition: transform 0.12s var(--ease), box-shadow 0.12s var(--ease);
+}
+.sp-power img {
+  height: 100%;
+  width: auto;
+}
+.sp-power:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--action-edge);
+}
+.sp-power.gone {
+  animation: sp-gone 0.28s var(--ease) both;
+}
+@keyframes sp-gone {
+  30% {
+    transform: translateY(-8px) scale(1.06);
+  }
+  to {
+    transform: translateY(4px) scale(0.2);
+    opacity: 0;
+  }
+}
+.lz-opt.sp-off {
+  border-style: dashed;
+  border-color: var(--line);
+  background: transparent;
+  box-shadow: none;
+  color: var(--muted);
+  opacity: 0.55;
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+.sp-tip {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  z-index: 3;
+  width: fit-content;
+  max-width: min(340px, calc(100% - 40px));
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: var(--ink);
+  color: #fff;
+  font-size: calc(14px * var(--fs));
+  font-weight: 600;
+  line-height: 1.4;
+  animation: rise 0.22s var(--ease);
+  pointer-events: none;
+}
+.sp-tip[hidden] {
+  display: none;
+}
+.sp-tip b {
+  font-weight: 800;
+}
+/* its point on your button, when the button is there */
+.sp-tip.on-button::after {
+  content: '';
+  position: absolute;
+  left: 21px;
+  bottom: -7px;
+  border: 7px solid transparent;
+  border-bottom: 0;
+  border-top-color: var(--ink);
+}
+.sp-face {
+  flex: none;
+  display: inline-flex;
+  justify-content: center;
+  align-items: flex-end;
+  width: 30px;
+  height: 30px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--paper);
+}
+.sp-face img {
+  height: 100%;
+  width: auto;
+}
+.lz-sheet-acts .sp-go {
+  gap: 8px;
+}
+.sp-notes {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  display: flex;
+  align-items: flex-end;
+  background: var(--scrim);
+}
+.sp-notes[hidden] {
+  display: none;
+}
+.sp-notes-card {
+  width: 100%;
+  max-height: calc(100% - var(--safe-t) - 64px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 20px calc(var(--safe-b) + 18px);
+  border-radius: 26px 26px 0 0;
+  background: var(--surface);
+  box-shadow: 0 -10px 30px rgba(20, 33, 61, 0.12);
+  animation: rise 0.28s var(--ease);
+}
+.sp-notes-head {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--brand-ink);
+  font-size: calc(15px * var(--fs));
+  font-weight: 800;
+}
+.sp-notes-head .sp-face {
+  background: var(--blue-50);
+}
+.sp-notes-body {
+  display: grid;
+  gap: 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.sp-notes-body h3 {
+  margin: 0;
+  font-family: var(--title);
+  font-size: calc(20px * var(--fs-l));
+  font-weight: 800;
+  line-height: 1.3;
+}
+.sp-notes-body p {
+  margin: 0;
+  font-size: calc(15px * var(--fs));
+  line-height: 1.45;
+}
+/* the Tu: «Potere» under «Pregio» */
+.who-traits .power dt {
+  color: var(--brand-ink);
+}
+
+/* ---- the contract, opened again (20/12/2026, js/contratto.js) ----
+   The user: «Il contratto si deve poter riaprire e scaricare pdf condividere sui social». The diploma's page (.dip,
+   .dip-box, .dip-acts) with the contract's paper as it was signed (.av-paper and what is in it, avvio.js), an X at the
+   top to close it, «Scarica PDF» and «Condividi» under it */
+.ct {
+  gap: 10px;
+}
+.ct-x {
+  flex: none;
+  margin: -6px 0 -4px -8px;
+}
+.ct .av-paper.ct-paper {
+  flex: none;
+  width: 100%;
+  max-width: 420px;
+  /* centred while it fits; on a short phone with large text it starts at the top and scrolls, as the diploma */
+  margin: auto !important;
+  animation: rise 0.4s var(--ease);
+}
+.ct-paper h2 {
+  margin: 0 0 12px;
+  font: 800 calc(26px * var(--fs-l)) / 1.1 var(--title);
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  outline: none;
+}
+/* no «Rifai» under the line here, so the line is lower: the stamp comes down with it, still over the signature's
+   end (drawContract in contratto.js draws it at the same place) */
+.ct-paper .av-stamp {
+  bottom: 30px;
+}
+/* the signature where the pad was, without the pad */
+.ct .ct-sign {
+  background: none;
+  box-shadow: none;
+}
+.ct-sign svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+}
+.ct-sign svg path {
+  stroke: var(--blue-600); /* the pad's pen (avvio.js, pad) */
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+/* side by side while both fit; with large text on a small phone one over the other */
+.ct-acts {
+  flex-wrap: wrap;
+}
+.ct-acts .pill {
+  flex: 1 1 140px;
+}
+html[data-calm] .ct-paper {
+  animation: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ct-paper {
+    animation: none;
+  }
+}
+/* the arrow at the end of the rows of the Tu that open a sheet (the contract, the diploma) */
+.row-go {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-left: auto;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* the picture for the stories (9:16) in the preview of the cards: as tall as there is room for, only as wide as it is */
+.share-pic.tall {
+  width: auto;
+  max-width: 100%;
+  justify-self: center;
+  background: none;
+  box-shadow: none;
+}
+/* the banner after a screenshot (20/12/2026, contratto.js, offerShare): it comes down from the top of the open sheet,
+   one line and «Condividi», as the offer Spotify makes; over the sheet, under the preview of the cards */
+.snap {
+  position: fixed;
+  z-index: 89;
+  top: calc(var(--safe-t) + 10px);
+  left: 12px;
+  right: 12px;
+  max-width: 440px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 6px 10px 16px;
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  animation: snap-in 0.3s var(--ease);
+}
+.snap p {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: calc(15px * var(--fs));
+  font-weight: 700;
+  line-height: 1.3;
+}
+.snap .pill {
+  flex: none;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: calc(15px * var(--fs));
+}
+.snap-x {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--muted);
+}
+.snap-x svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.snap.out {
+  opacity: 0;
+  transform: translateY(-12px);
+  transition: opacity 0.2s, transform 0.2s;
+}
+@keyframes snap-in {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+}
+html[data-calm] .snap,
+html[data-calm] .snap.out {
+  animation: none;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .snap,
+  .snap.out {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* ---------- the card of a trophy (main.js openTrophy, 20/12/2026, the user: strada A, «Scheda dal basso»): until then a
+   toast at the top of the screen. The medal large and in the middle, with the colours of the medal touched in the
+   grid (--medal, --medal-ink, --medal-lip), then whether it is yours, its name and its line, all centred ---------- */
+.trophy-card {
+  text-align: center;
+  padding-bottom: 28px;
+}
+.trophy-card .trophy-big {
+  width: 104px;
+  height: 104px;
+  margin: 4px auto 18px;
+  background: var(--medal, var(--node-off));
+  color: var(--medal-ink, var(--muted));
+  box-shadow: 0 6px 0 var(--medal-lip, var(--node-off-lip));
+}
+.trophy-card .trophy-big svg {
+  width: 48px;
+  height: 48px;
+}
+.trophy-card .card-eyebrow {
+  margin: 0 48px 6px;
+  color: var(--muted);
+}
+.trophy-card h2 {
+  margin: 0 48px 10px;
+}
+.trophy-card .trophy-line {
+  margin: 0 auto;
+  max-width: 30ch;
+  font-size: calc(17px * var(--fs));
+  line-height: 1.4;
+  text-wrap: pretty;
+  color: var(--ink);
+}
+/* a medal that is yours comes in with a small turn, as a coin set down; one that is not stays still */
+.trophy-card.won .trophy-big {
+  animation: medal-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) 0.12s both;
+}
+@keyframes medal-in {
+  from {
+    transform: scale(0.6) rotate(-14deg);
+  }
+  to {
+    transform: none;
+  }
 }

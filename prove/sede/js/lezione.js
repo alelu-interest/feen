@@ -23,6 +23,8 @@
 // thinking it over («confuso») and asking («parla»), a right answer laughs («felice», «soddisfatto» at the second
 // try), a wrong one and the hint think it over with you («confuso»: never a frown at who got it wrong, CLAUDE.md §4),
 // «Eccola» explains, «Riprendiamo…» smiles calmly. Never the same pose twice in a row (take).
+// Your pregio gives a small power, once in a lesson, on a round button with your face beside «Verifica» (20/12/2026,
+// potere.js; «the superpower of the pregio», below).
 import { bust, take, lastOf } from './posa.js';
 import { askLeave, stay } from './esci.js';
 import { sums, formula, figures } from './conti.js';
@@ -72,6 +74,11 @@ export function makeLesson(api) {
   let doneCount = 0; // for the bar, which never goes back
   // where a lesson left with the X is kept (main.js), to go on from there next time: { from, save } (07/12/2026)
   let keep = null;
+  // the superpower of the pregio (potere.js, 20/12/2026): yours, once in a lesson; none in the very first lesson, which
+  // is full already (main.js), nor with POWER_ON off. `spent` once used; `myFace`, your character on its button.
+  let power = null;
+  let spent = false;
+  let myFace = '';
 
   // ---------- the frame: X, the bar, the exercise, the button ----------
   function bar() {
@@ -95,6 +102,8 @@ export function makeLesson(api) {
       <div class="lz-sheet" id="lz-sheet" hidden></div>
       <div class="lz-defs" id="lz-defs" aria-live="polite"></div>
       <p class="sr-only" id="lz-said" aria-live="polite"></p>
+      <p class="sp-tip" id="sp-tip" hidden></p>
+      <div class="sp-notes" id="sp-notes" hidden></div>
       <div class="lz-ask" id="lz-ask" hidden></div>`;
     root.querySelector('.lz-q, .lz-say')?.focus({ preventScroll: true });
   }
@@ -373,6 +382,7 @@ export function makeLesson(api) {
       foot.classList.add('two');
       foot.insertAdjacentHTML('afterbegin', '<button class="pill pill-light" data-act="idk">Non lo so ancora</button>');
     }
+    drawPower(e);
     if (e.type === 'ordina') drawOrder();
     if (e.type === 'gruppi') drawGroups();
     if (e.type === 'slider') {
@@ -589,6 +599,9 @@ export function makeLesson(api) {
     const v = unknown ? known(e) : verdict(e);
     const first = !ex.hinted;
     const hint = !unknown && !v.ok && first && !retry && e.each && e.type === 'scelta' && !!v.why && ex.options.length - ex.off.size > 2;
+    // «Ci riprovo», the power of the alto-tradizionale type (potere.js): where there is no second try already, the first
+    // mistake asks whether to try again before the answer is shown
+    const offer = !unknown && !v.ok && first && !retry && !hint && power?.id === 'riprovo' && !spent && retryFits(e);
     checked = true;
     if (!retry && first) {
       doneCount++;
@@ -601,6 +614,12 @@ export function makeLesson(api) {
       }
     }
     if (hint) return hinted(e, v);
+    if (offer) return offerRetry(v);
+    conclude(e, v, first, unknown);
+  }
+  /** The verdict: what was right and what was not, on the answers and in the sheet that rises from the bottom. */
+  function conclude(e, v, first, unknown) {
+    const i = queue[0];
     const mood = react(v.ok ? (first ? 'felice' : 'soddisfatto') : unknown ? 'parla' : 'confuso');
     if (!retry) {
       if (!v.ok) wrong.push(i);
@@ -712,6 +731,209 @@ export function makeLesson(api) {
     root.querySelector('.lz-opt:not([disabled])')?.focus({ preventScroll: true });
   }
 
+  // ---------- the superpower of the pregio (potere.js, 20/12/2026) ----------
+  // On a round button with your face, at the left of the foot (of «Non lo so ancora» too, when it is there): once in a
+  // lesson, not in «Ci riprovi» (already the second go), never after «Verifica». The button is there only on an exercise
+  // where the power does something, and goes once used. The foot keeps its height, so the exercise keeps the room it
+  // was measured in (fit). The first time, a line over the button says what it is (main.js keeps that it was said).
+  const OPTS = ['scelta', 'vf', 'completa', 'scenario'];
+  /** Whether «Ci riprovo» has a place here: never where trying again is having the answer (vero o falso, two answers
+   *  left), nor where everybody has a second try already (a «scelta» whose wrong answers say why, check). */
+  function retryFits(e) {
+    if (e.type === 'vf' || ex.hinted) return false;
+    if (e.type === 'scelta' && e.each) return false;
+    return OPTS.includes(e.type) ? ex.options.length - ex.off.size > 2 : true;
+  }
+  /** What «Appunti» opens: the idea of the lesson as its first screen has it; in the review of the day, made of
+   *  exercises of different lessons, the idea of the exercise's own lesson (main.js, `notes`). Nothing that the lesson
+   *  has not said already. */
+  function notesOf(e) {
+    if (e.notes?.say) return e.notes;
+    if (lesson.intro?.say) return lesson.intro;
+    return e.theory ? { say: e.theory, lines: [] } : null;
+  }
+  /** Whether your power does something on the exercise on screen, now. */
+  function powerFits(e) {
+    if (!power || spent || retry || checked || !e) return false;
+    if (power.id === 'occhio') return OPTS.includes(e.type) && e.type !== 'vf' && !ex.hinted && ex.options.length - ex.off.size >= 3;
+    if (power.id === 'riprovo') return retryFits(e);
+    if (power.id === 'appunti') return !!notesOf(e);
+    return !ex.hinted && queue.length > 1; // «Con calma»: there has to be a question to go after
+  }
+  const powerLine = (text) => `<b>${esc(power.name)}</b>${text}`;
+  function drawPower(e) {
+    const foot = root.querySelector('.lz-foot');
+    if (!foot || !powerFits(e)) return;
+    foot.classList.add('sp');
+    foot.insertAdjacentHTML('afterbegin', `<button class="sp-power" data-act="power" aria-label="${esc(power.name)}: ${esc(power.what)}"><img src="${myFace}" alt="" /></button>`);
+    if (api.told && !api.told()) {
+      api.tell?.();
+      tip(powerLine(` · il tuo superpotere. ${esc(power.tip)}`), true);
+    }
+  }
+  /** A line over the foot, its point on your button: what the power is, the first time, or what it has just done.
+   *  It goes by itself, or with the next touch when `stay`. */
+  let tipTimer = 0;
+  function tip(html, stay = false) {
+    const t = root.querySelector('#sp-tip');
+    const foot = root.querySelector('.lz-foot');
+    if (!t || !foot) return;
+    clearTimeout(tipTimer);
+    t.innerHTML = html;
+    t.hidden = false;
+    t.style.bottom = `${root.getBoundingClientRect().bottom - foot.getBoundingClientRect().top + 6}px`;
+    t.classList.toggle('on-button', !!root.querySelector('.sp-power:not(.gone)'));
+    said(t.textContent);
+    if (!stay) tipTimer = setTimeout(untip, 2600);
+  }
+  function untip() {
+    clearTimeout(tipTimer);
+    const t = root.querySelector('#sp-tip');
+    if (t && !t.hidden) {
+      t.hidden = true;
+      t.innerHTML = '';
+    }
+  }
+  /** Used: the button jumps away and «Verifica» takes its room. */
+  function spend() {
+    spent = true;
+    api.buzz?.(12);
+    const b = root.querySelector('.sp-power');
+    if (!b) return;
+    b.classList.add('gone');
+    b.disabled = true;
+    setTimeout(() => {
+      b.remove();
+      root.querySelector('.lz-foot')?.classList.remove('sp');
+    }, 280);
+  }
+  function usePower(b) {
+    const e = lesson.exercises[queue[0]];
+    if (!powerFits(e)) return;
+    untip();
+    // «Ci riprovo» waits for a mistake: its button says what it does
+    if (power.id === 'riprovo') return tip(powerLine(` · ${esc(power.tip)}`));
+    if (power.id === 'appunti') return openNotes(e);
+    const keys = document.activeElement === b;
+    spend();
+    if (power.id === 'occhio') {
+      // one wrong answer goes off, at random among those still on: never the right one
+      const can = ex.options.map((_, i) => i).filter((i) => !ex.options[i].right && !ex.off.has(i));
+      const i = can[Math.floor(Math.random() * can.length)];
+      ex.off.add(i);
+      const o = root.querySelectorAll('.lz-opt')[i];
+      o.disabled = true;
+      o.classList.add('sp-off');
+      o.setAttribute('aria-pressed', 'false');
+      o.setAttribute('aria-label', `${o.textContent}: spenta`);
+      if (ex.pick === i) {
+        ex.pick = null;
+        if (e.type === 'completa') root.querySelector('.lz-sentence').innerHTML = sentence(e, null);
+        ready();
+      }
+      tip(powerLine(`: «${esc(ex.options[i].text)}» non va.`));
+      if (keys) root.querySelector('.lz-opt:not([disabled])')?.focus({ preventScroll: true });
+      return;
+    }
+    // «Con calma»: the question goes to the end of the round, not answered and not a mistake; nothing is kept, so if
+    // you leave now it is the first one again when you come back, and the power with it
+    queue.push(queue.shift());
+    show();
+    tip(powerLine(': quella di prima torna in fondo.'));
+  }
+
+  /** «Appunti»: the idea of the lesson over the question, until «Torna alla domanda». */
+  function openNotes(e) {
+    const t = notesOf(e);
+    const layer = root.querySelector('#sp-notes');
+    if (!t || !layer) return;
+    spend();
+    const line = (x) => (x.formula ? formula(x.formula) : `<p>${txt(x)}</p>`);
+    layer.innerHTML = `<div class="sp-notes-card" role="dialog" aria-modal="true" aria-labelledby="sp-notes-t">
+        <p class="sp-notes-head"><span class="sp-face"><img src="${myFace}" alt="" /></span><b id="sp-notes-t">${esc(power.name)}</b></p>
+        <div class="sp-notes-body">
+          <h3 tabindex="-1">${txt(t.say)}</h3>
+          ${t.formula ? formula(t.formula) : ''}
+          ${t.sub ? `<p>${txt(t.sub)}</p>` : ''}
+          ${(t.lines ?? []).map(line).join('')}
+        </div>
+        <button class="pill pill-dark wide" data-act="notes-close">Torna alla domanda</button>
+      </div>`;
+    layer.hidden = false;
+    // what is under it is out of reach of the keyboard and the screen reader; the X stays, and closes the notes
+    for (const sel of ['.lz-body', '.lz-foot']) root.querySelector(sel).inert = true;
+    layer.querySelector('h3').focus({ preventScroll: true });
+  }
+  function closeNotes() {
+    const layer = root.querySelector('#sp-notes');
+    if (!layer || layer.hidden) return false;
+    layer.hidden = true;
+    layer.innerHTML = '';
+    for (const sel of ['.lz-body', '.lz-foot']) {
+      const el = root.querySelector(sel);
+      if (el) el.inert = false;
+    }
+    root.querySelector('.lz-q')?.focus({ preventScroll: true });
+    return true;
+  }
+
+  /** «Ci riprovo»: the first mistake where there is no second try; the answer is not shown yet. */
+  function offerRetry(v) {
+    ex.offer = v;
+    const mood = react('confuso');
+    remember(queue[0]); // leaving now, it is a mistake, as after a hint
+    (api.sfx.wrong ?? api.sfx.tap)();
+    api.buzz([30, 60, 30]);
+    root.querySelector('.lz-answers').inert = true;
+    root.querySelector('.lz-foot').hidden = true;
+    const sheet = root.querySelector('#lz-sheet');
+    sheet.className = 'lz-sheet hint';
+    sheet.innerHTML = `<div class="lz-verdict">
+        <span class="lz-mark" aria-hidden="true">${BULB}</span>
+        <h3 tabindex="-1">Non ancora</h3>${mood}
+      </div>
+      <p class="lz-why">${powerLine(': rifai la domanda prima di vedere la risposta?')}</p>
+      <div class="lz-sheet-acts">
+        <button class="pill pill-light" data-act="power-no">Vedi la risposta</button>
+        <button class="pill pill-dark sp-go" data-act="power-retry"><span class="sp-face" aria-hidden="true"><img src="${myFace}" alt="" /></span>Ci riprovo</button>
+      </div>`;
+    sheet.hidden = false;
+    sheet.querySelector('h3').focus({ preventScroll: true });
+  }
+  /** «Vedi la risposta»: the verdict as it would have come, the power still yours. */
+  function noRetry() {
+    const v = ex.offer;
+    ex.offer = null;
+    conclude(lesson.exercises[queue[0]], v, true, false);
+  }
+  /** «Ci riprovo»: the same exercise again, as at the second try of a hint. Answers to pick: the one picked goes off;
+   *  pairs, steps, columns, a number: all again, in a new order. Right now, it is «al secondo tentativo». */
+  function retryNow() {
+    const e = lesson.exercises[queue[0]];
+    ex.offer = null;
+    spent = true;
+    if (OPTS.includes(e.type)) {
+      ex.hinted = true;
+      ex.off.add(ex.pick);
+      const o = root.querySelectorAll('.lz-opt')[ex.pick];
+      o.classList.add('wrong');
+      o.disabled = true;
+      o.setAttribute('aria-pressed', 'false');
+      if (e.type === 'completa') root.querySelector('.lz-sentence').innerHTML = sentence(e, null);
+      root.querySelector('[data-act="idk"]')?.remove();
+      root.querySelector('.sp-power')?.remove();
+      root.querySelector('.lz-foot').classList.remove('two', 'sp');
+      tryAgain();
+    } else {
+      show();
+      ex.hinted = true;
+      root.querySelector('[data-act="idk"]')?.remove();
+      root.querySelector('.lz-foot').classList.remove('two');
+      said('Ci riprovo: rifai la domanda.');
+    }
+    remember(queue[0]);
+  }
+
   /** The right answer under «Non è così». The steps of an order one on a line with their number, the pairs gone
    *  wrong one on a line: before (11/11/2026) they were one sentence in bold with arrows, three lines long, to be
    *  read like a paragraph. A number or an option stays a line. */
@@ -788,7 +1010,7 @@ export function makeLesson(api) {
   const sign = (l) => l.exercises.map((e) => e.n).join(',');
   const fitsAll = (a, l) => Array.isArray(a) && a.every((i) => Number.isInteger(i) && i >= 0 && i < l.exercises.length);
   function remember(also = null) {
-    keep?.save({ id: lesson.id, sign: sign(lesson), queue: queue.slice(1), retry, wrong: also == null ? [...wrong] : [...wrong, also], still: [...still], eased: [...eased], streak, theory: [...theorySeen], done: doneCount });
+    keep?.save({ id: lesson.id, sign: sign(lesson), queue: queue.slice(1), retry, wrong: also == null ? [...wrong] : [...wrong, also], still: [...still], eased: [...eased], streak, theory: [...theorySeen], done: doneCount, spent });
   }
   /** The point kept for this lesson, if it is still this lesson (the same exercises) and makes sense. */
   function kept(l) {
@@ -852,6 +1074,9 @@ export function makeLesson(api) {
   root.addEventListener('click', (ev) => {
     // the click that follows a pair carried with the finger is not a touch (see «the pairs under the finger», below)
     if (performance.now() - carried < 600 && ev.target.closest?.('.lz-match')) return;
+    // the line over your power's button goes with the next touch; a touch beside the card of «Appunti» closes it
+    if (!ev.target.closest('[data-act="power"]')) untip();
+    if (ev.target.id === 'sp-notes') return closeNotes();
     const b = ev.target.closest('button');
     // any other touch closes the definition of a word, and goes on doing what it does
     if (defWord && !b?.dataset.word) undefine();
@@ -873,6 +1098,11 @@ export function makeLesson(api) {
     api.sfx.tap();
     // before the first «Verifica» there is nothing to lose: the X just goes (07/12/2026, from a review: «"Vuoi uscire?
     // La lezione riparte dall'inizio" compare anche prima della prima risposta»)
+    if (act === 'x' && closeNotes()) return; // the X, Esc and the back key close «Appunti» first (main.js back)
+    if (act === 'notes-close') return closeNotes();
+    if (act === 'power') return usePower(b);
+    if (act === 'power-no') return noRetry();
+    if (act === 'power-retry') return retryNow();
     if (act === 'x') return doneCount ? ask() : finish(false);
     if (act === 'stay') return stay(root.querySelector('#lz-ask'));
     if (act === 'leave') return finish(false);
@@ -1138,6 +1368,11 @@ export function makeLesson(api) {
       doneCount = 0;
       turn = 0;
       checked = false;
+      // your power, once in this lesson (potere.js); your face on its button, in a pose it has not just shown (posa.js)
+      power = api.power?.() ?? null;
+      spent = false;
+      const me = api.who()?.me;
+      myFace = power && me ? bust(me, take(me, 'felice')) : '';
       root.hidden = false;
       document.body.classList.add('in-lesson');
       reach(false);
@@ -1153,6 +1388,7 @@ export function makeLesson(api) {
         streak = Number(p.streak) || 0;
         theorySeen = new Set(p.theory ?? []);
         doneCount = p.done;
+        spent = !!p.spent;
         if (queue.length) show();
         else if (!retry && wrong.length) intermezzo();
         else finish(true); // every answer was given, the X came on the last sheet: the lesson is done

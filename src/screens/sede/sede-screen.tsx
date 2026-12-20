@@ -5,11 +5,13 @@
  * of the text chosen in the phone (09/11/2026), turns its reminders into the phone's notifications (reminders.ts), and
  * keeps a copy of its save in a file of the app, handed back when the page's own storage comes back empty
  * (save-copy.ts, 10/11/2026), changes the app's icon when the page asks (app-icon.ts, 22/11/2026), and hands the card
- * «Condividi» to the phone's share sheet (share.ts, 07/12/2026).
+ * «Condividi» to the phone's share sheet (share.ts, 07/12/2026), and tells the page when a screenshot is taken, so that
+ * it can offer the picture made to be shared (js/contratto.js, offerShare; 20/12/2026).
  */
 
 import { Asset } from 'expo-asset';
 import * as Haptics from 'expo-haptics';
+import * as ScreenCapture from 'expo-screen-capture';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect, useRef, useState } from 'react';
 import { AppState, BackHandler, StyleSheet, View, useWindowDimensions } from 'react-native';
@@ -112,6 +114,15 @@ export function SedeScreen() {
       web.current.injectJavaScript('window.feenBack ? window.feenBack() : window.ReactNativeWebView.postMessage(JSON.stringify({ exit: true })); true;');
       return true;
     });
+    return () => sub.remove();
+  }, []);
+
+  // a screenshot while FEEN is in front (20/12/2026): the page offers to share the picture made for the contract or the
+  // diploma, as Spotify does. iOS asks no permission; Android 14 and up neither (DETECT_SCREEN_CAPTURE is given with the
+  // app); before Android 14 it would need to read the photos, which app.json blocks (android.blockedPermissions), so
+  // there it stays silent. The phone says only that it happened: nothing of the picture comes to FEEN
+  useEffect(() => {
+    const sub = ScreenCapture.addScreenshotListener(() => web.current?.injectJavaScript('window.feenScreenshot && window.feenScreenshot(); true;'));
     return () => sub.remove();
   }, []);
 
