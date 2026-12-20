@@ -2930,17 +2930,17 @@ body[data-avvio]:not([data-avvio='lezione']) .top {
     opacity: 0;
   }
 }
+/* your two words in plain type (20/12/2026): it was a second label in spaced capitals under «Il tuo tipo di
+   investitore», joined by a «·»; now «Rischio alto, tradizionale» */
 .tp-tag {
   display: inline-flex;
   align-items: center;
   gap: 10px;
   margin: 0;
-  font-size: calc(13px * var(--fs));
-  font-weight: 800;
-  letter-spacing: 0.1em;
+  font-size: calc(15px * var(--fs));
+  font-weight: 700;
   line-height: 1.3;
   text-align: center;
-  text-transform: uppercase;
   color: var(--brand-ink);
 }
 .av-tada .tp-tag {

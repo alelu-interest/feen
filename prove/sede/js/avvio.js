@@ -168,7 +168,7 @@ function typeStage(who) {
   const cells = ORDER.map((q) => `<i${q === who.quadrant ? ' class="on"' : ''}></i>`).join('');
   return `<div class="av-type">
     <div class="tp-pair" aria-hidden="true">${who.profile.names.map((n, j) => `<i class="tp-fig"><img src="${figure(n, TYPE_POSE[j])}" alt="" /></i>`).join('')}</div>
-    <p class="tp-tag"><span class="tp-mini" aria-hidden="true">${cells}</span>${keep(who.profile.what)}</p>
+    <p class="tp-tag"><span class="tp-mini" aria-hidden="true">${cells}</span>${cap(who.profile.what)}</p>
   </div>`;
 }
 // when the two have landed and their light is on (style.css, tp-light): the sound and the buzz of the reward land there

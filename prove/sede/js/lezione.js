@@ -690,7 +690,7 @@ export function makeLesson(api) {
       ${v.ok ? '' : rightAnswer(v, shownAbove)}
       ${why ? `<p class="lz-why${whySum ? ' lz-why-sum' : ''}">${whySum ? why.replace(/\.$/, '') : why}</p>` : ''}
       ${card || more ? `<div class="lz-more" id="lz-explain" tabindex="-1" hidden>
-        ${card ? `<div class="lz-theory"><span>Idea nuova${e.idea ? ` · ${esc(e.idea)}` : ''}</span><p>${words(card, e, seen)}</p></div>` : ''}
+        ${card ? `<div class="lz-theory"><span>Idea nuova${e.idea ? `: ${esc(e.idea)}` : ''}</span><p>${words(card, e, seen)}</p></div>` : ''}
         ${more ? `<p class="lz-explain">${words(more, e, seen)}</p>` : ''}
       </div>` : ''}
       <div class="lz-sheet-acts">
@@ -798,7 +798,7 @@ export function makeLesson(api) {
     foot.insertAdjacentHTML('afterbegin', `<button class="sp-power" data-act="power" aria-label="${esc(power.name)}: ${esc(power.what)}"><img src="${myFace}" alt="" /></button>`);
     if (api.told && !api.told()) {
       api.tell?.();
-      tip(powerLine(` · il tuo superpotere. ${esc(power.tip)}`), true);
+      tip(powerLine(`, il tuo superpotere. ${esc(power.tip)}`), true);
     }
   }
   /** A line over the foot, its point on your button: what the power is, the first time, or what it has just done.
@@ -842,7 +842,7 @@ export function makeLesson(api) {
     if (!powerFits(e)) return;
     untip();
     // «Ci riprovo» waits for a mistake: its button says what it does
-    if (power.id === 'riprovo') return tip(powerLine(` · ${esc(power.tip)}`));
+    if (power.id === 'riprovo') return tip(powerLine(`. ${esc(power.tip)}`));
     if (power.id === 'appunti') return openNotes(e);
     const keys = document.activeElement === b;
     spend();

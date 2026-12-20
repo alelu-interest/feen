@@ -51,7 +51,7 @@ const NEAR = 1;
 export const PROFILES = {
   'alto-innovativo': {
     names: ['Elizabeth', 'Leopold'],
-    what: 'rischio alto · innovativo',
+    what: 'rischio alto, innovativo',
     motto: 'Vedi il futuro e ci punti.',
     portrait: 'Le idee nuove ti attirano e non ti spaventa non sapere come andrà. Se una cosa può cambiare le regole, vuoi esserci dall’inizio.',
     pregio: 'Vedi prima degli altri le occasioni che stanno nascendo, e hai il coraggio di provarci.',
@@ -60,7 +60,7 @@ export const PROFILES = {
   },
   'alto-tradizionale': {
     names: ['Cathie', 'Jordan'],
-    what: 'rischio alto · tradizionale',
+    what: 'rischio alto, tradizionale',
     motto: 'Punti in grande, su un terreno che conosci.',
     portrait: 'Ti fidi di quello che è collaudato, ma quando ci credi vai fino in fondo. Decidi in fretta e non ti tiri indietro.',
     pregio: 'Quando scegli, ti impegni davvero: la paura di sbagliare non ti blocca.',
@@ -69,7 +69,7 @@ export const PROFILES = {
   },
   'basso-innovativo': {
     names: ['Christine', 'Bill'],
-    what: 'rischio basso · innovativo',
+    what: 'rischio basso, innovativo',
     motto: 'Testa nel futuro, piedi per terra.',
     portrait: 'Ti piace capire come funzionano le cose nuove e usarle per fare meglio. Ma prima di muoverti vuoi vederci chiaro.',
     pregio: 'Usi app, strumenti e idee nuove per organizzarti meglio, senza farti prendere dalla fretta.',
@@ -78,7 +78,7 @@ export const PROFILES = {
   },
   'basso-tradizionale': {
     names: ['Jane', 'Warren'],
-    what: 'rischio basso · tradizionale',
+    what: 'rischio basso, tradizionale',
     motto: 'Chi va piano va sano e va lontano.',
     portrait: 'Ti fidi di quello che ha già dimostrato di funzionare e preferisci crescere piano, ma senza scossoni. Le mode passano, tu resti.',
     pregio: 'Pazienza e costanza: non ti fai trascinare dalle mode e i tuoi soldi non spariscono in una sera.',

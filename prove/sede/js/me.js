@@ -19,10 +19,10 @@ const ofFloor = (f) => f.the.replace(/^la /, 'della ').replace(/^il /, 'del '); 
 
 // the four quadrants (CLAUDE.md §4): risk up, innovative on the left
 const TYPES = [
-  ['Elizabeth', 'Leopold', 'rischio alto · innovativo'],
-  ['Cathie', 'Jordan', 'rischio alto · tradizionale'],
-  ['Christine', 'Bill', 'rischio basso · innovativo'],
-  ['Jane', 'Warren', 'rischio basso · tradizionale'],
+  ['Elizabeth', 'Leopold', 'rischio alto, innovativo'],
+  ['Cathie', 'Jordan', 'rischio alto, tradizionale'],
+  ['Christine', 'Bill', 'rischio basso, innovativo'],
+  ['Jane', 'Warren', 'rischio basso, tradizionale'],
 ];
 // the quadrants in the order of the map: up left, up right, down left, down right
 const QUADS = ['alto-innovativo', 'alto-tradizionale', 'basso-innovativo', 'basso-tradizionale'];
@@ -45,7 +45,7 @@ export function makeMe(api) {
     const cells = TYPES.map(
       ([a, b, what]) => `<div class="quad">
         <div class="quad-people" aria-hidden="true"><img src="${PEOPLE[a]}" alt="" /><img src="${bust(b, 'soddisfatto')}" alt="" /></div>
-        <b>${a} · ${b}</b><span>${what}</span>
+        <b>${a} e ${b}</b><span>${cap(what)}</span>
       </div>`,
     ).join('');
     return `<section class="me-card">
@@ -75,7 +75,7 @@ export function makeMe(api) {
         <div class="who-name">
           <h2>${who.me}</h2>
           <p class="who-motto">${p.motto}</p>
-          <span class="who-chip"><span class="who-quad" aria-hidden="true">${QUADS.map((q) => `<i${q === who.quadrant ? ' class="on"' : ''}></i>`).join('')}</span><span>${p.what.split(' · ').map((w, i, a) => `<span class="nw">${w}${i < a.length - 1 ? ' ·' : ''}</span>`).join(' ')}</span></span>
+          <span class="who-chip"><span class="who-quad" aria-hidden="true">${QUADS.map((q) => `<i${q === who.quadrant ? ' class="on"' : ''}></i>`).join('')}</span><span>${cap(p.what).split(', ').map((w, i, a) => `<span class="nw">${w}${i < a.length - 1 ? ',' : ''}</span>`).join(' ')}</span></span>
         </div>
       </div>
       <button class="who-open" data-act="map" aria-expanded="${mapOpen}" aria-controls="who-map">
@@ -86,7 +86,7 @@ export function makeMe(api) {
       <div class="who-map" id="who-map"${mapOpen ? '' : ' hidden'}>${stage(who, { touch: !!api.peek })}${api.peek ? PEEK_HINT : ''}</div>
       <dl class="who-traits">
         <div class="good"><dt>Pregio</dt><dd>${p.pregio}</dd></div>
-        ${power ? `<div class="power"><dt>Potere</dt><dd><b>${power.name}</b> · ${power.what}</dd></div>` : ''}
+        ${power ? `<div class="power"><dt>Potere</dt><dd><b>${power.name}</b>: ${power.what}</dd></div>` : ''}
         <div class="trap"><dt>Occhio a</dt><dd>${p.trappola} <span>Ne parliamo a ${where}.</span></dd></div>
       </dl>
       <div class="who-partner">
@@ -117,7 +117,7 @@ export function makeMe(api) {
       </div>
       <dl class="who-traits peek-traits">
         <div class="good"><dt>Pregio</dt><dd>${t.pregio}</dd></div>
-        ${power ? `<div class="power"><dt>Potere</dt><dd><b>${power.name}</b> · ${power.what}</dd></div>` : ''}
+        ${power ? `<div class="power"><dt>Potere</dt><dd><b>${power.name}</b>: ${power.what}</dd></div>` : ''}
         <div class="trap"><dt>Occhio a</dt><dd>${t.trappola}</dd></div>
       </dl>`;
   }
