@@ -3513,7 +3513,8 @@ body[data-avvio]:not([data-avvio='lezione']) .top {
 .av-figure img {
   position: relative;
   max-width: 112%;
-  max-height: min(52vh, 420px);
+  /* --pick-h: lower on a short screen with big text, so the button stays on it (avvio.js, fitPick, 20/12/2026) */
+  max-height: min(52vh, 420px, var(--pick-h, 420px));
   object-fit: contain;
   transform-origin: 50% 100%;
   animation: av-breathe 3.2s ease-in-out infinite;
@@ -3552,6 +3553,10 @@ body[data-avvio]:not([data-avvio='lezione']) .top {
 }
 .av-pick.picked .av-person img {
   pointer-events: auto;
+}
+/* --front-h: the one in front a little smaller where its line would reach the question (avvio.js, fitPick) */
+.av-pick.picked .av-person[aria-pressed='true'] .av-figure img {
+  max-height: min(52vh, 420px, var(--pick-h, 420px), var(--front-h, 420px));
 }
 .av-pick.picked .av-person[aria-pressed='true'] {
   z-index: 2;

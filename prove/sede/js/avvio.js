@@ -434,16 +434,11 @@ export function makeAvvio(api) {
     const say = root.querySelector('.av-say');
     const img = root.querySelector('.av-person[aria-pressed="true"] .av-figure img');
     if (!say || !img) return;
-    // measured on the layout, not on the screen: the figures may still be moving (patron) and the bubble popping
-    const top = (el) => {
-      let y = 0;
-      for (let e = el; e && e !== root; e = e.offsetParent) y += e.offsetTop;
-      return y;
-    };
+    // measured on the layout (topIn), not on the screen: the figures may still be moving (patron) and the bubble popping
     const place = () => {
       if (!root.classList.contains('av-pick') || !img.isConnected) return sayRO?.disconnect();
       const people = say.offsetParent;
-      say.style.setProperty('--say-top', `${Math.round(top(img) - top(people) - say.offsetHeight - 10)}px`);
+      say.style.setProperty('--say-top', `${Math.round(topIn(img) - topIn(people) - say.offsetHeight - 10)}px`);
     };
     // and again whenever the picture, the bubble or the letters change size (a picture decoded late, the fonts
     // arriving, the phone turned): measured once at the start, on a fresh page, it could land far from the head
@@ -455,6 +450,44 @@ export function makeAvvio(api) {
     document.fonts?.ready.then(place);
     place();
   }
+  /** The two figures as tall as the screen lets them, so «Gioco con …» stays on it (20/12/2026: on an iPhone SE with
+   *  the text at 1.35 the page scrolled by 16–38 px, the button half under the edge, more or less with the pose of each
+   *  bull). Measured with the figures at their own size; if the page is taller than the screen, both are capped by what
+   *  is over, never under FIG_MIN (then the page scrolls, as before). Again when a picture arrives (the poses change at
+   *  the touch), when the letters or the text size arrive, and when the phone turns. Once one is picked its line sits
+   *  on its head (sayOn): where that would bring the bubble onto the question (a narrow phone, big text, a line on three
+   *  rows), the one in front is made smaller by as much, so its head comes down; its feet stay, and the one behind,
+   *  taller, keeps the row as it is. */
+  const FIG_MIN = 200;
+  const FRONT_MIN = 160; // the one in front, under its bubble: smaller than this, the bubble may touch the question
+  const SAY_GAP = 6; // between the question and the bubble
+  const topIn = (el) => {
+    let y = 0;
+    for (let e = el; e && e !== root; e = e.offsetParent) y += e.offsetTop;
+    return y;
+  };
+  function fitPick() {
+    const people = root.querySelector('.av-people');
+    if (!root.classList.contains('av-pick') || !people) return;
+    people.style.removeProperty('--pick-h');
+    people.style.removeProperty('--front-h');
+    // on the layout, from the button down: scrollHeight also counts the button and the line coming up from 8 px lower
+    // (av-in, rise), which on a phone with room capped the two for nothing
+    const btn = root.querySelector('[data-act="pick"]');
+    const over = topIn(btn) + btn.offsetHeight + parseFloat(getComputedStyle(root).paddingBottom) - root.clientHeight;
+    const tall = Math.max(...[...people.querySelectorAll('.av-figure img')].map((i) => i.offsetHeight));
+    if (over > 0 && tall > FIG_MIN) people.style.setProperty('--pick-h', `${Math.max(FIG_MIN, tall - over)}px`);
+    if (!root.classList.contains('said')) return;
+    const front = people.querySelector('.av-person[aria-pressed="true"] .av-figure img');
+    const say = people.querySelector('.av-say');
+    const h1 = root.querySelector('h1');
+    if (!front?.offsetHeight || !say || !h1) return;
+    const clash = topIn(h1) + h1.offsetHeight + SAY_GAP - (topIn(front) - say.offsetHeight - 10);
+    if (clash > 0) people.style.setProperty('--front-h', `${Math.max(FRONT_MIN, front.offsetHeight - clash)}px`);
+  }
+  document.fonts?.ready?.then(fitPick);
+  document.fonts?.addEventListener?.('loadingdone', fitPick); // ready can come before the letters have started
+  window.addEventListener('resize', fitPick);
   function scelta() {
     const p = whoOf({ ...s, pick: '-' }).profile;
     // coming from the screen of the type, the two move from where they stood into their places here (06/12/2026)
@@ -481,6 +514,8 @@ export function makeAvvio(api) {
       <div class="av-people">${cards}<p class="av-say" data-side="${p.names.indexOf(s.pick) + 1}" role="status">${sayLine(s.pick)}</p></div>
       <button class="pill pill-dark wide" data-act="pick">${s.pick ? `Gioco con ${s.pick}` : ''}</button>`,
     );
+    root.querySelectorAll('.av-figure img').forEach((img) => img.addEventListener('load', fitPick));
+    fitPick();
     if (s.pick) sayOn();
     // the two stay the same two: each starts where it stood on the screen of the type, as large as it was there, and
     // settles into its place here, turning around the middle of its feet (.av-figure, transform-origin). The pictures
@@ -766,6 +801,7 @@ export function makeAvvio(api) {
         root.classList.add('said');
         sayOn();
       }
+      fitPick(); // the new poses can be taller, the bubble can reach the question: before the two move (patron)
       if (!calm()) patron(before);
       root.querySelector('[data-act="pick"]').textContent = `Gioco con ${s.pick}`;
       return;
