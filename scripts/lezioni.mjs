@@ -17,6 +17,7 @@
 // Run it after every card, before build:sede.
 
 import { readFile, readdir, writeFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fromSource } from './sorgente.mjs';
@@ -29,6 +30,14 @@ const cards = args[0] ? resolve(args[0]) : join(project, '1. LAVORO', 'lezioni')
 const out = args[1] ? resolve(args[1]) : join(root, 'prove', 'sede', 'js', 'lessons-data.js');
 // «--ripassi» prints every exercise as it comes back in a review with other numbers, to read them before approving
 const SHOW_SWAPS = process.argv.includes('--ripassi');
+
+// A copy of the repository on its own (21/12/2026: the app is handed to whoever holds the store accounts): the cards and
+// the team's source live beside the app only on the Mac it is written on. Without them the lessons already in the
+// repository stay as they are, and build:sede goes on with them.
+if (!args[0] && !existsSync(cards)) {
+  console.log(`Lezioni: ${relative(root, cards)} non c'è, restano quelle già nel repository (prove/sede/js/lessons-data.js e sims-data.js).`);
+  process.exit(0);
+}
 
 // the type in the title of an exercise → the name the app uses
 const TYPES = {

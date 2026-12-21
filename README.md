@@ -35,7 +35,11 @@ npx expo start                # l'app, da aprire con Expo Go
 npm run typecheck && npm test
 ```
 
-La sede si può guardare anche nel browser, servendo la cartella `prove/sede/` con un server qualsiasi. Le schede delle lezioni da cui nasce `lessons-data.js` non sono in questo repository: `npm run build:sede` e `npm run lezioni` le cercano accanto alla cartella dell'app.
+La sede si può guardare anche nel browser, servendo la cartella `prove/sede/` con un server qualsiasi. Le schede delle lezioni da cui nasce `lessons-data.js` non sono in questo repository: `npm run build:sede` e `npm run lezioni` le cercano accanto alla cartella dell'app, e se non ci sono tengono le lezioni già qui.
+
+## Pubblicare
+
+Come si fanno i pacchetti per App Store e Google Play, e cosa rispondere nelle schede degli store: `PUBBLICARE.md`.
 
 ## Licenza
 
